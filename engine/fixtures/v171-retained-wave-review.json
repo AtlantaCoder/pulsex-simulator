@@ -1,0 +1,222 @@
+{
+  "commit": "9383bd6",
+  "seed": "v180-retained-audit",
+  "count": 6,
+  "tick": 285,
+  "studio": {
+    "version": 1,
+    "coins": [
+      {
+        "name": "Fictional Fern",
+        "ticker": "FRNX",
+        "description": "Original study project",
+        "theme": "nature",
+        "id": "sc-18c8f328-de91-41da-bee6-000000000001",
+        "seed": "v180-retained-audit",
+        "createdTick": 21,
+        "requestId": "review-retained-sc-1",
+        "broadcastLaunch": true,
+        "contextual": true
+      }
+    ],
+    "posts": [
+      {
+        "coinId": "sc-18c8f328-de91-41da-bee6-000000000001",
+        "title": "A made up fern",
+        "body": "Only an imaginary experiment",
+        "kind": "fake",
+        "id": "sn-18c8f328-de91-41da-bee6-000000000002",
+        "seed": "v180-retained-audit",
+        "createdTick": 45,
+        "requestId": "review-retained-sn-2",
+        "broadcast": true,
+        "contextual": true
+      }
+    ],
+    "attention": [
+      {
+        "coinId": "sc-18c8f328-de91-41da-bee6-000000000001",
+        "id": "sw-18c8f328-de91-41da-bee6-000000000003",
+        "seed": "v180-retained-audit",
+        "createdTick": 90,
+        "requestId": "review-retained-sw-3"
+      },
+      {
+        "coinId": "sc-18c8f328-de91-41da-bee6-000000000001",
+        "kind": "dump",
+        "id": "sw-18c8f328-de91-41da-bee6-000000000004",
+        "seed": "v180-retained-audit",
+        "createdTick": 215,
+        "requestId": "review-retained-sw-4"
+      }
+    ]
+  },
+  "account": {
+    "version": 1,
+    "guestGrant": {
+      "id": "studio-owner-1000",
+      "cents": 100000,
+      "afterRevision": 0
+    },
+    "revision": 2,
+    "cash": 909.45,
+    "realized": 7.46,
+    "fees": 1.42,
+    "positions": [
+      {
+        "coinId": "sc-18c8f328-de91-41da-bee6-000000000001",
+        "ticker": "FRNX",
+        "quantity": 11246.049981,
+        "cost": 598.01
+      }
+    ],
+    "history": [
+      {
+        "id": "release-v171-partial-sale",
+        "coinId": "sc-18c8f328-de91-41da-bee6-000000000001",
+        "side": "sell",
+        "amount": 977.917389,
+        "revision": 2,
+        "ticker": "FRNX",
+        "time": 1773849885,
+        "referencePrice": 0.06124373778704787,
+        "price": 0.060924117234684244,
+        "quantity": 977.917389,
+        "gross": 59.57,
+        "fee": 0.12,
+        "impactBps": 52,
+        "cashDelta": 59.45,
+        "realized": 7.46,
+        "amm": {
+          "baseReserve": 186404.6389153646,
+          "quoteReserve": 11416.11682802193,
+          "flow": {
+            "id": "release-v171-partial-sale",
+            "coinId": "sc-18c8f328-de91-41da-bee6-000000000001",
+            "time": 1773849885,
+            "side": "sell",
+            "factor": 0.9947811716934228,
+            "quantity": 977.917389,
+            "notional": 59.578753653272315,
+            "price": 0.060924117234684244,
+            "model": "crowd-4"
+          }
+        }
+      },
+      {
+        "id": "release-v171-funded-buy",
+        "coinId": "sc-18c8f328-de91-41da-bee6-000000000001",
+        "side": "buy",
+        "amount": 650,
+        "revision": 1,
+        "ticker": "FRNX",
+        "time": 1773849672,
+        "referencePrice": 0.04994122840213152,
+        "price": 0.05306787725426648,
+        "quantity": 12223.96737,
+        "gross": 648.7,
+        "fee": 1.3,
+        "impactBps": 626,
+        "cashDelta": -650,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 207474.529641654,
+          "quoteReserve": 10361.532872458649,
+          "flow": {
+            "id": "release-v171-funded-buy",
+            "coinId": "sc-18c8f328-de91-41da-bee6-000000000001",
+            "time": 1773849672,
+            "side": "buy",
+            "factor": 1.0626065668020594,
+            "quantity": 12223.96737,
+            "notional": 648.6999999513187,
+            "price": 0.05306787725426648,
+            "model": "crowd-4"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "release-v171-funded-buy",
+        "coinId": "sc-18c8f328-de91-41da-bee6-000000000001",
+        "time": 1773849672,
+        "side": "buy",
+        "factor": 1.0626065668020594,
+        "quantity": 12223.96737,
+        "notional": 648.6999999513187,
+        "price": 0.05306787725426648,
+        "model": "crowd-4"
+      },
+      {
+        "id": "release-v171-partial-sale",
+        "coinId": "sc-18c8f328-de91-41da-bee6-000000000001",
+        "time": 1773849885,
+        "side": "sell",
+        "factor": 0.9947811716934228,
+        "quantity": 977.917389,
+        "notional": 59.578753653272315,
+        "price": 0.060924117234684244,
+        "model": "crowd-4"
+      }
+    ]
+  },
+  "history": [
+    {
+      "id": "px-1shedje-0-2",
+      "fills": "2c2b02b1c709ac730010bee409d9c4eccd055c5b73c259e559248b02794823d5",
+      "candles": "83e9dd106ae4f9b0d2e1e90fae999661da190b225c6c636df0c7e2a1d91cecb0",
+      "price": 2.0669161435580787,
+      "aware": "6e6368e8e15b9180fc96a2c2e88ff61b9da0569a5a442d6289eb823a0eb349ce",
+      "analysis": "ee419a9ff7b21981692a6577b830290c7abdb6185426a6223dffc2ecff2ba279"
+    },
+    {
+      "id": "px-1shedje-1-2",
+      "fills": "69a0e0525ae0c29577a65745ff6ad09b5c74cd62b60a441f97cf954520cd0ea3",
+      "candles": "359df63c7df50ebb9bbf42dc9e67526620efcb087ee0583c1cd0a32d09d02c07",
+      "price": 1.5527711682723104,
+      "aware": "87bce39cb92338cb33465bdb4e6a2b03a60edaf42437181b42ed2a1a92b99bab",
+      "analysis": "78c9c75690276afe2e1fbbe60b592eb4399011416273e30c2b03ddc58f1b038e"
+    },
+    {
+      "id": "px-1shedje-2-2",
+      "fills": "ca547383b90ad11935f4d98bf638d9d8ca6592473f3f559661bd55b76a38a12e",
+      "candles": "2c7b7be9d2b74053065facb8cfb89ad92e1993c02edcfaaeb419beb154c7360d",
+      "price": 12.906609479584557,
+      "aware": "be6393e23c5d55c0bb679de70efdc8e3ad7163c2d5160bdca413555f7013a632",
+      "analysis": "673be5eae1eee1d590ff19ad43f94e4d03b8a7a8b0a2b6ca2482ac182ce9f546"
+    },
+    {
+      "id": "px-1shedje-3-1",
+      "fills": "6e6b92ee9ded064a74c5001e56c4827d122a62e4f5d442c4f7a756e476a481c3",
+      "candles": "b0f11f9e3b6171eb9292e0c7b8428e0c3cc51c9eaf8aa07c95acbb440665ef72",
+      "price": 2.6212497559495405,
+      "aware": "3aba4a249b77f29d778016f04695d69ee5dec6cdad4fbd7754260a9077a09166",
+      "analysis": "cab53a4b6a80c093670290f226da2531243476653246ea46b80f8cec90cc914b"
+    },
+    {
+      "id": "px-1shedje-4-1",
+      "fills": "03b3eef7c7a36c10cdee4230af9334c6d65df8025fc7c6b0d3522b4b0337a1c7",
+      "candles": "4f4ad811f052c1e0d6b94640ba0ef1d573ff0f20e9de882f2576deb99badb5a7",
+      "price": 6.605762805677574,
+      "aware": "3aba4a249b77f29d778016f04695d69ee5dec6cdad4fbd7754260a9077a09166",
+      "analysis": "ceb0c95bdb167db1b575450dc1b37056ba95e2f954627c41851ea81e864ee72c"
+    },
+    {
+      "id": "px-1shedje-5-1",
+      "fills": "50c2a1dc8f74e6c9d9e3008dcb670c0d4c3abf2c705c72f992e3eec43b89b44a",
+      "candles": "6fbd5e1435f31cc23fba12367fed2b69e129f682a5a03d3f78e8cf7f7f89094a",
+      "price": 4.087087966981993,
+      "aware": "3aba4a249b77f29d778016f04695d69ee5dec6cdad4fbd7754260a9077a09166",
+      "analysis": "39efb35d6d90c3a06eed4c5a309e60084f3637b122e053d170b047aee9e5800b"
+    },
+    {
+      "id": "sc-18c8f328-de91-41da-bee6-000000000001",
+      "fills": "b0fe8454e0229b0d40a408a10662c7a6326a1d4b24f59f3359b64138ca900460",
+      "candles": "992edc03553a1ba4d450f59102759a87148d82e4a283a576e89bd1cd6109820a",
+      "price": 0.06060616472710664,
+      "aware": "3aba4a249b77f29d778016f04695d69ee5dec6cdad4fbd7754260a9077a09166",
+      "analysis": "a994f78b01b23795576aea69d727813a59030b1c17fdf809eb552af713155627"
+    }
+  ]
+}

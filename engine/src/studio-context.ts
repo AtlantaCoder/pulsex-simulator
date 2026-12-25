@@ -64,7 +64,7 @@ export function classifyStudioContext(text:string):StudioContext {
  // Country/region labels alone describe topic, never predict the market side.
  return {topic:politicalRef?'politics':labels.length&& (topic==='classic'||topic==='cn')?'world':topic,labels:[...new Set(labels)].slice(0,8)};
 }
-export function classifyStudioTopic(text:string,model:MarketModel='crowd-4'):StudioTheme{return model==='crowd-4'?classifyStudioContext(text).topic:legacyTopic(text)}
+export function classifyStudioTopic(text:string,model:MarketModel='crowd-5'):StudioTheme{return model==='crowd-4'||model==='crowd-5'?classifyStudioContext(text).topic:legacyTopic(text)}
 const expertiseSubjects=STUDIO_THEMES.filter(t=>t!=='classic');
 export function npcExpertise(seed:number,actor:number):StudioTheme[]{
  const subjects=expertiseSubjects,n=mix(seed+Math.imul(actor+41,0x27d4eb2d)),i=n%subjects.length,j=(i+1+mix(n+19)%(subjects.length-1))%subjects.length;

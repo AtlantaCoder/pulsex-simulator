@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0 · Configurable fictional market exercises and dated real-world context
+- Add three strength choices and five duration choices to private Pump/Dump simulation events, with bounded shared cooldown/quotas and immutable receipts.
+- Extend deterministic seeded NPC psychology, risk and funded action models; maintain 40,320 independent participants and explicit older-model archives. No target-price setters, guaranteed moves, real trading or externally transmitted private events.
+- Separate a public-source context news tab from the fictional feed, with actual publisher dates, links, bounded validation/refresh, stale and offline fallback. Add six wholly fictional cultural-theme draft inspirations.
+- Maintain a separate normalized public feed branch and scheduled restricted data refresh; standalone offline CSP remains no-network, hosted guest CSP permits only that fixed public feed URL.
+
 ## 1.7.1 · Full owned-position simulated liquidation
 - Remove the proportional pool-size restriction for simulated sales of owned units, retaining authoritative reserve-based settlement, exact account conservation, price protection and buy-side limits.
 - Add a precise full-position amount control and honest warning/quote for severe simulated slippage. Preserve wallet and studio across the storage upgrade and leave the crowd-4 market baseline unchanged.

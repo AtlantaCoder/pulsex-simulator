@@ -132,7 +132,7 @@ describe("PostgreSQL private negative-risk scenario and prior pump continuity",(
     expect((await post(b,{...oldDump,action:"pump"})).statusCode).toBe(409);
     expect(await stored(b)).toEqual(original);expect(await gameStored(b)).toBe(before);
   });
-  it("keeps an authentic v1.6 wallet, crowd-3 replay model and unmarked pump unchanged, then settles one crowd-4 fill preserving old native receipt/flow data",async()=>{
+  it("keeps an authentic v1.6 wallet, crowd-3 replay model and unmarked pump unchanged, then settles one current-model fill preserving old native receipt/flow data",async()=>{
     const a=actors[0],before=await read(a),legacy=oldRelease.studio.coins[0],oldWave=oldRelease.studio.attention[0];
     const replay={id:"v16-replay",seed:oldRelease.seed,tick:oldRelease.tick,label:"Original large crowd",model:"crowd-3"};
     const prior={...before,studio:oldRelease.studio,trading:oldRelease.account,replays:[replay]};
@@ -154,16 +154,16 @@ describe("PostgreSQL private negative-risk scenario and prior pump continuity",(
     expect((await post(a,{...replayIntent,model:"crowd-4"})).statusCode).toBe(200);
     expect((await post(a,{...replayIntent,model:"crowd-2"})).statusCode).toBe(200);
     expect((await post(a,{...replayIntent,model:"crowd-4"})).statusCode).toBe(200);
-    expect((await post(a,{...replayIntent,model:"crowd-5"})).statusCode).toBe(400);
+    expect((await post(a,{...replayIntent,model:"crowd-evil"})).statusCode).toBe(400);
     const models=(await read(a)).replays;expect(models.map(x=>x.model)).toEqual(["crowd-3","crowd-4","crowd-2"]);expect(models[0]).toEqual(replay);
     const past=createMarket(oldRelease.seed,{count:LIVE_COUNT,model:"crowd-3"}).setStudio(restored.studio).setPlayerFlow(restored.trading.marketFlow).seek(oldRelease.tick);
     expect(past.fills(legacy.id,EPOCH,EPOCH+oldRelease.tick+1).some(f=>f.orderId===oldOrder.id)).toBe(true);
     const quoteTick=oldRelease.tick+33,legacyWorld=activeWorld(oldRelease.seed,new Date(now-quoteTick*1000),()=>now);
-    const current=createMarket(oldRelease.seed,{count:LIVE_COUNT,model:"crowd-4"}).setStudio(restored.studio).setPlayerFlow(restored.trading.marketFlow).seek(quoteTick);
+    const current=createMarket(oldRelease.seed,{count:LIVE_COUNT,model:CURRENT_TRADE_MODEL}).setStudio(restored.studio).setPlayerFlow(restored.trading.marketFlow).seek(quoteTick);
     expect(current.fills(legacy.id,EPOCH,EPOCH+quoteTick+1).some(f=>f.orderId===oldOrder.id)).toBe(false);
     const order:Extract<Mutation,{action:"trade"}>={action:"trade",id:randomUUID(),coinId:legacy.id,side:"buy",amount:5,revision:restored.trading.revision};
     const [one,two]=await Promise.all([changeProgress(db,a.id,order,legacyWorld),changeProgress(db,a.id,order,legacyWorld)]);
-    expect(one.trading).toEqual(two.trading);expect(one.trading.history[0].amm?.flow.model).toBe("crowd-4");
+    expect(one.trading).toEqual(two.trading);expect(one.trading.history[0].amm?.flow.model).toBe(CURRENT_TRADE_MODEL);
     expect(one.trading.history[0].referencePrice).toBeCloseTo(current.coin(legacy.id)!.price,10);
     expect(one.trading.cash).toBe(restored.trading.cash+one.trading.history[0].cashDelta);
     expect(one.trading.positions[0].coinId).toBe(legacy.id);

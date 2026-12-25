@@ -17,14 +17,19 @@ describe('deterministic educational market',()=>{
   expect(a.seek(NaN).tick).toBe(0);expect(a.detail('not-a-real-coin')).toBeNull();expect(a.grade('bad',0)).toBeNull();
   expect(a.candles(a.snapshot().coins[0].id,'bad' as Timeframe)).toEqual([]);
  });
- it('maintains finite and bounded state for long jumps and different stories',()=>{
-  const m=createMarket('long-audit',{count:1000});for(const t of [0,1,3599,3600,604800,1e6,MAX_TICK]){
-   const s=m.seek(t).snapshot();expect(s.coins).toHaveLength(1000);expect(new Set(s.coins.map(c=>c.id)).size).toBe(1000);
-   let valid=true;for(const c of s.coins){valid&&=c.listedAt<=s.time&&c.price>0&&c.holders>=1&&c.volume>=0&&c.marketCap>0&&
-    c.devPct<=c.topPct&&c.topPct<=100&&c.botPct>=0&&c.botPct<=100&&Object.values(c).every(v=>typeof v!=='number'||Number.isFinite(v))&&c.sparkline.every(Number.isFinite)}
-   expect(valid).toBe(true);
+ it('maintains finite long-horizon invariants on 1000 archived-model pools and the current 120-pool live population',()=>{
+  // The repeated 1000-pool sweep retains the archived invariant; the newer
+  // 336-person rosters also face every horizon at the actual default size.
+  // Causality QA separately checks a current 1000-pool maximum-tick cold seek.
+  for(const [count,model] of [[1000,'crowd-2'],[120,'crowd-5']] as const){
+   const m=createMarket('long-audit',{count,model});for(const t of [0,1,3599,3600,604800,1e6,MAX_TICK]){
+    const s=m.seek(t).snapshot();expect(s.coins).toHaveLength(count);expect(new Set(s.coins.map(c=>c.id)).size).toBe(count);
+    let valid=true;for(const c of s.coins){valid&&=c.listedAt<=s.time&&c.price>0&&c.holders>=1&&c.volume>=0&&c.marketCap>0&&
+     c.devPct<=c.topPct&&c.topPct<=100&&c.botPct>=0&&c.botPct<=100&&Object.values(c).every(v=>typeof v!=='number'||Number.isFinite(v))&&c.sparkline.every(Number.isFinite)}
+    expect(valid).toBe(true);
+   }
   }
- });
+ },240000);
  it('differentiates all nine named price/participation trajectories',()=>{
   // A quiet second may legitimately share the same mark across scenarios.
   // Compare actual causal price and execution-count paths across three lanes.

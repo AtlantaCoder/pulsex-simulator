@@ -1,7 +1,7 @@
 import {npcInterests,npcExpertise} from './studio-context';
 import type {NewsBus} from './news-bus';
-import {STUDIO_NEWS_DURATION,type StudioEvent,type StudioTheme,type StudioContext} from './studio';
-import {MIN_PERSONAL_FACTOR,MAX_PERSONAL_FACTOR,type MarketPrint,type PlayerMarketFlow,type Scenario,type NPC,type MarketModel,type NPCAnalysis} from './types';
+import {studioEventDuration,type StudioEvent,type StudioTheme,type StudioContext} from './studio';
+import {MIN_PERSONAL_FACTOR,MAX_PERSONAL_FACTOR,type MarketPrint,type PlayerMarketFlow,type Scenario,type NPC,type MarketModel,type NPCAnalysis,type NPCPsychology} from './types';
 import {actorNames,cnActorNames,roles,crowdProfiles,analysisCaptions} from './content';
 
 // Synthetic, self-contained participants. No real-world orders or feeds.
@@ -30,7 +30,7 @@ function scenarioBias(s:TapeSpec,age:number){const x=age/s.period;switch(s.scena
  case 'abandoned':return x<.30?.08:-.25;case 'fraud':return x<.49?.32:x<.72?-.87:-.28;
  case 'comeback':return x<.45?-.17:x<.83?.52:.02;
 }}
-function roster(s:TapeSpec,x:number,y:number,extreme:boolean,size:number,modern:boolean){
+function roster(s:TapeSpec,x:number,y:number,extreme:boolean,size:number,modern:boolean,stressModel:boolean){
  const agents:Agent[]=[],free=s.supply-x;
  let weights=0,capital=0;
  for(let i=0;i<size;i++){
@@ -43,8 +43,12 @@ function roster(s:TapeSpec,x:number,y:number,extreme:boolean,size:number,modern:
   weights+=owned;capital+=cap;
   agents.push({role,risk,style,realized:0,cash:cap,tokens:owned,cost:0,buys:0,sells:0,last:s.born-1,next:s.born,temper,patience,commitment,capital:0,initialCash:0,initialTokens:0,initialCost:0,mark:s.base});
  }
+ // The newer fictional stress world starts with a larger but strictly finite,
+ // heterogeneous resident budget. It is assigned at birth, never minted when
+ // a scenario is activated. Ordinary decisions remain bounded by depth.
+ const funded=stressModel?(extreme?40+20*u(s.h+701):s.demandWave?30:18+12*u(s.h+701)):(s.demandWave?13:extreme?18:6.5);
  for(const a of agents){
-  a.cash=y*(s.demandWave?13:extreme?18:6.5)*a.cash/capital;
+  a.cash=y*funded*a.cash/capital;
   a.tokens=free*.72*a.tokens/Math.max(weights,EPS);
   a.cost=a.tokens*s.base*(.82+.36*a.temper);a.capital=a.cash+a.tokens*s.base;
   a.initialCash=a.cash;a.initialTokens=a.tokens;a.initialCost=a.cost;
@@ -79,6 +83,25 @@ function explainEvidence(read:EvidenceRead,at:number):NPCAnalysis{
  for(const [flag,label] of [[E_CAUTION,analysisCaptions.caution],[E_UNCERTAIN,analysisCaptions.uncertainty],[E_THIN,analysisCaptions.thin],[E_CONCENTRATION,analysisCaptions.concentration],[E_YOUNG,analysisCaptions.young],[E_EXPOSURE,analysisCaptions.exposure],[E_BASIS,analysisCaptions.basis],[E_EXPERTISE,analysisCaptions.expertise],[E_NEWS,analysisCaptions.awareness]] as const)if(read.flags&flag)labels.push(label);
  return {riskPerception:Math.round(read.risk*100),confidence:Math.round(read.confidence*100),stance:read.risk>.52?'cautious':read.confidence>.64?'curious':'observe',evidence:labels.length?labels.slice(0,6):[analysisCaptions.ordinary],asOf:at};
 }
+type MoodRead={experience:number;fomo:number;fear:number;conviction:number};
+function strengthLevel(story:StudioEvent|undefined){return story?.strength==='extreme'?3:story?.strength==='strong'?2:1}
+/** Deterministic fictional character mood. It is derived from actual personal
+ * basis, filled-trade experience, remembered mark and in-world information.
+ * No external instrument, order flow or prediction enters this model. */
+function readMood(a:Pick<Agent,'temper'|'patience'|'risk'|'style'|'commitment'>,e:EvidenceRead,story:StudioEvent|undefined,at:number,
+ trades:number,recent:number,basisChange:number,ownRealized:number,capital:number,linked:boolean):MoodRead{
+ const experience=clamp(.12+.37*a.patience+.20*a.commitment+.13*(1-a.temper)+.15*Math.log1p(trades)/Math.log(100),.04,.98);
+ const wave=!!story?.scenarioKind&&linked,level=strengthLevel(story),remaining=wave?.25+.75*clamp(1-(at-story!.createdTick-1)/studioEventDuration(story!),0,1):0;
+ const exercise=wave?(.22+.17*level)*remaining:0,profit=clamp(ownRealized/Math.max(capital,EPS),-.7,.7);
+ const fomo=clamp(.12+.31*a.temper+.16*Math.max(0,recent)+.10*Math.max(0,basisChange)+.09*(e.matched?1:0)-.12*experience+(story?.scenarioKind==='interest-wave'?exercise*(.60+.40*a.risk):0),.02,.98);
+ const fear=clamp(.10+.38*e.risk+.16*Math.max(0,-recent)+.09*Math.max(0,-basisChange)-.12*a.risk-.08*experience+(story?.scenarioKind==='risk-wave'?exercise*(1.15-.35*a.risk):0),.02,.98);
+ const conviction=clamp(.29+.27*e.confidence+.19*experience+.12*(e.matched?1:0)+.08*profit-.14*fear,.04,.96);
+ return {experience,fomo,fear,conviction};
+}
+function explainMood(m:MoodRead,trades:number):NPCPsychology{
+ const emotion=m.fear>.60?'fearful':m.fomo>.60?'excited':m.fear>.39?'cautious':m.fomo>.34?'curious':'calm';
+ return {experience:Math.round(m.experience*100),emotion,fomo:Math.round(m.fomo*100),fear:Math.round(m.fear*100),conviction:Math.round(m.conviction*100),decisions:trades};
+}
 function activityRate(q:number){
  if(q<.18)return .035+.12*q/.18;
  if(q<.40)return .25+.95*(q-.18)/.22;
@@ -94,13 +117,20 @@ export class CausalTape {
  private readonly windows:Window[]=[];
  private storyAt(t:number){
   const posts=this.spec.studioPosts;
-  if(posts?.length){const i=upper(posts,t-1,p=>p.createdTick)-1;if(i>=0&&t<=posts[i].createdTick+STUDIO_NEWS_DURATION)return posts[i]}
+  if(posts?.length){
+   const i=upper(posts,t-1,p=>p.createdTick)-1;
+   if(this.stressModel){
+    // Active linked exercises remain relevant alongside shorter headlines.
+    for(let j=i;j>=0&&posts[j].createdTick>=t-300;j--)if(posts[j].scenarioKind&&t<=posts[j].createdTick+studioEventDuration(posts[j]))return posts[j];
+   }
+   if(i>=0&&t<=posts[i].createdTick+studioEventDuration(posts[i]))return posts[i];
+  }
   return this.spec.newsBus?.latestReaction(t);
  }
  // The most recent window is often only partly observable. Keep one compact
  // pre-window checkpoint to regenerate its tail after a newly authored event.
  private readonly tailAgents:Float64Array;
- private readonly rosterSize:number;private readonly modern:boolean;private readonly enhanced:boolean;
+ private readonly rosterSize:number;private readonly modern:boolean;private readonly enhanced:boolean;private readonly stressModel:boolean;
  private readonly ranks:Uint16Array;private opportunities=0;private tailOpportunities=0;
  private readonly seen:Uint8Array;
  private participantMemo?:{tick:number;bus?:NewsBus;value:NPC[]};
@@ -126,13 +156,13 @@ export class CausalTape {
  private counts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly initialCounts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly rank:number;private readonly extreme:boolean;private readonly size:number;
  constructor(readonly spec:TapeSpec,readonly epoch:number,private readonly marketPhase:number){
   const s=spec;this.born=s.born;this.end=s.born+s.period-1;
-  this.modern=s.model!=='crowd-2';this.enhanced=s.model!=='crowd-2'&&s.model!=='crowd-3';this.rosterSize=this.modern?NPC_ROSTER_SIZE:LEGACY_NPC_ROSTER_SIZE;
+  this.modern=s.model!=='crowd-2';this.enhanced=s.model!=='crowd-2'&&s.model!=='crowd-3';this.stressModel=this.enhanced&&s.model!=='crowd-4';this.rosterSize=this.modern?NPC_ROSTER_SIZE:LEGACY_NPC_ROSTER_SIZE;
   this.tailAgents=new Float64Array(this.rosterSize*9);this.ranks=new Uint16Array(this.rosterSize);this.seen=new Uint8Array(this.rosterSize);
   const q=clamp((s.liq-.15)/.8,0,1),poolFraction=.04+.415*q**2.6;
   this.initialX=s.studioQuote!==undefined?s.studioQuote/s.base:s.supply*poolFraction;this.initialY=s.studioQuote??this.initialX*s.base;
   this.y=this.initialY;this.k=this.initialX*this.y;this.last=s.born-1;this.lastPrice=s.base;
   this.rank=u(s.h+136820);this.extreme=u(s.h+933)>.86;this.size=18.05*Math.exp((u(s.h+723)-.5)*3.18);
-  this.agents=roster(s,this.initialX,this.initialY,this.extreme,this.rosterSize,this.modern);
+  this.agents=roster(s,this.initialX,this.initialY,this.extreme,this.rosterSize,this.modern,this.stressModel);
   this.ordered=this.agents.map((_,i)=>i).sort((a,b)=>this.agents[b].tokens-this.agents[a].tokens);for(let i=0;i<this.rosterSize;i++)this.ranks[this.ordered[i]]=i;
   this.lpX=Math.max(0,s.supply-this.initialX-this.agents.reduce((sum,a)=>sum+a.tokens,0));this.lpY=this.initialY*.6;
   this.counts=concentration(this.agents,this.ordered,s.supply);this.initialCounts={...this.counts};
@@ -179,27 +209,38 @@ export class CausalTape {
    // still cools the market. This is eligibility, never a forced trade.
    const floor=Math.min(6.5,this.rosterSize*3.2/s.period)*(life>.55&&(s.scenario==='abandoned'||s.scenario==='fraud')?.33:1);
    rate=Math.min(42,rate*2.45+floor*(quiet?.65:1));
+   // Quiet listings can genuinely have no fills for a while, in contrast
+   // with fast-moving listings. Heterogeneous activity is a fixed synthetic
+   // regime; configured private exercises add distinct future opportunities.
+   if(this.stressModel&&this.rank<.22&&!pump&&!panic&&!shock&&!themedWave)
+    rate=quiet||u(seed+421)<.31?0:Math.min(2,rate*.18+floor*.035);
+   else if(this.stressModel&&this.rank<.46&&!pump&&!panic&&!shock&&!themedWave)
+    rate=Math.min(12,rate*.48+floor*.10);
   }
   let n=Math.min(this.modern?MAX_ATTEMPTS:LEGACY_MAX_ATTEMPTS,Math.floor(rate*duration+u(seed+7)));if(!i)n=Math.max(1,n);if(shock)n=Math.max(n,Math.min(30,duration*3));
   // Stories add private, budget-constrained *opportunities*, never price deltas. Use
   // a fixed three-second grid so overlapping headlines cannot multiply effort.
-  const extraTimes=new Set<number>();for(const post of s.studioPosts??[]){
-   const left=Math.max(start,post.createdTick+1),right=Math.min(end-1,post.createdTick+STUDIO_NEWS_DURATION);
-   for(let t=Math.ceil(left/3)*3;t<=right;t+=3)extraTimes.add(t);
+  const extraTimes=new Set<number>(),stressTimes:number[]=[];
+  for(const post of s.studioPosts??[]){
+   const left=Math.max(start,post.createdTick+1),right=Math.min(end-1,post.createdTick+studioEventDuration(post));
+   if(this.stressModel&&post.scenarioKind){
+    const opportunities=[0,2,6,12][strengthLevel(post)];
+    for(let t=left;t<=right;t++)for(let j=0;j<opportunities;j++)stressTimes.push(t);
+   }else for(let t=Math.ceil(left/3)*3;t<=right;t+=3)extraTimes.add(t);
   }
-  const extras=extraTimes.size?[...extraTimes].sort((a,b)=>a-b):undefined;
-  const capacity=n+extraTimes.size,times=new Uint32Array(capacity),cooldowns=new Uint8Array(capacity),storyReacts=new Uint8Array(capacity),owners=new Int16Array(capacity),values=new Float64Array(capacity*STRIDE),buyPrefix=new Uint16Array(capacity),holders=new Uint16Array(capacity),shares=new Float32Array(capacity*3);
+  const extras=extraTimes.size||stressTimes.length?[...extraTimes,...stressTimes].sort((a,b)=>a-b):undefined;
+  const capacity=n+(extras?.length??0),times=new Uint32Array(capacity),cooldowns=new Uint8Array(capacity),storyReacts=new Uint8Array(capacity),owners=new Int16Array(capacity),values=new Float64Array(capacity*STRIDE),buyPrefix=new Uint16Array(capacity),holders=new Uint16Array(capacity),shares=new Float32Array(capacity*3);
   const cluster=.04+.65*u(seed+17),width=.10+(1-cluster-.1)*(.18+.45*u(seed+19)),share=.30+.52*u(seed+21),bg=1-share,lo=bg*cluster,hi=lo+share+bg*width;
   let used=0,localBuys=0,localVolume=0;
   // Persistent temperament and financial state decide actual participation.
   // These are fictional character responses, not suggestions for real trading.
-  let ordinary=0,extra=0;
+  let ordinary=0,extra=0,extraAt=-Infinity,extraOrdinal=0;
   for(let attempt=0;attempt<capacity;attempt++){
    const j=ordinary;let key=mix(seed+Math.imul(j+1,0x3c6ef35f));const q=(j+u(key+1))/Math.max(1,n);
    const frac=q<lo?q/bg:q>=hi?cluster+width+(q-hi)/bg:cluster+width*(q-lo)/(hi-lo);
    let at=j===n?Infinity:!i&&!j?start:start+Math.min(duration-1,Math.floor(clamp(frac,0,.999999999)*duration));
    const added=extras!==undefined&&extra<extras.length&&extras[extra]<at;
-   if(added){at=extras![extra++];key=mix(s.h+Math.imul(at+1,0x243f6a89))}else ordinary++;
+   if(added){at=extras![extra++];extraOrdinal=at===extraAt?extraOrdinal+1:0;extraAt=at;key=mix(s.h+Math.imul(at+1,0x243f6a89)+(this.stressModel?Math.imul(extraOrdinal,0x1e35a7bd):0))}else ordinary++;
    const story=this.storyAt(at);
    const opening=!added&&!i&&!j;
    const cycle=(s.h%this.rosterSize+(this.opportunities+j)*5)%this.rosterSize;
@@ -232,7 +273,7 @@ export class CausalTape {
     if(a.style===8){buy*=1+.18*Math.max(0,-recent);sell*=1+.14*Math.max(0,recent)}
     if(a.style===2){buy*=.84;sell*=.9+.20*Math.max(0,change)}
    }
-   let evidence:EvidenceRead|undefined;
+   let evidence:EvidenceRead|undefined,mood:MoodRead|undefined;
    if(this.enhanced){
     const expertise=a.expertise??(a.expertise=npcExpertise(s.h,actor));
     evidence=readEvidence(s,expertise,story,at,this.y,this.initialY,this.counts.topPct,exposure,change,a.realized,a.capital,a.risk);
@@ -241,6 +282,11 @@ export class CausalTape {
     const restraint=clamp(evidence.risk-a.risk,-.8,.8);
     buy*=clamp(.91+.14*evidence.confidence-.32*Math.max(0,restraint)+.12*(evidence.matched?1:0),.48,1.30);
     sell*=clamp(.90+.28*Math.max(0,restraint)+.10*Math.max(0,change),.50,1.45);
+    if(this.stressModel){
+     mood=readMood(a,evidence,story,at,a.buys+a.sells,recent,change,a.realized,a.capital,story?.coinId===s.id);
+     buy*=clamp(.93+.19*mood.fomo-.12*mood.fear,.70,1.25);
+     sell*=clamp(.94+.18*mood.fear-.08*mood.conviction,.70,1.25);
+    }
    }
    if(pump){buy=liquid?Math.max(.72,buy):0;sell*=.05}
    // An original fictional language-based community event changes attention,
@@ -249,10 +295,10 @@ export class CausalTape {
    if(themedWave){if(role===2){buy=liquid?Math.max(.92,buy):0;sell*=.035}else{buy*=1.25;sell*=.72}}
    if(cooling&&held&&change>0){sell*=1.38;buy*=.78}
    if(panic||shock){sell=held?Math.max(this.extreme?.80:.55,sell):0;buy*=.05}
-   let reacted=false;
+   let reacted=false,waveCommit=0,contrarian=false;
    if(story){
     const linked=story.coinId===s.id;
-    const decay=1-(at-story.createdTick-1)/STUDIO_NEWS_DURATION;
+    const fading=1-(at-story.createdTick-1)/studioEventDuration(story),decay=this.stressModel&&linked&&story.scenarioKind?.25+.75*fading:fading;
     let reaction=decay*(.08+.28*a.temper)*(role===1||role===4?1:.75);
     // Awareness is universal, willingness to react is not. Legacy targeted
     // events retain their original curve; new broad reactions stay weaker.
@@ -270,11 +316,28 @@ export class CausalTape {
       contextWeight=(affinity?1.30:.57)*(related?1.12:1)*(skeptical?.65+.35*(1-a.patience):1);
      }
      if(this.enhanced&&evidence){threshold=clamp(threshold*(evidence.matched?1.18:.82)*(.70+.45*evidence.confidence),.08,.94);contextWeight*=.72+.50*evidence.confidence}
+     const exercise=this.stressModel&&linked&&!!story.scenarioKind;
+     if(exercise){const strength=strengthLevel(story);threshold=clamp(threshold*(1.20+.23*strength),.1,.94)}
      if(interested>=threshold)reaction=0;
      else reaction*= (linked?1:.16)*(story.kind==='fake'||story.kind==='rumor'?(.35+.65*a.temper):1)*contextWeight;
     }
     reacted=reaction>0;
-    if(story.scenarioKind==='interest-wave'){
+    if(this.stressModel&&linked&&story.scenarioKind&&mood&&reaction>0){
+     const level=strengthLevel(story),pressure=[0,2.1,5.2,10.4][level]*Math.max(0,decay);
+     // A subset is deliberately unconvinced; goals, risk and own inventory
+     // can produce opposing choices. No NPC is instructed to execute a side.
+     contrarian=(a.style===8&&a.risk>.30)||(a.style===7&&a.patience>.55)||(a.style===0&&change>.50);
+     if(story.scenarioKind==='interest-wave'){
+      if(contrarian){buy*=1+.14*pressure*mood.conviction;sell*=1+.22*pressure*Math.max(mood.fear,.25)}
+      else {buy*=1+pressure*(.50+.50*mood.fomo);sell*=1/(1+.40*pressure*(.40+.60*mood.fomo))}
+      waveCommit=contrarian?0:level;
+     }else{
+      if(contrarian){buy*=1+.18*pressure*mood.conviction;sell*=1+.10*pressure*mood.fear}
+      else {sell*=1+pressure*(.56+.44*mood.fear);buy*=1/(1+.46*pressure*(.40+.60*mood.fear))}
+      waveCommit=contrarian?0:level;
+     }
+    }
+    else if(story.scenarioKind==='interest-wave'){
      // In-world attention exercise: the character may investigate,
      // take profit, disagree, or wait. All subsequent swaps go through
      // the same finite funds, inventory, and AMM accounting.
@@ -300,17 +363,19 @@ export class CausalTape {
    // Every purchase debits finite cash; every sale debits existing token units.
    // Partial exits retain an average basis; no NPC can create inventory or money.
    const big=role===2||role===3,depth=big?.0025+.014*u(key+13):.0008+.0044*u(key+13);
-   const stress=pump&&isBuy||panic&&!isBuy||shock&&!isBuy||themedWave&&role===2&&isBuy;
-   const cap=themedWave&&role===2&&isBuy?.035+.105*u(key+15):stress?(this.extreme?.07+.30*u(key+15):.025+.075*u(key+15)):depth;
+   const exerciseAllocation=waveCommit>0&&story&&((story.scenarioKind==='interest-wave'&&isBuy)||(story.scenarioKind==='risk-wave'&&!isBuy));
+   const stress=pump&&isBuy||panic&&!isBuy||shock&&!isBuy||themedWave&&role===2&&isBuy||exerciseAllocation;
+   const cap=exerciseAllocation?([0,.021,.048,.095][waveCommit]+[0,.038,.105,.225][waveCommit]*u(key+15)):themedWave&&role===2&&isBuy?.035+.105*u(key+15):stress?(this.extreme?.07+.30*u(key+15):.025+.075*u(key+15)):depth;
    let quantity=0,notional=0,newY=this.y,newX=baseX;
-   const minPrice=s.base*(this.extreme?.008:.08),maxPrice=s.base*(this.extreme?40:10);
+   const minPrice=s.base*(this.stressModel?1e-6:this.extreme?.008:.08),maxPrice=s.base*(this.stressModel?1e5:this.extreme?40:10);
    if(isBuy&&liquid){
     const nominal=this.size*(.38+2.25*u(key+19))*(big?2.8:1)*(role===5?.72:1);
-    const spend=Math.min(a.cash*(stress?.18+.45*u(key+21):.035+.16*a.commitment),this.y*cap,stress?Infinity:nominal,Math.max(0,Math.sqrt(this.k*maxPrice)-this.y));
+    const fraction=exerciseAllocation?([0,.09,.19,.50][waveCommit]+[0,.14,.32,.45][waveCommit]*u(key+21)):stress?.18+.45*u(key+21):.035+.16*a.commitment;
+    const spend=Math.min(a.cash*fraction,this.y*cap,stress?Infinity:nominal,Math.max(0,Math.sqrt(this.k*maxPrice)-this.y));
     if(spend>Math.max(EPS,this.y*1e-10)){newY=this.y+spend;newX=this.k/newY;quantity=baseX-newX;notional=newY-this.y}
     if(quantity>EPS&&notional>EPS){a.cash=Math.max(0,a.cash-notional);a.tokens+=quantity;a.cost+=notional;a.buys++;localBuys++}
    }else if(!isBuy&&held){
-    const partial=stress?.35+.58*u(key+23):.06+.42*u(key+23)*(1.2-a.patience);
+    const partial=exerciseAllocation?([0,.09,.28,.54][waveCommit]+[0,.15,.38,.41][waveCommit]*u(key+23)):stress?.35+.58*u(key+23):.06+.42*u(key+23)*(1.2-a.patience);
     const qty=Math.min(a.tokens*partial,baseX*cap,Math.max(0,Math.sqrt(this.k/minPrice)-baseX));
     if(qty>Math.max(EPS,baseX*1e-10)){newX=baseX+qty;newY=this.k/newX;quantity=newX-baseX;notional=this.y-newY}
     if(quantity>EPS&&notional>EPS){const removed=a.tokens>0?a.cost*(quantity/a.tokens):0;a.tokens=Math.max(0,a.tokens-quantity);a.cost=Math.max(0,a.cost-removed);a.cash+=notional;a.realized+=notional-removed;a.sells++}
@@ -392,12 +457,16 @@ export class CausalTape {
   const observed=this.enhanced?this.state(t):undefined,story=observed?this.storyAt(t+1):undefined;
   const value:NPC[]=a.map((b,i)=>{const p=this.agents[i],last=b.last,role=p.role;
    const expertise=this.enhanced?(p.expertise??(p.expertise=npcExpertise(this.spec.h,i))):undefined;
-   let analysis:NPCAnalysis|undefined;
+   let analysis:NPCAnalysis|undefined,psychology:NPCPsychology|undefined;
    if(observed&&expertise){
     const wealth=b.cash+b.tokens*observed.price,exposure=wealth>EPS?b.tokens*observed.price/wealth:0,basis=b.tokens>EPS?b.cost/b.tokens:observed.price,change=basis>EPS?clamp(Math.log(observed.price/basis),-3,3):0;
-    analysis=explainEvidence(readEvidence(this.spec,expertise,story,t,observed.y,this.initialY,observed.topPct,exposure,change,b.realized,p.capital,p.risk),this.epoch+t);
+    const evidence=readEvidence(this.spec,expertise,story,t,observed.y,this.initialY,observed.topPct,exposure,change,b.realized,p.capital,p.risk);
+    analysis=explainEvidence(evidence,this.epoch+t);
+    if(this.stressModel){const recent=b.lastMark&&b.lastMark>0?clamp(Math.log(observed.price/b.lastMark),-.5,.5):0,trades=b.buys+b.sells;
+     psychology=explainMood(readMood(p,evidence,story,t,trades,recent,change,b.realized,p.capital,story?.coinId===this.spec.id),trades)}
+
    }
-   return {...(this.modern?{profile:{...crowdProfiles[p.style],risk:Math.round(p.risk*100),...(expertise?{expertise}:{})},memory:{lastSide:b.lastSide,lastMark:b.lastMark,trades:b.buys+b.sells,...(this.enhanced?{realized:b.realized}:{})}}:{}),...(analysis?{analysis}:{}),...(contextual?{interests:npcInterests(this.spec.h,i)}:{}),...(awareNews?.length?{awareNews}:{}),id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
+   return {...(this.modern?{profile:{...crowdProfiles[p.style],risk:Math.round(p.risk*100),...(expertise?{expertise}:{})},memory:{lastSide:b.lastSide,lastMark:b.lastMark,trades:b.buys+b.sells,...(this.enhanced?{realized:b.realized}:{})}}:{}),...(analysis?{analysis}:{}),...(psychology?{psychology}:{}),...(contextual?{interests:npcInterests(this.spec.h,i)}:{}),...(awareNews?.length?{awareNews}:{}),id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
   this.participantMemo={tick:t,bus:this.spec.newsBus,value};return value;
  }
 }
@@ -411,7 +480,7 @@ export class TapeView {
  constructor(readonly tape:CausalTape,flows:readonly PlayerMarketFlow[]=[]){
   let factor=1,total=0,baseVolume=0,buys=0,sells=0;
   const sorted=flows.map((flow,i)=>({flow,i,when:Math.max(tape.born,Math.floor(flow.time-tape.epoch))})).sort((a,b)=>a.when-b.when||a.i-b.i);
-  for(const {flow,when} of sorted){if(!Number.isFinite(flow.factor)||flow.factor<=0)continue;const next=factor*flow.factor;if(!Number.isFinite(next)||next<(flow.model==='crowd-4'?MIN_PERSONAL_FACTOR:1e-10)||next>(flow.model==='crowd-4'?MAX_PERSONAL_FACTOR:1e10))continue;
+  for(const {flow,when} of sorted){if(!Number.isFinite(flow.factor)||flow.factor<=0)continue;const next=factor*flow.factor;if(!Number.isFinite(next)||next<((flow.model==='crowd-4'||flow.model==='crowd-5')?MIN_PERSONAL_FACTOR:1e-10)||next>((flow.model==='crowd-4'||flow.model==='crowd-5')?MAX_PERSONAL_FACTOR:1e10))continue;
    const base=tape.state(when);total+=(base.volume-baseVolume)*factor;const before=factor;factor=next;baseVolume=base.volume;
    if(!flow.anchor){total+=flow.notional;if(flow.side==='buy')buys++;else sells++}
    this.records.push({flow,when,factor,before,volume:total,baseVolume,buys,sells,seq:10_000_000+this.records.length});

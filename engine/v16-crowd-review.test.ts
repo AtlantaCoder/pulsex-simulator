@@ -90,12 +90,12 @@ describe('independent crowd-3 integrity and migration',()=>{
   const order={id:'review-v16-live-fill',coinId:id,side:'sell' as const,revision:a.revision,amount:2};
   const b=applyTrade(a,order,c,EPOCH+now.tick);
   expect(isTradeAccount(b)).toBe(true);expect(b.history.slice(1)).toEqual(a.history);expect(b.guestGrant).toEqual(a.guestGrant);
-  expect(b.history[0].amm?.flow.model).toBe('crowd-4');expect(b.cash).toBeCloseTo(a.cash+b.history[0].cashDelta,2);
+  expect(b.history[0].amm?.flow.model).toBe('crowd-5');expect(b.cash).toBeCloseTo(a.cash+b.history[0].cashDelta,2);
   expect(b.positions[0].quantity).toBeCloseTo(a.positions[0].quantity-2,6);expect(applyGuestStudioGrant(b)).toBe(b);
   expect(applyTrade(b,order,c,EPOCH+now.tick)).toEqual(b);
   now.setPlayerFlow(b.marketFlow);
   expect(now.fills(id,EPOCH+now.tick,EPOCH+now.tick+1).filter(f=>f.source==='player').map(f=>f.orderId)).toEqual([order.id]);
-  expect(isTradeAccount({...b,marketFlow:b.marketFlow?.map((f,i)=>i===0?{...f,model:'crowd-4'}:f)})).toBe(false);
+  expect(isTradeAccount({...b,marketFlow:b.marketFlow?.map((f,i)=>i===0?{...f,model:'crowd-5'}:f)})).toBe(false);
   expect(a).toEqual(fixture.account);
  });
  it('private event/swap scheduling does not propagate across viewers, does not alter earlier executed tape, and warm replay is reproducible',()=>{

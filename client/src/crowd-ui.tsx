@@ -53,6 +53,16 @@ export function BotProfile({actor,lang,fills,at,close,newsById,openNews}:{actor:
     </section>}
     <div className="cp-bot-profile-caption"><Clock3 size={12}/>{tr(lang,'Последняя сделка NPC','Last NPC swap')} · {actor.lastTradeTime===null?'—':moment(actor.lastTradeTime,lang)}{actor.lastTradeTime===null?'':` (${ageLabel(Math.max(0,at-actor.lastTradeTime),lang)})`}</div>
     {recent.length>0&&<div className="cp-bot-recent"><span>{tr(lang,'Последние сделки · ваша ветка','Recent swaps · your market branch')}</span>{recent.map(f=><div key={f.id}><time>{time(f.time)}</time><b className={f.side==='buy'?'positive':'negative'}>{f.side==='buy'?tr(lang,'Покупка','Buy'):tr(lang,'Продажа','Sell')}</b><span>{priceText(f.notional)} SIM</span><span title={tr(lang,'Кол-во токенов','Token quantity')}>{compact(f.quantity,lang)}</span></div>)}</div>}
+    {actor.psychology&&<section className="cp-npc-analysis" data-testid="bot-emotion" data-emotion={actor.psychology.emotion} data-experience={actor.psychology.experience} data-fomo={actor.psychology.fomo} data-fear={actor.psychology.fear} data-conviction={actor.psychology.conviction} data-decisions={actor.psychology.decisions}>
+      <header><Brain size={15}/>{tr(lang,'ПОВЕДЕНИЕ NPC · SIM','NPC BEHAVIOR · SIM')}</header><div className="cp-analysis-meters">
+       <div><small>{tr(lang,'Эмоция','Emotion')}</small><strong>{({calm:tr(lang,'Спокоен','Calm'),curious:tr(lang,'Заинтересован','Curious'),fearful:tr(lang,'Тревожен','Fearful'),excited:tr(lang,'Возбуждён','Excited'),cautious:tr(lang,'Осторожен','Cautious')})[actor.psychology.emotion]}</strong></div>
+       <div><small>{tr(lang,'Опыт','Experience')}</small><strong>{number(actor.psychology.experience,lang,0)} / 100</strong></div>
+       <div><small>{tr(lang,'Решения (сделки)','Decisions (fills)')}</small><strong>{number(actor.psychology.decisions,lang,0)}</strong></div>
+       <div><small>FOMO</small><strong>{number(actor.psychology.fomo,lang,0)} / 100</strong></div>
+       <div><small>{tr(lang,'Тревога','Fear')}</small><strong>{number(actor.psychology.fear,lang,0)} / 100</strong></div>
+       <div><small>{tr(lang,'Убеждённость','Conviction')}</small><strong>{number(actor.psychology.conviction,lang,0)} / 100</strong></div>
+      </div><p>{tr(lang,'Это параметры виртуального участника из модели и его истории сделок, не реальные человеческие эмоции или торговая рекомендация.','These are simulated actor parameters and fill history, not real human emotions or trading advice.')}</p>
+    </section>}
     {actor.analysis&&<section className="cp-npc-analysis" data-testid="bot-analysis" data-stance={actor.analysis.stance} data-risk-perception={actor.analysis.riskPerception} data-confidence={actor.analysis.confidence} data-as-of={actor.analysis.asOf}>
       <header><Brain size={15}/>{tr(lang,'АНАЛИЗ NPC · SIM','NPC ANALYSIS · SIM')}</header><div className="cp-analysis-meters">
        <div><small>{tr(lang,'Оценка риска','Perceived risk')}</small><strong>{number(actor.analysis.riskPerception,lang,0)} / 100</strong></div>

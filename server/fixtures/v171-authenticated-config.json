@@ -1,0 +1,125 @@
+{
+  "commit": "9383bd6",
+  "seed": "pulsex-orbital-01",
+  "count": 120,
+  "tick": 112,
+  "studio": {
+    "version": 1,
+    "coins": [],
+    "posts": [],
+    "attention": [
+      {
+        "coinId": "px-mo2du5-0-2",
+        "id": "sw-9915acbd-79f8-45be-9132-9fee89f74741",
+        "seed": "pulsex-orbital-01",
+        "createdTick": 200,
+        "requestId": "v171-existing-pump"
+      }
+    ]
+  },
+  "account": {
+    "version": 1,
+    "revision": 2,
+    "cash": 421.58,
+    "realized": -37.48,
+    "fees": 0.18,
+    "positions": [
+      {
+        "coinId": "px-mo2du5-0-1",
+        "ticker": "FINCH",
+        "quantity": 6.636017,
+        "cost": 40.94
+      }
+    ],
+    "history": [
+      {
+        "id": "v171-fixture-deep-partial",
+        "coinId": "px-mo2du5-0-1",
+        "side": "sell",
+        "amount": 6.636017,
+        "revision": 2,
+        "ticker": "FINCH",
+        "time": 1773849712,
+        "referencePrice": 1.7355782620842004,
+        "price": 0.5238489340257341,
+        "quantity": 6.636017,
+        "gross": 3.47,
+        "fee": 0.01,
+        "impactBps": 6982,
+        "cashDelta": 3.46,
+        "realized": -37.48,
+        "amm": {
+          "baseReserve": 2.868850617981343,
+          "quoteReserve": 4.9791147697352445,
+          "flow": {
+            "id": "v171-fixture-deep-partial",
+            "coinId": "px-mo2du5-0-1",
+            "time": 1773849712,
+            "side": "sell",
+            "factor": 0.3018296238607302,
+            "quantity": 6.636017,
+            "notional": 3.4762704316266495,
+            "price": 0.5238489340257341,
+            "model": "crowd-4"
+          }
+        }
+      },
+      {
+        "id": "v171-fixture-deep-buy",
+        "coinId": "px-mo2du5-0-1",
+        "side": "buy",
+        "amount": 81.88,
+        "revision": 1,
+        "ticker": "FINCH",
+        "time": 1773849600,
+        "referencePrice": 4.2782467995125435,
+        "price": 6.156554362491535,
+        "quantity": 13.272034,
+        "gross": 81.71,
+        "fee": 0.17,
+        "impactBps": 4390,
+        "cashDelta": -81.88,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 43.501927177593885,
+          "quoteReserve": 186.11198072016876,
+          "flow": {
+            "id": "v171-fixture-deep-buy",
+            "coinId": "px-mo2du5-0-1",
+            "time": 1773849600,
+            "side": "buy",
+            "factor": 1.4390367482289719,
+            "quantity": 13.272034,
+            "notional": 81.70999882183598,
+            "price": 6.156554362491535,
+            "model": "crowd-4"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "v171-fixture-deep-buy",
+        "coinId": "px-mo2du5-0-1",
+        "time": 1773849600,
+        "side": "buy",
+        "factor": 1.4390367482289719,
+        "quantity": 13.272034,
+        "notional": 81.70999882183598,
+        "price": 6.156554362491535,
+        "model": "crowd-4"
+      },
+      {
+        "id": "v171-fixture-deep-partial",
+        "coinId": "px-mo2du5-0-1",
+        "time": 1773849712,
+        "side": "sell",
+        "factor": 0.3018296238607302,
+        "quantity": 6.636017,
+        "notional": 3.4762704316266495,
+        "price": 0.5238489340257341,
+        "model": "crowd-4"
+      }
+    ]
+  }
+}

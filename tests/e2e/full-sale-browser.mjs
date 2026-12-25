@@ -1,3 +1,4 @@
+// ARCHIVAL v1.7.1 verification: use the original 9383bd6 checkout and exact v1.7.1 guest HTML.
 // Final v1.7.1 real Chromium. Mobile upgrades authentic v1.7 large position;
 // desktop (PULSE_FRESH=1) accumulates a new position via actual in-game buys.
 import {readFile,mkdir,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import {createServer} from 'node:http';import assert from 'node:assert/strict';import {chromium,expect as baseExpect} from '@playwright/test';

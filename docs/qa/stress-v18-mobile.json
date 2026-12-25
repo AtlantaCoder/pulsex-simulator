@@ -1,0 +1,100 @@
+{
+  "sha": "d9c1a84dc8a0e9dd50f6939bd7b173f73f4a8bb84b9a190960e911d9d0ec01fe",
+  "viewport": [
+    390,
+    844
+  ],
+  "mode": "pump",
+  "strength": "extreme",
+  "duration": 300,
+  "reloadReadyMs": 13033,
+  "oldReadyMs": 27101,
+  "chartMs": 1022,
+  "bootLongTasks": {
+    "count": 74,
+    "maxMs": 539,
+    "totalMs": 10591,
+    "firstContentfulPaintMs": 604
+  },
+  "actualTaggedRows": 44,
+  "actualNPCPsychology": {
+    "emotion": "excited",
+    "experience": 35,
+    "fomo": 91,
+    "fear": 13,
+    "conviction": 45,
+    "decisions": 3
+  },
+  "oldFullSaleWalletBonusAndStudioReplayPreserved": true,
+  "newCrowd5FullSale": true,
+  "actualDeliveredNPCs": 40992,
+  "observedMovePct": 133.4496874584815,
+  "receiptBuys": 11,
+  "receiptSells": 2,
+  "fictionalTrendDraftOnly": true,
+  "realNewsSnapshotDate": "2026-12-25T10:24:21Z",
+  "actualReadOnlySourceCount": 10,
+  "sharedCooldownSeconds": 330,
+  "previousSHA256": "1ef9b537e144b4b51db7fb3bcb7d36f3f311c05ccb0ea8df869dbf8bdf86519c",
+  "browser": "158.0.8127.0",
+  "oldModelReplayRetained": true,
+  "priorTradeReceipts": 5,
+  "oldPrivateNewsPreserved": true,
+  "actualTaggedBuyRows": 35,
+  "actualTaggedSellRows": 9,
+  "actualNewsSources": [
+    {
+      "source": "Indian Express",
+      "publishedAt": "2026-12-25",
+      "link": "https://indianexpress.com/article/trending/trending-globally/drone-shows-santa-penguins-and-carols-viral-videos-capture-christmas-2026-around-the-world-11020611/"
+    },
+    {
+      "source": "NASA Science",
+      "publishedAt": "2026-12-25",
+      "link": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/"
+    },
+    {
+      "source": "NASA",
+      "publishedAt": "2026-12-24",
+      "link": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/"
+    },
+    {
+      "source": "The White House",
+      "publishedAt": "2026-12-23",
+      "link": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-11270-signed-into-law/"
+    },
+    {
+      "source": "GOV.UK",
+      "publishedAt": "2026-12-22",
+      "link": "https://www.gov.uk/government/news/pm-chairs-first-cabinet-committee-on-artificial-intelligence-at-downing-street-monday-21-december"
+    },
+    {
+      "source": "Reuters",
+      "publishedAt": "2026-12-18",
+      "link": "https://www.reuters.com/business/bitcoin-likely-remain-subdued-next-year-after-painful-2026-2026-12-18/"
+    },
+    {
+      "source": "Google",
+      "publishedAt": "2026-12-09",
+      "link": "https://blog.google/products-and-platforms/products/search/year-in-search-2026/"
+    },
+    {
+      "source": "SEC",
+      "publishedAt": "2026-12-08",
+      "link": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets"
+    },
+    {
+      "source": "TikTok Newsroom",
+      "publishedAt": "2026-12-04",
+      "link": "https://newsroom.tiktok.com/year-on-tiktok-2026-the-moments-we-already-miss"
+    },
+    {
+      "source": "YouTube Blog",
+      "publishedAt": "2026-12-01",
+      "link": "https://blog.youtube/culture-and-trends/youtube-2026-top-creators-songs-podcasts-trends/"
+    }
+  ],
+  "reloadedWalletCash": 1507.55,
+  "consoleErrors": 0,
+  "externalRequests": 0
+}

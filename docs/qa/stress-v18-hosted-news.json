@@ -1,0 +1,24 @@
+{
+  "sha": "25926fa0215aa2dfee2c2d53422d6463c4a91b844f98cd76580781c76d635fb2",
+  "browser": "158.0.8127.0",
+  "fixtureMethod": "Local interception of exact prepublication Pages origin and fixed raw URL. Replayed the normalized initial actual public feed bytes from the verified collector. No outside traffic, no actual refresh network claimed.",
+  "servedFeedSHA256": "1ab2d2fdda5216a7a4a537a043d000485e7df221f45427ced8482603e6bb75e1",
+  "freshReadyMs": 14697,
+  "freshLongTasks": {
+    "count": 68,
+    "maxMs": 642,
+    "totalMs": 10765,
+    "firstContentfulPaintMs": 656
+  },
+  "fixedGETRequests": 4,
+  "autoRefreshIntervalRegisteredMs": 900000,
+  "registeredCallbackInvokedAndFetched": true,
+  "realSourceCount": 24,
+  "invalidResponseRetainedPrior": true,
+  "wrongOriginAndWrongPathDenied": true,
+  "unexpectedOutboundRequests": 0,
+  "expectedCSPRejections": 4,
+  "noCredentialOrOrderPayload": true,
+  "walletAndStudioUnchanged": true,
+  "consoleErrorsOtherThanDeliberateCSP": 0
+}

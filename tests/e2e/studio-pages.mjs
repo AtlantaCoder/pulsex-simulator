@@ -15,7 +15,7 @@ const srv=createServer((req,res)=>{if(req.url!==base){res.writeHead(404).end();r
 await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));const origin='http://127.0.0.1:'+srv.address().port+base;
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--disable-dev-shm-usage']});
 const report={browser:browser.version(),artifactSHA256:digest(current),previousSHA256:digest(legacy),viewports:[]};
-const id=(p,k)=>p.getByTestId(k),currentLedger='pulsex:v1.7.1:guestTrading',oldLedger='pulsex:v1.3:guestTrading',studio='pulsex:v1.7.1:guestStudio';
+const id=(p,k)=>p.getByTestId(k),currentLedger='pulsex:v1.8:guestTrading',oldLedger='pulsex:v1.3:guestTrading',studio='pulsex:v1.8:guestStudio';
 const read=(p,k)=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)||'null'),k);
 const nav=(p,r)=>p.evaluate(k=>{location.hash=k},r);
 async function order(p,key,action,amount){
@@ -51,7 +51,7 @@ try{
   await seedToken(p,'Повторный выпуск','MOONQA','Тот же тикер не создаёт второй выпуск.');assert.equal((await read(p,studio)).coins.length,1);
   await nav(p,'discover');await expect(p.locator('.asset-name').first()).toBeVisible();await nav(p,'studio');await expect(id(p,'studio-open-coin')).toBeVisible();await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:output+'/studio-'+w+'.png',animations:'disabled'});
   await id(p,'studio-open-coin').click();await expect(p.locator('.cp-project h1')).toContainText('MOONQA');await expect(p.locator('.px-chart-canvas canvas').first()).toBeVisible();
-  const afterBuy=await order(p,currentLedger,'buy','5');assert.equal(afterBuy.cash,485);assert.equal(afterBuy.history[0].coinId,c.id);assert.equal(afterBuy.history[0].amm.flow.model,'crowd-4');assert.deepEqual(afterBuy.history[1],previous.history[0]);
+  const afterBuy=await order(p,currentLedger,'buy','5');assert.equal(afterBuy.cash,485);assert.equal(afterBuy.history[0].coinId,c.id);assert.equal(afterBuy.history[0].amm.flow.model,'crowd-5');assert.deepEqual(afterBuy.history[1],previous.history[0]);
   const pos=afterBuy.positions.find(v=>v.coinId===c.id);assert(pos&&pos.quantity>0);
   const sold=await order(p,currentLedger,'sell',String(Math.floor(pos.quantity*500000)/1e6));
   assert.equal(sold.revision,3);assert.equal(sold.history[0].side,'sell');assert.equal(sold.history[0].coinId,c.id);assert(sold.cash>afterBuy.cash&&sold.cash>=0);

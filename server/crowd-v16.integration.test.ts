@@ -153,7 +153,7 @@ describe("PostgreSQL v1.6 large crowd and v1.5 ledger continuity",()=>{
     const coin=minted.json<Progress>().studio.coins[0];
     const wave=await post(b,{action:"pump",requestId:randomUUID(),coinId:coin.id});expect(wave.statusCode,wave.body).toBe(200);
     const account=wave.json<Progress>(),event=account.studio.attention![0];
-    expect(account.trading).toEqual(before.trading);expect(CURRENT_TRADE_MODEL).toBe("crowd-4");
+    expect(account.trading).toEqual(before.trading);expect(CURRENT_TRADE_MODEL).toBe("crowd-5");
     expect((await post(a,{action:"pump",requestId:randomUUID(),coinId:coin.id})).statusCode).toBe(404);
     for(const bad of [{cash:1000},{marketModel:"crowd-2"},{quoteReserve:99},{price:99},{npcId:"forged"}])
       expect((await post(b,{action:"trade",id:randomUUID(),coinId:coin.id,revision:0,side:"buy",amount:5,...bad})).statusCode).toBe(400);

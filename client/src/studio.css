@@ -48,3 +48,4 @@
 .st-npc-inbox>button>span{text-align:right;font-size:10px;color:#98d7c0;white-space:nowrap;flex-shrink:0}
 .st-npc-inbox p{margin:8px 0 0;font-size:10px;color:#95aab4!important}
 .st-inbox-more{justify-content:center}
+.st-idea-library>p{font-size:11px;color:#abb8cb;line-height:1.5;margin:4px 0 10px}.st-idea-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.st-idea-grid>button{display:grid;gap:4px;min-width:0;text-align:left;background:#18232c;color:#dce7ee;border:1px solid #3a5261;border-radius:4px;padding:8px;font:inherit;cursor:pointer;overflow-wrap:anywhere}.st-idea-grid>button span,.st-idea-grid>button small{font-size:10px;color:#a7bcd1}.st-idea-grid>button strong{font-size:12px;line-height:1.35}.st-idea-grid>button:hover,.st-idea-grid>button:focus-visible{background:#263b48;border-color:#759db4}@media(max-width:620px){.st-idea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

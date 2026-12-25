@@ -1,0 +1,445 @@
+{
+  "scope": "One fixed fictional seed, first six lane IDs at tick zero with at least 90 SIM seconds remaining; no outcome-based selection, no real asset, no guaranteed direction.",
+  "rows": [
+    {
+      "lane": 0,
+      "direction": "pump",
+      "strength": "normal",
+      "initialLiquidity": 10994.191375210714,
+      "initialMarketCap": 30329.029908771718,
+      "peakPct": 565.3993126677622,
+      "endPct": 565.3993126677622,
+      "fills": 213,
+      "tagged": 116
+    },
+    {
+      "lane": 0,
+      "direction": "pump",
+      "strength": "strong",
+      "initialLiquidity": 10994.191375210714,
+      "initialMarketCap": 30329.029908771718,
+      "peakPct": 3347.7769450084916,
+      "endPct": 3194.2221289049976,
+      "fills": 561,
+      "tagged": 351
+    },
+    {
+      "lane": 0,
+      "direction": "pump",
+      "strength": "extreme",
+      "initialLiquidity": 10994.191375210714,
+      "initialMarketCap": 30329.029908771718,
+      "peakPct": 10241.58532879462,
+      "endPct": 5532.107784005106,
+      "fills": 1034,
+      "tagged": 708
+    },
+    {
+      "lane": 0,
+      "direction": "dump",
+      "strength": "normal",
+      "initialLiquidity": 10994.191375210714,
+      "initialMarketCap": 30329.029908771718,
+      "peakPct": -4.8374699028318595,
+      "endPct": 31.372933292786833,
+      "fills": 167,
+      "tagged": 85
+    },
+    {
+      "lane": 0,
+      "direction": "dump",
+      "strength": "strong",
+      "initialLiquidity": 10994.191375210714,
+      "initialMarketCap": 30329.029908771718,
+      "peakPct": -42.51450864222264,
+      "endPct": -31.81768505017185,
+      "fills": 390,
+      "tagged": 225
+    },
+    {
+      "lane": 0,
+      "direction": "dump",
+      "strength": "extreme",
+      "initialLiquidity": 10994.191375210714,
+      "initialMarketCap": 30329.029908771718,
+      "peakPct": -73.60764300584259,
+      "endPct": -49.131386281334166,
+      "fills": 715,
+      "tagged": 458
+    },
+    {
+      "lane": 1,
+      "direction": "pump",
+      "strength": "normal",
+      "initialLiquidity": 2620.4669023571337,
+      "initialMarketCap": 15753.746133097897,
+      "peakPct": 55.34953522258637,
+      "endPct": -8.754796460840186,
+      "fills": 2124,
+      "tagged": 1080
+    },
+    {
+      "lane": 1,
+      "direction": "pump",
+      "strength": "strong",
+      "initialLiquidity": 2620.4669023571337,
+      "initialMarketCap": 15753.746133097897,
+      "peakPct": 247.33878766924656,
+      "endPct": 43.8084677053473,
+      "fills": 2333,
+      "tagged": 1437
+    },
+    {
+      "lane": 1,
+      "direction": "pump",
+      "strength": "extreme",
+      "initialLiquidity": 2620.4669023571337,
+      "initialMarketCap": 15753.746133097897,
+      "peakPct": 617.5409012862679,
+      "endPct": 84.52963397917644,
+      "fills": 2441,
+      "tagged": 1664
+    },
+    {
+      "lane": 1,
+      "direction": "dump",
+      "strength": "normal",
+      "initialLiquidity": 2620.4669023571337,
+      "initialMarketCap": 15753.746133097897,
+      "peakPct": -51.48932459436655,
+      "endPct": -46.81406759876271,
+      "fills": 2030,
+      "tagged": 1073
+    },
+    {
+      "lane": 1,
+      "direction": "dump",
+      "strength": "strong",
+      "initialLiquidity": 2620.4669023571337,
+      "initialMarketCap": 15753.746133097897,
+      "peakPct": -79.67679066348964,
+      "endPct": -61.55744328123228,
+      "fills": 2455,
+      "tagged": 1612
+    },
+    {
+      "lane": 1,
+      "direction": "dump",
+      "strength": "extreme",
+      "initialLiquidity": 2620.4669023571337,
+      "initialMarketCap": 15753.746133097897,
+      "peakPct": -88.92092854745837,
+      "endPct": -70.29471901383013,
+      "fills": 2962,
+      "tagged": 2218
+    },
+    {
+      "lane": 2,
+      "direction": "pump",
+      "strength": "normal",
+      "initialLiquidity": 36114.236465985756,
+      "initialMarketCap": 129829.67897986177,
+      "peakPct": 81.90689423122863,
+      "endPct": 81.90689423122863,
+      "fills": 158,
+      "tagged": 86
+    },
+    {
+      "lane": 2,
+      "direction": "pump",
+      "strength": "strong",
+      "initialLiquidity": 36114.236465985756,
+      "initialMarketCap": 129829.67897986177,
+      "peakPct": 662.288489603982,
+      "endPct": 611.7880177531873,
+      "fills": 456,
+      "tagged": 278
+    },
+    {
+      "lane": 2,
+      "direction": "pump",
+      "strength": "extreme",
+      "initialLiquidity": 36114.236465985756,
+      "initialMarketCap": 129829.67897986177,
+      "peakPct": 1216.8888698460669,
+      "endPct": 860.478547420279,
+      "fills": 781,
+      "tagged": 486
+    },
+    {
+      "lane": 2,
+      "direction": "dump",
+      "strength": "normal",
+      "initialLiquidity": 36114.236465985756,
+      "initialMarketCap": 129829.67897986177,
+      "peakPct": -9.925140973904334,
+      "endPct": -8.460454361359792,
+      "fills": 123,
+      "tagged": 59
+    },
+    {
+      "lane": 2,
+      "direction": "dump",
+      "strength": "strong",
+      "initialLiquidity": 36114.236465985756,
+      "initialMarketCap": 129829.67897986177,
+      "peakPct": -59.37672869061659,
+      "endPct": -59.096301604759184,
+      "fills": 298,
+      "tagged": 182
+    },
+    {
+      "lane": 2,
+      "direction": "dump",
+      "strength": "extreme",
+      "initialLiquidity": 36114.236465985756,
+      "initialMarketCap": 129829.67897986177,
+      "peakPct": -80.36853902743329,
+      "endPct": -79.3529278813302,
+      "fills": 590,
+      "tagged": 402
+    },
+    {
+      "lane": 3,
+      "direction": "pump",
+      "strength": "normal",
+      "initialLiquidity": 18984.609344655702,
+      "initialMarketCap": 39290.276344682636,
+      "peakPct": 825.8689545818946,
+      "endPct": 586.4345510775869,
+      "fills": 1363,
+      "tagged": 905
+    },
+    {
+      "lane": 3,
+      "direction": "pump",
+      "strength": "strong",
+      "initialLiquidity": 18984.609344655702,
+      "initialMarketCap": 39290.276344682636,
+      "peakPct": 2278.909729875627,
+      "endPct": 1095.0475943728704,
+      "fills": 1717,
+      "tagged": 1248
+    },
+    {
+      "lane": 3,
+      "direction": "pump",
+      "strength": "extreme",
+      "initialLiquidity": 18984.609344655702,
+      "initialMarketCap": 39290.276344682636,
+      "peakPct": 7176.015746814382,
+      "endPct": 1914.7619084389514,
+      "fills": 2213,
+      "tagged": 1772
+    },
+    {
+      "lane": 3,
+      "direction": "dump",
+      "strength": "normal",
+      "initialLiquidity": 18984.609344655702,
+      "initialMarketCap": 39290.276344682636,
+      "peakPct": 1.4282380714392806,
+      "endPct": 202.66559972227816,
+      "fills": 1272,
+      "tagged": 818
+    },
+    {
+      "lane": 3,
+      "direction": "dump",
+      "strength": "strong",
+      "initialLiquidity": 18984.609344655702,
+      "initialMarketCap": 39290.276344682636,
+      "peakPct": -9.458445873140342,
+      "endPct": 95.51527204900711,
+      "fills": 1520,
+      "tagged": 1087
+    },
+    {
+      "lane": 3,
+      "direction": "dump",
+      "strength": "extreme",
+      "initialLiquidity": 18984.609344655702,
+      "initialMarketCap": 39290.276344682636,
+      "peakPct": -49.83978845388219,
+      "endPct": 71.14569564765651,
+      "fills": 1942,
+      "tagged": 1512
+    },
+    {
+      "lane": 6,
+      "direction": "pump",
+      "strength": "normal",
+      "initialLiquidity": 39899.64669584661,
+      "initialMarketCap": 140671.36427577896,
+      "peakPct": 69.92513496173291,
+      "endPct": 63.85559665551768,
+      "fills": 310,
+      "tagged": 161
+    },
+    {
+      "lane": 6,
+      "direction": "pump",
+      "strength": "strong",
+      "initialLiquidity": 39899.64669584661,
+      "initialMarketCap": 140671.36427577896,
+      "peakPct": 251.39825206793125,
+      "endPct": 220.70254608143833,
+      "fills": 625,
+      "tagged": 369
+    },
+    {
+      "lane": 6,
+      "direction": "pump",
+      "strength": "extreme",
+      "initialLiquidity": 39899.64669584661,
+      "initialMarketCap": 140671.36427577896,
+      "peakPct": 521.7301133806727,
+      "endPct": 251.6060697509532,
+      "fills": 979,
+      "tagged": 610
+    },
+    {
+      "lane": 6,
+      "direction": "dump",
+      "strength": "normal",
+      "initialLiquidity": 39899.64669584661,
+      "initialMarketCap": 140671.36427577896,
+      "peakPct": -19.3266164465557,
+      "endPct": -14.05625998539567,
+      "fills": 286,
+      "tagged": 151
+    },
+    {
+      "lane": 6,
+      "direction": "dump",
+      "strength": "strong",
+      "initialLiquidity": 39899.64669584661,
+      "initialMarketCap": 140671.36427577896,
+      "peakPct": -68.65914383792932,
+      "endPct": -62.85419025539416,
+      "fills": 509,
+      "tagged": 336
+    },
+    {
+      "lane": 6,
+      "direction": "dump",
+      "strength": "extreme",
+      "initialLiquidity": 39899.64669584661,
+      "initialMarketCap": 140671.36427577896,
+      "peakPct": -83.55211047528121,
+      "endPct": -76.15737593325369,
+      "fills": 937,
+      "tagged": 700
+    },
+    {
+      "lane": 7,
+      "direction": "pump",
+      "strength": "normal",
+      "initialLiquidity": 39901.221338100455,
+      "initialMarketCap": 107920.3514128546,
+      "peakPct": 510.594538997526,
+      "endPct": 325.566628403941,
+      "fills": 930,
+      "tagged": 572
+    },
+    {
+      "lane": 7,
+      "direction": "pump",
+      "strength": "strong",
+      "initialLiquidity": 39901.221338100455,
+      "initialMarketCap": 107920.3514128546,
+      "peakPct": 1943.063964465928,
+      "endPct": 572.6005954822151,
+      "fills": 1155,
+      "tagged": 726
+    },
+    {
+      "lane": 7,
+      "direction": "pump",
+      "strength": "extreme",
+      "initialLiquidity": 39901.221338100455,
+      "initialMarketCap": 107920.3514128546,
+      "peakPct": 5578.408696392346,
+      "endPct": 599.6395386249454,
+      "fills": 1305,
+      "tagged": 851
+    },
+    {
+      "lane": 7,
+      "direction": "dump",
+      "strength": "normal",
+      "initialLiquidity": 39901.221338100455,
+      "initialMarketCap": 107920.3514128546,
+      "peakPct": -31.132917969481312,
+      "endPct": -29.53601831470546,
+      "fills": 733,
+      "tagged": 442
+    },
+    {
+      "lane": 7,
+      "direction": "dump",
+      "strength": "strong",
+      "initialLiquidity": 39901.221338100455,
+      "initialMarketCap": 107920.3514128546,
+      "peakPct": -73.79766944168118,
+      "endPct": -69.88952793332092,
+      "fills": 1030,
+      "tagged": 749
+    },
+    {
+      "lane": 7,
+      "direction": "dump",
+      "strength": "extreme",
+      "initialLiquidity": 39901.221338100455,
+      "initialMarketCap": 107920.3514128546,
+      "peakPct": -83.40869003927895,
+      "endPct": -74.93261727209808,
+      "fills": 1463,
+      "tagged": 1121
+    }
+  ],
+  "summary": {
+    "pump:normal": {
+      "n": 6,
+      "median": 296.2507166143773,
+      "min": 55.34953522258637,
+      "max": 825.8689545818946,
+      "fills": 5098
+    },
+    "pump:strong": {
+      "n": 6,
+      "median": 1302.676227034955,
+      "min": 247.33878766924656,
+      "max": 3347.7769450084916,
+      "fills": 6847
+    },
+    "pump:extreme": {
+      "n": 6,
+      "median": 3397.6487831192067,
+      "min": 521.7301133806727,
+      "max": 10241.58532879462,
+      "fills": 8753
+    },
+    "dump:normal": {
+      "n": 6,
+      "median": -14.625878710230017,
+      "min": -51.48932459436655,
+      "max": 1.4282380714392806,
+      "fills": 4611
+    },
+    "dump:strong": {
+      "n": 6,
+      "median": -64.01793626427295,
+      "min": -79.67679066348964,
+      "max": -9.458445873140342,
+      "fills": 6202
+    },
+    "dump:extreme": {
+      "n": 6,
+      "median": -81.88861453335612,
+      "min": -88.92092854745837,
+      "max": -49.83978845388219,
+      "fills": 8609
+    }
+  }
+}

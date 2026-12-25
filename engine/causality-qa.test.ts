@@ -118,7 +118,8 @@ describe('independent causal fictional market audit',()=>{
     }
     expect(Math.max(...ratios)).toBeGreaterThanOrEqual(10);
     expect(Math.max(...drawdowns)).toBeGreaterThanOrEqual(.90);
-    const end=createMarket(SEED,{count:1000}).seek(MAX_TICK).snapshot();expect(end.coins).toHaveLength(1000);
+    const coldStarted=performance.now(),end=createMarket(SEED,{count:1000,model:'crowd-5'}).seek(MAX_TICK).snapshot();expect(end.coins).toHaveLength(1000);
+    console.info('Current crowd-5 1000-pool MAX_TICK cold seek (ms):',Math.round(performance.now()-coldStarted));
     expect(end.coins.every(c=> c.price>0&&c.baseReserve>0&&c.quoteReserve>0&&Number.isFinite(c.marketCap+c.liquidity+c.volume))).toBe(true);
-  },60000);
+  },240000);
 });

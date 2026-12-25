@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "kind": "public-real-news",
+  "status": "snapshot",
+  "fetchedAt": "2026-12-25T10:24:21Z",
+  "items": [
+    {
+      "id": "public-holiday-culture-20261225",
+      "source": "Indian Express",
+      "title": "Праздничные видео: парад пингвинов в Японии и рождественское световое шоу в Гонконге",
+      "url": "https://indianexpress.com/article/trending/trending-globally/drone-shows-santa-penguins-and-carols-viral-videos-capture-christmas-2026-around-the-world-11020611/",
+      "publishedAt": "2026-12-25"
+    },
+    {
+      "id": "public-nasa-s106-20261225",
+      "source": "NASA Science",
+      "title": "NASA опубликовало астрономический снимок области звездообразования S106 с необычной формой облака",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+      "publishedAt": "2026-12-25"
+    },
+    {
+      "id": "public-nasa-station-20261224",
+      "source": "NASA",
+      "title": "На МКС завершился первый выход в открытый космос для ремонта системы охлаждения",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "id": "public-whitehouse-policy-20261223",
+      "source": "The White House",
+      "title": "Белый дом сообщил о подписании закона H.R. 11270 о сельскохозяйственных программах США",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-11270-signed-into-law/",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "id": "public-uk-ai-20261222",
+      "source": "GOV.UK",
+      "title": "Правительство Великобритании провело первое заседание комитета кабинета по искусственному интеллекту",
+      "url": "https://www.gov.uk/government/news/pm-chairs-first-cabinet-committee-on-artificial-intelligence-at-downing-street-monday-21-december",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "id": "public-reuters-market-20261218",
+      "source": "Reuters",
+      "title": "Reuters опросило аналитиков о макроэкономических и киберрисках для крипторынка на 2027 год",
+      "url": "https://www.reuters.com/business/bitcoin-likely-remain-subdued-next-year-after-painful-2026-2026-12-18/",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "id": "public-google-search-20261209",
+      "source": "Google",
+      "title": "Google представил итоги поисковых запросов 2026 года: от спортивных событий до необычных онлайн-увлечений",
+      "url": "https://blog.google/products-and-platforms/products/search/year-in-search-2026/",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "id": "public-sec-proposal-20261208",
+      "source": "SEC",
+      "title": "SEC опубликовала проект обновления требований к брокерам, работающим с цифровыми активами",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "public-tiktok-culture-20261204",
+      "source": "TikTok Newsroom",
+      "title": "В годовом обзоре TikTok отмечены ностальгия по 2016 году, спортивные мемы и популярные повседневные видео",
+      "url": "https://newsroom.tiktok.com/year-on-tiktok-2026-the-moments-we-already-miss?lang=en-GB",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "id": "public-youtube-creators-20261201",
+      "source": "YouTube Blog",
+      "title": "YouTube подвёл итоги 2026 года по создателям контента и культурным темам в США",
+      "url": "https://blog.youtube/culture-and-trends/youtube-2026-top-creators-songs-podcasts-trends/",
+      "publishedAt": "2026-12-01"
+    }
+  ]
+}

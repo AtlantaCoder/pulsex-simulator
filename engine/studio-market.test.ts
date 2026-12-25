@@ -10,7 +10,11 @@ describe('Studio private simulated launch and newsroom',()=>{
  it('starts on its own tick with no free cash/holdings, preserves receipts and remains researchable after leaving the live board',()=>{
   const wallet=initialTradeAccount(), e=createMarket(seed,{count:3}).setStudio(branch);
   expect(e.seek(launch-1).coin(coinId)).toBeNull();expect(e.newsById('launch:'+coinId)).toBeNull();
-  const c=e.seek(launch).coin(coinId)!;expect(c.supply).toBe(1000000);expect(c.baseReserve*c.quoteReserve).toBeCloseTo(200000*10000,2);
+  const c=e.seek(launch).coin(coinId)!;expect(c.supply).toBe(1000000);// The new fictional model preallocates seeded launch depth at birth;
+  // the exact legacy pool remains replayable under its old model.
+  const k=c.baseReserve*c.quoteReserve;expect(k).toBeGreaterThanOrEqual(1500*1500/.05-1e-4);expect(k).toBeLessThanOrEqual(10000*10000/.05+1e-3);
+  const old=createMarket(seed,{count:3,model:'crowd-4'}).setStudio(mint).seek(launch).coin(coinId)!;
+  expect(old.baseReserve*old.quoteReserve).toBeCloseTo(200000*10000,2);
   expect(e.detail(coinId)!.participants).toHaveLength(NPC_ROSTER_SIZE);expect(e.snapshot().coins.map(c=>c.id)).toContain(coinId);
   expect(e.newsById('launch:'+coinId)?.fictional).toBe(true);expect(wallet.cash).toBe(500);expect(wallet.positions).toEqual([]);
   const bought=applyTrade(wallet,{id:'studio-funded-buy',revision:0,side:'buy',coinId,amount:20},c,EPOCH+launch);

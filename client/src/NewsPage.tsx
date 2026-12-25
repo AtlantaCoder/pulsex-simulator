@@ -5,6 +5,7 @@ import {
   Clock3,
   Eye,
   GitBranch,
+  Globe2,
   MessageCircle,
   Radio,
   PenLine,
@@ -15,6 +16,8 @@ import { translateEngineText, type News } from '@engine';
 import {DeliveryBadge} from './studio-delivery';
 import TopicTag from './TopicTag';
 import ContextBadges from './ContextBadges';
+import RealNewsPanel from './RealNewsPanel';
+import {scenarioStats,stressLabel,observedLabel} from './stress-ui';
 import { kindLabel } from './studio-labels';
 import './studio.css';
 import { market, useWorld } from './data';
@@ -52,10 +55,9 @@ export default function NewsPage({
     (id ? market().newsById(id) : null);
   const tx=useMemo(()=>{
     if(!detail||(!detail.id.startsWith('sn-')&&detail.scenarioKind!=='interest-wave'&&detail.scenarioKind!=='risk-wave')||detail.creator!=='player'||!detail.coinIds[0])return null;
-    const fills=market().fills(detail.coinIds[0],detail.time,Math.min(detail.time+90,s.time+1),50000)
-      .filter(f=>f.studioNewsId===detail.id);
-    return {buys:fills.filter(f=>f.side==='buy').length,sells:fills.filter(f=>f.side==='sell').length};
-  },[detail?.id,detail?.creator,detail?.scenarioKind,detail?.coinIds[0],detail?.time,s.time]);
+    const duration=detail.scenarioDuration??90;
+    return scenarioStats(market(),detail.coinIds[0],detail.id,detail.time,Math.min(detail.time+duration+1,s.time+1));
+  },[detail?.id,detail?.creator,detail?.scenarioKind,detail?.scenarioDuration,detail?.coinIds[0],detail?.time,s.time]);
   const titleText=(n:News)=>n.creator==='player'?n.title:T(n.title),bodyText=(n:News)=>n.creator==='player'?n.body:T(n.body);
   const labels = {
     unverified: t('Не подтверждено', 'Unverified'),
@@ -79,6 +81,9 @@ export default function NewsPage({
         </button>
       ) : null;
     });
+  const real=id==='real';
+  const tabs=<nav className="rn-tabs" role="group" aria-label={t('Раздел новостей','News section')}><button type="button" data-testid="news-tab-sim" aria-pressed={!real} onClick={()=>openNews('')}><Radio size={14}/>{t('Вымышленная лента · SIM','Fictional news · SIM')}</button><button type="button" data-testid="news-tab-real" aria-pressed={real} onClick={()=>openNews('real')}><Globe2 size={14}/>{t('Реальный мир · REAL','Real world · REAL')}</button></nav>;
+  if(real)return <section className="px-page"><header className="px-heading"><div><div className="eyebrow"><Globe2 size={13}/> REAL CONTEXT / 06</div><h1>{t('Открытые источники','Public sources')}</h1><p>{t('Датированные реальные материалы отдельно от игровой симуляции.','Dated factual material, separate from the game simulation.')}</p></div><span className="px-tag">REAL · READ ONLY</span></header>{tabs}<RealNewsPanel lang={l}/></section>;
   return (
     <section className="px-page">
       <header className="px-heading">
@@ -99,6 +104,7 @@ export default function NewsPage({
           {t('ВЫМЫСЕЛ · НЕ НОВОСТИ', 'FICTION · NOT REAL NEWS')}
         </span>
       </header>
+      {tabs}
       <div className="px-split">
         <div className="panel px-feed">
           <div className="px-tools">
@@ -193,9 +199,10 @@ export default function NewsPage({
               <TopicTag topic={detail.topic} lang={l} news/>
               <ContextBadges context={detail.context} lang={l} testId="news-context-analysis" detail/>
               {detail.scenarioKind&&<span className={"st-prv-tag "+(detail.scenarioKind==='risk-wave'?'fake':'')}>{detail.scenarioKind==='risk-wave'?t('Дамп SIM · игровая волна риска','SIM dump · fictional risk wave'):t('Памп SIM · игровая волна','SIM pump · fictional wave')}</span>}
+              {detail.scenarioKind&&<div className="st-topic-hint" data-testid="news-scenario-parameters" data-strength={detail.scenarioStrength??'normal'} data-duration={detail.scenarioDuration??90}>{stressLabel(detail.scenarioStrength??'normal',l)} · {detail.scenarioDuration??90}s SIM</div>}
               <DeliveryBadge news={detail} lang={l} detail/>
               {detail.studioKind&&<span className={'st-prv-tag '+detail.studioKind}>{kindLabel(detail.studioKind,l)} · SIM</span>}
-              {tx&&<div className="st-evidence" data-testid="studio-news-effect"><strong>{t('Реакция виртуальных NPC','Virtual NPC response')}</strong><br/>{t('Свопы целевой монеты, связанные с этой публикацией: ','Linked swaps on the target coin: ')}{t('покупки','buys')} {tx.buys} · {t('продажи','sells')} {tx.sells}. {t('Окно наблюдения: 90 игровых секунд.','Observation window: 90 simulation seconds.')}</div>}
+              {tx&&<div className="st-evidence" data-testid="studio-news-effect"><strong>{t('Реакция виртуальных NPC','Virtual NPC response')}</strong><br/>{t('Свопы целевой монеты, связанные с этой публикацией: ','Linked swaps on the target coin: ')}{t('покупки','buys')} {tx.buys} · {t('продажи','sells')} {tx.sells}. {t('Окно наблюдения: ','Observation window: ')}{detail.scenarioDuration??90} {t('игровых секунд.','simulation seconds.')}{detail.scenarioKind&&<div className="st-observed-move" data-testid="news-observed-move" data-value={tx.change}><small>{t('Изменение марки между первой и последней сделкой','Mark change between first and last swap')}</small><strong>{observedLabel(tx.change,l)}</strong><small>{t('Реальный результат симуляции, не прогноз.','Observed simulation outcome, not a forecast.')}</small></div>}</div>}
               <h3>
                 <Clock3 size={15} />
                 {t('Хронология', 'Timeline')}

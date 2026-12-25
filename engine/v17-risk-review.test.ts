@@ -35,12 +35,12 @@ describe('independent fictional negative-risk scenario and live-ledger migration
   const order={id:'audit-v17-new-settlement',coinId:target,revision:a.revision,side:'sell' as const,amount:2};
   const b=applyTrade(a,order,coin,EPOCH+e.tick);
   expect(isTradeAccount(b)).toBe(true);expect(b.guestGrant).toEqual(a.guestGrant);
-  expect(b.history.slice(1)).toEqual(a.history);expect(b.history[0].amm?.flow.model).toBe('crowd-4');
+  expect(b.history.slice(1)).toEqual(a.history);expect(b.history[0].amm?.flow.model).toBe('crowd-5');
   expect(b.cash).toBeCloseTo(a.cash+b.history[0].cashDelta,2);expect(b.positions[0].quantity).toBeCloseTo(a.positions[0].quantity-2,6);
   expect(applyTrade(b,order,coin,EPOCH+e.tick)).toEqual(b);expect(applyGuestStudioGrant(b)).toBe(b);
   e.setPlayerFlow(b.marketFlow);
   expect(e.fills(target,EPOCH+e.tick,EPOCH+e.tick+1).filter(f=>f.source==='player').map(f=>f.orderId)).toEqual([order.id]);
-  expect(isTradeAccount({...b,marketFlow:b.marketFlow?.map((f,i)=>i===0?{...f,model:'crowd-4'}:f)})).toBe(false);
+  expect(isTradeAccount({...b,marketFlow:b.marketFlow?.map((f,i)=>i===0?{...f,model:'crowd-5'}:f)})).toBe(false);
   expect(a).toEqual(fixture.account);
  });
  it('a new negative-risk event does not force trade or price changes, remains player-private, and generates accounted future NPC decisions',()=>{

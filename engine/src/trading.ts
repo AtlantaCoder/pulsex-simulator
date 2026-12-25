@@ -2,7 +2,7 @@ import type {TradeOrder,TradeMarket,TradeAccount,TradeFill,TradeErrorCode,TradeP
 import {MIN_PERSONAL_FACTOR,MAX_PERSONAL_FACTOR,type PlayerMarketFlow} from './types';
 export * from './trade-types';
 export const START_CASH=500, FEE_BPS=20, LOT_SCALE=1e6, MAX_HISTORY=100;
-export const CURRENT_TRADE_MODEL='crowd-4' as const;
+export const CURRENT_TRADE_MODEL='crowd-5' as const;
 export class TradeError extends Error {constructor(public readonly code:TradeErrorCode){super(code);this.name='TradeError'}}
 export function initialTradeAccount():TradeAccount {return {version:1,revision:0,cash:START_CASH,realized:0,fees:0,positions:[],history:[]}}
 
@@ -37,10 +37,10 @@ function validOrder(o:unknown):o is TradeOrder{
 function nextDownPositive(value:number){
   const view=new DataView(new ArrayBuffer(8));view.setFloat64(0,value);view.setBigUint64(0,view.getBigUint64(0)-1n);return view.getFloat64(0);
 }
-function factorFloor(model:unknown){return model===CURRENT_TRADE_MODEL?MIN_PERSONAL_FACTOR:1e-9}
+function factorFloor(model:unknown){return (model===CURRENT_TRADE_MODEL||model==='crowd-4')?MIN_PERSONAL_FACTOR:1e-9}
 function validSwapFactor(side:'buy'|'sell',factor:unknown,model:unknown){
   if(!numeric(factor,factorFloor(model),MAX_PERSONAL_FACTOR))return false;
-  return side==='buy'?factor>1&&factor<=1.5+1e-8:factor<1&&(model===CURRENT_TRADE_MODEL||factor>=2/3-1e-8);
+  return side==='buy'?factor>1&&factor<=1.5+1e-8:factor<1&&(model===CURRENT_TRADE_MODEL||model==='crowd-4'||factor>=2/3-1e-8);
 }
 function reserveQuote(side:'buy'|'sell',q:number,x:number,y:number){
   if(!numeric(x,1e-10,1e24)||!numeric(y,1e-10,1e24)||!numeric(q,1e-6,1e9)|| (side==='buy'&&q>=x))fail('INVALID_MARKET');
@@ -67,7 +67,7 @@ function settledGross(side:'buy'|'sell',notional:number,quoteReserve?:number,fac
   return gross;
 }
 function validMarketFlow(f:unknown):f is PlayerMarketFlow{
-  if(!record(f)||(f.model!==undefined&&f.model!=='crowd-1'&&f.model!=='crowd-2'&&f.model!=='crowd-3'&&f.model!==CURRENT_TRADE_MODEL)||!idOK(f.id)||!idOK(f.coinId)||!whole(f.time,0,Number.MAX_SAFE_INTEGER)||!numeric(f.factor,factorFloor(f.model),MAX_PERSONAL_FACTOR)||(f.side!=='buy'&&f.side!=='sell'))return false;
+  if(!record(f)||(f.model!==undefined&&f.model!=='crowd-1'&&f.model!=='crowd-2'&&f.model!=='crowd-3'&&f.model!=='crowd-4'&&f.model!==CURRENT_TRADE_MODEL)||!idOK(f.id)||!idOK(f.coinId)||!whole(f.time,0,Number.MAX_SAFE_INTEGER)||!numeric(f.factor,factorFloor(f.model),MAX_PERSONAL_FACTOR)||(f.side!=='buy'&&f.side!=='sell'))return false;
   if(f.anchor===true)return f.quantity===0&&f.notional===0&&f.price===0;
   if(f.anchor!==undefined||units(f.quantity,LOT_SCALE,MAX_LOTS)===null||!numeric(f.quantity,1e-6,1e9)||!numeric(f.notional,1e-9,1e13)||!numeric(f.price,1e-12,1e7)||!validSwapFactor(f.side,f.factor,f.model))return false;
   return close(f.notional,f.price*f.quantity)&&(f.side==='buy'?f.factor>1:f.factor<1);
@@ -107,7 +107,7 @@ function validFlowHistory(flow:unknown,history:TradeFill[],revision:number):bool
   for(const f of flow){
     if(!validMarketFlow(f)||ids.has(f.id)||(times.get(f.coinId)??0)>f.time)return false;
     if(f.anchor===true){const k=flowKey(f);if(recent||anchors.has(k)||f.id!==anchorId(f))return false;anchors.add(k);}
-    else { const generation=f.model===CURRENT_TRADE_MODEL?4:f.model==='crowd-3'?3:f.model==='crowd-2'?2:f.model==='crowd-1'?1:0; if(f.id.startsWith('anchor:')||generation<enteredModel)return false; enteredModel=generation;recent++; }
+    else { const generation=f.model===CURRENT_TRADE_MODEL?5:f.model==='crowd-4'?4:f.model==='crowd-3'?3:f.model==='crowd-2'?2:f.model==='crowd-1'?1:0; if(f.id.startsWith('anchor:')||generation<enteredModel)return false; enteredModel=generation;recent++; }
     if(anchors.size>MAX_PERSONAL_ANCHORS||recent>MAX_PERSONAL_FLOWS||recent>revision)return false;
     const k=flowKey(f), product=(products.get(k)??1)*f.factor;
     if(!numeric(product,factorFloor(f.model),MAX_PERSONAL_FACTOR))return false;

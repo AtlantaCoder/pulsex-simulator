@@ -41,7 +41,7 @@ export default function Replay() {
   const t = (r: string, e: string) => tr(l, r, e);
   const [seed, setSeed] = useState(s.seed),
     [seedDraft, setDraft] = useState(s.seed),
-    [model,setModel]=useState<'crowd-2'|'crowd-3'|'crowd-4'>('crowd-4'),
+    [model,setModel]=useState<'crowd-2'|'crowd-3'|'crowd-4'|'crowd-5'>('crowd-5'),
     [tick, seek] = useState(s.tick),
     [speed, setSpeed] = useState(1),
     [playing, setPlaying] = useState(false),
@@ -91,7 +91,7 @@ export default function Replay() {
   useEffect(() => {
     if (tick >= range) setPlaying(false);
   }, [tick, range]);
-  const choose = (k: string, n: number, version:'crowd-2'|'crowd-3'|'crowd-4'='crowd-4') => {
+  const choose = (k: string, n: number, version:'crowd-2'|'crowd-3'|'crowd-4'|'crowd-5'='crowd-5') => {
     setPlaying(false);
     setSeed(k);setModel(version);
     setDraft(k);
@@ -115,12 +115,12 @@ export default function Replay() {
             )}
           </p>
         </div>
-        <span className="px-tag" data-testid="replay-model" data-model={model}>REPLAY / {model==='crowd-2'?'LEGACY 1.5':model==='crowd-3'?'LEGACY 1.6':'1.7'} / {playing ? 'RUN' : 'HOLD'}</span>
+        <span className="px-tag" data-testid="replay-model" data-model={model}>REPLAY / {model==='crowd-2'?'LEGACY 1.5':model==='crowd-3'?'LEGACY 1.6':model==='crowd-4'?'LEGACY 1.7':'1.8'} / {playing ? 'RUN' : 'HOLD'}</span>
       </header>
       <div className="px-split">
         <div className="panel px-replay">
           <div className="px-tools">
-            <select data-testid="replay-model-select" aria-label={t('Версия рынка','Market model')} value={model} onChange={e=>{setPlaying(false);setModel(e.target.value as 'crowd-2'|'crowd-3'|'crowd-4');setIndex(0);}}><option value="crowd-4">{t('Рынок 1.7','Market 1.7')}</option><option value="crowd-3">{t('Архив 1.6','Archive 1.6')}</option><option value="crowd-2">{t('Архив 1.5','Archive 1.5')}</option></select>
+            <select data-testid="replay-model-select" aria-label={t('Версия рынка','Market model')} value={model} onChange={e=>{setPlaying(false);setModel(e.target.value as 'crowd-2'|'crowd-3'|'crowd-4'|'crowd-5');setIndex(0);}}><option value="crowd-5">{t('Рынок 1.8','Market 1.8')}</option><option value="crowd-4">{t('Архив 1.7','Archive 1.7')}</option><option value="crowd-3">{t('Архив 1.6','Archive 1.6')}</option><option value="crowd-2">{t('Архив 1.5','Archive 1.5')}</option></select>
             <select
               value={index}
               aria-label={t('Проект повтора', 'Replay project')}
@@ -376,7 +376,7 @@ export default function Replay() {
               <button onClick={() => choose(v.seed, v.tick,v.model??'crowd-2')}>
                 <b>{v.label}</b>
                 <small>
-                  T+{v.tick} · {v.seed} · {v.model==='crowd-4'?'1.7':v.model==='crowd-3'?'1.6':'1.5'}
+                  T+{v.tick} · {v.seed} · {v.model==='crowd-5'?'1.8':v.model==='crowd-4'?'1.7':v.model==='crowd-3'?'1.6':'1.5'}
                 </small>
               </button>
               <button

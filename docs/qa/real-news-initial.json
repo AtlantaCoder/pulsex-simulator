@@ -1,0 +1,45 @@
+{
+  "scope": "Actual read-only public RSS metadata refresh combined with explicitly dated verified editorial fallback; no trading services or user data.",
+  "fetchedAt": "2026-12-25T10:37:19.279Z",
+  "status": "fresh",
+  "items": 24,
+  "sources": [
+    "BBC News",
+    "Cointelegraph",
+    "GOV.UK",
+    "Google",
+    "Indian Express",
+    "NASA",
+    "NASA Science",
+    "Reuters",
+    "SEC",
+    "The Block",
+    "The Guardian",
+    "The White House",
+    "TikTok Newsroom",
+    "YouTube Blog"
+  ],
+  "distinctPublicationDates": [
+    "2026-12-01",
+    "2026-12-04",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25"
+  ],
+  "initialBranch": "news-feed",
+  "initialFile": "news-feed.json",
+  "initialCommit": "44568ec2e6c7354cabd55b5ad8d720692025479a",
+  "initialSHA256": "1ab2d2fdda5216a7a4a537a043d000485e7df221f45427ced8482603e6bb75e1",
+  "rawOriginCheck": {
+    "status": 200,
+    "cors": "*",
+    "maxAgeSeconds": 300,
+    "scope": "existing public repository raw file — pre-deployment transport probe, not the uncreated feed URL"
+  },
+  "limits": "The 10 curated cards retain the original dated publication; live RSS items are separate factual context. A successful response is not a guarantee of continual future availability. Freshness based on checked time; reject malformed/future data, no article bodies."
+}

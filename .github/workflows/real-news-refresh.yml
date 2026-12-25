@@ -1,0 +1,76 @@
+name: Refresh public news context
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pulsex-public-news-branch
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'AtlantaCoder/pulsex-simulator' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    # GitHub's built-in token is not path scoped. Only this job can write, and
+    # the commit below explicitly allows one JSON file on the dedicated branch.
+    permissions:
+      contents: write
+    steps:
+      - name: Check out trusted source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Use Node 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install exact local parser dependencies
+        run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Check out dedicated news data branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: news-feed
+          path: .publisher-data
+          persist-credentials: false
+      - name: Verify the dedicated branch contains only one regular JSON file
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git -C .publisher-data ls-tree --name-only HEAD)" == news-feed.json ]]
+          [[ -f .publisher-data/news-feed.json && ! -L .publisher-data/news-feed.json ]]
+          case "$(git -C .publisher-data remote get-url origin)" in
+            https://github.com/AtlantaCoder/pulsex-simulator|https://github.com/AtlantaCoder/pulsex-simulator.git) ;;
+            *) exit 1 ;;
+          esac
+      - name: Fetch fixed public RSS metadata
+        run: node --import tsx scripts/refresh-real-news.ts --previous .publisher-data/news-feed.json --output "$RUNNER_TEMP/news-feed.json"
+      - name: Publish only validated data if changed
+        shell: bash
+        env:
+          PULSE_NEWS_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ ! -f "$RUNNER_TEMP/news-feed.json" ]]; then exit 0; fi
+          cp "$RUNNER_TEMP/news-feed.json" .publisher-data/news-feed.json
+          git -C .publisher-data add -- news-feed.json
+          if git -C .publisher-data diff --cached --quiet; then exit 0; fi
+          [[ "$(git -C .publisher-data diff --cached --name-only)" == "news-feed.json" ]]
+          git -C .publisher-data config user.name 'github-actions[bot]'
+          git -C .publisher-data config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C .publisher-data commit -m 'Refresh verified public news metadata'
+          askpass="$RUNNER_TEMP/pulse-news-askpass"
+          trap 'rm -f "$askpass"' EXIT
+          cat >"$askpass" <<'ASKPASS'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf 'x-access-token\n' ;;
+            *Password*) printf '%s\n' "$PULSE_NEWS_PUSH_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          ASKPASS
+          chmod 700 "$askpass"
+          GIT_TERMINAL_PROMPT=0 GIT_ASKPASS="$askpass" git -C .publisher-data push origin HEAD:news-feed
+          rm -f "$askpass"

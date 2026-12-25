@@ -12,6 +12,7 @@ COPY tsconfig.json vite.config.ts ./
 COPY client ./client
 COPY engine ./engine
 COPY server ./server
+COPY shared ./shared
 RUN npm run build
 RUN npm prune --omit=dev --no-audit --no-fund && npm run db:generate
 
@@ -23,6 +24,7 @@ COPY --from=build /app/client/dist ./client/dist
 COPY --from=build /app/server/src ./server/src
 COPY --from=build /app/server/prisma ./server/prisma
 COPY --from=build /app/engine/src ./engine/src
+COPY --from=build /app/shared ./shared
 USER node
 EXPOSE 4000
 HEALTHCHECK --interval=10s --timeout=4s --start-period=40s --retries=5 \

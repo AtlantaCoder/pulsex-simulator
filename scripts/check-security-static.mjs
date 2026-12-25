@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 const all = d => readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?all(join(d,e.name)):e.isFile()?[join(d,e.name)]:[]);
-const app= ['client/src','engine/src','server/src'].flatMap(all).filter(f=>/\.(?:ts|tsx)$/.test(f)&&!f.includes('.test.'));
+const app= ['client/src','engine/src','server/src','shared'].flatMap(all).filter(f=>/\.(?:ts|tsx)$/.test(f)&&!f.includes('.test.'));
 const checks = [
  ['imperative HTML sinks',/(?:dangerouslySetInnerHTML|\.(?:innerHTML|outerHTML)\s*=|\.insertAdjacentHTML\s*\(|document\.write(?:ln)?\s*\()/],
  ['dynamic execution',/\beval\s*\(|\bnew\s+Function\s*\(/],

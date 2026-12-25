@@ -1,0 +1,3093 @@
+{
+  "method": "Fixed 12 listings surviving the full 900-SIM-second panel. Selected evenly from sorted eligible IDs, not cherry-picked by market action. Rolling5m counts overlap, reported per observation only. Both exact 30s and non-overlapping 60s returns included because deduplicated public intervals are irregular. Compared timings are synthetic; liquidity in fictional SIM, not real currency.",
+  "seed": "qa-v18-synthetic-baseline-panel",
+  "intervalTicks": 30,
+  "snapshotTicks": 900,
+  "listingIDs": [
+    "px-16ghkir-1f-1",
+    "px-16ghkir-1j-1",
+    "px-16ghkir-1n-1",
+    "px-16ghkir-29-1",
+    "px-16ghkir-2d-1",
+    "px-16ghkir-2h-1",
+    "px-16ghkir-33-1",
+    "px-16ghkir-37-1",
+    "px-16ghkir-3b-1",
+    "px-16ghkir-l-1",
+    "px-16ghkir-p-1",
+    "px-16ghkir-t-1"
+  ],
+  "panel": {
+    "rolling5mCount": {
+      "min": 0,
+      "p25": 0,
+      "median": 21,
+      "p75": 331,
+      "p90": 605,
+      "p95": 679,
+      "max": 946,
+      "count": 372
+    },
+    "rolling5mZeroFraction": 0.3897849462365591,
+    "liquiditySIM": {
+      "min": 4.237655668307477,
+      "p25": 571.4479895947907,
+      "median": 3514.0437036172416,
+      "p75": 55085.33713783494,
+      "p90": 84600.50157132308,
+      "p95": 142291.6829939915,
+      "max": 142291.6829939915,
+      "count": 372
+    },
+    "sampled30sSignedReturnPct": {
+      "min": -9.579954377335099,
+      "p25": -0.13802646488474402,
+      "median": 0,
+      "p75": 0,
+      "p90": 1.19968144648388,
+      "p95": 2.297147346929629,
+      "max": 7.679170308878391,
+      "count": 360
+    },
+    "sampled30sAbsoluteReturnPct": {
+      "min": 0,
+      "p25": 0,
+      "median": 0.009939401048397745,
+      "p75": 1.0840634806771,
+      "p90": 2.631059857383833,
+      "p95": 4.216647788336814,
+      "max": 9.579954377335099,
+      "count": 360
+    },
+    "sampledReturnZeroFraction": 0.4388888888888889,
+    "sampledReturnAbs10PctFraction": 0,
+    "sampled60sSignedReturnPct": {
+      "min": -16.586507705349874,
+      "p25": -0.4521231937485326,
+      "median": 0,
+      "p75": 0,
+      "p90": 1.938689066321686,
+      "p95": 3.044306363429805,
+      "max": 10.837446986493827,
+      "count": 180
+    },
+    "sampled60sAbsoluteReturnPct": {
+      "min": 0,
+      "p25": 0,
+      "median": 0.16314804524002469,
+      "p75": 1.7399030383260072,
+      "p90": 3.434784894187959,
+      "p95": 4.858070807111547,
+      "max": 16.586507705349874,
+      "count": 180
+    },
+    "sampled60sReturnZeroFraction": 0.4166666666666667,
+    "sampled60sReturnAbs10PctFraction": 0.016666666666666666,
+    "rows": 372,
+    "actualFillResummations": 93
+  },
+  "marketPopulation": {
+    "seed": "qa-v18-population",
+    "fundedUnique": 40320,
+    "actualUnique10s": 5441,
+    "actualUnique60s": 15300,
+    "actual60sFills": 34926
+  },
+  "performance": {
+    "coldSnapshotMs": 14211.808830999998,
+    "warmSnapshotChartMs": {
+      "min": 21.676106000006257,
+      "p25": 33.35557300000073,
+      "median": 57.070998999995936,
+      "p75": 98.111917000002,
+      "p90": 128.04373399999895,
+      "p95": 139.14371299999766,
+      "max": 265.71571699999913,
+      "count": 30
+    },
+    "postGCHeapMiB": [
+      73.44456481933594,
+      75.18053436279297
+    ],
+    "elapsedAllChecksMs": 37629.083163999996,
+    "method": "Node process, not physical-device FPS or live hosting latency."
+  },
+  "samples": [
+    {
+      "tick": 0,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 357,
+      "rolling5mSells": 170,
+      "mark": 3.857262367247851,
+      "liquiditySIM": 82380.06427234344
+    },
+    {
+      "tick": 0,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 2,
+      "rolling5mSells": 4,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 0,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 1,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 0,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 162,
+      "rolling5mSells": 169,
+      "mark": 0.21821641430173955,
+      "liquiditySIM": 666.0452358843278
+    },
+    {
+      "tick": 0,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 67,
+      "rolling5mSells": 61,
+      "mark": 9.32914760025617,
+      "liquiditySIM": 561.6453518842508
+    },
+    {
+      "tick": 0,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 0,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 359,
+      "rolling5mSells": 132,
+      "mark": 0.3093523803602599,
+      "liquiditySIM": 75428.88345299363
+    },
+    {
+      "tick": 0,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 30,
+      "rolling5mSells": 20,
+      "mark": 0.05845459079631277,
+      "liquiditySIM": 3395.1043962665813
+    },
+    {
+      "tick": 0,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 0,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 369,
+      "rolling5mSells": 131,
+      "mark": 0.07970592211920681,
+      "liquiditySIM": 54806.88137046486
+    },
+    {
+      "tick": 0,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 28,
+      "mark": 0.007710937562264045,
+      "liquiditySIM": 4.23795062753986
+    },
+    {
+      "tick": 0,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 411,
+      "rolling5mSells": 194,
+      "mark": 3.8307332147035855,
+      "liquiditySIM": 82096.28217155748
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 1,
+      "rolling5mSells": 3,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 1,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 156,
+      "rolling5mSells": 169,
+      "mark": 0.21488225346549647,
+      "liquiditySIM": 660.9373479532142
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 69,
+      "rolling5mSells": 59,
+      "mark": 9.433582402832457,
+      "liquiditySIM": 564.7802620958765
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 367,
+      "rolling5mSells": 129,
+      "mark": 0.3126491622030645,
+      "liquiditySIM": 75829.74274400421
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 41,
+      "rolling5mSells": 31,
+      "mark": 0.059452058661207986,
+      "liquiditySIM": 3423.948860197173
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 344,
+      "rolling5mSells": 129,
+      "mark": 0.08051789882073594,
+      "liquiditySIM": 55085.33713783494
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 24,
+      "mark": 0.007710937556924063,
+      "liquiditySIM": 4.237950626072426
+    },
+    {
+      "tick": 30,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 469,
+      "rolling5mSells": 226,
+      "mark": 3.7104140371634933,
+      "liquiditySIM": 80796.71867698422
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 1,
+      "rolling5mSells": 3,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 1,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 146,
+      "rolling5mSells": 166,
+      "mark": 0.20985304076535885,
+      "liquiditySIM": 653.1570995967365
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 70,
+      "rolling5mSells": 58,
+      "mark": 9.113122121221904,
+      "liquiditySIM": 555.1045434431028
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 367,
+      "rolling5mSells": 128,
+      "mark": 0.307953726498238,
+      "liquiditySIM": 75258.17454231915
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 51,
+      "rolling5mSells": 40,
+      "mark": 0.059602034987792075,
+      "liquiditySIM": 3428.264840504997
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 302,
+      "rolling5mSells": 133,
+      "mark": 0.07705491966138643,
+      "liquiditySIM": 53887.74138163969
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 23,
+      "mark": 0.007710630701303721,
+      "liquiditySIM": 4.237866300924109
+    },
+    {
+      "tick": 60,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 501,
+      "rolling5mSells": 242,
+      "mark": 3.6695357553761143,
+      "liquiditySIM": 80350.41020215124
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 1,
+      "rolling5mSells": 2,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 151,
+      "rolling5mSells": 166,
+      "mark": 0.20244113600222735,
+      "liquiditySIM": 641.5188197100708
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 70,
+      "rolling5mSells": 62,
+      "mark": 9.061821471207839,
+      "liquiditySIM": 553.5399087573339
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 359,
+      "rolling5mSells": 133,
+      "mark": 0.30868225460152904,
+      "liquiditySIM": 75347.14132885779
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 62,
+      "rolling5mSells": 53,
+      "mark": 0.05914410650350668,
+      "liquiditySIM": 3415.069593163236
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 316,
+      "rolling5mSells": 146,
+      "mark": 0.0717089324756528,
+      "liquiditySIM": 51984.80555345438
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 22,
+      "mark": 0.00771063063536583,
+      "liquiditySIM": 4.2378662828039335
+    },
+    {
+      "tick": 90,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 419,
+      "rolling5mSells": 207,
+      "mark": 3.6862509068461136,
+      "liquiditySIM": 82114.5796919639
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 2,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 146,
+      "rolling5mSells": 151,
+      "mark": 0.21561601658379873,
+      "liquiditySIM": 662.0648448412438
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 68,
+      "rolling5mSells": 61,
+      "mark": 9.12936209125645,
+      "liquiditySIM": 555.5989332022402
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 369,
+      "rolling5mSells": 140,
+      "mark": 0.3143269640791062,
+      "liquiditySIM": 76032.93704002028
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 76,
+      "rolling5mSells": 64,
+      "mark": 0.06174558256084763,
+      "liquiditySIM": 3489.367943232933
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 324,
+      "rolling5mSells": 142,
+      "mark": 0.07199325287970385,
+      "liquiditySIM": 52087.76147995888
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 22,
+      "mark": 0.00770986424486362,
+      "liquiditySIM": 4.237655668307477
+    },
+    {
+      "tick": 120,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 334,
+      "rolling5mSells": 162,
+      "mark": 3.717967751195781,
+      "liquiditySIM": 82467.08379746118
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 1,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 101,
+      "rolling5mSells": 110,
+      "mark": 0.21869547045825305,
+      "liquiditySIM": 666.7759282715067
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 66,
+      "rolling5mSells": 62,
+      "mark": 9.25781689112557,
+      "liquiditySIM": 559.4940602145155
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 425,
+      "rolling5mSells": 165,
+      "mark": 0.31594784150439925,
+      "liquiditySIM": 76228.72298397908
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 87,
+      "rolling5mSells": 76,
+      "mark": 0.06157525351800453,
+      "liquiditySIM": 3484.551799915232
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 324,
+      "rolling5mSells": 145,
+      "mark": 0.07082475404090412,
+      "liquiditySIM": 49728.3960649413
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 20,
+      "mark": 0.0077098642421779984,
+      "liquiditySIM": 4.311565787915544
+    },
+    {
+      "tick": 150,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 333,
+      "rolling5mSells": 155,
+      "mark": 3.751708508099392,
+      "liquiditySIM": 82840.43527031057
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 1,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 65,
+      "rolling5mSells": 74,
+      "mark": 0.21826769783252065,
+      "liquiditySIM": 666.1234956817493
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 72,
+      "rolling5mSells": 62,
+      "mark": 9.279337464674377,
+      "liquiditySIM": 560.1439782227108
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 452,
+      "rolling5mSells": 170,
+      "mark": 0.31960499439716433,
+      "liquiditySIM": 76668.63419936769
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 100,
+      "rolling5mSells": 85,
+      "mark": 0.062170139368578944,
+      "liquiditySIM": 3501.3436750942437
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 333,
+      "rolling5mSells": 144,
+      "mark": 0.07184377622255587,
+      "liquiditySIM": 50084.862981942235
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 22,
+      "mark": 0.007702060635423459,
+      "liquiditySIM": 4.309383240929422
+    },
+    {
+      "tick": 180,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 334,
+      "rolling5mSells": 161,
+      "mark": 3.711037606261631,
+      "liquiditySIM": 82390.19025679035
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 63,
+      "rolling5mSells": 70,
+      "mark": 0.2169452161907211,
+      "liquiditySIM": 664.1024120388691
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 66,
+      "rolling5mSells": 60,
+      "mark": 9.325182677959724,
+      "liquiditySIM": 561.5259885226562
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 392,
+      "rolling5mSells": 152,
+      "mark": 0.3188614210056165,
+      "liquiditySIM": 76579.39599243297
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 110,
+      "rolling5mSells": 97,
+      "mark": 0.05932571055363363,
+      "liquiditySIM": 3420.3086199791837
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 335,
+      "rolling5mSells": 149,
+      "mark": 0.0711716586675873,
+      "liquiditySIM": 49850.033889991864
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 19,
+      "mark": 0.0077020544018982446,
+      "liquiditySIM": 4.309381497067889
+    },
+    {
+      "tick": 210,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 325,
+      "rolling5mSells": 160,
+      "mark": 3.709317516009311,
+      "liquiditySIM": 82371.09384712503
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 65,
+      "rolling5mSells": 69,
+      "mark": 0.22609303185112967,
+      "liquiditySIM": 648.88166440213
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 62,
+      "rolling5mSells": 57,
+      "mark": 9.49227917291911,
+      "liquiditySIM": 566.5345993484863
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 421,
+      "rolling5mSells": 168,
+      "mark": 0.3118876960461938,
+      "liquiditySIM": 74347.44036853667
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 127,
+      "rolling5mSells": 109,
+      "mark": 0.06003743009614031,
+      "liquiditySIM": 3440.76385742417
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 346,
+      "rolling5mSells": 157,
+      "mark": 0.0693532051082206,
+      "liquiditySIM": 49209.07284536957
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 20,
+      "mark": 0.007679677375593533,
+      "liquiditySIM": 4.303116851225488
+    },
+    {
+      "tick": 240,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 356,
+      "rolling5mSells": 186,
+      "mark": 3.7460467967116786,
+      "liquiditySIM": 82777.90433039056
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 78,
+      "rolling5mSells": 75,
+      "mark": 0.22031747530552845,
+      "liquiditySIM": 640.5401934978704
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 53,
+      "rolling5mSells": 52,
+      "mark": 9.446094987028523,
+      "liquiditySIM": 565.1546966682532
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 489,
+      "rolling5mSells": 190,
+      "mark": 0.3125999421942497,
+      "liquiditySIM": 74432.28417783644
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 132,
+      "rolling5mSells": 117,
+      "mark": 0.0564327118610903,
+      "liquiditySIM": 3335.87125437734
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 393,
+      "rolling5mSells": 171,
+      "mark": 0.0711883734093747,
+      "liquiditySIM": 49855.887213805276
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 18,
+      "mark": 0.007679676426168011,
+      "liquiditySIM": 4.303116585231951
+    },
+    {
+      "tick": 270,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 444,
+      "rolling5mSells": 237,
+      "mark": 3.9013234654169398,
+      "liquiditySIM": 84476.09074041432
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 87,
+      "rolling5mSells": 81,
+      "mark": 0.23723602945446107,
+      "liquiditySIM": 664.6794271862949
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 47,
+      "rolling5mSells": 46,
+      "mark": 9.62129096692286,
+      "liquiditySIM": 570.3715584456987
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 510,
+      "rolling5mSells": 191,
+      "mark": 0.32346329041947847,
+      "liquiditySIM": 78768.33074165853
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 136,
+      "rolling5mSells": 115,
+      "mark": 0.05809936330669101,
+      "liquiditySIM": 3384.7726819726086
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 447,
+      "rolling5mSells": 199,
+      "mark": 0.07279195865082402,
+      "liquiditySIM": 50414.28555039471
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 21,
+      "mark": 0.007679587795343881,
+      "liquiditySIM": 4.303091754116125
+    },
+    {
+      "tick": 300,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 393,
+      "rolling5mSells": 216,
+      "mark": 3.8587405838468185,
+      "liquiditySIM": 84013.79822873097
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 98,
+      "rolling5mSells": 91,
+      "mark": 0.22557152420016827,
+      "liquiditySIM": 648.1328750383132
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 42,
+      "rolling5mSells": 42,
+      "mark": 9.657640710927923,
+      "liquiditySIM": 571.4479895947907
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 504,
+      "rolling5mSells": 196,
+      "mark": 0.32123477456063093,
+      "liquiditySIM": 78496.52267690041
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 135,
+      "rolling5mSells": 115,
+      "mark": 0.05620569908716251,
+      "liquiditySIM": 3329.1548616715772
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 470,
+      "rolling5mSells": 204,
+      "mark": 0.07365661211264074,
+      "liquiditySIM": 50712.822660626334
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 23,
+      "mark": 0.007677357573403734,
+      "liquiditySIM": 4.302466880311014
+    },
+    {
+      "tick": 330,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 341,
+      "rolling5mSells": 185,
+      "mark": 3.9769579968828204,
+      "liquiditySIM": 84705.21211092871
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 107,
+      "rolling5mSells": 91,
+      "mark": 0.2373480588294685,
+      "liquiditySIM": 664.8363486119991
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 38,
+      "rolling5mSells": 38,
+      "mark": 9.627151784778697,
+      "liquiditySIM": 570.545253166429
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 557,
+      "rolling5mSells": 217,
+      "mark": 0.32752713246475784,
+      "liquiditySIM": 79261.59060613828
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 132,
+      "rolling5mSells": 111,
+      "mark": 0.056659303088378216,
+      "liquiditySIM": 3342.5617171955855
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 427,
+      "rolling5mSells": 179,
+      "mark": 0.0728700257684039,
+      "liquiditySIM": 51262.697771610656
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 23,
+      "mark": 0.007677347315518577,
+      "liquiditySIM": 4.302464006000063
+    },
+    {
+      "tick": 360,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 379,
+      "rolling5mSells": 195,
+      "mark": 4.219959511525264,
+      "liquiditySIM": 87254.6888779988
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 101,
+      "rolling5mSells": 84,
+      "mark": 0.23354078082632557,
+      "liquiditySIM": 659.4825028497627
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 32,
+      "rolling5mSells": 32,
+      "mark": 9.57532571960734,
+      "liquiditySIM": 569.0074661534477
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 678,
+      "rolling5mSells": 256,
+      "mark": 0.3402195951583859,
+      "liquiditySIM": 80782.78169274885
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 120,
+      "rolling5mSells": 99,
+      "mark": 0.05599014891626326,
+      "liquiditySIM": 3322.765036114968
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 364,
+      "rolling5mSells": 140,
+      "mark": 0.0736035436538546,
+      "liquiditySIM": 51520.05977886476
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 22,
+      "mark": 0.007677331963349106,
+      "liquiditySIM": 4.302459704241469
+    },
+    {
+      "tick": 390,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 435,
+      "rolling5mSells": 223,
+      "mark": 4.069980944695349,
+      "liquiditySIM": 85690.1336479293
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 83,
+      "rolling5mSells": 73,
+      "mark": 0.23321843274248677,
+      "liquiditySIM": 659.0272154986465
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 25,
+      "rolling5mSells": 26,
+      "mark": 9.57532571960734,
+      "liquiditySIM": 569.0074661534477
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 685,
+      "rolling5mSells": 261,
+      "mark": 0.34059460544830256,
+      "liquiditySIM": 80827.29122621764
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 106,
+      "rolling5mSells": 87,
+      "mark": 0.055872911350292744,
+      "liquiditySIM": 3319.284450446942
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 367,
+      "rolling5mSells": 144,
+      "mark": 0.07411978361311909,
+      "liquiditySIM": 51700.419576247594
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 1,
+      "rolling5mSells": 23,
+      "mark": 0.0076580372454391026,
+      "liquiditySIM": 4.297049818968356
+    },
+    {
+      "tick": 420,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 485,
+      "rolling5mSells": 257,
+      "mark": 4.007367640826393,
+      "liquiditySIM": 85028.44283602572
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 71,
+      "rolling5mSells": 58,
+      "mark": 0.23322820897854676,
+      "liquiditySIM": 676.8828422437197
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 20,
+      "rolling5mSells": 21,
+      "mark": 9.560544622997709,
+      "liquiditySIM": 568.5681180386833
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 622,
+      "rolling5mSells": 232,
+      "mark": 0.33163335750793743,
+      "liquiditySIM": 83390.8072350453
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 96,
+      "rolling5mSells": 75,
+      "mark": 0.05602685419484274,
+      "liquiditySIM": 3323.8540047682986
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 398,
+      "rolling5mSells": 149,
+      "mark": 0.07572686250292937,
+      "liquiditySIM": 52257.90295783854
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 1,
+      "rolling5mSells": 28,
+      "mark": 0.007651947235041506,
+      "liquiditySIM": 4.295340876976443
+    },
+    {
+      "tick": 450,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 474,
+      "rolling5mSells": 263,
+      "mark": 3.872258388566101,
+      "liquiditySIM": 83582.77711187057
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 67,
+      "rolling5mSells": 55,
+      "mark": 0.22998953897589663,
+      "liquiditySIM": 672.1667235543198
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 12,
+      "rolling5mSells": 13,
+      "mark": 9.559703762870436,
+      "liquiditySIM": 568.5431144017849
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 571,
+      "rolling5mSells": 209,
+      "mark": 0.331067790764929,
+      "liquiditySIM": 83319.66964998833
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 81,
+      "rolling5mSells": 67,
+      "mark": 0.056115124318080536,
+      "liquiditySIM": 3326.4713347637303
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 430,
+      "rolling5mSells": 165,
+      "mark": 0.07637621690221368,
+      "liquiditySIM": 52481.47926145335
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 1,
+      "rolling5mSells": 27,
+      "mark": 0.007651947007395511,
+      "liquiditySIM": 4.295340813083088
+    },
+    {
+      "tick": 480,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 471,
+      "rolling5mSells": 259,
+      "mark": 3.871171774045408,
+      "liquiditySIM": 83571.04899063022
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 67,
+      "rolling5mSells": 56,
+      "mark": 0.22640528230224732,
+      "liquiditySIM": 666.9084876522411
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 8,
+      "rolling5mSells": 9,
+      "mark": 9.544347820413064,
+      "liquiditySIM": 568.0862998191997
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 576,
+      "rolling5mSells": 212,
+      "mark": 0.3350869534106862,
+      "liquiditySIM": 83823.89429758622
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 71,
+      "rolling5mSells": 53,
+      "mark": 0.056115124318080536,
+      "liquiditySIM": 3326.4713347637303
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 480,
+      "rolling5mSells": 173,
+      "mark": 0.07767988589654241,
+      "liquiditySIM": 52927.488412089864
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 2,
+      "rolling5mSells": 26,
+      "mark": 0.007688555020492726,
+      "liquiditySIM": 4.3056033169782095
+    },
+    {
+      "tick": 510,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 474,
+      "rolling5mSells": 257,
+      "mark": 3.967131635140222,
+      "liquiditySIM": 84600.50157132308
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 84,
+      "rolling5mSells": 85,
+      "mark": 0.22481609782749065,
+      "liquiditySIM": 664.5637831278063
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 7,
+      "rolling5mSells": 9,
+      "mark": 9.544347820413064,
+      "liquiditySIM": 568.0862998191997
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 532,
+      "rolling5mSells": 181,
+      "mark": 0.3434544290524889,
+      "liquiditySIM": 84864.02668371286
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 55,
+      "rolling5mSells": 42,
+      "mark": 0.05522413060262706,
+      "liquiditySIM": 3299.956874868414
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 495,
+      "rolling5mSells": 173,
+      "mark": 0.07788819209133646,
+      "liquiditySIM": 52998.40601348215
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 2,
+      "rolling5mSells": 24,
+      "mark": 0.007688554969357859,
+      "liquiditySIM": 4.305603302660405
+    },
+    {
+      "tick": 540,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 428,
+      "rolling5mSells": 238,
+      "mark": 3.7972657612541894,
+      "liquiditySIM": 79971.67648112017
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 97,
+      "rolling5mSells": 99,
+      "mark": 0.22385099203425493,
+      "liquiditySIM": 663.1358067094125
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 8,
+      "rolling5mSells": 7,
+      "mark": 9.563367474476564,
+      "liquiditySIM": 568.6520497058398
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 469,
+      "rolling5mSells": 154,
+      "mark": 0.33047504315982584,
+      "liquiditySIM": 83245.04798361618
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 43,
+      "rolling5mSells": 30,
+      "mark": 0.05486049632998147,
+      "liquiditySIM": 3289.074319472399
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 450,
+      "rolling5mSells": 164,
+      "mark": 0.07646099988692238,
+      "liquiditySIM": 52510.60025287091
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 2,
+      "rolling5mSells": 26,
+      "mark": 0.007688542425597487,
+      "liquiditySIM": 4.305599790395855
+    },
+    {
+      "tick": 570,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 305,
+      "rolling5mSells": 170,
+      "mark": 3.7401220064132357,
+      "liquiditySIM": 79367.66225035972
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 84,
+      "rolling5mSells": 93,
+      "mark": 0.21947016613754697,
+      "liquiditySIM": 656.614869254754
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 5,
+      "rolling5mSells": 8,
+      "mark": 9.391947780115483,
+      "liquiditySIM": 563.5325698383102
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 483,
+      "rolling5mSells": 162,
+      "mark": 0.32307749827785404,
+      "liquiditySIM": 82308.07215694757
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 26,
+      "rolling5mSells": 21,
+      "mark": 0.05612072276593806,
+      "liquiditySIM": 3326.6372669618117
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 391,
+      "rolling5mSells": 140,
+      "mark": 0.07695944986106025,
+      "liquiditySIM": 52050.53884756137
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 2,
+      "rolling5mSells": 24,
+      "mark": 0.007688542422079314,
+      "liquiditySIM": 4.305599789410763
+    },
+    {
+      "tick": 600,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 325,
+      "rolling5mSells": 196,
+      "mark": 3.3818200245421774,
+      "liquiditySIM": 75470.27793946241
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 74,
+      "rolling5mSells": 84,
+      "mark": 0.2137060252541498,
+      "liquiditySIM": 647.9348661593654
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 5,
+      "rolling5mSells": 8,
+      "mark": 9.412721168964964,
+      "liquiditySIM": 564.1554446370095
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 553,
+      "rolling5mSells": 184,
+      "mark": 0.3226877223695932,
+      "liquiditySIM": 82258.407005685
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 16,
+      "rolling5mSells": 10,
+      "mark": 0.05642041391502004,
+      "liquiditySIM": 3335.5077542131166
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 371,
+      "rolling5mSells": 136,
+      "mark": 0.07777196807545869,
+      "liquiditySIM": 52324.585565034744
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 2,
+      "rolling5mSells": 23,
+      "mark": 0.007688527450072789,
+      "liquiditySIM": 4.305595597231284
+    },
+    {
+      "tick": 630,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 361,
+      "rolling5mSells": 237,
+      "mark": 3.119766381630018,
+      "liquiditySIM": 72487.2694792252
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 65,
+      "rolling5mSells": 81,
+      "mark": 0.21444646209964782,
+      "liquiditySIM": 649.0563600646711
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 4,
+      "rolling5mSells": 7,
+      "mark": 9.402107589672248,
+      "liquiditySIM": 563.8372902323335
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 521,
+      "rolling5mSells": 170,
+      "mark": 0.31898236943815006,
+      "liquiditySIM": 81784.76570163797
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 7,
+      "rolling5mSells": 5,
+      "mark": 0.05642041391502004,
+      "liquiditySIM": 3335.5077542131166
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 362,
+      "rolling5mSells": 131,
+      "mark": 0.07768273087538684,
+      "liquiditySIM": 52294.55778119084
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 3,
+      "rolling5mSells": 22,
+      "mark": 0.007724840299529602,
+      "liquiditySIM": 4.315751265682407
+    },
+    {
+      "tick": 660,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 344,
+      "rolling5mSells": 244,
+      "mark": 2.9581173064455464,
+      "liquiditySIM": 70584.34677240271
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 69,
+      "rolling5mSells": 80,
+      "mark": 0.22587011263133078,
+      "liquiditySIM": 673.8051313985735
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 3,
+      "rolling5mSells": 7,
+      "mark": 9.27464933693999,
+      "liquiditySIM": 560.0024617461777
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 401,
+      "rolling5mSells": 131,
+      "mark": 0.3152449658236798,
+      "liquiditySIM": 84825.34681667027
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 7,
+      "rolling5mSells": 4,
+      "mark": 0.05642041391502004,
+      "liquiditySIM": 3335.5077542131166
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 404,
+      "rolling5mSells": 166,
+      "mark": 0.07465263076068372,
+      "liquiditySIM": 51264.510048482916
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 3,
+      "rolling5mSells": 20,
+      "mark": 0.007724840299529602,
+      "liquiditySIM": 4.315751265682407
+    },
+    {
+      "tick": 690,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 309,
+      "rolling5mSells": 229,
+      "mark": 3.012609117219836,
+      "liquiditySIM": 71231.50113227357
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 76,
+      "rolling5mSells": 81,
+      "mark": 0.2376869837441087,
+      "liquiditySIM": 691.2062072233713
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 3,
+      "rolling5mSells": 8,
+      "mark": 9.197188189639657,
+      "liquiditySIM": 557.6590099811972
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 372,
+      "rolling5mSells": 121,
+      "mark": 0.314017854188192,
+      "liquiditySIM": 84660.09173976988
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 7,
+      "rolling5mSells": 4,
+      "mark": 0.05615114009970851,
+      "liquiditySIM": 3327.538660635636
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 475,
+      "rolling5mSells": 205,
+      "mark": 0.06951770859963377,
+      "liquiditySIM": 49470.007585870626
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 2,
+      "rolling5mSells": 20,
+      "mark": 0.007724840185756346,
+      "liquiditySIM": 4.31575123390071
+    },
+    {
+      "tick": 720,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 247,
+      "rolling5mSells": 190,
+      "mark": 3.0557257975290137,
+      "liquiditySIM": 71739.42543306512
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 91,
+      "rolling5mSells": 100,
+      "mark": 0.2360585947608297,
+      "liquiditySIM": 688.8344177125018
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 3,
+      "rolling5mSells": 7,
+      "mark": 9.197188189639657,
+      "liquiditySIM": 557.6590099811972
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 371,
+      "rolling5mSells": 121,
+      "mark": 0.30491330731778915,
+      "liquiditySIM": 83423.75869943382
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 8,
+      "rolling5mSells": 4,
+      "mark": 0.05637462028310016,
+      "liquiditySIM": 3334.1538469105963
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 458,
+      "rolling5mSells": 209,
+      "mark": 0.06874871890792017,
+      "liquiditySIM": 49195.63350596215
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 2,
+      "rolling5mSells": 16,
+      "mark": 0.007683134038580756,
+      "liquiditySIM": 4.304085169986446
+    },
+    {
+      "tick": 750,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 238,
+      "rolling5mSells": 183,
+      "mark": 2.9883807935484548,
+      "liquiditySIM": 70944.49015374845
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 113,
+      "rolling5mSells": 117,
+      "mark": 0.23554891091392952,
+      "liquiditySIM": 688.0903704704497
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 3,
+      "rolling5mSells": 6,
+      "mark": 9.27364074907084,
+      "liquiditySIM": 559.9720116975944
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 422,
+      "rolling5mSells": 138,
+      "mark": 0.3035466203294076,
+      "liquiditySIM": 83236.58711832702
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 8,
+      "rolling5mSells": 3,
+      "mark": 0.05647687670244192,
+      "liquiditySIM": 3337.176343269719
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 410,
+      "rolling5mSells": 189,
+      "mark": 0.06889487054446074,
+      "liquiditySIM": 49247.897789821225
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 2,
+      "rolling5mSells": 17,
+      "mark": 0.007683110194084915,
+      "liquiditySIM": 4.304078491148094
+    },
+    {
+      "tick": 780,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 229,
+      "rolling5mSells": 180,
+      "mark": 3.008722865532813,
+      "liquiditySIM": 71584.50538707373
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 115,
+      "rolling5mSells": 118,
+      "mark": 0.23863012619087368,
+      "liquiditySIM": 692.5762033672444
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 4,
+      "rolling5mSells": 5,
+      "mark": 9.334306071446061,
+      "liquiditySIM": 561.8006088863752
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 496,
+      "rolling5mSells": 169,
+      "mark": 0.3006331326133545,
+      "liquiditySIM": 82836.16511302389
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 8,
+      "rolling5mSells": 3,
+      "mark": 0.05647687670244192,
+      "liquiditySIM": 3337.176343269719
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 353,
+      "rolling5mSells": 173,
+      "mark": 0.06870907848414229,
+      "liquiditySIM": 49871.977004037384
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 1,
+      "rolling5mSells": 19,
+      "mark": 0.007683110029822722,
+      "liquiditySIM": 4.304078445138252
+    },
+    {
+      "tick": 810,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 223,
+      "rolling5mSells": 180,
+      "mark": 2.9941257686833915,
+      "liquiditySIM": 71410.64483605456
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 94,
+      "rolling5mSells": 89,
+      "mark": 0.2300165942435712,
+      "liquiditySIM": 679.9617989411126
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 4,
+      "rolling5mSells": 6,
+      "mark": 9.31040466676059,
+      "liquiditySIM": 561.0808751193495
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 484,
+      "rolling5mSells": 173,
+      "mark": 0.3004954587881372,
+      "liquiditySIM": 82817.19568413103
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 7,
+      "rolling5mSells": 2,
+      "mark": 0.05717115681894602,
+      "liquiditySIM": 3357.6259336782396
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 338,
+      "rolling5mSells": 164,
+      "mark": 0.07041809895927582,
+      "liquiditySIM": 50488.40732913469
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 1,
+      "rolling5mSells": 22,
+      "mark": 0.0076679209587880385,
+      "liquiditySIM": 4.299821881350552
+    },
+    {
+      "tick": 840,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 295,
+      "rolling5mSells": 216,
+      "mark": 3.089789715627805,
+      "liquiditySIM": 72542.47970664369
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 70,
+      "rolling5mSells": 65,
+      "mark": 0.23216733759033187,
+      "liquiditySIM": 683.1333541387947
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 3,
+      "rolling5mSells": 7,
+      "mark": 9.27035271669922,
+      "liquiditySIM": 559.8727319549637
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 475,
+      "rolling5mSells": 173,
+      "mark": 0.30216754502345744,
+      "liquiditySIM": 83047.29132434106
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 8,
+      "rolling5mSells": 4,
+      "mark": 0.05671486118857684,
+      "liquiditySIM": 3514.0437036172416
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 341,
+      "rolling5mSells": 165,
+      "mark": 0.0697560408544541,
+      "liquiditySIM": 50250.50543897041
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 1,
+      "rolling5mSells": 22,
+      "mark": 0.007667864948180755,
+      "liquiditySIM": 4.299806177219284
+    },
+    {
+      "tick": 870,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-1f-1",
+      "rolling5mBuys": 363,
+      "rolling5mSells": 270,
+      "mark": 2.8933637977329583,
+      "liquiditySIM": 70198.76260174529
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-1j-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 10.756988473614328,
+      "liquiditySIM": 1916.8477803497967
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-1n-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 29.023978605682977,
+      "liquiditySIM": 49115.63240530044
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-29-1",
+      "rolling5mBuys": 71,
+      "rolling5mSells": 66,
+      "mark": 0.227121293796949,
+      "liquiditySIM": 664.0559706277861
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-2d-1",
+      "rolling5mBuys": 4,
+      "rolling5mSells": 7,
+      "mark": 9.249294076448109,
+      "liquiditySIM": 559.2364637303364
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-2h-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 6.96016638106402,
+      "liquiditySIM": 142291.6829939915
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-33-1",
+      "rolling5mBuys": 434,
+      "rolling5mSells": 162,
+      "mark": 0.3033177312799568,
+      "liquiditySIM": 84334.58040644466
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-37-1",
+      "rolling5mBuys": 8,
+      "rolling5mSells": 7,
+      "mark": 0.055580384323406604,
+      "liquiditySIM": 3478.7201633167156
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-3b-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 8.194825372212655,
+      "liquiditySIM": 4598.302726392684
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-l-1",
+      "rolling5mBuys": 348,
+      "rolling5mSells": 170,
+      "mark": 0.0709395075456459,
+      "liquiditySIM": 50674.98250115605
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-p-1",
+      "rolling5mBuys": 1,
+      "rolling5mSells": 25,
+      "mark": 0.007667860754509767,
+      "liquiditySIM": 4.299805001404699
+    },
+    {
+      "tick": 900,
+      "id": "px-16ghkir-t-1",
+      "rolling5mBuys": 0,
+      "rolling5mSells": 0,
+      "mark": 0.6915916650291758,
+      "liquiditySIM": 65.75244252592253
+    }
+  ]
+}

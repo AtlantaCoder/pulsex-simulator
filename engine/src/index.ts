@@ -1,11 +1,11 @@
 import {SCENARIOS, TIMEFRAMES, type Scenario, type MarketModel,type SimFailure,type MarketOptions, type MarketSnapshot, type Coin, type CoinDetail, type MarketEvent, type MarketEvent as E, type Activity, type News, type Investigation, type Timeframe, type Candle, type MarketPrint, type PlayerMarketFlow} from './types';
-import {names,adjectives,nouns,colors,stories,sources,captions,actorNames,acts,patterns,scenarioDescriptions,sig,cnMemeNames,cnActorNames,cnStories,cnSources,cnWaveLabel,cnCoolingLabel,studioCaptions,failureCaptions} from './content';
+import {names,adjectives,nouns,colors,stories,seasonalFiction,sources,captions,actorNames,acts,patterns,scenarioDescriptions,sig,cnMemeNames,cnActorNames,cnStories,cnSources,cnWaveLabel,cnCoolingLabel,studioCaptions,failureCaptions} from './content';
 import {hash,mix,publicLane} from './world-identity';
 import {classifyStudioTopic,classifyStudioContext} from './studio-context';
 export {classifyStudioTopic,classifyStudioContext} from './studio-context';
 import {NewsBus,EMPTY_NEWS_BUS} from './news-bus';
 import {CausalTape,TapeView,NPC_ROSTER_SIZE,LEGACY_NPC_ROSTER_SIZE} from './causal-market';
-import {initialStudioState,isStudioState,StudioError,STUDIO_NEWS_DURATION,STUDIO_LIFETIME_TICKS,type StudioCoin,type StudioEvent,type StudioTheme,type StudioContext,type StudioState} from './studio';
+import {initialStudioState,isStudioState,StudioError,STUDIO_NEWS_DURATION,STUDIO_LIFETIME_TICKS,studioEventDuration,type StudioCoin,type StudioEvent,type StudioTheme,type StudioContext,type StudioState} from './studio';
 export * from './studio';
 export {NPC_ROSTER_SIZE,LEGACY_NPC_ROSTER_SIZE} from './causal-market';
 export * from './types';
@@ -20,7 +20,7 @@ const round=(v:number,p=100)=>Math.round(v*p)/p;
 const mod=(n:number,d:number)=>((n%d)+d)%d;
 const u=(v:number)=>mix(v)/4294967296;
 interface Spec {model:MarketModel;id:string;lane:number;gen:number;group:number;born:number;period:number;storyTime:number;event:number;correction:number;h:number;name:string;ticker:string;scenario:Scenario;
- studio?:StudioCoin;studioQuote?:number;studioPosts?:StudioEvent[];topic?:StudioTheme;context?:StudioContext;newsBus?:NewsBus;theme?:'cn';themeName?:string;demandWave?:boolean;waveStart?:number;waveEnd?:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;dev:number;category:number;story:number;weights:number[];anomaly:boolean;phase:number;eventId:string;end:number;caseMemo?:Investigation;sparkMemo?:{bucket:number;values:number[]};tape?:CausalTape;view?:TapeView;viewVersion?:number}
+ studio?:StudioCoin;studioQuote?:number;studioPosts?:StudioEvent[];topic?:StudioTheme;context?:StudioContext;storyContext?:StudioContext;newsBus?:NewsBus;theme?:'cn';themeName?:string;demandWave?:boolean;waveStart?:number;waveEnd?:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;dev:number;category:number;story:number;weights:number[];anomaly:boolean;phase:number;eventId:string;end:number;caseMemo?:Investigation;sparkMemo?:{bucket:number;values:number[]};tape?:CausalTape;view?:TapeView;viewVersion?:number}
 function latestMarketTime(t:number){return EPOCH+Math.floor(t)}
 function sentiment(t:number,phase:number){return .5+.23*Math.sin(t/773+phase)+.17*Math.sin(t/3769+phase*1.6)+.07*Math.sin(t/74+phase*.6)}
 function rangeLimit<T>(cache:Map<string,T>,cap:number){while(cache.size>cap){const k=cache.keys().next().value as string|undefined;if(k===undefined)break;cache.delete(k)}}
@@ -31,7 +31,7 @@ export class MarketEngine {
  private flowVersion=0;private playerFlow=new Map<string,PlayerMarketFlow[]>();
  private specCache=new Map<string,Spec>();private tapeCache=new Map<string,Spec>();private candleCache=new Map<string,Candle>();private snapCache:MarketSnapshot|null=null;private snapRevision=0;
  constructor(seed:string,opts:MarketOptions={}){
-  this.model=opts.model==='crowd-2'||opts.model==='crowd-3'?opts.model:'crowd-4';this.rosterSize=this.model==='crowd-2'?LEGACY_NPC_ROSTER_SIZE:NPC_ROSTER_SIZE;
+  this.model=opts.model==='crowd-2'||opts.model==='crowd-3'||opts.model==='crowd-4'?opts.model:'crowd-5';this.rosterSize=this.model==='crowd-2'?LEGACY_NPC_ROSTER_SIZE:NPC_ROSTER_SIZE;
   this.seed=String(seed??DEFAULT_SEED).slice(0,128)||DEFAULT_SEED;this.key=hash(this.seed);this.token=this.key.toString(36);
   this.phase=u(this.key)*6.28;this.count=finiteInt(opts.count??120,1,1000);this.scenario=SCENARIOS.includes(opts.scenario as Scenario)?opts.scenario:undefined;
  }
@@ -47,9 +47,9 @@ export class MarketEngine {
  setStudio(value:StudioState=initialStudioState()){
   if(!isStudioState(value))throw new StudioError('INVALID');
   const owned=value.coins.filter(c=>c.seed===this.seed),validTarget=(p:{seed:string;coinId:string})=>p.seed===this.seed&&(p.coinId.startsWith('sc-')||parseInt(p.coinId.split('-')[2],36)<this.count);
-  const posts=value.posts.filter(validTarget),attention=(value.attention??[]).filter(a=>validTarget(a)&&(this.model==='crowd-4'||a.kind!=='dump'));
+  const posts=value.posts.filter(validTarget),attention=(value.attention??[]).filter(a=>validTarget(a)&&(this.model==='crowd-5'||a.strength===undefined&&a.duration===undefined&&(this.model==='crowd-4'||a.kind!=='dump')));
   const key=JSON.stringify([owned,posts,attention]);if(this.studioKey===key)return this;
-  const previous=this.studioPosts,previousLaunches=this.launchPosts,oldCoins=this.studioCoins,changed=new Map<string,number[]>(),broad:number[]=[];
+  const previous=this.studioPosts,previousLaunches=this.launchPosts,oldCoins=this.studioCoins,changed=new Map<string,StudioEvent[]>(),broad:StudioEvent[]=[];
   this.postLists=new Map();this.studioPosts=new Map();this.launchPosts=new Map();this.studioCoins=new Map();
   const topicFor=(id:string):StudioTheme=>{
    const c=owned.find(x=>x.id===id);if(c)return authoredTopic(c,this.model);
@@ -65,25 +65,25 @@ export class MarketEngine {
   // Launch announcements are derived directly from an immutable coin creation,
   // not fabricated authored posts. The private 40-post quota is untouched.
   for(const c of owned)if(c.broadcastLaunch){
-   const event:StudioEvent={id:'launch:'+c.id,seed:c.seed,requestId:c.requestId,createdTick:c.createdTick,coinId:c.id,title:c.name+' · Studio',body:c.description,kind:'report',broadcast:true,...(c.contextual?{contextual:true as const,topic:authoredTopic(c,this.model),...(this.model==='crowd-4'?{context:authoredContext(c)}:{})}:{})};
+   const event:StudioEvent={id:'launch:'+c.id,seed:c.seed,requestId:c.requestId,createdTick:c.createdTick,coinId:c.id,title:c.name+' · Studio',body:c.description,kind:'report',broadcast:true,...(c.contextual?{contextual:true as const,topic:authoredTopic(c,this.model),...((this.model==='crowd-4'||this.model==='crowd-5')?{context:authoredContext(c)}:{})}:{})};
    this.launchPosts.set(event.id,event);this.postLists.set(c.id,[event])
   }
   for(const p of posts){
    const detected=p.contextual?classifyStudioTopic(p.title+' '+p.body,this.model):'classic',topic=detected==='classic'?topicFor(p.coinId):detected;
-   const context=this.model==='crowd-4'&&p.contextual?classifyStudioContext(p.title+' '+p.body):undefined;
+   const context=(this.model==='crowd-4'||this.model==='crowd-5')&&p.contextual?classifyStudioContext(p.title+' '+p.body):undefined;
    appendEvent({...p,...(p.contextual?{topic,...(context?{context:{...context,topic}}:{})}:{})})
   }
-  for(const a of attention)appendEvent({...a,kind:'report',broadcast:true,contextual:true,topic:topicFor(a.coinId),...(this.model==='crowd-4'?{context:contextFor(a.coinId)}:{}),scenarioKind:a.kind==='dump'?'risk-wave':'interest-wave',title:a.kind==='dump'?studioCaptions.riskTitle:studioCaptions.interestTitle,body:a.kind==='dump'?studioCaptions.riskBody:studioCaptions.interestBody});
+  for(const a of attention)appendEvent({...a,kind:'report',broadcast:true,contextual:true,topic:topicFor(a.coinId),...((this.model==='crowd-4'||this.model==='crowd-5')?{context:contextFor(a.coinId)}:{}),scenarioKind:a.kind==='dump'?'risk-wave':'interest-wave',title:a.kind==='dump'?studioCaptions.riskTitle:studioCaptions.interestTitle,body:a.kind==='dump'?studioCaptions.riskBody:studioCaptions.interestBody});
   for(const list of this.postLists.values())list.sort((a,b)=>a.createdTick-b.createdTick);
   this.newsBus=new NewsBus([...this.launchPosts.values(),...this.studioPosts.values()]);
-  const changedAt=(p:StudioEvent)=>{const a=changed.get(p.coinId)??[];a.push(p.createdTick);changed.set(p.coinId,a);if(p.broadcast)broad.push(p.createdTick)};
+  const changedAt=(p:StudioEvent)=>{const a=changed.get(p.coinId)??[];a.push(p);changed.set(p.coinId,a);if(p.broadcast)broad.push(p)};
   for(const p of previous.values())if(JSON.stringify(p)!==JSON.stringify(this.studioPosts.get(p.id)))changedAt(p);
   for(const p of this.studioPosts.values())if(JSON.stringify(p)!==JSON.stringify(previous.get(p.id)))changedAt(p);
   for(const p of previousLaunches.values())if(JSON.stringify(p)!==JSON.stringify(this.launchPosts.get(p.id)))changedAt(p);
   for(const p of this.launchPosts.values())if(JSON.stringify(p)!==JSON.stringify(previousLaunches.get(p.id)))changedAt(p);
   const update=(s:Spec)=>{
    const times=[...broad,...(changed.get(s.id)??[])];
-   let earliest=Infinity;for(const tick of times)if(tick<s.end&&tick+STUDIO_NEWS_DURATION>=s.born)earliest=Math.min(earliest,Math.max(s.born,tick+1));
+   let earliest=Infinity;for(const event of times)if(event.createdTick<s.end&&event.createdTick+studioEventDuration(event)>=s.born)earliest=Math.min(earliest,Math.max(s.born,event.createdTick+1));
    s.studioPosts=this.postLists.get(s.id);s.newsBus=this.newsBus;
    if(earliest!==Infinity){
     if(s.tape&&!s.tape.invalidateFrom(earliest)){s.tape=undefined;this.tapeCache.delete(s.id)}
@@ -104,7 +104,7 @@ export class MarketEngine {
   // Custom listings last a simulation week. The record remains accessible
   // afterward, including opening time, immutable ID, private orders and history.
   const period=STUDIO_LIFETIME_TICKS,seed=String(c.id),scenario:Scenario=SCENARIOS[hash(seed+':life')%SCENARIOS.length];
-  return {model:this.model,studio:c,studioPosts:this.postLists.get(c.id),newsBus:this.newsBus,topic:authoredTopic(c,this.model),...(this.model==='crowd-4'?{context:authoredContext(c)}:{}),id:c.id,lane:-1,gen:0,group:-1,born,period,storyTime:born,event:born+Math.floor(period*.34),correction:born+Math.floor(period*.54),end:born+period-1,h,name:c.name,ticker:c.ticker,scenario,...(c.theme==='cn'?{theme:'cn',themeName:c.name}:{}),base:.05,supply:1_000_000,studioQuote:10_000,liq:.55,attention:.35+.50*u(h+291),community:.15+.75*u(h+307),auto:.12+.60*u(h+11),control:.12+.7*u(h+91),dev:.02+.20*u(h+72),category:0,story:0,weights:Array.from({length:9},(_,i)=>.2+.65*u(h+i*1091)),anomaly:false,phase:u(h+5)*6.28,eventId:'launch:'+c.id};
+  return {model:this.model,studio:c,studioPosts:this.postLists.get(c.id),newsBus:this.newsBus,topic:authoredTopic(c,this.model),...((this.model==='crowd-4'||this.model==='crowd-5')?{context:authoredContext(c)}:{}),id:c.id,lane:-1,gen:0,group:-1,born,period,storyTime:born,event:born+Math.floor(period*.34),correction:born+Math.floor(period*.54),end:born+period-1,h,name:c.name,ticker:c.ticker,scenario,...(c.theme==='cn'?{theme:'cn',themeName:c.name}:{}),base:.05,supply:1_000_000,studioQuote:this.model==='crowd-5'?1500+8500*u(h+8243)**2.5:10_000,liq:.55,attention:.35+.50*u(h+291),community:.15+.75*u(h+307),auto:.12+.60*u(h+11),control:.12+.7*u(h+91),dev:.02+.20*u(h+72),category:0,story:0,weights:Array.from({length:9},(_,i)=>.2+.65*u(h+i*1091)),anomaly:false,phase:u(h+5)*6.28,eventId:'launch:'+c.id};
  }
  private deliveryAt(tick:number){
   const pools=this.count+[...this.studioCoins.values()].filter(s=>s.born<=tick&&tick<=s.end).length;
@@ -114,10 +114,10 @@ export class MarketEngine {
   const launch=p.id.startsWith('launch:')?this.studioCoins.get(p.coinId):undefined;
   if(launch)return this.newsFor(launch);
   const trail=[{time:latestMarketTime(p.createdTick),label:studioCaptions.published}];
-  if(this.tick>=p.createdTick+STUDIO_NEWS_DURATION)trail.push({time:latestMarketTime(p.createdTick+STUDIO_NEWS_DURATION),label:studioCaptions.cooled});
+  if(this.tick>=p.createdTick+studioEventDuration(p))trail.push({time:latestMarketTime(p.createdTick+studioEventDuration(p)),label:studioCaptions.cooled});
   // All canonical lanes contain exactly one live listing at every tick.
   // Each listing is instantiated with the same deterministic funded roster.
-  return {id:p.id,...(p.contextual?{topic:p.topic??'classic'}:{}),...(p.context?{context:p.context}:{}),...(p.scenarioKind?{scenarioKind:p.scenarioKind}:{}),...(p.broadcast?{delivery:this.deliveryAt(p.createdTick)}:{}),time:latestMarketTime(p.createdTick),title:p.title,body:p.body,author:studioCaptions.author,creator:'player',studioKind:p.kind,avatarSeed:hash(p.id),views:0,comments:0,reposts:0,credibility:p.kind==='report'?'corroborated':p.kind==='debunk'?'corrected':'unverified',coinIds:[p.coinId],trail,replies:[],fictional:true};
+  return {id:p.id,...(p.contextual?{topic:p.topic??'classic'}:{}),...(p.context?{context:p.context}:{}),...(p.scenarioKind?{scenarioKind:p.scenarioKind,...(p.strength?{scenarioStrength:p.strength}:{}),...(p.duration!==undefined?{scenarioDuration:p.duration}:{})}:{}),...(p.broadcast?{delivery:this.deliveryAt(p.createdTick)}:{}),time:latestMarketTime(p.createdTick),title:p.title,body:p.body,author:studioCaptions.author,creator:'player',studioKind:p.kind,avatarSeed:hash(p.id),views:0,comments:0,reposts:0,credibility:p.kind==='report'?'corroborated':p.kind==='debunk'?'corrected':'unverified',coinIds:[p.coinId],trail,replies:[],fictional:true};
  }
  private visiblePosts(s:Spec){return (this.postLists.get(s.id)??[]).filter(p=>!p.id.startsWith('launch:')&&p.createdTick>=s.born&&p.createdTick<=this.tick&&p.createdTick<=s.end)}
  private feedPosts(s:Spec){return [...this.launchPosts.values(),...this.studioPosts.values()].filter(p=>p.id!==s.eventId&&p.createdTick<=Math.min(this.tick,s.end))}
@@ -153,7 +153,7 @@ export class MarketEngine {
   const spec:Spec={model:this.model,id,lane,gen,group:g.group,born,period:g.period,storyTime:b,event:born+Math.floor(g.period*.34),correction:born+Math.floor(g.period*.54),end:born+g.period-1,h,name:source?source.name+' Echo':newName,ticker:source?source.ticker+'X':newTicker,scenario:scene,...(theme?{theme,themeName:cn[0],demandWave,waveStart,waveEnd}:{}),
    base:.02+u(h+76)**3*10,supply:Math.max(500,22000*Math.exp((u(h+4)-.5)*7.1+Math.max(0,u(h+136820)-.75)*5.5)/(.02+u(h+76)**3*10)),liq:.15+.8*u(h+51),attention:.2+.76*u(h+291),community:u(h+307),auto:.1+.72*u(h+11),control:.12+.75*u(h+91),dev:.02+.25*u(h+72),category,story:common%stories.length,weights:w,anomaly,phase:u(h+5)*6.28,eventId:'news-'+this.token+'-'+g.group.toString(36)+'-'+(gen+1).toString(36)};
   spec.topic=theme==='cn'?'cn':classifyStudioTopic(spec.name,this.model);
-  if(this.model==='crowd-4'){const context=classifyStudioContext(spec.name);spec.context={topic:spec.topic,labels:context.labels}}
+  if(this.model==='crowd-4'||this.model==='crowd-5'){const context=classifyStudioContext(spec.name);spec.context={topic:spec.topic,labels:context.labels}}
   spec.studioPosts=this.postLists.get(id);spec.newsBus=this.newsBus;this.specCache.set(cacheKey,spec);rangeLimit(this.specCache,Math.max(32,this.count*4));return spec;
  }
  private lookup(id:string):Spec|null{
@@ -189,24 +189,32 @@ export class MarketEngine {
   if(s.anomaly&&t>=s.correction&&!sigs.includes(patterns[s.category][2]))sigs.push(patterns[s.category][2]);
   const risk=Math.round(clamp(8+concentratedRisk(conc)+bot*.29+(s.anomaly&&t>=s.event?19:0)+(liqLoss<.5?17:0),3,98));
   const failure=this.failureAt(s,t),population=this.model!=='crowd-2'?view.tape.activeActors(at):undefined;
-  const own=this.visiblePosts(s),context=own.find(p=>p.contextual),wave=own.find(p=>p.scenarioKind&&(this.model!=='crowd-4'||at<=s.end)&&at>=p.createdTick&&at<p.createdTick+STUDIO_NEWS_DURATION);
-  return {id:s.id,name:s.name,ticker:s.ticker,...(s.context?{context:s.context}:{}),...(population?{npcCount:this.rosterSize,npcActive10s:population.active10s,npcActive60s:population.active60s}:{}),...(failure?{failure}:{}),...(s.studio?.contextual||context?{topic:s.topic??'classic'}:{}),...(wave?{interestWave:{id:wave.id,startsAt:latestMarketTime(wave.createdTick),endsAt:latestMarketTime(wave.createdTick+STUDIO_NEWS_DURATION),...(wave.scenarioKind==='risk-wave'?{kind:'dump' as const}:{})}}:{}),...(s.studio?{creator:'player' as const,description:s.studio.description,studioTheme:s.studio.theme,...(s.studio.broadcastLaunch&&at>=s.born&&at<s.born+STUDIO_NEWS_DURATION?{featuredLaunch:true as const}:{})}:{}),avatarSeed:s.h,color:colors[s.h%colors.length],stage,...(s.theme?{theme:s.theme,themeName:s.themeName,waveActive:!!s.demandWave&&t>=s.waveStart!&&t<s.waveEnd!}:{}),listedAt:latestMarketTime(s.born),listedUntil:latestMarketTime(s.end),
+  const own=this.visiblePosts(s),context=own.find(p=>p.contextual),wave=own.find(p=>p.scenarioKind&&(this.model==='crowd-2'||this.model==='crowd-3'||at<=s.end)&&at>=p.createdTick&&at<p.createdTick+studioEventDuration(p));
+  return {id:s.id,name:s.name,ticker:s.ticker,...(s.context?{context:s.context}:{}),...(population?{npcCount:this.rosterSize,npcActive10s:population.active10s,npcActive60s:population.active60s}:{}),...(failure?{failure}:{}),...(s.studio?.contextual||context?{topic:s.topic??'classic'}:{}),...(wave?{interestWave:{id:wave.id,startsAt:latestMarketTime(wave.createdTick),endsAt:latestMarketTime(wave.createdTick+studioEventDuration(wave)),...(wave.strength?{strength:wave.strength}:{}),...(wave.duration!==undefined?{duration:wave.duration}:{}),...(wave.scenarioKind==='risk-wave'?{kind:'dump' as const}:{})}}:{}),...(s.studio?{creator:'player' as const,description:s.studio.description,studioTheme:s.studio.theme,...(s.studio.broadcastLaunch&&at>=s.born&&at<s.born+STUDIO_NEWS_DURATION?{featuredLaunch:true as const}:{})}:{}),avatarSeed:s.h,color:colors[s.h%colors.length],stage,...(s.theme?{theme:s.theme,themeName:s.themeName,waveActive:!!s.demandWave&&t>=s.waveStart!&&t<s.waveEnd!}:{}),listedAt:latestMarketTime(s.born),listedUntil:latestMarketTime(s.end),
    price:state.price,marketCap:s.supply*state.price,liquidity:2*state.y,volume:Math.max(0,state.volume-pastHour.volume),supply:s.supply,baseReserve:state.x,quoteReserve:state.y,
    buys5m:state.buys-past5.buys,sells5m:state.sells-past5.sells,volume5m:state.buys+state.sells===past5.buys+past5.sells?0:Math.max(0,state.volume-past5.volume),buys10s:state.buys-past10.buys,sells10s:state.sells-past10.sells,volume10s:state.buys+state.sells===past10.buys+past10.sells?0:Math.max(0,state.volume-past10.volume),marketTime:latestMarketTime(at),lastTradeTime:latestMarketTime(state.last),
    holders:Math.max(1,state.holders),
    changePct,devPct:dev,topPct:conc,botPct:bot,risk,signals:sigs,sparkline,newsIds:[s.eventId,...own.map(p=>p.id)]};
+ }
+ private storyText(s:Spec):readonly [string,string]{
+  if(s.theme)return cnStories[s.story%cnStories.length];
+  if(this.model==='crowd-5'){
+   const key=mix(this.key+s.group*17041+s.gen*97711+1927);
+   if(key%3!==0)return seasonalFiction[mix(key+71)%seasonalFiction.length];
+  }
+  return stories[s.story];
  }
  private newsFor(s:Spec):News{
   if(s.studio)return {id:s.eventId,...(s.context?{context:s.context}:{}),...(s.studio.contextual?{topic:s.topic??'classic'}:{}),...(s.studio.broadcastLaunch?{delivery:this.deliveryAt(s.born)}:{}),time:latestMarketTime(s.born),title:s.studio.name+' · Studio',body:s.studio.description,author:studioCaptions.author,creator:'player',studioKind:'report',avatarSeed:s.h,views:0,comments:0,reposts:0,credibility:'corroborated',coinIds:[s.id],trail:[{time:latestMarketTime(s.born),label:captions.open}],replies:[],fictional:true};
   const now=Math.min(this.tick,s.end),age=Math.max(0,now-s.storyTime);
   const groupHead=s.group*3, linked: string[]=[];let disputed=false;
   for(let i=0;i<3&&groupHead+i<this.count;i++){const c=this.spec(groupHead+i,s.gen);if(c.born<=this.tick){linked.push(c.id);if(c.anomaly&&c.category===4&&this.tick>=c.correction)disputed=true}}
-  const story=s.theme?cnStories[s.story%cnStories.length]:stories[s.story],common=mix(this.key+s.group*17041+s.gen*97711),cred=age>s.period*.54?(s.story===4||s.story===8||disputed?'corrected':'corroborated'):'unverified';
+  const story=this.storyText(s),common=mix(this.key+s.group*17041+s.gen*97711),cred=age>s.period*.54?(s.story===4||s.story===8||disputed?'corrected':'corroborated'):'unverified';
   const head=this.spec(groupHead,s.gen);
   const trail=[{time:latestMarketTime(s.storyTime),label:captions.origin},{time:latestMarketTime(s.storyTime+Math.max(3,Math.floor(s.period*.15))),label:captions.relay},{time:latestMarketTime(s.storyTime+Math.floor(s.period*.54)),label:captions.check},...(head.demandWave?[{time:latestMarketTime(head.waveStart!),label:cnWaveLabel},{time:latestMarketTime(head.waveEnd!),label:cnCoolingLabel}]:[])].filter(x=>x.time<=latestMarketTime(now)).sort((a,b)=>a.time-b.time);
   const views=Math.max(1,Math.round((1-Math.exp(-age/(s.period*.32)))*(1600+common%78000)));
   const replies=captions.replies.slice(0,Math.min(3,Math.floor(age/13))).map((text,i)=>({author:(s.theme?cnActorNames:actorNames)[(s.group+i+1)%actorNames.length],text}));
-  return {id:s.eventId,time:latestMarketTime(s.storyTime),title:story[0],body:story[1],author:s.theme?cnSources[common%cnSources.length]:sources[common%sources.length],...(s.theme?{theme:s.theme}:{}),avatarSeed:common,views,comments:Math.max(replies.length,Math.floor(views*.009)),reposts:Math.floor(views*.061),credibility:cred,coinIds:linked,trail,replies,fictional:true};
+  return {id:s.eventId,...(this.model==='crowd-5'?{context:s.storyContext??(s.storyContext=classifyStudioContext(story[0]+' '+story[1]))}:{}),time:latestMarketTime(s.storyTime),title:story[0],body:story[1],author:s.theme?cnSources[common%cnSources.length]:sources[common%sources.length],...(s.theme?{theme:s.theme}:{}),avatarSeed:common,views,comments:Math.max(replies.length,Math.floor(views*.009)),reposts:Math.floor(views*.061),credibility:cred,coinIds:linked,trail,replies,fictional:true};
  }
  newsById(id:string):News|null{
   const p=this.studioPosts.get(id);if(p){const target=this.lookup(p.coinId);return target&&target.born<=p.createdTick&&p.createdTick<=this.tick&&p.createdTick<=target.end?this.postNews(p):null}
@@ -221,7 +229,7 @@ export class MarketEngine {
  private eventsFor(s:Spec,broad=false):MarketEvent[]{
   const ev=(t:number,kind:E['kind'],label:string,newsId?:string):E=>({id:s.id+':'+kind+':'+t,time:latestMarketTime(t),kind,label,...newsId?{newsId}:{}});
   const failure=this.failureAt(s,s.end),warning=failure?this.failureAt(s,failure.time-EPOCH-1):undefined;
-  return [...(warning?[ev(warning.time-EPOCH,'signal',warning.explanation)]:[]),...(failure?[ev(failure.time-EPOCH,'resolution',failure.explanation)]:[]),ev(s.storyTime,'news',s.studio?s.name+' · Studio':(s.theme?cnStories[s.story%cnStories.length]:stories[s.story])[0],s.eventId),ev(s.born,'stage',captions.open),ev(s.born+Math.floor(s.period*.18),'signal',captions.attention),
+  return [...(warning?[ev(warning.time-EPOCH,'signal',warning.explanation)]:[]),...(failure?[ev(failure.time-EPOCH,'resolution',failure.explanation)]:[]),ev(s.storyTime,'news',s.studio?s.name+' · Studio':this.storyText(s)[0],s.eventId),ev(s.born,'stage',captions.open),ev(s.born+Math.floor(s.period*.18),'signal',captions.attention),
    ...(s.demandWave?[ev(s.waveStart!,'signal',cnWaveLabel,s.eventId),ev(s.waveEnd!,'signal',cnCoolingLabel,s.eventId)]:[]),...(s.anomaly?[ev(s.event,'signal',patterns[s.category][3]),ev(s.correction,'resolution',patterns[s.category][2])]:[]),ev(s.correction+1,'news',scenarioDescriptions[s.scenario],s.eventId),
    ev(s.born+Math.floor(Math.min(s.period*.68,4400)),'stage',captions.migrate),ev(s.born+Math.floor(s.period*.88),'signal',captions.late),...(broad?this.feedPosts(s).filter(p=>p.broadcast||p.coinId===s.id):this.visiblePosts(s)).map(p=>({...ev(Math.max(s.born,p.createdTick),'news',p.title,p.id),id:p.id+':event'}))]
    .filter(e=>e.time<=latestMarketTime(Math.min(this.tick,s.end))).sort((a,b)=>a.time-b.time);

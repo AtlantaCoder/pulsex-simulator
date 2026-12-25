@@ -7,6 +7,7 @@ import { WebSocket } from "ws";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { Prisma, PrismaClient } from "@prisma/client";
+import { realNewsService, type RealNewsService } from "./real-news.js";
 import { activeWorld } from "./world.js";
 import {
   identity,
@@ -25,6 +26,7 @@ export interface AppOptions {
   distDir?: string;
   log?: boolean;
   now?: () => number;
+  realNews?:RealNewsService;
 }
 function defaults() {
   const primary = process.env.APP_ORIGIN || "http://localhost:4000";
@@ -70,6 +72,7 @@ export async function makeApp(opts: AppOptions = {}) {
     update: {},
   });
   const world = activeWorld(worldRow.seed, worldRow.startedAt, opts.now);
+  const publicNews=opts.realNews??realNewsService();
   const app = Fastify({
     logger: opts.log
       ? {
@@ -212,6 +215,10 @@ export async function makeApp(opts: AppOptions = {}) {
       .send({ status: "ok", mode: "fictional" });
   });
   app.get("/api/market", async () => world.clock());
+  app.get("/api/real-news",{config:{rateLimit:{max:12,timeWindow:"1 minute"}}},async(req)=>{
+    if(new URL(req.url,"http://localhost").search)throw new Problem(400,"No news query parameters accepted");
+    return publicNews.get();
+  });
   app.get("/api/me", async (req) => {
     const u = await identity(db, req, secure);
     return u

@@ -32,6 +32,7 @@ import { priceText } from './chart-series';
 import {kindLabel} from './studio-labels';
 import TopicTag from './TopicTag';
 import ContextBadges from './ContextBadges';
+import {stressLabel} from './stress-ui';
 import FailureNotice from './FailureNotice';
 import './studio.css';
 import './coin-page.css';
@@ -267,7 +268,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
         ))}
       </div>
       <FailureNotice coin={c} lang={lang} openResearch={()=>setTab('Security')}/>
-      {c.interestWave&&<div className={"cp-interest-wave "+(c.interestWave.kind==='dump'?'risk':'')} data-testid="coin-interest-wave" data-direction={c.interestWave.kind==='dump'?'dump':'pump'} data-scenario-id={c.interestWave.id} data-seconds={Math.max(0,c.interestWave.endsAt-snapshot.time)}><Activity size={14}/>{c.interestWave.kind==='dump'?t('Дамп SIM · волна риска','SIM dump · risk wave'):t('Памп SIM · волна внимания','SIM pump · attention wave')} <b>{Math.max(0,c.interestWave.endsAt-snapshot.time)}s</b><button type="button" onClick={()=>openNews(c.interestWave!.id)}>{t('Протокол','Event log')}</button></div>}
+      {c.interestWave&&<div className={"cp-interest-wave "+(c.interestWave.kind==='dump'?'risk':'')} data-testid="coin-interest-wave" data-direction={c.interestWave.kind==='dump'?'dump':'pump'} data-strength={c.interestWave.strength??'normal'} data-duration={c.interestWave.duration??(c.interestWave.endsAt-c.interestWave.startsAt)} data-scenario-id={c.interestWave.id} data-seconds={Math.max(0,c.interestWave.endsAt-snapshot.time)}><Activity size={14}/>{c.interestWave.kind==='dump'?t('Дамп SIM · волна риска','SIM dump · risk wave'):t('Памп SIM · волна внимания','SIM pump · attention wave')} <span>{stressLabel(c.interestWave.strength??'normal',lang)}</span><b>{Math.max(0,c.interestWave.endsAt-snapshot.time)}s</b><button type="button" onClick={()=>openNews(c.interestWave!.id)}>{t('Протокол','Event log')}</button></div>}
       {snapshot.coins.some(x=>x.id===coinId)&&<div className="cp-scenario-shortcuts"><button type="button" className="cp-pump-shortcut" onClick={()=>{location.hash='studio/pump/'+encodeURIComponent(coinId);}}>{t('Памп SIM','SIM pump')} <ArrowRight size={13}/></button><button type="button" className="cp-pump-shortcut" onClick={()=>{location.hash='studio/dump/'+encodeURIComponent(coinId);}}>{t('Дамп SIM','SIM dump')} <ArrowRight size={13}/></button></div>}
       <button type="button" className="sim-shortcut" onClick={()=>{const node=document.getElementById('sim-trade-ticket');node?.focus({preventScroll:true});node?.scrollIntoView({block:'start'});}}>{t('К торговле SIM','Open SIM ticket')} <ArrowRight size={13}/></button>
       <div className="cp-body">

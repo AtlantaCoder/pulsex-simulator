@@ -1,9 +1,12 @@
 // Build an optional no-network guest edition, not a replacement for the API server.
-// The only output is self-contained HTML. Fonts and icons are inline; no wallet or live data.
+// Both artifacts have identical inline application bytes and no wallet/API. The
+// hosted Pages policy permits only the fixed public read-only headline JSON.
+// The downloadable offline file still prohibits all runtime connections.
 import { build } from 'vite';
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
+const rawNewsURL = 'https://raw.githubusercontent.com/AtlantaCoder/pulsex-simulator/news-feed/news-feed.json';
 const {version} = JSON.parse(await readFile('package.json', 'utf8'));
 if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Expected stable release version.');
 const result = await build({
@@ -70,10 +73,17 @@ const html =
   '</script>' +
   credits +
   '</body></html>';
+const offlineHtml = html.replace('<meta charset="UTF-8">','<meta charset="UTF-8"><meta name="pulsex-edition" content="offline"><meta name="referrer" content="no-referrer">');
+const pagesHtml = offlineHtml
+  .replace('<meta name="pulsex-edition" content="offline">','<meta name="pulsex-edition" content="pages">')
+  .replace("connect-src 'none';",`connect-src ${rawNewsURL};`)
+  .replace('PulseX Offline · Учебная игра','PulseX · Учебная игра')
+  .replace(footer,'PulseX Pages · Fictional research game. Guest data is local. Only the separate public headline JSON may refresh; no accounts or financial integrations.');
+if (pagesHtml === offlineHtml || !pagesHtml.includes(`connect-src ${rawNewsURL};`))
+  throw Error('Hosted edition was not produced with the exact public feed boundary.');
 await mkdir('dist-offline', { recursive: true });
-await writeFile('dist-offline/PulseX-Offline.html', html);
-console.log(
-  'Guest-only offline HTML: ' +
-    Buffer.byteLength(html) +
-    ' bytes. No external runtime requests.',
-);
+await mkdir('dist-pages', { recursive: true });
+await writeFile('dist-offline/PulseX-Offline.html', offlineHtml);
+await writeFile('dist-pages/index.html', pagesHtml);
+console.log('Guest offline HTML: '+Buffer.byteLength(offlineHtml)+' bytes; runtime connections prohibited.');
+console.log('Guest Pages HTML: '+Buffer.byteLength(pagesHtml)+' bytes; only fixed public headline JSON permitted.');
