@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-25T15:51:12.566Z",
+  "fetchedAt": "2026-12-25T16:50:28.823Z",
   "items": [
+    {
+      "id": "rss-63aca8124531d582513ae6d36e0",
+      "source": "BBC News",
+      "title": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
+      "url": "https://www.bbc.co.uk/news/articles/crp331wp7gnlo",
+      "publishedAt": "2026-12-25T16:09:00.000Z"
+    },
+    {
+      "id": "rss-c5c1eee947c065e5f9ff5e4d64c",
+      "source": "Cointelegraph",
+      "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
+      "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in",
+      "publishedAt": "2026-12-25T16:04:58.000Z",
+      "author": "Cointelegraph by William Suberg"
+    },
     {
       "id": "rss-9bc30c9968d75a6093b21553b01",
       "source": "The Block",
@@ -42,21 +57,6 @@
       "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
       "publishedAt": "2026-12-25T13:33:38.000Z",
       "author": "Cointelegraph by Yohan Yun"
-    },
-    {
-      "id": "rss-37d6cfb0a86f0a37b682e972f99",
-      "source": "Cointelegraph",
-      "title": "Coinbase confirms exploit on Christmas, says user funds safe",
-      "url": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe",
-      "publishedAt": "2026-12-25T13:31:41.000Z",
-      "author": "Cointelegraph by Helen Partz"
-    },
-    {
-      "id": "rss-c598039b4e29f4a884d7fd34da6",
-      "source": "BBC News",
-      "title": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
-      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
-      "publishedAt": "2026-12-25T13:26:26.000Z"
     },
     {
       "id": "rss-a270680eafd1c631c1f989c8624",
