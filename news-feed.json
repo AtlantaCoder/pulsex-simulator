@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-25T18:54:05.491Z",
+  "fetchedAt": "2026-12-25T19:48:40.937Z",
   "items": [
+    {
+      "id": "rss-33d9c6bc0d3720e800eeeedf952",
+      "source": "The Block",
+      "title": "Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
+      "url": "https://www.theblock.co/news/markets/2026-12-25-cryptos-12-biggest-stories-of-2026-from-bitcoins-bear-market-to-strategys-btc-sales-tokenized-stocks-and-the-6-3-billion-binance-hack-447061",
+      "publishedAt": "2026-12-25T19:01:02.000Z",
+      "author": "James Hunt"
+    },
     {
       "id": "rss-bdb849aee2eb4d7a29f08b3d10d",
       "source": "Cointelegraph",
@@ -72,14 +80,6 @@
       "title": "Keralam headmistress goes viral for school-bus drop; safety debate erupts",
       "url": "https://indianexpress.com/article/trending/trending-in-india/keralam-headmistress-goes-viral-for-school-bus-drop-safety-debate-erupts-11020746/",
       "publishedAt": "2026-12-25T08:14:39.000Z"
-    },
-    {
-      "id": "rss-fe4184cfb69ea3c974c8baccf37",
-      "source": "The Block",
-      "title": "Asia’s tokenization push gains momentum in 2026 as Singapore and Hong Kong lead the way",
-      "url": "https://www.theblock.co/news/regulation/2026-12-24-asias-tokenization-push-2026-455761",
-      "publishedAt": "2026-12-25T02:01:02.000Z",
-      "author": "Timmy Shen"
     },
     {
       "id": "public-holiday-culture-20261225",
