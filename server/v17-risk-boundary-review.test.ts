@@ -38,7 +38,7 @@ describe('authenticated private negative-risk command boundaries',()=>{
   expect(stored.studio.attention[0]).toMatchObject({kind:'dump',coinId,seed:clock.seed,createdTick:clock.tick,requestId:action.requestId});
   expect(stored.trading).toEqual(old.trading);expect((await get(b)).json()).toEqual(other);
   expect((await post(a,{...action,action:'pump'})).statusCode).toBe(409);
-  expect((await post(a,{...action,action:'pump',requestId:randomUUID()})).statusCode).toBe(429);
+  expect((await post(a,{...action,action:'pump',requestId:randomUUID()})).statusCode).toBe(200);
   const sockets=[new WebSocket(wsUrl,{origin}),new WebSocket(wsUrl,{origin,headers:{cookie:b.cookie}})];
   try{const first=await Promise.all(sockets.map(ws=>once(ws,'message')));
    for(const [raw] of first)expect(JSON.parse(String(raw))).toEqual({type:'snapshot',...clock});

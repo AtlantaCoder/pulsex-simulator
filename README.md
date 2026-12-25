@@ -28,9 +28,11 @@ Stop with `docker compose down` (the named database volume is retained). Never s
 
 For a self-contained guest-only HTML file, use `npm ci && npm run build:offline`, then open `dist-offline/PulseX-Offline.html` in a JavaScript-capable browser. No HTTP, WebSocket, registration or account sync is available or attempted in this edition. The full-stack edition above provides account functionality. File-URL storage policies vary between browsers.
 
-## Scenario capacity hotfix · v1.8.1
+## Instant Pump and Dump · v1.8.2
 
-Private exercise history now supports up to 512 retained events per private save, including the original 16. Once the actual cooldown is over, another exercise is eligible without resetting the existing wallet, history or historical replay. The desk explains whether it is ready, waiting, or at the capacity limit. Historical receipts are paginated, never silently pruned.
+In Studio, select a fictional coin and confirm **Pump** or **Dump** as often as you like. You can switch direction immediately, even in the same simulated second. The newest command replaces the active signal on that coin; other coins keep their own signals. The duration controls the reaction window, not how long you must wait. A command never forces a price or creates funds.
+
+There is no gameplay cooldown or per-save launch quota. History is still retained for receipts and replay. If the private save actually runs out of storage, the next launch is refused with a storage message; existing records are never silently trimmed. Your existing guest progress remains on the same origin and browser. The following sections describe earlier releases.
 
 ## Configurable fictional market exercises and public context · v1.8
 

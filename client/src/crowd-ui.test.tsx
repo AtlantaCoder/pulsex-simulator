@@ -21,6 +21,15 @@ describe('live crowd presentation uses engine data',()=>{
   const profile=screen.getByTestId('bot-profile');expect(profile.getAttribute('data-token-holdings')).toBe('450');expect(profile.getAttribute('data-cash')).toBe('220');expect(profile.getAttribute('data-buys')).toBe('5');expect(profile.getAttribute('data-bot-state')).toBe('holding');
   expect(profile.textContent).toContain('3 SIM');expect(profile.textContent).not.toContain('123456');
  });
+ it('paginates the NPC inbox without dropping receipts or rendering the entire archive on mobile',()=>{
+  const awareNews=Array.from({length:513},(_,i)=>({id:'wave-'+i,time:100}));
+  render(<BotProfile actor={{...actor,awareNews}} lang="en" fills={[]} at={100} close={()=>{}}/>);
+  const inbox=screen.getByTestId('bot-news-inbox');
+  const ids=()=>Array.from(inbox.querySelectorAll('[data-aware-news-id]'),n=>n.getAttribute('data-aware-news-id'));
+  expect(inbox.getAttribute('data-count')).toBe('513');expect(ids()).toHaveLength(12);expect(ids()[0]).toBe('wave-512');
+  fireEvent.click(screen.getByTestId('bot-inbox-next'));expect(ids()).toHaveLength(12);expect(ids()[0]).toBe('wave-500');
+  fireEvent.click(screen.getByTestId('bot-inbox-prev'));expect(ids()[0]).toBe('wave-512');
+ });
  it('keeps stable bot IDs and selects correct roster profile',()=>{
   const select=vi.fn(),second={...actor,id:'npc:5',name:'Elis 03',avatarSeed:678,state:'cooldown' as const,buys:100};
   const view=render(<BotRoster actors={[actor,second]} holding={false} lang="ru" select={select}/>);

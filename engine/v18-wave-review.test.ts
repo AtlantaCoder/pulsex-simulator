@@ -68,7 +68,7 @@ describe('independent configured SIM stress-wave integrity',()=>{
   live.setStudio(initialStudioState()).seek(at+300);expect(live.newsById(meta.id)).toBeNull();expect(live.coin(target)).toBeNull();
   expect(wallet()).toEqual(fixture.account);
  });
- it('bounded configurations enforce one shared cooldown and quota, exact retries, and reject forged scope or historical options',()=>{
+ it('bounded configurations support immediate new intents, exact retries, and reject forged scope or historical options',()=>{
   const s=wave(),at=meta.createdTick;
   for(const x of [{strength:'infinite'},{duration:301},{duration:0},{strength:1e9},{duration:-1},{kind:'positive'},{createdTick:-1},{seed:'wrong-seed'},{coinId:'sc-49db5ee0-6cc0-42bf-b9d3-000000000001'},{directPrice:500},{cash:1000},{recipientIds:['external']}]){
    expect(isStudioState({...s,attention:[...s.attention!.slice(0,-1),{...s.attention!.at(-1),...x}]})).toBe(false);
@@ -76,7 +76,7 @@ describe('independent configured SIM stress-wave integrity',()=>{
   expect(()=>appendStudioAttention(s,{coinId:target},meta)).toThrow();
   expect(()=>appendStudioAttention(s,{...draft,strength:'strong'},meta)).toThrow();
   expect(()=>appendStudioAttention(s,{...draft,duration:180},meta)).toThrow();
-  expect(()=>appendStudioAttention(s,{coinId:target},stamp('sw',12,at+329))).toThrow();
+  expect(appendStudioAttention(s,{coinId:target},stamp('sw',12,at)).attention).toHaveLength(4);
   const normal=appendStudioAttention(s,{coinId:target},stamp('sw',13,at+330));expect(normal.attention).toHaveLength(4);
   const old=state().attention![0];expect(appendStudioAttention(s,{coinId:target,strength:'normal',duration:90},{...old,createdTick:at+500})).toBe(s);
   let many=normal;for(let i=1;i<=12;i++)many=appendStudioAttention(many,{coinId:target},stamp('sw',i+20,at+330+i*120));

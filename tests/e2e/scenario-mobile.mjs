@@ -1,3 +1,4 @@
+// ARCHIVAL: reproduce with fd3f1a1 (v1.5) and the matching bundle; for current no-limit behavior run waves-unlimited-{engine,browser}.mjs.
 // Final v1.5 bytes + actual prior v1.4.2 bytes on one local origin. Seeded ledger
 // produced by the previous source includes a real simulated bonus and receipts.
 import {readFile,mkdir,writeFile} from 'node:fs/promises';

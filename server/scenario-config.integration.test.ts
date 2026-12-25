@@ -44,7 +44,7 @@ describe("PostgreSQL bounded scenario options and real-context separation",()=>{
   expect((await app.inject({method:"GET",url:"/api/real-news",headers:{origin:"https://outside.invalid"}})).statusCode).toBe(403);
   expect(await stored(a)).toEqual(beforeA);expect(await stored(b)).toEqual(beforeB);expect(await clock()).toEqual(c);
  });
- it("stamps only whitelisted modes/durations, keeps legacy normalized retries exact, applies duration cooldown under concurrency",async()=>{
+ it("stamps only whitelisted modes/durations, keeps legacy normalized retries exact, allows overlapping durations under concurrency",async()=>{
   const [a,b]=actors,c=await clock(),target=canonical(c.seed,c.tick);
   const legacy={action:"pump",requestId:randomUUID(),coinId:target};
   for(const fields of [{strength:"10000%"},{duration:999},{duration:"300"},{kind:"dump"},{price:10000},{credit:1000},{payout:5},{url:"https://evil.invalid"}])
@@ -72,11 +72,11 @@ describe("PostgreSQL bounded scenario options and real-context separation",()=>{
   expect(current.coin(coinId)?.price).toBe(beforeWave.coin(coinId)?.price);
   expect(current.detail(coinId)?.fills).toEqual(beforeWave.detail(coinId)?.fills);
   now+=120_000;const c3=await clock(),other={action:"pump",requestId:randomUUID(),coinId:canonical(c3.seed,c3.tick),strength:"strong",duration:30};
-  const denied=await post(a,other);expect(denied.statusCode,denied.body).toBe(429);expect(denied.json().error).toBe("STUDIO_COOLDOWN");
+  const overlapping=await post(a,other);expect(overlapping.statusCode,overlapping.body).toBe(200);
   expect((await post(a,intent)).statusCode).toBe(200);
-  now+=210_000;const c4=await clock(),next={...other,coinId:canonical(c4.seed,c4.tick)};
+  now+=210_000;const c4=await clock(),next={...other,requestId:randomUUID(),coinId:canonical(c4.seed,c4.tick)};
   expect((await post(a,next)).statusCode).toBe(200);
-  const result=await read(a);expect(result.studio.attention).toHaveLength(3);expect(result.trading.cash).toBe(500);
+  const result=await read(a);expect(result.studio.attention).toHaveLength(4);expect(result.trading.cash).toBe(500);
   expect(await db.gameTradeReceipt.count({where:{playerId:a.id}})).toBe(0);
  });
  it("preserves prior omitted wave and actual crowd-4 deep-sale ledger/receipts exactly while allowing one authenticated crowd-5 order",async()=>{

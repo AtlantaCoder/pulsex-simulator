@@ -1,5 +1,5 @@
 import {npcInterests,npcExpertise} from './studio-context';
-import type {NewsBus} from './news-bus';
+import {tokenTimeline,type NewsBus} from './news-bus';
 import {studioEventDuration,type StudioEvent,type StudioTheme,type StudioContext} from './studio';
 import {MIN_PERSONAL_FACTOR,MAX_PERSONAL_FACTOR,type MarketPrint,type PlayerMarketFlow,type Scenario,type NPC,type MarketModel,type NPCAnalysis,type NPCPsychology} from './types';
 import {actorNames,cnActorNames,roles,crowdProfiles,analysisCaptions} from './content';
@@ -16,7 +16,7 @@ const LEGACY_MAX_ATTEMPTS=224, MAX_ATTEMPTS=640, STRIDE=5;
 const EPS=1e-12;
 type Agent={interests?:StudioTheme[];expertise?:StudioTheme[];realized:number;role:number;risk:number;style:number;cash:number;tokens:number;cost:number;buys:number;sells:number;last:number;next:number;temper:number;patience:number;commitment:number;capital:number;initialCash:number;initialTokens:number;initialCost:number;mark:number};
 type Range={high:number;low:number;first?:number;last?:number};
-type Window={start:number;end:number;y:number;k:number;wave:boolean;openMark:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number;times:Uint32Array;cooldown:Uint8Array;storyReacts:Uint8Array;owners:Int16Array;values:Float64Array;buyPrefix:Uint16Array;holderPrefix:Uint16Array;shares:Float32Array;range?:Range};
+type Window={start:number;end:number;y:number;k:number;wave:boolean;openMark:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number;times:Uint32Array;cooldown:Uint8Array;storyReacts:Uint8Array;owners:Int16Array;values:Float64Array;buyPrefix:Uint32Array;holderPrefix:Uint16Array;shares:Float32Array;range?:Range};
 export type TapeState={time:number;x:number;y:number;price:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number};
 type RawPrint=MarketPrint&{raw:number};
 const emptyRange=():Range=>({high:0,low:Infinity});
@@ -121,7 +121,7 @@ export class CausalTape {
    const i=upper(posts,t-1,p=>p.createdTick)-1;
    if(this.stressModel){
     // Active linked exercises remain relevant alongside shorter headlines.
-    for(let j=i;j>=0&&posts[j].createdTick>=t-300;j--)if(posts[j].scenarioKind&&t<=posts[j].createdTick+studioEventDuration(posts[j]))return posts[j];
+    const wave=tokenTimeline(posts).active(t-1);if(wave)return wave;
    }
    if(i>=0&&t<=posts[i].createdTick+studioEventDuration(posts[i]))return posts[i];
   }
@@ -196,7 +196,7 @@ export class CausalTape {
    scale=Math.max(scale,Math.min(1,.005/oldY));
    const x=oldX*scale,y=oldY*scale;this.lpX=Math.max(0,this.lpX+oldX-x);this.lpY=Math.max(0,this.lpY+oldY-y);this.y=y;this.k=x*y;
   }
-  const w:Window={start,end,y:this.y,k:this.k,wave:themedWave,openMark:this.lastPrice,volume:this.turnover,buys:this.buys,sells:this.sells,last:this.last,...this.counts,times:new Uint32Array(0),cooldown:new Uint8Array(0),storyReacts:new Uint8Array(0),owners:new Int16Array(0),values:new Float64Array(0),buyPrefix:new Uint16Array(0),holderPrefix:new Uint16Array(0),shares:new Float32Array(0)};
+  const w:Window={start,end,y:this.y,k:this.k,wave:themedWave,openMark:this.lastPrice,volume:this.turnover,buys:this.buys,sells:this.sells,last:this.last,...this.counts,times:new Uint32Array(0),cooldown:new Uint8Array(0),storyReacts:new Uint8Array(0),owners:new Int16Array(0),values:new Float64Array(0),buyPrefix:new Uint32Array(0),holderPrefix:new Uint16Array(0),shares:new Float32Array(0)};
   const ageing=age<240?1.42:age<1800?1:clamp(Math.sqrt(1800/age),.045,.92);
   const theme=(s.scenario==='viral'&&life<.45)||(s.scenario==='comeback'&&life>.45)?1.52:1;
   const fade=life>.55&&(s.scenario==='abandoned'||s.scenario==='fraud')?.20:life>.85?.58:1;
@@ -221,15 +221,14 @@ export class CausalTape {
   // Stories add private, budget-constrained *opportunities*, never price deltas. Use
   // a fixed three-second grid so overlapping headlines cannot multiply effort.
   const extraTimes=new Set<number>(),stressTimes:number[]=[];
-  for(const post of s.studioPosts??[]){
-   const left=Math.max(start,post.createdTick+1),right=Math.min(end-1,post.createdTick+studioEventDuration(post));
+  if(s.studioPosts?.length)tokenTimeline(s.studioPosts).forEachRange(start,end,(post,left,right)=>{
    if(this.stressModel&&post.scenarioKind){
     const opportunities=[0,2,6,12][strengthLevel(post)];
     for(let t=left;t<=right;t++)for(let j=0;j<opportunities;j++)stressTimes.push(t);
    }else for(let t=Math.ceil(left/3)*3;t<=right;t+=3)extraTimes.add(t);
-  }
+  });
   const extras=extraTimes.size||stressTimes.length?[...extraTimes,...stressTimes].sort((a,b)=>a-b):undefined;
-  const capacity=n+(extras?.length??0),times=new Uint32Array(capacity),cooldowns=new Uint8Array(capacity),storyReacts=new Uint8Array(capacity),owners=new Int16Array(capacity),values=new Float64Array(capacity*STRIDE),buyPrefix=new Uint16Array(capacity),holders=new Uint16Array(capacity),shares=new Float32Array(capacity*3);
+  const capacity=n+(extras?.length??0),times=new Uint32Array(capacity),cooldowns=new Uint8Array(capacity),storyReacts=new Uint8Array(capacity),owners=new Int16Array(capacity),values=new Float64Array(capacity*STRIDE),buyPrefix=new Uint32Array(capacity),holders=new Uint16Array(capacity),shares=new Float32Array(capacity*3);
   const cluster=.04+.65*u(seed+17),width=.10+(1-cluster-.1)*(.18+.45*u(seed+19)),share=.30+.52*u(seed+21),bg=1-share,lo=bg*cluster,hi=lo+share+bg*width;
   let used=0,localBuys=0,localVolume=0;
   // Persistent temperament and financial state decide actual participation.

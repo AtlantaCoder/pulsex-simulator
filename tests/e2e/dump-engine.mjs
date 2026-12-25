@@ -1,3 +1,4 @@
+// ARCHIVAL: reproduce with 246fb9d (v1.7) and the matching bundle; for current no-limit behavior run waves-unlimited-{engine,browser}.mjs.
 // Independent proof of fictional risk vs attention scenarios and neutral
 // contextual analysis. All trades, actors, geopolitical references and
 // values in this fixture are synthetic in-game data.

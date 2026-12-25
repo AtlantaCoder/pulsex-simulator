@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {appendStudioCoin,appendStudioPost,appendStudioAttention,classifyStudioTopic,createMarket,EPOCH,initialStudioState,isStudioState,STUDIO_ATTENTION_COOLDOWN,STUDIO_NEWS_DURATION,initialTradeAccount,NPC_ROSTER_SIZE} from './src';
+import {appendStudioCoin,appendStudioPost,appendStudioAttention,classifyStudioTopic,createMarket,EPOCH,initialStudioState,isStudioState,STUDIO_NEWS_DURATION,initialTradeAccount,NPC_ROSTER_SIZE} from './src';
 const count=9,seed='v15-context-fiction',created=15,at=105;
 const uuid=(i:number)=>'cd1b7b08-739b-455f-aba4-'+String(i).padStart(12,'0');
 const meta=(type:string,n:number,t:number)=>({id:type+'-'+uuid(n),requestId:uuid(n+100),seed,createdTick:t});
@@ -37,8 +37,8 @@ describe('fictional thematic NPC behavior and bounded scenario control',()=>{
   warm.seek(at+90);expect(warm.coin(id)?.interestWave).toBeUndefined();warm.seek(at-1);expect(warm.newsById(sw)).toBeNull();
   const wallet=initialTradeAccount();expect([wallet.cash,wallet.positions]).toEqual([500,[]]);
   expect(appendStudioAttention(wave,{coinId:id},meta('sw',2,at+1))).toBe(wave);
-  expect(()=>appendStudioAttention(wave,{coinId:id},meta('sw',3,at+STUDIO_ATTENTION_COOLDOWN-1))).toThrow('COOLDOWN');
-  expect(isStudioState(appendStudioAttention(wave,{coinId:id},meta('sw',3,at+STUDIO_ATTENTION_COOLDOWN)))).toBe(true);
+  expect(appendStudioAttention(wave,{coinId:id},meta('sw',3,at)).attention).toHaveLength(2);
+  expect(isStudioState(appendStudioAttention(wave,{coinId:id},meta('sw',3,at+1)))).toBe(true);
  });
  it('keeps new metadata additive, strictly validates private event state, prevents cross-operation duplicate IDs',()=>{
   const legacy={...state,coins:state.coins.map(c=>{const x={...c};delete x.broadcastLaunch;delete x.contextual;return x})};

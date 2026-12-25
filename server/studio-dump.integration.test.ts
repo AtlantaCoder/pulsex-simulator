@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import type { FastifyInstance } from "fastify";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createMarket,EPOCH,STUDIO_ATTENTION_COOLDOWN,STUDIO_MAX_ATTENTION,CURRENT_TRADE_MODEL,NPC_ROSTER_SIZE } from "../engine/src";
+import { createMarket,EPOCH,CURRENT_TRADE_MODEL,NPC_ROSTER_SIZE } from "../engine/src";
 import { publicLane,hash } from "../engine/src/world-identity.js";
 import type { Progress,Mutation } from "./src/contract.js";
 import { makeApp } from "./src/app.js";
@@ -15,7 +15,7 @@ if (!url) throw Error("Set PULSE_TEST_DATABASE_URL to an explicitly selected dis
 const db=new PrismaClient({datasources:{db:{url}}});
 const origin="https://private-stress.test",names=["dpa_","dpb_"].map(s=>s+randomBytes(6).toString("hex"));
 type Actor={id:string,cookie:string}; const actors:Actor[]=[];
-let now=Date.now(), app:FastifyInstance, coinId:string, oldDump:ReturnType<typeof scenario>, dumpedAt:number;
+let now=Date.now(), app:FastifyInstance, coinId:string, oldDump:ReturnType<typeof scenario>;
 const scenario=(coinId:string,action:"pump"|"dump"="dump")=>({action,requestId:randomUUID(),coinId});
 const post=(a:Actor,body:object,extra:Record<string,string>={})=>app.inject({method:"POST",url:"/api/progress",headers:{origin,cookie:a.cookie,"x-pulsex-actor":a.id,...extra},payload:body});
 const read=async(a:Actor)=>(await app.inject({method:"GET",url:"/api/progress",headers:{cookie:a.cookie}})).json<Progress>();
@@ -57,10 +57,8 @@ describe("PostgreSQL private negative-risk scenario and prior pump continuity",(
     expect(pump.statusCode,pump.body).toBe(200);
     expect(pump.json<Progress>().studio.attention![0]).not.toHaveProperty("kind");
     expect((await post(b,{...priorPump,action:"dump"})).statusCode).toBe(409);
-    const during=await post(b,scenario(coinId));expect(during.statusCode,during.body).toBe(429);expect(during.json().error).toBe("STUDIO_COOLDOWN");
-    now+=STUDIO_ATTENTION_COOLDOWN*1000;
     const c=await clock(),before=await read(b),otherBefore=await read(a),exactBefore=await gameStored(b);
-    oldDump=scenario(coinId);dumpedAt=c.tick;
+    oldDump=scenario(coinId);
     for(const bad of [{seed:"other-world"},{createdTick:-7},{id:"sw-attack"},{amount:1000},{cash:1000},{price:0.01},{duration:600},
       {kind:"dump"},{kind:"pump"},{direction:"sell"},{recipientIds:["real"]},{scope:"global"},{guestGrant:{id:"studio-owner-1000",cents:100000,afterRevision:0}}])
       expect((await post(b,{...oldDump,...bad})).statusCode).toBe(400);
@@ -80,7 +78,6 @@ describe("PostgreSQL private negative-risk scenario and prior pump continuity",(
     expect(await read(a)).toEqual(otherBefore);
     const raw=await stored(b);
     expect((await post(b,{...oldDump,action:"pump"})).statusCode).toBe(409);
-    expect((await post(b,scenario(coinId,"pump"))).statusCode).toBe(429);
     expect((await post(b,oldDump)).statusCode).toBe(200);
     expect(await stored(b)).toEqual(raw);
     const branch=project(c,saved),baseline=project(c,before),outside=project(c,otherBefore),t=EPOCH+c.tick;
@@ -108,38 +105,28 @@ describe("PostgreSQL private negative-risk scenario and prior pump continuity",(
     expect(NPC_ROSTER_SIZE*LIVE_COUNT).toBe(40320);
     expect(await read(a)).toEqual(otherBefore);
   });
-  it("shares cooldown and storage limits across both directions, resolves concurrent distinct requests, and retries old dump without rewriting ledger",async()=>{
-    const b=actors[1],c=await clock(),before=await gameStored(b);
-    expect((await post(b,scenario(canonicalId(c.seed,c.tick),"pump"))).statusCode).toBe(429);
-    now+=(STUDIO_ATTENTION_COOLDOWN-(c.tick-dumpedAt))*1000;
-    const variants=[scenario(coinId,"pump"),scenario(coinId,"dump")],rs=await Promise.all(variants.map(x=>post(b,x)));
-    expect(rs.map(r=>r.statusCode).sort()).toEqual([200,429]);
-    const winner=variants[rs.findIndex(r=>r.statusCode===200)];
-    const won=(await read(b)).studio.attention!.at(-1)!;
-    expect(won.requestId).toBe(winner.requestId);expect(won.kind).toBe(winner.action==="dump"?"dump":undefined);
-    // Old v1.8 cap is no longer a blocker; exercise both directions through
-    // normal writes, then test the enlarged finite bound on valid persisted
-    // history rather than exceeding the unrelated HTTP rate limiter.
-    for(let i=3;i<17;i++){
-      now+=STUDIO_ATTENTION_COOLDOWN*1000;
-      const r=await post(b,scenario(coinId,i%2?"pump":"dump"));expect(r.statusCode,r.body).toBe(200);
-    }
-    const expanded=await read(b),attention=[...expanded.studio.attention!],last=attention.at(-1)!;
-    expect(attention).toHaveLength(17);expect(STUDIO_MAX_ATTENTION).toBe(512);
-    for(let i=17;i<STUDIO_MAX_ATTENTION;i++)attention.push({coinId,seed:last.seed,id:"sw-"+randomUUID(),requestId:randomUUID(),
-      createdTick:last.createdTick+(i-16)*STUDIO_ATTENTION_COOLDOWN,...(i%2?{kind:"dump" as const}:{})});
-    now+=(STUDIO_MAX_ATTENTION-17)*STUDIO_ATTENTION_COOLDOWN*1000;
-    await db.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,'{studio}',${JSON.stringify({...expanded.studio,attention})}::jsonb) WHERE "playerId"=${b.id}::uuid`;
-    expect((await read(b)).studio.attention).toHaveLength(STUDIO_MAX_ATTENTION);
-    now+=STUDIO_ATTENTION_COOLDOWN*1000;
-    for(const action of ["pump","dump"] as const){
-      const excess=await post(b,scenario(coinId,action));expect(excess.statusCode,excess.body).toBe(409);expect(excess.json().error).toBe("STUDIO_LIMIT");
-    }
+  it("serializes concurrent distinct directions, supports another coin immediately and retries old dump without rewriting ledger",async()=>{
+    const b=actors[1],c=await clock(),ledger=await gameStored(b);
+    const prior=await read(b),otherPrivate=await stored(actors[0]);
+    const variants=[scenario(coinId,"pump"),scenario(coinId,"dump"),scenario(canonicalId(c.seed,c.tick),"pump")];
+    const rs=await Promise.all(variants.map(x=>post(b,x)));
+    for(const r of rs)expect(r.statusCode,r.body).toBe(200);
+    const saved=await read(b),rows=saved.studio.attention!,priorSize=prior.studio.attention!.length;
+    expect(rows).toHaveLength(priorSize+3);expect(rows.slice(0,priorSize)).toEqual(prior.studio.attention);
+    // PostgreSQL reservation order is not guessed from Promise order. The three
+    // actual committed prefixes identify the total order retained on reload.
+    const ordered=rs.map(r=>r.json<Progress>().studio.attention!).sort((x,y)=>x.length-y.length);
+    expect(ordered.map(x=>x.length)).toEqual([priorSize+1,priorSize+2,priorSize+3]);
+    for(const prefix of ordered)expect(prefix).toEqual(rows.slice(0,prefix.length));
+    for(const v of variants)expect(rows.find(x=>x.requestId===v.requestId)).toMatchObject({coinId:v.coinId,createdTick:c.tick,...(v.action==="dump"?{kind:"dump"}:{})});
+    const sameToken=rows.filter(x=>x.coinId===coinId).at(-1)!;
+    const game=project(c,saved);expect(game.coin(coinId)?.interestWave?.id).toBe(sameToken.id);
+    expect(await stored(actors[0])).toEqual(otherPrivate);
     now+=8*86400*1000;
     const original=await stored(b);
     expect((await post(b,oldDump)).statusCode).toBe(200);
     expect((await post(b,{...oldDump,action:"pump"})).statusCode).toBe(409);
-    expect(await stored(b)).toEqual(original);expect(await gameStored(b)).toBe(before);
+    expect(await stored(b)).toEqual(original);expect(await gameStored(b)).toBe(ledger);
   });
   it("keeps an authentic v1.6 wallet, crowd-3 replay model and unmarked pump unchanged, then settles one current-model fill preserving old native receipt/flow data",async()=>{
     const a=actors[0],before=await read(a),legacy=oldRelease.studio.coins[0],oldWave=oldRelease.studio.attention[0];

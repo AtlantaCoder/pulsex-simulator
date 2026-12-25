@@ -37,7 +37,7 @@ describe('authenticated fictional attention command invariants',()=>{
   expect(stored.studio.attention[0]).toMatchObject({coinId,seed:clock.seed,createdTick:clock.tick,requestId:action.requestId});
   expect(stored.trading).toEqual(old.trading);expect((await get(b)).json()).toEqual(other);
   expect(clock).not.toHaveProperty('attention');expect(clock).not.toHaveProperty('posts');
-  expect((await post(a,{...action,requestId:randomUUID()})).statusCode).toBe(429);
+  expect((await post(a,{...action,requestId:randomUUID()})).statusCode).toBe(200);
   const malformed={...stored,studio:{...stored.studio,attention:[{...stored.studio.attention[0],createdTick:-1}]}};
   await db.playerState.update({where:{playerId:a.id},data:{data:malformed as Prisma.InputJsonValue}});
   expect((await get(a)).statusCode).toBe(503);expect((await post(a,action)).statusCode).toBe(503);

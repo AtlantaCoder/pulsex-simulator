@@ -1,0 +1,938 @@
+{
+  "method": "Fixed 4 seeds, one private fictional custom listing per seed, same start age and maximum 300 SIM-second duration. Volatility uses actual funded AMM fills; final and peak hits separate, no guarantee or real finance.",
+  "configurationChecks": [
+    {
+      "duration": 30,
+      "exactExpiryTick": 230,
+      "minimumNextTick": 200,
+      "immediateNPCs": 2352,
+      "actualTaggedFills": 97,
+      "lastTaggedTick": 230
+    },
+    {
+      "duration": 60,
+      "exactExpiryTick": 260,
+      "minimumNextTick": 200,
+      "immediateNPCs": 2352,
+      "actualTaggedFills": 195,
+      "lastTaggedTick": 260
+    },
+    {
+      "duration": 90,
+      "exactExpiryTick": 290,
+      "minimumNextTick": 200,
+      "immediateNPCs": 2352,
+      "actualTaggedFills": 434,
+      "lastTaggedTick": 290
+    },
+    {
+      "duration": 180,
+      "exactExpiryTick": 380,
+      "minimumNextTick": 200,
+      "immediateNPCs": 2352,
+      "actualTaggedFills": 768,
+      "lastTaggedTick": 380
+    },
+    {
+      "duration": 300,
+      "exactExpiryTick": 500,
+      "minimumNextTick": 200,
+      "immediateNPCs": 2352,
+      "actualTaggedFills": 1287,
+      "lastTaggedTick": 500
+    }
+  ],
+  "summary": {
+    "pump-normal": {
+      "samples": 4,
+      "requestedBand": [
+        100,
+        500
+      ],
+      "finalInBand": 2,
+      "peakInBand": 3,
+      "peakReachedLowerBound": 4,
+      "minObservedDirectionalEnd": 41.55485712244222,
+      "maxObservedDirectionalEnd": 428.68409926338984,
+      "medianObservedDirectionalEnd": 250.49290331904285,
+      "minObservedDirectionalPeak": 136.72041167098192,
+      "maxObservedDirectionalPeak": 501.9398769214506,
+      "medianObservedDirectionalPeak": 302.7110719524618,
+      "allActualFills": 3981,
+      "allTaggedFills": 2105,
+      "allActualExecutionDiffers": true
+    },
+    "pump-strong": {
+      "samples": 4,
+      "requestedBand": [
+        500,
+        2000
+      ],
+      "finalInBand": 2,
+      "peakInBand": 3,
+      "peakReachedLowerBound": 4,
+      "minObservedDirectionalEnd": 75.67808575204356,
+      "maxObservedDirectionalEnd": 888.513464979797,
+      "medianObservedDirectionalEnd": 422.8676504476849,
+      "minObservedDirectionalPeak": 633.5991261506985,
+      "maxObservedDirectionalPeak": 2469.1690459327956,
+      "medianObservedDirectionalPeak": 1316.1209648218673,
+      "allActualFills": 7601,
+      "allTaggedFills": 4507,
+      "allActualExecutionDiffers": true
+    },
+    "pump-extreme": {
+      "samples": 4,
+      "requestedBand": [
+        2000,
+        50000
+      ],
+      "finalInBand": 0,
+      "peakInBand": 3,
+      "peakReachedLowerBound": 3,
+      "minObservedDirectionalEnd": 89.18919095588858,
+      "maxObservedDirectionalEnd": 828.3973040006952,
+      "medianObservedDirectionalEnd": 341.99967685921126,
+      "minObservedDirectionalPeak": 1749.7959485953359,
+      "maxObservedDirectionalPeak": 8616.903280851466,
+      "medianObservedDirectionalPeak": 3229.260189636466,
+      "allActualFills": 11647,
+      "allTaggedFills": 7559,
+      "allActualExecutionDiffers": true
+    },
+    "dump-normal": {
+      "samples": 4,
+      "requestedBand": [
+        30,
+        60
+      ],
+      "finalInBand": 1,
+      "peakInBand": 2,
+      "peakReachedLowerBound": 2,
+      "minObservedDirectionalEnd": -84.267606032609,
+      "maxObservedDirectionalEnd": 49.69342098857224,
+      "medianObservedDirectionalEnd": -8.7147497532282,
+      "minObservedDirectionalPeak": 1.437051237870146,
+      "maxObservedDirectionalPeak": 59.51188956647191,
+      "medianObservedDirectionalPeak": 27.900115145959738,
+      "allActualFills": 3487,
+      "allTaggedFills": 1852,
+      "allActualExecutionDiffers": true
+    },
+    "dump-strong": {
+      "samples": 4,
+      "requestedBand": [
+        70,
+        95
+      ],
+      "finalInBand": 1,
+      "peakInBand": 2,
+      "peakReachedLowerBound": 2,
+      "minObservedDirectionalEnd": 5.792400553397526,
+      "maxObservedDirectionalEnd": 70.3808991532338,
+      "medianObservedDirectionalEnd": 32.136447309385545,
+      "minObservedDirectionalPeak": 47.36666095899717,
+      "maxObservedDirectionalPeak": 91.83792655567993,
+      "medianObservedDirectionalPeak": 74.25999579691936,
+      "allActualFills": 6763,
+      "allTaggedFills": 4204,
+      "allActualExecutionDiffers": true
+    },
+    "dump-extreme": {
+      "samples": 4,
+      "requestedBand": [
+        95,
+        99.9
+      ],
+      "finalInBand": 0,
+      "peakInBand": 1,
+      "peakReachedLowerBound": 1,
+      "minObservedDirectionalEnd": 2.9077125969764195,
+      "maxObservedDirectionalEnd": 62.83792519145064,
+      "medianObservedDirectionalEnd": 26.357476655985014,
+      "minObservedDirectionalPeak": 72.10134952763936,
+      "maxObservedDirectionalPeak": 96.75071355468457,
+      "medianObservedDirectionalPeak": 86.37948241341748,
+      "allActualFills": 12445,
+      "allTaggedFills": 8754,
+      "allActualExecutionDiffers": true
+    }
+  },
+  "individualScenarios": [
+    {
+      "seed": "qa-v18-stress-1",
+      "direction": "pump",
+      "strength": "normal",
+      "duration": 300,
+      "initialMark": 0.1303529075800751,
+      "endingMark": 0.24142810024414058,
+      "endReturnPct": 85.2111354676401,
+      "peakRisePct": 144.82997839375292,
+      "peakDropPct": 0,
+      "requestedBand": [
+        100,
+        500
+      ],
+      "finalInBand": false,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 1445,
+      "neutralFills": 839,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 841,
+      "actualSells": 604,
+      "taggedBuys": 493,
+      "taggedSells": 271,
+      "actualTaggedFills": 764,
+      "uniqueTaggedNPCs": 165,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-1",
+      "direction": "pump",
+      "strength": "strong",
+      "duration": 300,
+      "initialMark": 0.1303529075800751,
+      "endingMark": 0.3147027572975325,
+      "endReturnPct": 141.42365762283612,
+      "peakRisePct": 777.6045832308887,
+      "peakDropPct": 0,
+      "requestedBand": [
+        500,
+        2000
+      ],
+      "finalInBand": false,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 2326,
+      "neutralFills": 839,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 1232,
+      "actualSells": 1094,
+      "taggedBuys": 847,
+      "taggedSells": 511,
+      "actualTaggedFills": 1358,
+      "uniqueTaggedNPCs": 193,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-1",
+      "direction": "pump",
+      "strength": "extreme",
+      "duration": 300,
+      "initialMark": 0.1303529075800751,
+      "endingMark": 0.2575940138215077,
+      "endReturnPct": 97.61278716646125,
+      "peakRisePct": 2192.467967749671,
+      "peakDropPct": 0,
+      "requestedBand": [
+        2000,
+        50000
+      ],
+      "finalInBand": false,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 3421,
+      "neutralFills": 839,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 2022,
+      "actualSells": 1399,
+      "taggedBuys": 1510,
+      "taggedSells": 722,
+      "actualTaggedFills": 2232,
+      "uniqueTaggedNPCs": 225,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-1",
+      "direction": "dump",
+      "strength": "normal",
+      "duration": 300,
+      "initialMark": 0.1303529075800751,
+      "endingMark": 0.10135996259332453,
+      "endReturnPct": -22.24188591185843,
+      "peakRisePct": 0.8439590448487966,
+      "peakDropPct": 46.69418461659214,
+      "requestedBand": [
+        30,
+        60
+      ],
+      "finalInBand": false,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 1267,
+      "neutralFills": 839,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 664,
+      "actualSells": 603,
+      "taggedBuys": 294,
+      "taggedSells": 379,
+      "actualTaggedFills": 673,
+      "uniqueTaggedNPCs": 160,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-1",
+      "direction": "dump",
+      "strength": "strong",
+      "duration": 300,
+      "initialMark": 0.1303529075800751,
+      "endingMark": 0.06992156763928907,
+      "endReturnPct": -46.359794394047846,
+      "peakRisePct": 0.8439590448487966,
+      "peakDropPct": 80.2462970285368,
+      "requestedBand": [
+        70,
+        95
+      ],
+      "finalInBand": false,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 2202,
+      "neutralFills": 839,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 1015,
+      "actualSells": 1187,
+      "taggedBuys": 471,
+      "taggedSells": 931,
+      "actualTaggedFills": 1402,
+      "uniqueTaggedNPCs": 188,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-1",
+      "direction": "dump",
+      "strength": "extreme",
+      "duration": 300,
+      "initialMark": 0.1303529075800751,
+      "endingMark": 0.0674940673994086,
+      "endReturnPct": -48.22204686309176,
+      "peakRisePct": 0,
+      "peakDropPct": 88.28701870837861,
+      "requestedBand": [
+        95,
+        99.9
+      ],
+      "finalInBand": false,
+      "peakInBand": false,
+      "peakReachedLowerBound": false,
+      "actualFills": 3733,
+      "neutralFills": 839,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 1293,
+      "actualSells": 2440,
+      "taggedBuys": 571,
+      "taggedSells": 2056,
+      "actualTaggedFills": 2627,
+      "uniqueTaggedNPCs": 210,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "calm",
+        "curious"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-2",
+      "direction": "pump",
+      "strength": "normal",
+      "duration": 300,
+      "initialMark": 0.054471736086809164,
+      "endingMark": 0.2809514176825729,
+      "endReturnPct": 415.7746711704456,
+      "peakRisePct": 501.9398769214506,
+      "peakDropPct": 0,
+      "requestedBand": [
+        100,
+        500
+      ],
+      "finalInBand": true,
+      "peakInBand": false,
+      "peakReachedLowerBound": true,
+      "actualFills": 502,
+      "neutralFills": 2,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 353,
+      "actualSells": 149,
+      "taggedBuys": 215,
+      "taggedSells": 76,
+      "actualTaggedFills": 291,
+      "uniqueTaggedNPCs": 143,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-2",
+      "direction": "pump",
+      "strength": "strong",
+      "duration": 300,
+      "initialMark": 0.054471736086809164,
+      "endingMark": 0.43812251563889254,
+      "endReturnPct": 704.3116432725337,
+      "peakRisePct": 1854.637346412846,
+      "peakDropPct": 0,
+      "requestedBand": [
+        500,
+        2000
+      ],
+      "finalInBand": true,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 1489,
+      "neutralFills": 2,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 860,
+      "actualSells": 629,
+      "taggedBuys": 622,
+      "taggedSells": 330,
+      "actualTaggedFills": 952,
+      "uniqueTaggedNPCs": 212,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-2",
+      "direction": "pump",
+      "strength": "extreme",
+      "duration": 300,
+      "initialMark": 0.054471736086809164,
+      "endingMark": 0.3738866790674951,
+      "endReturnPct": 586.3865665519613,
+      "peakRisePct": 4266.05241152326,
+      "peakDropPct": 0,
+      "requestedBand": [
+        2000,
+        50000
+      ],
+      "finalInBand": false,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 2699,
+      "neutralFills": 2,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 1652,
+      "actualSells": 1047,
+      "taggedBuys": 1280,
+      "taggedSells": 592,
+      "actualTaggedFills": 1872,
+      "uniqueTaggedNPCs": 231,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-2",
+      "direction": "dump",
+      "strength": "normal",
+      "duration": 300,
+      "initialMark": 0.054471736086809164,
+      "endingMark": 0.10037376405156401,
+      "endReturnPct": 84.267606032609,
+      "peakRisePct": 89.68245017173733,
+      "peakDropPct": 1.437051237870146,
+      "requestedBand": [
+        30,
+        60
+      ],
+      "finalInBand": false,
+      "peakInBand": false,
+      "peakReachedLowerBound": false,
+      "actualFills": 427,
+      "neutralFills": 2,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 281,
+      "actualSells": 146,
+      "taggedBuys": 139,
+      "taggedSells": 99,
+      "actualTaggedFills": 238,
+      "uniqueTaggedNPCs": 123,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-2",
+      "direction": "dump",
+      "strength": "strong",
+      "duration": 300,
+      "initialMark": 0.054471736086809164,
+      "endingMark": 0.05131651494427159,
+      "endReturnPct": -5.792400553397526,
+      "peakRisePct": 4.4090296935730855,
+      "peakDropPct": 47.36666095899717,
+      "requestedBand": [
+        70,
+        95
+      ],
+      "finalInBand": false,
+      "peakInBand": false,
+      "peakReachedLowerBound": false,
+      "actualFills": 1206,
+      "neutralFills": 2,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 629,
+      "actualSells": 577,
+      "taggedBuys": 317,
+      "taggedSells": 454,
+      "actualTaggedFills": 771,
+      "uniqueTaggedNPCs": 193,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-2",
+      "direction": "dump",
+      "strength": "extreme",
+      "duration": 300,
+      "initialMark": 0.054471736086809164,
+      "endingMark": 0.05202437194334897,
+      "endReturnPct": -4.492906448878264,
+      "peakRisePct": 1.1283072434946417,
+      "peakDropPct": 72.10134952763936,
+      "requestedBand": [
+        95,
+        99.9
+      ],
+      "finalInBand": false,
+      "peakInBand": false,
+      "peakReachedLowerBound": false,
+      "actualFills": 2526,
+      "neutralFills": 2,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 958,
+      "actualSells": 1568,
+      "taggedBuys": 481,
+      "taggedSells": 1318,
+      "actualTaggedFills": 1799,
+      "uniqueTaggedNPCs": 222,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-3",
+      "direction": "pump",
+      "strength": "normal",
+      "duration": 300,
+      "initialMark": 0.08225123279360254,
+      "endingMark": 0.4348491892278915,
+      "endReturnPct": 428.68409926338984,
+      "peakRisePct": 460.5921655111707,
+      "peakDropPct": 0,
+      "requestedBand": [
+        100,
+        500
+      ],
+      "finalInBand": true,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 724,
+      "neutralFills": 214,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 425,
+      "actualSells": 299,
+      "taggedBuys": 247,
+      "taggedSells": 142,
+      "actualTaggedFills": 389,
+      "uniqueTaggedNPCs": 170,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "calm",
+        "curious",
+        "excited"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-3",
+      "direction": "pump",
+      "strength": "strong",
+      "duration": 300,
+      "initialMark": 0.08225123279360254,
+      "endingMark": 0.8130645112766396,
+      "endReturnPct": 888.513464979797,
+      "peakRisePct": 2469.1690459327956,
+      "peakDropPct": 0,
+      "requestedBand": [
+        500,
+        2000
+      ],
+      "finalInBand": true,
+      "peakInBand": false,
+      "peakReachedLowerBound": true,
+      "actualFills": 1686,
+      "neutralFills": 214,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 832,
+      "actualSells": 854,
+      "taggedBuys": 578,
+      "taggedSells": 435,
+      "actualTaggedFills": 1013,
+      "uniqueTaggedNPCs": 200,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm",
+        "excited"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-3",
+      "direction": "pump",
+      "strength": "extreme",
+      "duration": 300,
+      "initialMark": 0.08225123279360254,
+      "endingMark": 0.7636182277631417,
+      "endReturnPct": 828.3973040006952,
+      "peakRisePct": 8616.903280851466,
+      "peakDropPct": 0,
+      "requestedBand": [
+        2000,
+        50000
+      ],
+      "finalInBand": false,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 2630,
+      "neutralFills": 214,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 1353,
+      "actualSells": 1277,
+      "taggedBuys": 970,
+      "taggedSells": 710,
+      "actualTaggedFills": 1680,
+      "uniqueTaggedNPCs": 226,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "curious",
+        "calm",
+        "excited"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-3",
+      "direction": "dump",
+      "strength": "normal",
+      "duration": 300,
+      "initialMark": 0.08225123279360254,
+      "endingMark": 0.11488143636646796,
+      "endReturnPct": 39.67138541831483,
+      "peakRisePct": 39.67138541831483,
+      "peakDropPct": 9.106045675327334,
+      "requestedBand": [
+        30,
+        60
+      ],
+      "finalInBand": false,
+      "peakInBand": false,
+      "peakReachedLowerBound": false,
+      "actualFills": 622,
+      "neutralFills": 214,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 365,
+      "actualSells": 257,
+      "taggedBuys": 166,
+      "taggedSells": 169,
+      "actualTaggedFills": 335,
+      "uniqueTaggedNPCs": 159,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "calm",
+        "curious"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-3",
+      "direction": "dump",
+      "strength": "strong",
+      "duration": 300,
+      "initialMark": 0.08225123279360254,
+      "endingMark": 0.06751748702721408,
+      "endReturnPct": -17.913100224723244,
+      "peakRisePct": 0.8134857776159743,
+      "peakDropPct": 68.2736945653019,
+      "requestedBand": [
+        70,
+        95
+      ],
+      "finalInBand": false,
+      "peakInBand": false,
+      "peakReachedLowerBound": false,
+      "actualFills": 1413,
+      "neutralFills": 214,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 710,
+      "actualSells": 703,
+      "taggedBuys": 340,
+      "taggedSells": 566,
+      "actualTaggedFills": 906,
+      "uniqueTaggedNPCs": 191,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "calm",
+        "curious"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-3",
+      "direction": "dump",
+      "strength": "extreme",
+      "duration": 300,
+      "initialMark": 0.08225123279360254,
+      "endingMark": 0.07985960333649456,
+      "endReturnPct": -2.9077125969764195,
+      "peakRisePct": 1.5208084960414148,
+      "peakDropPct": 84.47194611845634,
+      "requestedBand": [
+        95,
+        99.9
+      ],
+      "finalInBand": false,
+      "peakInBand": false,
+      "peakReachedLowerBound": false,
+      "actualFills": 2891,
+      "neutralFills": 214,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 1019,
+      "actualSells": 1872,
+      "taggedBuys": 485,
+      "taggedSells": 1590,
+      "actualTaggedFills": 2075,
+      "uniqueTaggedNPCs": 217,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "calm",
+        "curious"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-4",
+      "direction": "pump",
+      "strength": "normal",
+      "duration": 300,
+      "initialMark": 0.0880201794764893,
+      "endingMark": 0.12459683929686163,
+      "endReturnPct": 41.55485712244222,
+      "peakRisePct": 136.72041167098192,
+      "peakDropPct": 2.6751448658310806,
+      "requestedBand": [
+        100,
+        500
+      ],
+      "finalInBand": false,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 1310,
+      "neutralFills": 761,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 638,
+      "actualSells": 672,
+      "taggedBuys": 355,
+      "taggedSells": 306,
+      "actualTaggedFills": 661,
+      "uniqueTaggedNPCs": 156,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "calm",
+        "curious"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-4",
+      "direction": "pump",
+      "strength": "strong",
+      "duration": 300,
+      "initialMark": 0.0880201794764893,
+      "endingMark": 0.1546321663798095,
+      "endReturnPct": 75.67808575204356,
+      "peakRisePct": 633.5991261506985,
+      "peakDropPct": 0,
+      "requestedBand": [
+        500,
+        2000
+      ],
+      "finalInBand": false,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 2100,
+      "neutralFills": 761,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 941,
+      "actualSells": 1159,
+      "taggedBuys": 644,
+      "taggedSells": 540,
+      "actualTaggedFills": 1184,
+      "uniqueTaggedNPCs": 183,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "calm",
+        "curious"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-4",
+      "direction": "pump",
+      "strength": "extreme",
+      "duration": 300,
+      "initialMark": 0.0880201794764893,
+      "endingMark": 0.16652466542949118,
+      "endReturnPct": 89.18919095588858,
+      "peakRisePct": 1749.7959485953359,
+      "peakDropPct": 0,
+      "requestedBand": [
+        2000,
+        50000
+      ],
+      "finalInBand": false,
+      "peakInBand": false,
+      "peakReachedLowerBound": false,
+      "actualFills": 2897,
+      "neutralFills": 761,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 1347,
+      "actualSells": 1550,
+      "taggedBuys": 977,
+      "taggedSells": 798,
+      "actualTaggedFills": 1775,
+      "uniqueTaggedNPCs": 210,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "calm",
+        "curious"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-4",
+      "direction": "dump",
+      "strength": "normal",
+      "duration": 300,
+      "initialMark": 0.0880201794764893,
+      "endingMark": 0.044279941134340604,
+      "endReturnPct": -49.69342098857224,
+      "peakRisePct": 2.5106682703327943,
+      "peakDropPct": 59.51188956647191,
+      "requestedBand": [
+        30,
+        60
+      ],
+      "finalInBand": true,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 1171,
+      "neutralFills": 761,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 559,
+      "actualSells": 612,
+      "taggedBuys": 216,
+      "taggedSells": 390,
+      "actualTaggedFills": 606,
+      "uniqueTaggedNPCs": 148,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "calm",
+        "curious"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-4",
+      "direction": "dump",
+      "strength": "strong",
+      "duration": 300,
+      "initialMark": 0.0880201794764893,
+      "endingMark": 0.026070785724645964,
+      "endReturnPct": -70.3808991532338,
+      "peakRisePct": 1.6786360708224146,
+      "peakDropPct": 91.83792655567993,
+      "requestedBand": [
+        70,
+        95
+      ],
+      "finalInBand": true,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 1942,
+      "neutralFills": 761,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 922,
+      "actualSells": 1020,
+      "taggedBuys": 342,
+      "taggedSells": 783,
+      "actualTaggedFills": 1125,
+      "uniqueTaggedNPCs": 167,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "calm",
+        "curious"
+      ]
+    },
+    {
+      "seed": "qa-v18-stress-4",
+      "direction": "dump",
+      "strength": "extreme",
+      "duration": 300,
+      "initialMark": 0.0880201794764893,
+      "endingMark": 0.03271012494367236,
+      "endReturnPct": -62.83792519145064,
+      "peakRisePct": 1.6786360708224146,
+      "peakDropPct": 96.75071355468457,
+      "requestedBand": [
+        95,
+        99.9
+      ],
+      "finalInBand": false,
+      "peakInBand": true,
+      "peakReachedLowerBound": true,
+      "actualFills": 3295,
+      "neutralFills": 761,
+      "actualExecutionDiffersFromNeutral": true,
+      "actualBuys": 1174,
+      "actualSells": 2121,
+      "taggedBuys": 484,
+      "taggedSells": 1769,
+      "actualTaggedFills": 2253,
+      "uniqueTaggedNPCs": 195,
+      "checkedOHLCBars": 300,
+      "npcEmotions": [
+        "calm",
+        "curious"
+      ]
+    }
+  ],
+  "oldCrowd4ExactTapeAndFullSaleHistoryPreserved": true,
+  "newCrowd5FullSaleWorks": true,
+  "positiveBalancesOnly": true,
+  "wallAuditMs": 4707.546525000002
+}

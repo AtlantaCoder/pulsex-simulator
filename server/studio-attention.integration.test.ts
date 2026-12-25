@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import type { FastifyInstance } from "fastify";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createMarket,EPOCH,STUDIO_THEMES,STUDIO_MAX_ATTENTION,STUDIO_ATTENTION_COOLDOWN } from "../engine/src";
+import { createMarket,EPOCH,STUDIO_THEMES } from "../engine/src";
 import { publicLane,hash } from "../engine/src/world-identity.js";
 import type { Progress } from "./src/contract.js";
 import { makeApp } from "./src/app.js";
@@ -14,7 +14,7 @@ const db=new PrismaClient({datasources:{db:{url}}});
 const origin="https://private-attention.test",names=["sca_","scb_"].map(s=>s+randomBytes(6).toString("hex"));
 type Actor={id:string,cookie:string}; const actors:Actor[]=[];
 let now=Date.now(), app:FastifyInstance;
-let coinId:string,firstIntent:ReturnType<typeof pump>,firstAt:number;
+let coinId:string,firstIntent:ReturnType<typeof pump>;
 const pump=(coinId:string)=>({action:"pump",requestId:randomUUID(),coinId});
 const publish=(coinId:string)=>({action:"publishNews",requestId:randomUUID(),coinId,title:"Fictional coral observatory",body:"Virtual ocean explorers report an imaginary neon fish.",kind:"report"});
 const post=(a:Actor,body:object,extra:Record<string,string>={})=>app.inject({method:"POST",url:"/api/progress",headers:{origin,cookie:a.cookie,"x-pulsex-actor":a.id,...extra},payload:body});
@@ -58,7 +58,7 @@ describe("PostgreSQL bounded private fictional attention scenarios",()=>{
     expect(written.json<Progress>().studio.posts[0]).toMatchObject({contextual:true,broadcast:true});
     now+=97_000;
     const c=await clock(),before=await read(a),otherBefore=await read(b);
-    const exactWallet=await gameStored(a);firstIntent=pump(coinId);firstAt=c.tick;
+    const exactWallet=await gameStored(a);firstIntent=pump(coinId);
     for(const bad of [{seed:"other-world"},{createdTick:-7},{id:"sw-attack"},{amount:1000},{cash:1000},{returnRate:99},{price:99},{theme:"cn"},{duration:600},{scope:"global"},{news:"untrusted"},
       {guestGrant:{id:"studio-owner-1000",cents:100000,afterRevision:0}}])
       expect((await post(a,{...firstIntent,...bad})).statusCode).toBe(400);
@@ -97,71 +97,46 @@ describe("PostgreSQL bounded private fictional attention scenarios",()=>{
     expect(ordered.json<Progress>().trading.history[0].referencePrice).toBeCloseTo(quote.price,10);
     expect(await read(b)).toEqual(otherBefore);
   });
-  it("enforces seed-wide 120-second cooldown/cap under races, while retries remain free and cannot create or credit anything twice",async()=>{
-    const a=actors[0],c=await clock(),before=await gameStored(a);
-    const during=await post(a,pump(canonicalId(c.seed,c.tick)));
-    expect(during.statusCode,during.body).toBe(429);expect(during.json().error).toBe("STUDIO_COOLDOWN");
+  it("accepts immediate same-tick scenarios across legacy 16 and 512 boundaries without altering previous receipts, trades, or another account",async()=>{
+    const a=actors[0],other=actors[1],c=await clock(),before=await gameStored(a),otherBefore=await stored(other);
+    const receipts=await db.gameTradeReceipt.findMany({where:{playerId:a.id},orderBy:{orderId:"asc"}});
     expect((await post(a,{...firstIntent,coinId:canonicalId(c.seed,c.tick)})).statusCode).toBe(409);
     expect((await post(a,{...publish(coinId),requestId:firstIntent.requestId})).statusCode).toBe(409);
-    expect((await post(a,firstIntent)).statusCode).toBe(200);
-    now+=(STUDIO_ATTENTION_COOLDOWN-(c.tick-firstAt))*1000;
-    const variants=[pump(coinId),pump(coinId)];const responses=await Promise.all(variants.map(x=>post(a,x)));
-    expect(responses.map(r=>r.statusCode).sort()).toEqual([200,429]);
-    // First exercise the old lifetime boundary with genuine authenticated API
-    // writes. The existing v1.8 receipts, wallet and trade IDs must survive.
-    for(let i=2;i<16;i++){
-      now+=STUDIO_ATTENTION_COOLDOWN*1000;
+    // >8 contiguous requests without advancing the simulation clock must work:
+    // asset/HTTP protection is not a hidden per-player gameplay cooldown.
+    for(let i=1;i<16;i++){
       const r=await post(a,pump(coinId));expect(r.statusCode,r.body).toBe(200);
     }
-    const prior16=await read(a),otherBefore=await stored(actors[1]);
-    const receipts=await db.gameTradeReceipt.findMany({where:{playerId:a.id},orderBy:{orderId:"asc"}});
+    const prior16=await read(a);
     expect(prior16.studio.attention).toHaveLength(16);expect(prior16.trading.cash).toBe(495);
     const [oldNative]=await db.$queryRaw<{attention:string}[]>`
       SELECT (data->'studio'->'attention')::text AS attention FROM "PlayerState" WHERE "playerId"=${a.id}::uuid
     `;
-    const seventeenth=pump(coinId),during16=await post(a,seventeenth);
-    expect(during16.statusCode,during16.body).toBe(429);expect(during16.json().error).toBe("STUDIO_COOLDOWN");
-    now+=STUDIO_ATTENTION_COOLDOWN*1000;
-    const [first17,repeat17]=await Promise.all([post(a,seventeenth),post(a,seventeenth)]);
-    expect(first17.statusCode,first17.body).toBe(200);expect(repeat17.statusCode,repeat17.body).toBe(200);
-    const accepted=first17.json<Progress>();expect(repeat17.json()).toEqual(accepted);
+    const seventeenth=pump(coinId);
+    const rs=await Promise.all([post(a,seventeenth),post(a,seventeenth)]);
+    for(const r of rs) expect(r.statusCode,r.body).toBe(200);
+    const accepted=rs[0].json<Progress>();expect(rs[1].json()).toEqual(accepted);
     expect(accepted.studio.attention).toHaveLength(17);
     expect(accepted.studio.attention!.slice(0,16)).toEqual(prior16.studio.attention);
-    expect(accepted.studio.attention![16]).toMatchObject({requestId:seventeenth.requestId,coinId});
+    expect(accepted.studio.attention![16]).toMatchObject({requestId:seventeenth.requestId,coinId,createdTick:c.tick});
     const [native]=await db.$queryRaw<{attention:string}[]>`
       SELECT ((data->'studio'->'attention')-16)::text AS attention FROM "PlayerState" WHERE "playerId"=${a.id}::uuid
     `;
-    expect(native).toEqual(oldNative);expect(await gameStored(a)).toBe(before);
-    expect(await stored(actors[1])).toBe(otherBefore);
-    expect((await app.inject({method:"GET",url:"/api/market"})).body).not.toContain(accepted.studio.attention![16].id);
-    const blocked=await post(a,pump(coinId));expect(blocked.statusCode).toBe(429);expect(blocked.json().error).toBe("STUDIO_COOLDOWN");
-    // Populate the remainder of the bounded history with valid immutable rows
-    // at the exact same cooldown interval. Avoid hundreds of sequential HTTP
-    // requests that would test transport rate limits rather than the stored
-    // quota. The full database round-trip is still verified by the API.
-    expect(STUDIO_MAX_ATTENTION).toBe(512);
+    expect(native).toEqual(oldNative);
     const attention=[...accepted.studio.attention!],last=attention.at(-1)!;
-    for(let i=17;i<STUDIO_MAX_ATTENTION;i++)attention.push({...last,
-      id:"sw-"+randomUUID(),requestId:randomUUID(),createdTick:last.createdTick+(i-16)*STUDIO_ATTENTION_COOLDOWN});
-    now+=(STUDIO_MAX_ATTENTION-17)*STUDIO_ATTENTION_COOLDOWN*1000;
-    const capped={...accepted,studio:{...accepted.studio,attention}};
-    await db.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,'{studio}',${JSON.stringify(capped.studio)}::jsonb) WHERE "playerId"=${a.id}::uuid`;
-    expect((await read(a)).studio.attention).toHaveLength(STUDIO_MAX_ATTENTION);
-    now+=STUDIO_ATTENTION_COOLDOWN*1000;
-    const exactCap=await stored(a),excess=await post(a,pump(coinId));
-    expect(excess.statusCode,excess.body).toBe(409);expect(excess.json().error).toBe("STUDIO_LIMIT");
-    expect((await post(a,seventeenth)).statusCode).toBe(200);expect(await stored(a)).toBe(exactCap);
-    // Neither supplied history nor a forged >512 persistent state can bypass
-    // the bound. A corrupt row fails closed, without touching cash or receipts.
-    const forgedRequest=await post(a,{...pump(coinId),attention:[]});expect(forgedRequest.statusCode).toBe(400);
-    const overCap={...capped,studio:{...capped.studio,attention:[...attention,{...last,id:"sw-"+randomUUID(),requestId:randomUUID(),createdTick:attention.at(-1)!.createdTick+STUDIO_ATTENTION_COOLDOWN}]}};
-    await db.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,'{studio}',${JSON.stringify(overCap.studio)}::jsonb) WHERE "playerId"=${a.id}::uuid`;
-    const corruptRaw=await stored(a),corrupt=await post(a,pump(coinId));
-    expect(corrupt.statusCode,corrupt.body).toBe(503);expect(await stored(a)).toBe(corruptRaw);
-    expect(await gameStored(a)).toBe(before);expect(await stored(actors[1])).toBe(otherBefore);
+    for(let i=17;i<512;i++)attention.push({...last,id:"sw-"+randomUUID(),requestId:randomUUID()});
+    // Seed a valid dense archive, rather than doing enough HTTP requests to trip
+    // the unrelated 90/minute endpoint flood protection.
+    await db.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,'{studio,attention}',${JSON.stringify(attention)}::jsonb) WHERE "playerId"=${a.id}::uuid`;
+    const next=await post(a,{...pump(canonicalId(c.seed,c.tick)),action:"dump"});
+    expect(next.statusCode,next.body).toBe(200);
+    expect(next.json<Progress>().studio.attention).toHaveLength(513);
+    expect(next.json<Progress>().studio.attention!.slice(0,512)).toEqual(attention);
+    expect((await app.inject({method:"GET",url:"/api/market"})).body).not.toContain(last.id);
+    expect((await post(a,{...pump(coinId),attention:[]})).statusCode).toBe(400);
+    expect(await gameStored(a)).toBe(before);expect(await stored(other)).toBe(otherBefore);
     expect(await db.gameTradeReceipt.findMany({where:{playerId:a.id},orderBy:{orderId:"asc"}})).toEqual(receipts);
-    await db.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,'{studio}',${JSON.stringify(capped.studio)}::jsonb) WHERE "playerId"=${a.id}::uuid`;
-    now+=8*86400*1000; // Original listing no longer active; exact retry still works.
+    now+=8*86400*1000; // Even after the target expires, an exact retry is a no-op.
     const original=await stored(a);
     expect((await post(a,firstIntent)).statusCode).toBe(200);
     expect(await stored(a)).toBe(original);expect(await gameStored(a)).toBe(before);
@@ -184,7 +159,7 @@ describe("PostgreSQL bounded private fictional attention scenarios",()=>{
     expect(await gameStored(b)).toBe(ledger);
     expect(await db.gameTradeReceipt.findMany({where:{playerId:b.id},orderBy:{orderId:"asc"}})).toEqual(receipts);
     const good=r.json<Progress>(),existing=good.studio.attention![0];
-    const forged={...good,studio:{...good.studio,attention:[existing,{...existing,id:"sw-"+randomUUID(),requestId:randomUUID(),createdTick:existing.createdTick+1}]}};
+    const forged={...good,studio:{...good.studio,attention:[existing,{...existing,id:"sw-"+randomUUID(),requestId:existing.requestId,createdTick:existing.createdTick}]}};
     await db.playerState.update({where:{playerId:b.id},data:{data:forged as unknown as Prisma.InputJsonValue}});
     const damaged=await stored(b);
     expect((await post(b,pump(canonicalId(c.seed,c.tick)))).statusCode).toBe(503);

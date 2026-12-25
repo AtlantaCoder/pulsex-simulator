@@ -7,7 +7,7 @@ import {BotProfile} from './crowd-ui';
 import {market,submitStudio,useWorld,mutate} from './data';
 import {GUEST_TRADE_KEY,V16_GUEST_TRADE_KEY,migrateGuestAccount,displayedGuestAccount} from './guest-trading';
 import {GUEST_STUDIO_KEY,V16_GUEST_STUDIO_KEY,migrateGuestStudio,readGuestStudio} from './guest-studio';
-import {appendStudioCoin,appendStudioAttention,initialStudioState,EPOCH,STUDIO_ATTENTION_COOLDOWN,isTradeAccount} from '@engine';
+import {appendStudioCoin,appendStudioAttention,initialStudioState,EPOCH,isTradeAccount} from '@engine';
 import {applyGuestStudioGrant} from '../../engine/src/trading';
 import {emptyProgress} from '../../server/src/contract';
 import fixture from '../../engine/fixtures/v13-retained-studio-account.json';
@@ -22,7 +22,7 @@ afterEach(cleanup);
 const id=()=>crypto.randomUUID();
 const field=(key:string,value:string)=>fireEvent.change(screen.getByTestId(key),{target:{value}});
 describe('separate fictional risk scenario and contextual analysis',()=>{
- it('runs real Dump confirmation, context tags, shared cooldown, tagged swaps and NPC evidence',async()=>{
+ it('runs real Dump confirmation, context tags, immediate follow-up, tagged swaps and NPC evidence',async()=>{
    const go=vi.fn(),view=render(<Studio openCoin={go} openNews={go}/>);
    field('studio-token-name','Trump fictional mascot');field('studio-token-ticker','DUMPSIM');field('studio-token-description','Invented political meme referencing United States and Russia.');
    const hint=screen.getByTestId('studio-context-analysis');
@@ -38,9 +38,9 @@ describe('separate fictional risk scenario and contextual analysis',()=>{
    expect(receipt.getAttribute('data-recipients')).toBe(String(article.delivery!.recipients));
    expect(receipt.getAttribute('data-kind')).toBe('dump');
    expect(market().coin(coin.id)?.interestWave?.kind).toBe('dump');
-   expect(screen.getByTestId('studio-dump-cooldown').getAttribute('data-seconds')).toBe(String(STUDIO_ATTENTION_COOLDOWN));
+   expect(screen.queryByTestId('studio-dump-cooldown')).toBeNull();
    const pumpOther=market().snapshot().coins.find(c=>c.id!==coin.id)!;
-   expect((await submitStudio({action:'pump',requestId:id(),coinId:pumpOther.id},'guest')).error).toBe('COOLDOWN');
+   expect((await submitStudio({action:'pump',requestId:id(),coinId:pumpOther.id},'guest')).id).toBeTruthy();
    expect((await submitStudio({action:'pump',requestId:saved.requestId,coinId:coin.id},'guest')).error).toBe('CONFLICT');
    expect((await submitStudio({action:'dump',requestId:saved.requestId,coinId:coin.id},'guest')).id).toBe(saved.id);
    expect(displayedGuestAccount().cash).toBe(500);

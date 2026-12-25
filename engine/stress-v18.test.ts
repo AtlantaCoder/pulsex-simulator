@@ -6,7 +6,7 @@ const mint=appendStudioCoin(initialStudioState(),{name:'Imaginary garden theme',
 const stamp={seed,id:sw,createdTick:at,requestId:'exercise'};
 const close=(a:number,b:number)=>expect(Math.abs(a-b)/Math.max(1e-8,Math.abs(a),Math.abs(b))).toBeLessThan(1e-7);
 describe('configured fictional stress exercises',()=>{
- it('strictly validates persisted metadata, equivalent defaults, bounded duration and shared cooldown',()=>{
+ it('strictly validates persisted metadata, equivalent defaults, bounded duration and immediate replacement',()=>{
   const old=appendStudioAttention(mint,{coinId:id},stamp);
   expect(appendStudioAttention(old,{coinId:id,strength:'normal',duration:90},stamp)).toBe(old);
   const e=appendStudioAttention(mint,{coinId:id,strength:'extreme',duration:300},stamp);
@@ -14,7 +14,7 @@ describe('configured fictional stress exercises',()=>{
   expect(()=>appendStudioAttention(e,{coinId:id,strength:'strong',duration:300},stamp)).toThrow('CONFLICT');
   expect(()=>appendStudioAttention(e,{coinId:id,strength:'extreme',kind:'dump',duration:300},stamp)).toThrow('CONFLICT');
   const next={...stamp,id:'sw-3385fe0f-3341-4ad0-822e-000000000003',requestId:'next'};
-  expect(()=>appendStudioAttention(e,{coinId:id,kind:'dump'},{...next,createdTick:at+329})).toThrow('COOLDOWN');
+  expect(appendStudioAttention(e,{coinId:id,kind:'dump'},{...next,createdTick:at}).attention).toHaveLength(2);
   expect(isStudioState(appendStudioAttention(e,{coinId:id,kind:'dump'},{...next,createdTick:at+330}))).toBe(true);
   expect(isStudioState({...e,attention:[{...e.attention![0],duration:301}]})).toBe(false);
   expect(isStudioState({...e,attention:[{...e.attention![0],strength:'guaranteed'}]})).toBe(false);

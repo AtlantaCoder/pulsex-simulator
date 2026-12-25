@@ -76,13 +76,13 @@ describe('independent fictional negative-risk scenario and live-ledger migration
   live.setStudio(initialStudioState()).seek(at+120);expect(live.newsById(meta.id)).toBeNull();expect(live.coin(target)).toBeNull();
   expect(wallet()).toEqual(fixture.account);
  });
- it('pump and negative-risk requests share one immutable intent namespace, cooldown and retained-event limit; stored forged fields fail validation',()=>{
+ it('pump and negative-risk requests share one immutable intent namespace without a gameplay waiting period; stored forged fields fail validation',()=>{
   const s=risk(),at=meta.createdTick;
   for(const x of [{kind:'positive'},{kind:'dump-now'},{createdTick:-1},{seed:'wrong-seed'},{coinId:'sc-49db5ee0-6cc0-42bf-b9d3-000000000001'},{directPrice:500},{cash:1000},{recipientIds:['external']},{duration:200000}]){
    expect(isStudioState({...s,attention:[s.attention![0],{...s.attention![1],...x}]})).toBe(false);
   }
   expect(()=>appendStudioAttention(s,{coinId:target},meta)).toThrow();
-  expect(()=>appendStudioAttention(s,{coinId:target},stamp('sw',12,at+119))).toThrow();
+  expect(appendStudioAttention(s,{coinId:target},stamp('sw',12,at)).attention).toHaveLength(3);
   expect(()=>appendStudioAttention(s,draft,{...stamp('sw',13,at+120),requestId:s.attention![0].requestId})).toThrow();
   let many=s;for(let i=1;i<=14;i++)many=appendStudioAttention(many,i%2?{coinId:target}:draft,stamp('sw',i+20,at+i*120));
   expect(many.attention).toHaveLength(16);expect(isStudioState(many)).toBe(true);

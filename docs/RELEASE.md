@@ -1,5 +1,10 @@
 # PulseX v1 · Release notes
 
+## Version 1.8.2 · No Pump/Dump cooldown or event-count quota
+
+Both controls are immediately repeatable on eligible fictional listings. Whichever command was accepted last on a listing supplies its active signal. Events on different listings are independent. Same-tick ordering is deterministic for replay; the underlying simulated trades, not the command button, determine the price. Historical events are retained, subject to finite save storage.
+
+
 ## Version 1.6 · Expanded population
 
 PulseX now gives 120 canonical pools 336 distinct funded NPCs each (40,320 base accounts). The market header counts actual roster population separately from unique NPCs that executed a swap in the shown time windows. Inspect goals, risk and recent actual behavior, with educational fictional adverse-event explanations. Participants may buy with finite SIM balances, sell existing units, or wait. Numbers are from the game's deterministic execution history, not a claim about a real market. Legacy paper receipts, one-time credit, saved Studio and archive views are retained; new live positions are marked using crowd-3, and crowd-2 remains available in Replay. No external market integration or real settlement.

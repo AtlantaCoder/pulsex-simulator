@@ -1,3 +1,4 @@
+// ARCHIVAL: reproduce with b1ea201 (v1.8 fixture generator) and the matching bundle; for current no-limit behavior run waves-unlimited-{engine,browser}.mjs.
 import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
 import {createMarket,EPOCH,STUDIO_MAX_ATTENTION,appendStudioAttention,isStudioState,isTradeAccount,applyTrade} from './engine/src/index.ts';
 assert.equal(STUDIO_MAX_ATTENTION,16);const old=JSON.parse(await readFile(new URL('./engine/fixtures/v171-v18-qa.json',import.meta.url)));assert(isStudioState(old.studio)&&isTradeAccount(old.account));const seed=old.seed,count=12,coinId=old.studio.coins[0].id,id=n=>'sw-00000000-0000-4000-8000-'+n.toString(16).padStart(12,'0');let studio=old.studio;

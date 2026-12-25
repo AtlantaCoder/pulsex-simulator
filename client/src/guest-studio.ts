@@ -17,14 +17,18 @@ export const V171_GUEST_STUDIO_KEY = 'pulsex:v1.7.1:guestStudio';
 const V171_MIGRATION='pulsex:v1.7.1:studioMigrated';
 export const V18_GUEST_STUDIO_KEY = 'pulsex:v1.8:guestStudio';
 const V18_MIGRATION='pulsex:v1.8:studioMigrated';
-export const GUEST_STUDIO_KEY = 'pulsex:v1.8.1:guestStudio';
-const MIGRATION='pulsex:v1.8.1:studioMigrated';
+export const V181_GUEST_STUDIO_KEY = 'pulsex:v1.8.1:guestStudio';
+const V181_MIGRATION='pulsex:v1.8.1:studioMigrated';
+export const GUEST_STUDIO_KEY = 'pulsex:v1.8.2:guestStudio';
+const MIGRATION='pulsex:v1.8.2:studioMigrated';
 function rawFor(key:string):string|null{
   try{return localStorage.getItem(key);}catch{throw Error('NO_STORAGE');}
 }
 function rawState(){
   const raw=rawFor(GUEST_STUDIO_KEY);if(raw!==null)return raw;
   if(rawFor(MIGRATION)!==null)throw Error('BAD_STATE');
+  const v181=rawFor(V181_GUEST_STUDIO_KEY);if(v181!==null)return v181;
+  if(rawFor(V181_MIGRATION)!==null)throw Error('BAD_STATE');
   const v18=rawFor(V18_GUEST_STUDIO_KEY);if(v18!==null)return v18;
   if(rawFor(V18_MIGRATION)!==null)throw Error('BAD_STATE');
   const v171=rawFor(V171_GUEST_STUDIO_KEY);if(v171!==null)return v171;
@@ -51,7 +55,7 @@ export function displayedStudio():StudioState {
   try{return readGuestStudio();}catch{return initialStudioState();}
 }
 function write(raw:string){
-  try{localStorage.setItem(GUEST_STUDIO_KEY,raw);try{localStorage.setItem(MIGRATION,'1');}catch{/* authoritative copy already durable */}}catch{throw Error('NO_STORAGE');}
+  try{localStorage.setItem(GUEST_STUDIO_KEY,raw);try{localStorage.setItem(MIGRATION,'1');}catch{/* authoritative copy already durable */}}catch(e){if(e instanceof DOMException&&(e.name==='QuotaExceededError'||e.name==='NS_ERROR_DOM_QUOTA_REACHED'))throw Error('STORAGE_FULL');throw Error('NO_STORAGE');}
 }
 export function migrateGuestStudio():Promise<StudioState>{
   return withGuestLock(()=>{const raw=rawState(),state=decode(raw);if(raw!==null&&rawFor(GUEST_STUDIO_KEY)===null)write(raw);return state;});

@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {appendStudioAttention,appendStudioCoin,classifyStudioContext,createMarket,EPOCH,initialStudioState,isStudioState,STUDIO_NEWS_DURATION,STUDIO_ATTENTION_COOLDOWN,NPC_ROSTER_SIZE} from './src';
+import {appendStudioAttention,appendStudioCoin,classifyStudioContext,createMarket,EPOCH,initialStudioState,isStudioState,STUDIO_NEWS_DURATION,NPC_ROSTER_SIZE} from './src';
 const count=9,seed='v17-fiction-only',at=100;
 const meta=(type:string,n:number,t:number)=>({id:type+'-184785ce-535a-4520-8c31-'+String(n).padStart(12,'0'),requestId:'review-'+n,seed,createdTick:t});
 const c=meta('sc',1,20),w=meta('sw',2,at),draft={name:'Imaginary TrumpCoin Russia',ticker:'FICTION',description:'Entirely fictional private simulation.',theme:'classic' as const};
@@ -32,12 +32,12 @@ describe('fictional risk scenario and contextual crowd assessment',()=>{
   expect(warm.candles(c.id,'1S',90).at(-1)?.close).toBeCloseTo(warm.coin(c.id)!.price,12);
   warm.seek(at+90);expect(warm.coin(c.id)?.interestWave).toBeUndefined();warm.seek(at-1);expect(warm.newsById(w.id)).toBeNull();
  });
- it('shares cap/cooldown and validates new metadata, preserving legacy old archives and duplicate semantics',()=>{
+ it('allows immediate replacement and validates new metadata, preserving legacy old archives and duplicate semantics',()=>{
   expect(isStudioState(dump)).toBe(true);expect(appendStudioAttention(dump,{coinId:c.id,kind:'dump'},w)).toBe(dump);
   expect(()=>appendStudioAttention(dump,{coinId:c.id},w)).toThrow('CONFLICT');
   expect(()=>appendStudioAttention(pump,{coinId:c.id,kind:'dump'},w)).toThrow('CONFLICT');
-  expect(()=>appendStudioAttention(dump,{coinId:c.id},meta('sw',3,at+STUDIO_ATTENTION_COOLDOWN-1))).toThrow('COOLDOWN');
-  expect(isStudioState(appendStudioAttention(dump,{coinId:c.id},meta('sw',3,at+STUDIO_ATTENTION_COOLDOWN)))).toBe(true);
+  expect(appendStudioAttention(dump,{coinId:c.id},meta('sw',3,at)).attention).toHaveLength(2);
+  expect(isStudioState(appendStudioAttention(dump,{coinId:c.id},meta('sw',3,at+1)))).toBe(true);
   expect(isStudioState({...dump,attention:[{...dump.attention![0],kind:'guaranteed'}]})).toBe(false);
   for(const model of ['crowd-2','crowd-3'] as const){
    const legacy=createMarket(seed,{count,model}).setStudio(state).seek(at+70),old=createMarket(seed,{count,model}).setStudio(dump).seek(at+70);

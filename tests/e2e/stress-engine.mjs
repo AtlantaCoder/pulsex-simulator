@@ -1,6 +1,6 @@
 // Independent stress-control/market audit. All quotes, news prompts and positions
 // are fictional SIM. Target bands are reported as observed hits, never forced.
-import {createMarket,EPOCH,initialStudioState,appendStudioCoin,appendStudioAttention,STUDIO_STRENGTHS,STUDIO_WAVE_DURATIONS,STUDIO_STRESS_TARGETS,STUDIO_MAX_ATTENTION,NPC_ROSTER_SIZE,isStudioState,isTradeAccount,applyTrade} from '../../engine/src/index.ts';
+import {createMarket,EPOCH,initialStudioState,appendStudioCoin,appendStudioAttention,STUDIO_STRENGTHS,STUDIO_WAVE_DURATIONS,STUDIO_STRESS_TARGETS,NPC_ROSTER_SIZE,isStudioState,isTradeAccount,applyTrade} from '../../engine/src/index.ts';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {performance} from 'node:perf_hooks';
 const strengths=['normal','strong','extreme'],durations=[30,60,90,180,300],targets={pump:{normal:[100,500],strong:[500,2000],extreme:[2000,50000]},dump:{normal:[30,60],strong:[70,95],extreme:[95,99.9]}};
 assert.deepEqual([...STUDIO_STRENGTHS],strengths);assert.deepEqual([...STUDIO_WAVE_DURATIONS],durations);assert(STUDIO_STRESS_TARGETS);
@@ -10,10 +10,10 @@ const coin=id('sc',1),base=fixtureBase(seed),baseMeta=meta(seed,'sw',99,at),long
 assert(isStudioState(long));assert.equal(long.attention[0].kind,'dump');assert.equal(long.attention[0].strength,'extreme');assert.equal(long.attention[0].duration,300);
 assert.equal(appendStudioAttention(long,{coinId:coin,kind:'dump',strength:'extreme',duration:300},{...baseMeta,createdTick:at+10}),long);
 assert.throws(()=>appendStudioAttention(long,{coinId:coin,kind:'dump',strength:'strong',duration:300},baseMeta),{code:'CONFLICT'});
-assert.throws(()=>appendStudioAttention(long,{coinId:coin},meta(seed,'sw',100,at+329)),{code:'COOLDOWN'});
+assert.equal(appendStudioAttention(long,{coinId:coin},meta(seed,'sw',100,at)).attention.length,2);
 assert.equal(appendStudioAttention(long,{coinId:coin},meta(seed,'sw',100,at+330)).attention.length,2);
 assert.throws(()=>appendStudioAttention(base,{coinId:coin,strength:'impossible'},baseMeta),{code:'INVALID'});assert.throws(()=>appendStudioAttention(base,{coinId:coin,duration:999},baseMeta),{code:'INVALID'});assert.throws(()=>appendStudioAttention(base,{coinId:id('sc',900),duration:30},baseMeta),{code:'NOT_FOUND'});
-let capped=base;for(let i=0;i<STUDIO_MAX_ATTENTION;i++)capped=appendStudioAttention(capped,{coinId:coin,...(i%2?{kind:'dump'}:{}),strength:'normal',duration:30},meta(seed,'sw',200+i,at+i*120));assert(isStudioState(capped));assert.throws(()=>appendStudioAttention(capped,{coinId:coin},meta(seed,'sw',200+STUDIO_MAX_ATTENTION+1,at+STUDIO_MAX_ATTENTION*120)),{code:'LIMIT'});
+let many=base;for(let i=0;i<513;i++)many=appendStudioAttention(many,{coinId:coin,...(i%2?{kind:'dump'}:{}),strength:'normal',duration:30},meta(seed,'sw',200+i,at));assert.equal(many.attention.length,513);assert(isStudioState(many));
 const mk=(s,state)=>createMarket(s,{count}).setStudio(state),hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex'),project=f=>[f.time,f.npcId,f.side,f.quantity,f.notional,f.markPrice],close=(x,y)=>Math.abs(x-y)<Math.max(.00001,Math.abs(y)*1e-6);
 const configChecks=[];for(const duration of durations){
  const state=appendStudioAttention(base,{coinId:coin,kind:'dump',strength:'strong',duration},baseMeta),e=mk(seed,state).seek(at-1),control=mk(seed,base).seek(at-1);assert(!e.newsById(baseMeta.id));assert(!e.coin(coin).interestWave);assert.equal(e.coin(coin).price,control.coin(coin).price);
@@ -22,7 +22,7 @@ const configChecks=[];for(const duration of durations){
  const w=e.coin(coin).interestWave;assert(w.kind==='dump'&&w.strength==='strong'&&w.duration===duration&&w.endsAt-w.startsAt===duration);assert.equal(news.delivery.recipients,(count+1)*NPC_ROSTER_SIZE);
  assert.deepEqual(e.detail(coin).participants.map(p=>[p.id,p.cash,p.tokens]),control.detail(coin).participants.map(p=>[p.id,p.cash,p.tokens]));assert(e.detail(coin).participants.every(p=>p.awareNews?.some(x=>x.id===baseMeta.id&&x.time===EPOCH+at)));
  e.seek(at+duration-1);assert(e.coin(coin).interestWave);e.seek(at+duration);assert(!e.coin(coin).interestWave);const inWindow=e.fills(coin,EPOCH+at+1,EPOCH+at+duration+1,50000).filter(f=>f.studioNewsId===baseMeta.id);assert(inWindow.length>0&&inWindow.every(f=>f.time<=EPOCH+at+duration));if(duration>=180)assert(inWindow.some(f=>f.time>EPOCH+at+90),'long wave must affect actually funded trades beyond former 90s expiry');e.seek(at+duration+15);assert(e.fills(coin,EPOCH+at+duration+1,EPOCH+at+duration+16,50000).every(f=>f.studioNewsId!==baseMeta.id));
- const next=at+Math.max(120,duration+30);assert.throws(()=>appendStudioAttention(state,{coinId:coin},meta(seed,'sw',105,next-1)),{code:'COOLDOWN'});assert.equal(appendStudioAttention(state,{coinId:coin},meta(seed,'sw',105,next)).attention.length,2);
+ const next=at;assert.equal(appendStudioAttention(state,{coinId:coin},meta(seed,'sw',105,next)).attention.length,2);
  configChecks.push({duration,exactExpiryTick:at+duration,minimumNextTick:next,immediateNPCs:news.delivery.recipients,actualTaggedFills:inWindow.length,lastTaggedTick:Math.max(...inWindow.map(f=>f.time))-EPOCH});
 }
 const auditStart=performance.now(),scenarios=[],seeds=['qa-v18-stress-1','qa-v18-stress-2','qa-v18-stress-3','qa-v18-stress-4'],duration=300;

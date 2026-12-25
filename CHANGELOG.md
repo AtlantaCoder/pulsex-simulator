@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.2 · Immediate, repeatable private market exercises
+
+- Remove the cross-coin cooldown and the fixed launch-count quota for both Pump and Dump. Multiple confirmed commands in one simulated tick retain their persisted order.
+- A newer wave supersedes the older signal only on its own coin; other coins remain independent. Historical events, wallet receipts, the one-time bonus and archived price models remain separate from this change.
+- Keep finite storage and ordinary account request protections, not an artificial gameplay delay. Do not silently evict records when storage is exhausted.
+
+
 ## 1.8.1 · Private exercise history capacity hotfix
 
 - Raise the preserved per-save scenario history cap from 16 to 512. The 17th recorded exercise can be launched immediately when the applicable existing cooldown expires; old valid events are never silently dropped or changed.

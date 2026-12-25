@@ -33,10 +33,15 @@ export async function changeProgress(
       if (m.action === "createToken" || m.action === "publishNews" || m.action === "pump" || m.action === "dump") {
         const nextStudio = applyStudioMutation(p, m, world);
         if (nextStudio !== p.studio) {
-          // A creative action must not reserialize existing fills, flows, or
-          // holdings. Patch exactly one JSONB key using a bound parameter.
-          const encoded=JSON.stringify(nextStudio);
-          await tx.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,'{studio}',${encoded}::jsonb)
+          // Append the one validated immutable receipt under the account lock.
+          // Preserve prior native JSONB values (including old numeric spellings)
+          // instead of sending the entire archive and wallet through JS again.
+          const lane=m.action==="createToken"?"coins":m.action==="publishNews"?"posts":"attention";
+          const receipt=nextStudio[lane]?.at(-1);
+          if (!receipt || receipt.requestId!==m.requestId) throw new Problem(503,"Studio unavailable");
+          const encoded=JSON.stringify([receipt]);
+          await tx.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,ARRAY['studio',${lane}::text],
+            COALESCE(data->'studio'->(${lane}::text),'[]'::jsonb)||${encoded}::jsonb)
             WHERE "playerId"=${id}::uuid`;
         }
         const saved=await tx.playerState.findUniqueOrThrow({where:{playerId:id},select:{data:true}});

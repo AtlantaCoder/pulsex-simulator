@@ -4,7 +4,7 @@
 .st-scenario h3{display:flex;align-items:center;gap:6px;color:#b9dacf;font-size:14px;margin:9px 0 4px}
 .st-scenario p{color:#a7adbd;font-size:12px;line-height:1.55;margin:5px 0;max-width:680px}
 .st-scenario-kicker{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:650;letter-spacing:.07em;color:#b0bbfa}
-.st-scenario-limit{display:flex;gap:6px;align-items:center;border:1px solid #414b65;padding:5px 8px;border-radius:4px;color:#c0c9df;font:11px var(--mono,monospace)}
+.st-scenario-count{display:flex;gap:6px;align-items:center;border:1px solid #414b65;padding:5px 8px;border-radius:4px;color:#c0c9df;font:11px var(--mono,monospace)}
 .st-scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .st-scenario-controls,.st-scenario-log{background:#10131a;min-width:0;border:1px solid #34394a;border-radius:5px;padding:12px}
 .st-scenario-controls label{display:grid;gap:6px;color:#e2e5ef;font-size:12px;font-weight:550}
@@ -45,6 +45,8 @@
 .st-scenario-dump .st-stress-preview{border-color:#714c64;background:#352735;color:#f1d0df}
 .st-stress-preview small,.st-observed-move small{display:block;color:#aab8cf;font-size:10px;line-height:1.4}.st-stress-preview strong,.st-observed-move strong{font:650 16px var(--mono,monospace);color:inherit}.st-stress-preview p{font-size:10px;margin:0;color:#b9c3d6!important}
 .st-observed-move{display:grid;gap:4px;border:1px solid #3c5262;background:#19262e;color:#b8d7e5;padding:8px;margin:6px 0;border-radius:4px}
-.st-scenario-limit small{display:block;color:#a6bad2;font-size:9px;margin-top:3px}
+.st-scenario-count small{display:block;color:#a6bad2;font-size:9px;margin-top:3px}
 .st-scenario-readiness{display:flex;align-items:center;gap:6px;border:1px solid #554b42;border-radius:4px;padding:7px;margin:6px 0 9px;background:#28251f;color:#e3cda9;font-size:11px;line-height:1.4}.st-scenario-readiness.ready{background:#1b332a;color:#a7e1c4;border-color:#446c5b}.st-scenario-readiness svg{flex-shrink:0}
 .st-scenario-history{max-height:none;overflow:visible}.st-history-heading{display:flex;justify-content:space-between;align-items:center;gap:5px}.st-history-rows{display:grid;gap:4px;max-height:210px;overflow:auto;overscroll-behavior:contain}.st-history-pagination{display:flex;justify-content:space-between;align-items:center;gap:6px}.st-history-pagination button:disabled{opacity:.5;cursor:default}
+
+.st-wave-rule{display:block;color:#aab4c6;font-size:11px;line-height:1.45;margin:6px 0 8px}

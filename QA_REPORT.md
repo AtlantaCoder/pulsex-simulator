@@ -1,5 +1,17 @@
 # PulseX · independent verification
 
+## 1.8.2 · No Pump/Dump cooldown or history-count gameplay limit
+
+[Mobile screenshots, reproducible tests and exact JSON reports](docs/qa/v182-waves.md).
+
+- Reproduced the reported bug on the exact previously published 1.8 HTML: a guest with 16 existing receipts and a zero-second cooldown could not launch. On the exact 1.8.2 release, that same guest confirmed three consecutive scenarios at SIM ticks **1997, 1998, 1999** without waiting. After reloading there were 19 receipts. The six old paper trades, wallet/bonus, positions, custom coin, notes and saved replay were retained; zero console errors or unexpected network requests. Actual Chromium 158, 390×844 mobile emulation, on a controlled HTTPS origin; this is not physical-device performance testing.
+- Also tested migration through the unpublished 1.8.1 candidate with an actual pre-existing positive cooldown: immediate new launches worked and the original 17 receipts grew to 20 without deleting history. Older tabs and a partially missing migrated key cannot overwrite or credit the current guest ledger.
+- Deterministic engine: launched #17, #18 and #19 on exactly the same tick, both directions, two different coins. The last signal for one coin won without cancelling the other; repeated request IDs were idempotent and existing historical tape/candle digests matched. A retained 1,024-event history was valid. A separate input reached 5,603 records / 1,048,546 UTF-8 bytes before the next write exhausted the 1 MiB archive budget; no records were evicted.
+- Independent storage/replay checks compared legacy fixtures and confirmed that 600 same-tick commands on one token produce the same causal market effects as the last effective signal. Three strengths × two directions over four seeds: 24/24 real simulated stress cases passed. Technical storage safeguards remain finite.
+- Real PostgreSQL 16.2: 12/12 focused checks in six files, including same-tick distinct and concurrent intents, idempotent retries, cross-account isolation, exact ledger preservation and storage-limit handling. Client coverage included real storage failures, immediate confirmation, and paging a 513-notice NPC inbox with 12 rendered rows.
+- Exact hosted artifact: 1,464,696 bytes, SHA-256 `3015e2842fb593e91df233626095529e8f403675b69881f903efb41f1fb97fa7`; offline: 1,464,623 bytes, `ac4a0e55763dac81b3acc617c73328833b0632fbf2a7ded7ed4199ba17275a9e`. Their respective CSPs permit only the separate read-only headline feed or no connections. No live trades, wallets or prices are involved.
+
+
 ## 1.8.1 · Private exercise history capacity hotfix
 
 The prior 16/16 screenshot reports a lifetime saved-history cap, not a cooldown failure. Increase the bounded private save cap to **512** total retained scenario records, leaving the existing per-seed shared cooldown (`max(120 SIM seconds, previous duration + 30)`) and actual funded market rules untouched. No pruning, no extra credit, no market-model change, no changed historical tape. The UI distinguishes ready, cooldown, full history, no active target, account connectivity and save-in-progress; it shows remaining history slots and renders up to 12 older receipts per page. It does not confuse the capacity with the timer.

@@ -1,5 +1,10 @@
 # Architecture and ownership
 
+## 1.8.2 · Private scenario ordering
+
+Wave records form an append-only history. Simulation tick is the primary time coordinate; the original persisted order breaks ties between commands in the same simulated second. A newer signal permanently supersedes earlier signals for that coin from its publication tick; it never alters earlier ticks. Separate coins are independent. No gameplay counter or cross-coin cooldown is part of accepting these commands. The archive has a finite byte budget so oversized input can be rejected without silently truncating accepted history. Older version notes below describe their original bounds.
+
+
 ## 1.6 · Crowd-3 and compatibility boundary
 
 The default synthetic market uses the expanded `crowd-3` participant model. There are 336 persistent separately funded participant accounts per live pool. At the canonical 120-pool clock this is 40,320 individual accounts, plus separate active authored pools. The bounded scheduler allocates opportunities across the roster over time; neither the roster count nor receipt of a broadcast implies that every character executes at each tick. The active population indicator derives unique actual NPC IDs from the same authoritative execution tape that drives volume and candles. Actor codes and holder counts use wider numeric storage for the enlarged roster. Per-pool initial reserves and funding are collectively finite; increasing the participant count does not credit the player. Goals and fictional risk preferences affect simulated decisions, not direct prices.

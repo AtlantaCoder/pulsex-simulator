@@ -1,3 +1,4 @@
+// ARCHIVAL: reproduce with fd3f1a1 (v1.5) and the matching bundle; for current no-limit behavior run waves-unlimited-{engine,browser}.mjs.
 // Independent bounded sandbox market command proof. No public media, real data or money.
 import {createMarket,EPOCH,initialStudioState,appendStudioCoin,appendStudioAttention,classifyStudioTopic,STUDIO_THEMES,STUDIO_MAX_ATTENTION,isStudioState,isTradeAccount} from '../../engine/src/index.ts';
 import {createHash} from 'node:crypto';

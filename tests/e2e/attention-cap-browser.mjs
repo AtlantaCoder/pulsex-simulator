@@ -1,3 +1,4 @@
+// ARCHIVAL: reproduce with 181f306 (v1.8.1) and the matching bundle; for current no-limit behavior run waves-unlimited-{engine,browser}.mjs.
 // Exact v1.8 hosted bytes on same browser origin, authenticated only as a
 // synthetic guest, then exact v1.8.1 bytes. Real source GET intercepted locally.
 import {readFile,mkdir,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {chromium,expect as baseExpect} from '@playwright/test';

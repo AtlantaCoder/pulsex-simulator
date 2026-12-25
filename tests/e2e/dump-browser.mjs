@@ -1,3 +1,4 @@
+// ARCHIVAL: reproduce with 246fb9d (v1.7) and the matching bundle; for current no-limit behavior run waves-unlimited-{engine,browser}.mjs.
 // Current guest Pages/offline bytes and exact prior v1.6 bytes on a local origin.
 // All fixture values and country/politics text are synthetic.
 import {readFile,mkdir,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import {createServer} from 'node:http';import assert from 'node:assert/strict';import {chromium,expect as baseExpect} from '@playwright/test';

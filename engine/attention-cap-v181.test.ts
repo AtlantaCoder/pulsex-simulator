@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {appendStudioAttention,createMarket,EPOCH,isStudioState,isTradeAccount,STUDIO_MAX_ATTENTION,studioAttentionCooldown,type StudioAttentionDraft,type StudioState,type TradeAccount} from './src';
+import {appendStudioAttention,createMarket,EPOCH,isStudioState,isTradeAccount,type StudioAttentionDraft,type StudioState,type TradeAccount} from './src';
 import fixture from './fixtures/v180-attention16.json';
 const {seed,count,tick}=fixture;
 const original=()=>structuredClone(fixture.studio) as StudioState;
@@ -11,13 +11,13 @@ describe('v1.8.1 immutable larger private scenario history',()=>{
  it('accepts the seventeenth event in the authentic v1.8 full-history fixture and changes only future SIM events',()=>{
   const old=original(),wallet=account(),meta=stamp(17,tick);
   expect(isStudioState(old)).toBe(true);expect(old.attention).toHaveLength(16);expect(isTradeAccount(wallet)).toBe(true);
-  expect(()=>appendStudioAttention(old,draft,{...meta,createdTick:tick-1})).toThrow('COOLDOWN');
+  expect(appendStudioAttention(old,draft,{...meta,createdTick:tick-1}).attention).toHaveLength(17);
   const updated=appendStudioAttention(old,draft,meta);
   expect(updated.attention).toHaveLength(17);expect(updated.attention!.slice(0,16)).toEqual(old.attention);
   expect(updated.coins).toEqual(old.coins);expect(updated.posts).toEqual(old.posts);expect(isStudioState(updated)).toBe(true);
   expect(appendStudioAttention(updated,draft,{...meta,createdTick:tick+10000})).toBe(updated);
   expect(()=>appendStudioAttention(updated,{...draft,strength:'extreme'},meta)).toThrow('CONFLICT');
-  expect(()=>appendStudioAttention(updated,draft,stamp(18,tick+209))).toThrow('COOLDOWN');
+  expect(appendStudioAttention(updated,draft,stamp(18,tick)).attention).toHaveLength(18);
   const e=createMarket(seed,{count}).setStudio(old).setPlayerFlow(wallet.marketFlow).seek(tick-1),before=e.snapshot(),beforeTape=e.fills(target,EPOCH+tick-150,EPOCH+tick);
   e.setStudio(updated);
   expect(e.snapshot()).toEqual(before);expect(e.fills(target,EPOCH+tick-150,EPOCH+tick)).toEqual(beforeTape);expect(e.newsById(meta.id)).toBeNull();
@@ -29,18 +29,18 @@ describe('v1.8.1 immutable larger private scenario history',()=>{
   expect(account()).toEqual(wallet);
   expect(createMarket('other-private-seed',{count}).setStudio(updated).seek(tick).newsById(meta.id)).toBeNull();
  },60000);
- it('retains all 512 bounded receipts, rejects 513 and accepts idempotent retries at capacity without truncation',()=>{
-  expect(STUDIO_MAX_ATTENTION).toBe(512);
+ it('retains all 512 old receipts, accepts 513 and idempotent retries without truncation',()=>{
+
   const prior=original();let s=prior,next=tick;
-  for(let n=17;n<=STUDIO_MAX_ATTENTION;n++){
+  for(let n=17;n<=512;n++){
    const event:StudioAttentionDraft={coinId:target,...(n%2?{kind:'dump' as const}:{}),strength:n%3?'normal':'extreme',duration:n%5?90:300};
-   s=appendStudioAttention(s,event,stamp(n,next));next+=studioAttentionCooldown(event.duration);
+   s=appendStudioAttention(s,event,stamp(n,next));next+=Math.max(120,(event.duration??90)+30);
   }
   expect(s.attention).toHaveLength(512);expect(s.attention!.slice(0,16)).toEqual(prior.attention);
   const t0=performance.now(),valid=isStudioState(s),validateMs=performance.now()-t0;
   expect(valid).toBe(true);
-  expect(isStudioState({...s,attention:[...s.attention!,{...draft,...stamp(513,next)}]})).toBe(false);
-  expect(()=>appendStudioAttention(s,draft,stamp(513,next))).toThrow('LIMIT');
+  expect(isStudioState({...s,attention:[...s.attention!,{...draft,...stamp(513,next)}]})).toBe(true);
+  expect(appendStudioAttention(s,draft,stamp(513,s.attention!.at(-1)!.createdTick)).attention).toHaveLength(513);
   expect(appendStudioAttention(s,s.attention![0],s.attention![0])).toBe(s);
   expect(appendStudioAttention(s,s.attention!.at(-1)!,s.attention!.at(-1)!)).toBe(s);
   const raw=JSON.stringify(s),t1=performance.now(),market=createMarket(seed,{count}).setStudio(s),installMs=performance.now()-t1;

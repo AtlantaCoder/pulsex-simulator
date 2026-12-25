@@ -2,9 +2,11 @@
 import {canPublishAt} from './world-identity';
 export const STUDIO_LIFETIME_TICKS=7*86400;
 export const STUDIO_MAX_COINS=12, STUDIO_MAX_POSTS=40, STUDIO_NEWS_DURATION=90;
-// Keep the full immutable timeline used for causal replay and receipts.
-// A bounded larger history replaces the first release's 16-event limit.
-export const STUDIO_MAX_ATTENTION=512, STUDIO_ATTENTION_COOLDOWN=120;
+// A storage budget, not a game quota: retain every receipt. Existing state is never
+// trimmed/reset on a rejected write. Charged in canonical UTF-8 bytes, including
+// the JSON array brackets/commas; does not depend on simulated time or count.
+export const STUDIO_ATTENTION_STORAGE_BYTES=1024*1024;
+const encoder=new TextEncoder();
 export const STUDIO_STRENGTHS=['normal','strong','extreme'] as const;
 export type StudioStrength=typeof STUDIO_STRENGTHS[number];
 export const STUDIO_WAVE_DURATIONS=[30,60,90,180,300] as const;
@@ -16,7 +18,7 @@ export const STUDIO_STRESS_TARGETS={
  dump:{normal:[-60,-30],strong:[-95,-70],extreme:[-99.9,-95]},
 } as const;
 export function studioEventDuration(event:{duration?:StudioWaveDuration}){return event.duration??STUDIO_NEWS_DURATION}
-export function studioAttentionCooldown(duration?:StudioWaveDuration){return Math.max(STUDIO_ATTENTION_COOLDOWN,(duration??STUDIO_NEWS_DURATION)+30)}
+
 
 export const STUDIO_THEMES=['classic','cn','space','nature','politics','ai','gaming','sports','tech','culture','animals','music','food','science','world'] as const;
 export const STUDIO_KINDS=['report','rumor','fake','debunk'] as const;
@@ -33,7 +35,7 @@ export type StudioEvent=StudioPost&{topic?:StudioTheme;context?:StudioContext;sc
 export interface StudioAttentionDraft {coinId:string;kind?:'dump';strength?:StudioStrength;duration?:StudioWaveDuration}
 export type StudioAttention=StudioAttentionDraft&StudioMeta;
 export interface StudioState {version:1;coins:StudioCoin[];posts:StudioPost[];attention?:StudioAttention[]}
-export class StudioError extends Error {constructor(readonly code:'INVALID'|'LIMIT'|'CONFLICT'|'NOT_FOUND'|'COOLDOWN'){super(code);this.name='StudioError'}}
+export class StudioError extends Error {constructor(readonly code:'INVALID'|'LIMIT'|'CONFLICT'|'NOT_FOUND'|'STORAGE_FULL'){super(code);this.name='StudioError'}}
 function fail(code:StudioError['code']):never{throw new StudioError(code)}
 export function initialStudioState():StudioState{return {version:1,coins:[],posts:[]}}
 const rec=(v:unknown):v is Record<string,unknown>=>typeof v==='object'&&v!==null&&!Array.isArray(v);
@@ -58,19 +60,36 @@ export function validateAttentionDraft(d:unknown):StudioAttentionDraft{
  if(d.kind!==undefined&&d.kind!=='dump'||d.strength!==undefined&&!STUDIO_STRENGTHS.includes(d.strength as StudioStrength)||d.duration!==undefined&&!STUDIO_WAVE_DURATIONS.includes(d.duration as StudioWaveDuration))fail('INVALID');
  return {coinId:d.coinId,...(d.kind==='dump'?{kind:'dump' as const}:{}),...(d.strength===undefined?{}:{strength:d.strength as StudioStrength}),...(d.duration===undefined?{}:{duration:d.duration as StudioWaveDuration})};
 }
+function makeReceipt(s:StudioState,draft:StudioAttentionDraft,m:StudioMeta):StudioAttention{
+ const active=draft.coinId.startsWith('sc-')?s.coins.some(c=>c.id===draft.coinId&&c.seed===m.seed&&c.createdTick<=m.createdTick&&m.createdTick<c.createdTick+STUDIO_LIFETIME_TICKS):canPublishAt(m.seed,draft.coinId,m.createdTick);
+ if(!active)fail('NOT_FOUND');return {...draft,...m};
+}
+function receiptBytes(a:StudioAttention){return encoder.encode(JSON.stringify(a)).byteLength}
 export function appendStudioAttention(s:StudioState,d:StudioAttentionDraft,m:StudioMeta):StudioState{
  const draft=validateAttentionDraft(d),metadata=meta(m,'sw-');if(duplicate(s,draft,metadata,'sw-'))return s;
- const active=draft.coinId.startsWith('sc-')?s.coins.some(c=>c.id===draft.coinId&&c.seed===metadata.seed&&c.createdTick<=metadata.createdTick&&metadata.createdTick<c.createdTick+STUDIO_LIFETIME_TICKS):canPublishAt(metadata.seed,draft.coinId,metadata.createdTick);
- if(!active)fail('NOT_FOUND');const list=s.attention??[];if(list.length>=STUDIO_MAX_ATTENTION)fail('LIMIT');
- if(list.some(x=>x.seed===m.seed&&Math.abs(m.createdTick-x.createdTick)<studioAttentionCooldown(x.createdTick<=m.createdTick?x.duration:draft.duration)))fail('COOLDOWN');
- return {...s,attention:[...list,{...draft,...metadata}]};
+ const receipt=makeReceipt(s,draft,metadata),list=s.attention??[];
+ // Only charged when actually appending; a retry of an existing intent remains
+ // valid even when no more bytes fit. Check before allocating the new array.
+ let bytes=2+receiptBytes(receipt);
+ for(const a of list){bytes+=1+receiptBytes(a);if(bytes>STUDIO_ATTENTION_STORAGE_BYTES)fail('STORAGE_FULL')}
+ return {...s,attention:[...list,receipt]};
 }
 export function isStudioState(x:unknown):x is StudioState{
  if(!rec(x)||!exact(x,Object.hasOwn(x,'attention')?['version','coins','posts','attention']:['version','coins','posts'])||x.version!==1||!Array.isArray(x.coins)||!Array.isArray(x.posts)||x.coins.length>STUDIO_MAX_COINS||x.posts.length>STUDIO_MAX_POSTS||
- (Object.hasOwn(x,'attention')&&(!Array.isArray(x.attention)||x.attention.length>STUDIO_MAX_ATTENTION)))return false;
+ (Object.hasOwn(x,'attention')&&!Array.isArray(x.attention)))return false;
  try{
   let s=initialStudioState();for(const c of x.coins){if(c?.broadcastLaunch!==undefined&&c.broadcastLaunch!==true||c?.contextual!==undefined&&c.contextual!==true)return false;const n=insertStudioCoin(s,c,c,c?.broadcastLaunch===true,c?.contextual===true);if(s===n||!exact(c,Object.keys(n.coins.at(-1)!))||!sameDraft(c,n.coins.at(-1)!))return false;s=n}
   for(const p of x.posts){if(p?.broadcast!==undefined&&p.broadcast!==true||p?.contextual!==undefined&&p.contextual!==true)return false;const n=insertStudioPost(s,p,p,p?.broadcast===true,p?.contextual===true);if(s===n||!exact(p,Object.keys(n.posts.at(-1)!))||!sameDraft(p,n.posts.at(-1)!))return false;s=n}
-  if(Array.isArray(x.attention))for(const a of x.attention){const n=appendStudioAttention(s,a,a);if(s===n||!exact(a,Object.keys(n.attention!.at(-1)!))||!sameDraft(a,n.attention!.at(-1)!))return false;s=n}return true;
+  // Linear validation: replaying every append here would copy and rescan the
+  // entire growing history for each element. IDs & intents span all operations.
+  if(Array.isArray(x.attention)){
+   const existing=[...s.coins,...s.posts],ids=new Set(existing.map(p=>p.id)),requests=new Set(existing.map(p=>p.requestId));
+   let bytes=2;
+   for(let i=0;i<x.attention.length;i++){const a=x.attention[i],n=makeReceipt(s,validateAttentionDraft(a),meta(a,'sw-'));
+    if(!exact(a,Object.keys(n))||!sameDraft(a,n)||ids.has(n.id)||requests.has(n.requestId))return false;
+    bytes+=receiptBytes(n)+(i===0?0:1);if(bytes>STUDIO_ATTENTION_STORAGE_BYTES)return false;
+    ids.add(n.id);requests.add(n.requestId);
+   }
+  }return true;
  }catch{return false}
 }

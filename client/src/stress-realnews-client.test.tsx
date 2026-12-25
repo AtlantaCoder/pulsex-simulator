@@ -4,7 +4,7 @@ import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/reac
 import Studio from './Studio';
 import NewsPage from './NewsPage';
 import {BotProfile} from './crowd-ui';
-import {market,submitStudio,useWorld,mutate} from './data';
+import {market,useWorld,mutate} from './data';
 import {GUEST_TRADE_KEY,V171_GUEST_TRADE_KEY,migrateGuestAccount,displayedGuestAccount} from './guest-trading';
 import {GUEST_STUDIO_KEY,V171_GUEST_STUDIO_KEY,migrateGuestStudio,readGuestStudio} from './guest-studio';
 import {appendStudioCoin,appendStudioAttention,initialStudioState,EPOCH,isTradeAccount} from '@engine';
@@ -26,7 +26,7 @@ afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 const id=()=>crypto.randomUUID();
 const field=(key:string,value:string)=>fireEvent.change(screen.getByTestId(key),{target:{value}});
 describe('bounded stress UI and separate public context',()=>{
- it('runs real explicit strength/duration, tagged receipt, shared cooldown, and actual NPC model emotion; inspiration only fills draft',async()=>{
+ it('runs real explicit strength/duration, tagged receipt, immediate follow-up, and actual NPC model emotion; inspiration only fills draft',async()=>{
    const click=vi.fn(),view=render(<Studio openCoin={click} openNews={click}/>);
    const idea=screen.getAllByTestId('studio-trend-idea')[0];
    fireEvent.click(idea);expect((screen.getByTestId('studio-token-ticker') as HTMLInputElement).value).toBe(idea.getAttribute('data-ticker'));
@@ -40,10 +40,10 @@ describe('bounded stress UI and separate public context',()=>{
    const event=readGuestStudio().attention![0],receipt=screen.getByTestId('studio-dump-receipt');
    expect(event.strength).toBe('extreme');expect(event.duration).toBe(180);expect(event.kind).toBe('dump');
    expect(receipt.getAttribute('data-duration')).toBe('180');expect(receipt.getAttribute('data-strength')).toBe('extreme');
-   expect(screen.getByTestId('studio-dump-cooldown').getAttribute('data-seconds')).toBe('210');
+   expect(screen.getByTestId('studio-scenario-readiness').getAttribute('data-reason')).toBe('ready');
    const article=market().newsById(event.id)!;expect(article.scenarioDuration).toBe(180);expect(article.scenarioStrength).toBe('extreme');
    expect(receipt.getAttribute('data-recipients')).toBe(String(article.delivery!.recipients));
-   expect((await submitStudio({action:'pump',requestId:id(),coinId:target.id},'guest')).error).toBe('COOLDOWN');
+   expect(screen.getByTestId('studio-dump-start').hasAttribute('disabled')).toBe(false);
    act(()=>{market().step(3);useWorld.setState({snapshot:market().snapshot()});});
    const now=market().snapshot(),actual=scenarioStats(market(),target.id,event.id,EPOCH+event.createdTick,now.time+1);
    expect(receipt.getAttribute('data-buys')).toBe(String(actual.buys));expect(receipt.getAttribute('data-sells')).toBe(String(actual.sells));

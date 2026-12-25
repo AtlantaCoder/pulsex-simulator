@@ -11,11 +11,12 @@ type StudioMutation = Extract<Mutation, {action:"createToken" | "publishNews" | 
 export function applyStudioMutation(p: Progress, m: StudioMutation, world: World) {
   const at=world.clock();
   const {tick,seed}=at;
-  const activity=[...p.studio.coins,...p.studio.posts,...(p.studio.attention??[])];
+  const authored=[...p.studio.coins,...p.studio.posts];
+  const wave = m.action==="pump" || m.action==="dump";
   const prefix=m.action==="createToken"?"sc-":m.action==="publishNews"?"sn-":"sw-";
-  const prior=activity.find(x=>x.requestId===m.requestId);
-  if (prior&&!prior.id.startsWith(prefix)) throw new Problem(409,"STUDIO_REQUEST_CONFLICT");
   const priorAttention=p.studio.attention?.find(x=>x.requestId===m.requestId);
+  const prior=priorAttention ?? authored.find(x=>x.requestId===m.requestId);
+  if (prior&&!prior.id.startsWith(prefix)) throw new Problem(409,"STUDIO_REQUEST_CONFLICT");
   if (priorAttention&&(m.action==="pump"||m.action==="dump")&&
       (m.action==="dump")!==(priorAttention.kind==="dump"))
     throw new Problem(409,"STUDIO_REQUEST_CONFLICT");
@@ -23,7 +24,9 @@ export function applyStudioMutation(p: Progress, m: StudioMutation, world: World
   // compare the normalized intent. Replaying never consumes budget or rechecks
   // an expired target; changed payloads cannot quietly mutate the prior record.
   if (!prior) {
-    if (activity.filter(x=>x.seed===seed && x.createdTick>tick-60 && x.createdTick<=tick).length>=8)
+    // Content authoring is separately paced. Scenario buttons have no gameplay
+    // cooldown, including between distinct requests in the same simulated tick.
+    if (!wave && authored.filter(x=>x.seed===seed && x.createdTick>tick-60 && x.createdTick<=tick).length>=8)
       throw new Problem(429,"STUDIO_RATE_LIMIT");
     if (m.action==="createToken") {
       const ticker=m.ticker.normalize("NFKC").trim().toUpperCase();
@@ -60,6 +63,6 @@ export function applyStudioMutation(p: Progress, m: StudioMutation, world: World
     return appendStudioPost(p.studio,{coinId:m.coinId,title:m.title,body:m.body,kind:m.kind},stamp);
   } catch(e) {
     if (!(e instanceof StudioError)) throw e;
-    throw new Problem(e.code==="INVALID"?400:e.code==="NOT_FOUND"?404:e.code==="COOLDOWN"?429:409,"STUDIO_"+e.code);
+    throw new Problem(e.code==="INVALID"?400:e.code==="NOT_FOUND"?404:409,"STUDIO_"+e.code);
   }
 }

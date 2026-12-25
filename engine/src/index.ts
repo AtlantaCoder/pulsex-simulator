@@ -3,7 +3,7 @@ import {names,adjectives,nouns,colors,stories,seasonalFiction,sources,captions,a
 import {hash,mix,publicLane} from './world-identity';
 import {classifyStudioTopic,classifyStudioContext} from './studio-context';
 export {classifyStudioTopic,classifyStudioContext} from './studio-context';
-import {NewsBus,EMPTY_NEWS_BUS} from './news-bus';
+import {NewsBus,EMPTY_NEWS_BUS,tokenTimeline} from './news-bus';
 import {CausalTape,TapeView,NPC_ROSTER_SIZE,LEGACY_NPC_ROSTER_SIZE} from './causal-market';
 import {initialStudioState,isStudioState,StudioError,STUDIO_NEWS_DURATION,STUDIO_LIFETIME_TICKS,studioEventDuration,type StudioCoin,type StudioEvent,type StudioTheme,type StudioContext,type StudioState} from './studio';
 export * from './studio';
@@ -49,7 +49,7 @@ export class MarketEngine {
   const owned=value.coins.filter(c=>c.seed===this.seed),validTarget=(p:{seed:string;coinId:string})=>p.seed===this.seed&&(p.coinId.startsWith('sc-')||parseInt(p.coinId.split('-')[2],36)<this.count);
   const posts=value.posts.filter(validTarget),attention=(value.attention??[]).filter(a=>validTarget(a)&&(this.model==='crowd-5'||a.strength===undefined&&a.duration===undefined&&(this.model==='crowd-4'||a.kind!=='dump')));
   const key=JSON.stringify([owned,posts,attention]);if(this.studioKey===key)return this;
-  const previous=this.studioPosts,previousLaunches=this.launchPosts,oldCoins=this.studioCoins,changed=new Map<string,StudioEvent[]>(),broad:StudioEvent[]=[];
+  const previousBus=this.newsBus.posts,previous=this.studioPosts,previousLaunches=this.launchPosts,oldCoins=this.studioCoins,changed=new Map<string,StudioEvent[]>(),broad:StudioEvent[]=[];
   this.postLists=new Map();this.studioPosts=new Map();this.launchPosts=new Map();this.studioCoins=new Map();
   const topicFor=(id:string):StudioTheme=>{
    const c=owned.find(x=>x.id===id);if(c)return authoredTopic(c,this.model);
@@ -81,9 +81,27 @@ export class MarketEngine {
   for(const p of this.studioPosts.values())if(JSON.stringify(p)!==JSON.stringify(previous.get(p.id)))changedAt(p);
   for(const p of previousLaunches.values())if(JSON.stringify(p)!==JSON.stringify(this.launchPosts.get(p.id)))changedAt(p);
   for(const p of this.launchPosts.values())if(JSON.stringify(p)!==JSON.stringify(previousLaunches.get(p.id)))changedAt(p);
+  // Usually an append merely adds an ID. If an equivalent set of archived
+  // events is installed in a different same-tick order, its winner changes.
+  // Invalidate the affected future just as for a new receipt, including warm tapes.
+  const priorOrder=new Map(previousBus.map((p,i)=>[p.id,i]));let group=-1,highest=-1;
+  for(const p of this.newsBus.posts){
+   if(p.createdTick!==group){group=p.createdTick;highest=-1}
+   const rank=priorOrder.get(p.id);if(rank===undefined)continue;
+   if(rank<highest)changedAt(p);else highest=rank;
+  }
+  broad.sort((a,b)=>a.createdTick-b.createdTick);
+  for(const events of changed.values())events.sort((a,b)=>a.createdTick-b.createdTick);
+  // Only inspect changes that can cross this listing's lifetime. In a burst,
+  // the first qualifying publication is the sole relevant invalidation boundary.
+  const earliestFor=(events:readonly StudioEvent[]|undefined,s:Spec)=>{
+   if(!events?.length)return Infinity;
+   let lo=0,hi=events.length;while(lo<hi){const m=(lo+hi)>>>1;if(events[m].createdTick<s.born-300)lo=m+1;else hi=m}
+   for(let i=lo;i<events.length&&events[i].createdTick<s.end;i++){const p=events[i];if(p.createdTick+studioEventDuration(p)>=s.born)return Math.max(s.born,p.createdTick+1)}
+   return Infinity;
+  };
   const update=(s:Spec)=>{
-   const times=[...broad,...(changed.get(s.id)??[])];
-   let earliest=Infinity;for(const event of times)if(event.createdTick<s.end&&event.createdTick+studioEventDuration(event)>=s.born)earliest=Math.min(earliest,Math.max(s.born,event.createdTick+1));
+   const earliest=Math.min(earliestFor(broad,s),earliestFor(changed.get(s.id),s));
    s.studioPosts=this.postLists.get(s.id);s.newsBus=this.newsBus;
    if(earliest!==Infinity){
     if(s.tape&&!s.tape.invalidateFrom(earliest)){s.tape=undefined;this.tapeCache.delete(s.id)}
@@ -189,7 +207,7 @@ export class MarketEngine {
   if(s.anomaly&&t>=s.correction&&!sigs.includes(patterns[s.category][2]))sigs.push(patterns[s.category][2]);
   const risk=Math.round(clamp(8+concentratedRisk(conc)+bot*.29+(s.anomaly&&t>=s.event?19:0)+(liqLoss<.5?17:0),3,98));
   const failure=this.failureAt(s,t),population=this.model!=='crowd-2'?view.tape.activeActors(at):undefined;
-  const own=this.visiblePosts(s),context=own.find(p=>p.contextual),wave=own.find(p=>p.scenarioKind&&(this.model==='crowd-2'||this.model==='crowd-3'||at<=s.end)&&at>=p.createdTick&&at<p.createdTick+studioEventDuration(p));
+  const own=this.visiblePosts(s),context=own.find(p=>p.contextual),timeline=this.postLists.get(s.id),wave=timeline&&(this.model==='crowd-2'||this.model==='crowd-3'||at<=s.end)?tokenTimeline(timeline).active(at):undefined;
   return {id:s.id,name:s.name,ticker:s.ticker,...(s.context?{context:s.context}:{}),...(population?{npcCount:this.rosterSize,npcActive10s:population.active10s,npcActive60s:population.active60s}:{}),...(failure?{failure}:{}),...(s.studio?.contextual||context?{topic:s.topic??'classic'}:{}),...(wave?{interestWave:{id:wave.id,startsAt:latestMarketTime(wave.createdTick),endsAt:latestMarketTime(wave.createdTick+studioEventDuration(wave)),...(wave.strength?{strength:wave.strength}:{}),...(wave.duration!==undefined?{duration:wave.duration}:{}),...(wave.scenarioKind==='risk-wave'?{kind:'dump' as const}:{})}}:{}),...(s.studio?{creator:'player' as const,description:s.studio.description,studioTheme:s.studio.theme,...(s.studio.broadcastLaunch&&at>=s.born&&at<s.born+STUDIO_NEWS_DURATION?{featuredLaunch:true as const}:{})}:{}),avatarSeed:s.h,color:colors[s.h%colors.length],stage,...(s.theme?{theme:s.theme,themeName:s.themeName,waveActive:!!s.demandWave&&t>=s.waveStart!&&t<s.waveEnd!}:{}),listedAt:latestMarketTime(s.born),listedUntil:latestMarketTime(s.end),
    price:state.price,marketCap:s.supply*state.price,liquidity:2*state.y,volume:Math.max(0,state.volume-pastHour.volume),supply:s.supply,baseReserve:state.x,quoteReserve:state.y,
    buys5m:state.buys-past5.buys,sells5m:state.sells-past5.sells,volume5m:state.buys+state.sells===past5.buys+past5.sells?0:Math.max(0,state.volume-past5.volume),buys10s:state.buys-past10.buys,sells10s:state.sells-past10.sells,volume10s:state.buys+state.sells===past10.buys+past10.sells?0:Math.max(0,state.volume-past10.volume),marketTime:latestMarketTime(at),lastTradeTime:latestMarketTime(state.last),

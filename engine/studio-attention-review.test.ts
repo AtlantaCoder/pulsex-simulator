@@ -72,12 +72,12 @@ describe('independent private fictional interest-wave audit',()=>{
   live.seek(at-1);expect(live.newsById(meta.id)).toBeNull();expect(live.coin(target)?.interestWave).toBeUndefined();
   expect(wallet()).toEqual(fixture.account);
  });
- it('saved shape rejects forged authority and out-of-scope targets; cooldown and distinct request budget are independent from posts',()=>{
+ it('saved shape rejects forged authority and out-of-scope targets; scenario receipts are independent from posts',()=>{
   const s=scenario(),at=meta.createdTick;
   for(const x of [{createdTick:-1},{seed:'wrong-seed'},{coinId:'sc-49db5ee0-6cc0-42bf-b9d3-000000000001'},{directPrice:500},{cash:1000},{recipientIds:['external']},{duration:200000}]){
    expect(isStudioState({...s,attention:[{...s.attention![0],...x}]})).toBe(false);
   }
-  expect(()=>appendStudioAttention(s,draft,stamp('sw',2,at+119))).toThrow();
+  expect(appendStudioAttention(s,draft,stamp('sw',2,at)).attention).toHaveLength(2);
   let many=s;for(let i=1;i<16;i++)many=appendStudioAttention(many,draft,stamp('sw',i+2,at+i*120));
   expect(many.attention).toHaveLength(16);expect(many.posts).toEqual(s.posts);expect(isStudioState(many)).toBe(true);
   expect(appendStudioAttention(many,draft,stamp('sw',50,at+16*120)).attention).toHaveLength(17);

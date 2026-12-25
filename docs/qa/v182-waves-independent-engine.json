@@ -1,0 +1,22 @@
+{
+  "old16Preserved": true,
+  "preEventTradeDigest": "d67ad9d952319c4311154acf0265f1b0f9d5152db40d191af027f852eacce5f4",
+  "preEventCandlesDigest": "d7797a8e63b54da02edf8fa2afa0414392dfe6786f25008487198ad47ad20ba2",
+  "sameTickImmediate17th18th19th": true,
+  "sameCoinLatestWins": true,
+  "otherCoinIndependent": true,
+  "retryIdempotent": true,
+  "historyCount": 1024,
+  "archiveBytes": 197457,
+  "technicalByteBudget": 1048576,
+  "byteBoundaryValidRows": 5603,
+  "byteBoundaryValidUTF8Bytes": 1048546,
+  "oversizeRejectedWithoutEviction": true,
+  "append1005Ms": 19599,
+  "validate1024Ms": 62,
+  "deterministicTapes": true,
+  "taggedBuyWave": 527,
+  "taggedRiskWave": 94,
+  "oldWalletAndBonusRetained": true,
+  "fullVirtualSale": true
+}
