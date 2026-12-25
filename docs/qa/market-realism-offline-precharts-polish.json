@@ -1,0 +1,63 @@
+{
+  "browser": "158.0.8127.0",
+  "artifactSHA256": "3aaaf2665de34e167268ea223a206b006814a01004dcfd7ebbf8f73f05e5f6be",
+  "legacySHA256": "23c7bf76c85f2f45597f8fcf94d09a5382c7328ecabdf7f90d3786b069b7652b",
+  "viewports": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "legacyCash": 450,
+      "oldPositionAndHistoryPreserved": true,
+      "afterNewBuyCash": 400,
+      "revision": 2,
+      "afterSellCash": 412.66,
+      "sellRevision": 3,
+      "playerSellFlowFactor": 0.994240013235413,
+      "playerFlowFactor": 1.0231734256835756,
+      "chartFrameIntervals": {
+        "samples": 180,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.800000000000182,
+        "maxMs": 66.69999999999982,
+        "canvasRemounts": 0,
+        "sameCanvas": true
+      },
+      "allTimeframes": true,
+      "capPriceToggle": true,
+      "persistentPlayerTape": true,
+      "routes": 12,
+      "network": 0,
+      "consoleErrors": 0
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "legacyCash": 450,
+      "oldPositionAndHistoryPreserved": true,
+      "afterNewBuyCash": 400,
+      "revision": 2,
+      "afterSellCash": 412.65,
+      "sellRevision": 3,
+      "playerSellFlowFactor": 0.994240012915247,
+      "playerFlowFactor": 1.0224275953837036,
+      "chartFrameIntervals": {
+        "samples": 180,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.799999999999727,
+        "maxMs": 100,
+        "canvasRemounts": 0,
+        "sameCanvas": true
+      },
+      "allTimeframes": true,
+      "capPriceToggle": true,
+      "persistentPlayerTape": true,
+      "routes": 12,
+      "network": 0,
+      "consoleErrors": 0
+    }
+  ]
+}

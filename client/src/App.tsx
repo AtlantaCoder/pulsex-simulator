@@ -97,6 +97,20 @@ export default function App() {
     window.addEventListener('hashchange', f);
     return () => window.removeEventListener('hashchange', f);
   }, []);
+  // Open a currently active, adequately liquid simulation project by default.
+  // Pin that choice in the route once: do not switch charts as quotes change.
+  useEffect(() => {
+    if (!ready || r.page !== 'charts' || r.id || !s.coins.length) return;
+    const candidates = s.coins.filter(c => c.liquidity >= 5000 && s.time - c.listedAt >= 120);
+    const pool = candidates.length ? candidates : s.coins.filter(c => c.liquidity >= 2000);
+    const pick = [...(pool.length ? pool : s.coins)].sort((a,b) =>
+      (b.buys5m + b.sells5m) - (a.buys5m + a.sells5m) || b.liquidity - a.liquidity
+    )[0];
+    if (pick) {
+      history.replaceState(null, '', '#charts/' + encodeURIComponent(pick.id));
+      setRoute({page:'charts',id:pick.id});
+    }
+  }, [ready,r.page,r.id,s]);
   useEffect(() => {
     if (search) {
       dlg.current?.showModal();
@@ -194,7 +208,7 @@ export default function App() {
               />
             </>
           ) : r.page === 'charts' ? (
-            r.id && !market().detail(r.id) ? (
+            !r.id ? (<Loader />) : !market().detail(r.id) ? (
               <section className="px-page">
                 <h1>{t('Проект не найден', 'Unknown project')}</h1>
                 <p>
@@ -209,7 +223,7 @@ export default function App() {
               </section>
             ) : (
               <CoinPage
-                coinId={r.id || s.coins[0]?.id || ''}
+                coinId={r.id}
                 openCoin={openCoin}
                 openNews={openNews}
               />

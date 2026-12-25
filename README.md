@@ -2,7 +2,7 @@
 
 **[Play PulseX in the browser](https://atlantacoder.github.io/pulsex-simulator/)** · Guest edition hosted on GitHub Pages. Progress stays on this device. The server-backed version with accounts and synchronized progress is included in this repository.
 
-**A fictional market game with a $500 SIM paper account.** Follow a fictional headline, compare the projects it inspires, and investigate whether observed activity supports the claim. Save a frame to replay the same sequence later.
+**A fictional swap-driven market game with a $500 SIM paper account.** Follow a fictional headline, compare the projects it inspires, and investigate whether observed activity supports the claim. Save a frame to replay the same sequence later.
 
 [Русский](README_RU.md) · [Architecture](docs/ARCHITECTURE.md) · [API](server/API.md) · [Deployment](docs/DEPLOYMENT.md) · [QA](QA_REPORT.md) · [Security report](SECURITY_REPORT.md)
 
@@ -37,7 +37,7 @@ Each new paper ledger starts with $500 SIM once, not every time the page loads. 
 ## Your first investigation
 
 1. Open **Pulse**. Look across New Pairs, Final Stretch and Migrated. Compare activity, holder distribution and the warning signals rather than relying on one percentage.
-2. Select a project. Switch among nine time intervals, compare candles with volume, and inspect its participants. Open a marked headline to see the in-world source and propagation trail.
+2. Select a project. Switch among ten time intervals, compare candles with volume, and inspect its participants. Open a marked headline to see the in-world source and propagation trail.
 3. Add the project to the **observation portfolio**. This records a reference point, not an order. Write a note about the evidence you expect to see next.
 4. In **Investigations**, select the explanation supported by the evidence. The first submitted answer counts; the debrief explains the result from a defender’s perspective.
 5. In **Market Replay**, choose a featured scenario or enter a seed. Pause, step, change speed or perspective, and save a labeled frame. Replay never changes the live market.
@@ -45,14 +45,18 @@ Each new paper ledger starts with $500 SIM once, not every time the page loads. 
 | Area | What it does |
 |---|---|
 | Discover · Pulse · Trending | Explore the event-driven market by stage, search, filters and movement. |
-| Charts | Candle/line and volume, news and evidence markers, historical timeframes, interactive crosshair and full-screen view. |
+| Charts | Price and capitalization candles/line, exact simulated swap volume, simulated buy/sell execution tape, news/evidence markers, interactive crosshair and full-screen view. |
 | Watchlist · Portfolio | Save projects and compare their development with the point when observation began. |
 | News | Fictional authors, source trails, corrections, related projects and community responses. |
 | Market Replay | Reproduce an observation from its seed and tick at 0.5×, 1×, 2×, 5× or 10×. |
 | Investigations · Achievements | Evidence-based cases, explanations, study milestones and accuracy. |
 | Profile · Settings | Guest/account identity, persistent progress, language, reading density and lower-power preferences. |
 
-The default shared world has **120 active projects**. The engine allows up to 1,000 per instance. It models attention, community, market sentiment, liquidity, concentration, news cycles and nine NPC roles. All projects, providers of news, events, avatars and balances shown are fictional. There are **no real wallets, real orders, deposits, cash-outs, prizes, external price feeds or exchange integrations**. No real money is involved.
+The default shared world has **120 active projects**. The engine allows up to 1,000 per instance. Seeded participant flows create quiet periods, bursts, organic changes, and fictional severe stress; a causal AMM reserve tape drives the current mark, capitalization, 5-minute buy/sell counts, volume, and candles. All projects, providers of news, events, avatars and balances shown are fictional. There are **no real wallets, real orders, deposits, cash-outs, prizes, external price feeds or exchange integrations**. No real money is involved.
+
+## Market research and limitations
+
+[Calibration comparison](docs/research/calibration-comparison.md) and [empirical aggregate observation](docs/research/market-observation.md) document a 15-minute read-only study of public DexScreener market displays and official API data, selected by the user after Axiom required sign-in. Real pairs are not copied into the game. Sparse and active regimes are informed by observed aggregate distributions; per-swap arrivals, rare stress events, trader behavior and causes are explicitly synthetic assumptions, not measured facts. Saved balances, cost basis, order receipts and researched project IDs remain separate from the new price process. The newly priced open positions may change marked value when upgrading; no cash or positions are reset.
 
 ## Develop
 

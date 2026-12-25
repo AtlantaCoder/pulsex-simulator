@@ -28,7 +28,7 @@ PulseX is a research game with two trust domains: a public deterministic world a
 
 An immutable world seed and PostgreSQL creation timestamp define the active frame. Every client receives a small versioned clock descriptor rather than hundreds of serialized instrument cards. A reconnect starts with a snapshot of the clock. A client with no working API can study a separately labeled local market. Profile writes are never reported as synchronized when the server is unreachable.
 
-Time-indexed seeded functions bind a project to its birth, news cycle, NPC roles and scenario. They make seeking independent of how long the browser has been open. A generation change produces a new coin ID; old IDs remain distinct from new projects in the same lane. OHLC and volume are computed from the model's historical timeline, not a live network feed. Higher-duration prehistory uses a coarser deterministic source cadence to bound reconstruction work. See the engine documentation and QA measurements for details, domain boundaries and historical resolution.
+Time-indexed seeded functions bind a project to its birth, news cycle, NPC roles and scenario. Stable IDs preserve existing records; one lane's later generation is another token. A deterministic reserve tape of generated swap events yields spot mark, capitalization, liquidity, rolling volume/counts and OHLC without importing real quotes. The local or signed-in player receives a private market branch for their own simulated flow. Time jumps and replay reconstruct the baseline or the explicitly selected personal market state without rewriting anyone else's observations. No runtime external market feed is present. See the engine documentation and QA measurements for details, domain boundaries and historical resolution.
 
 Signed-in account state is checked against the world on the server. Progress payloads accept commands, not arbitrary fields; study, investigative answers, favorites, observer baselines, personal notes and replay frames belong to the authenticated session. Guest storage is deliberately local and editable: it is not a trusted score and is not imported into an account.
 
@@ -39,3 +39,7 @@ This repository is a deployable single-node service, not an already hosted multi
 ## Paper-trading boundary
 
 A deterministic, network-free ledger models market orders only in the fictional world, using a local or authoritative server quote. The ledger’s cash is initialized once at $500 SIM; positions are separate from the observation portfolio. A fill records the simulated price, quantity, fee, cash delta and realized result. Prices reflect the game engine, not a real market. A signed-in player cannot substitute a client-provided price or balance; the static Pages edition is a local solo sandbox, not tamper-proof multi-user scoring.
+
+## Version transition and research
+
+The 1.2 model computes different historical marks than 1.1 using the same stable token identities. Saved seeds/ticks are interpreted by the current model, rather than silently pretending their prior screenshots are identical. Cash, cost basis, receipts, positions, progress and observation records are retained. The complete previous release remains backed up for recovery. See [market observation](research/market-observation.md) for user-approved research and limits.

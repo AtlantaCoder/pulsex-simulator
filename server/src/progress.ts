@@ -32,7 +32,7 @@ export async function changeProgress(
       if (m.action === "trade") {
         await executePaperOrder(tx, id, p, m, world);
       } else if ("coinId" in m) {
-        const coin = world.coin(m.coinId);
+        const coin = m.action === "portfolio" ? world.personalQuote(m.coinId,p.trading.marketFlow??[]).market : world.coin(m.coinId);
         if (
           !coin &&
           !((m.action === "watch" || m.action === "portfolio") && !m.enabled) &&
@@ -129,11 +129,14 @@ export async function changeProgress(
             break;
         }
       p.level = 1 + Math.floor(p.xp / 100);
-      await tx.playerState.update({
+      const saved = await tx.playerState.update({
         where: { playerId: id },
         data: { data: p as unknown as Prisma.InputJsonValue },
+        select: { data: true },
       });
-      return p;
+      // The persisted projection is the single authoritative response, including
+      // JSONB/Prisma numeric canonicalization. Retry and reload return identical data.
+      return checkedProgress(saved.data);
     },
     { maxWait: 3500, timeout: 5000 },
   );

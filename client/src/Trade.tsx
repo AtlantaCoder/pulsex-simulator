@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Check, ChevronRight, Coins, ReceiptText, Wallet } from 'lucide-react';
 import type { Coin } from '@engine';
-import { initialTradeAccount, quoteTrade } from '../../engine/src/trading';
+import { initialTradeAccount, quoteTrade, markPosition } from '../../engine/src/trading';
 import type { TradeFill, TradeOrder, TradeSide } from '../../engine/src/trade-types';
 import { market, submitTrade, useWorld } from './data';
 import { moment, number, type Lang } from './shared';
@@ -34,8 +34,9 @@ export function BalanceBadge(){
   return <span data-testid="trade-balance" className="sim-badge" title={lang==='ru'?'Игровые средства. Открыть портфель':'SIM cash. Open portfolio'}><Wallet size={13}/><b>{cash===undefined?'…':money(cash,lang)}</b><small>SIM</small></span>;
 }
 
-export function TradeTicket({coin}:{coin:Coin}){
+export function TradeTicket({coin:requested}:{coin:Coin}){
   const progress=useWorld(x=>x.progress), snapshot=useWorld(x=>x.snapshot), user=useWorld(x=>x.user), status=useWorld(x=>x.status), busy=useWorld(x=>x.busy);
+  const coin=snapshot.coins.find(c=>c.id===requested.id)||market().detail(requested.id)?.coin||requested;
   const a=progress.trading??initialTradeAccount(),lang=progress.settings.language, ru=lang==='ru',t=(r:string,e:string)=>ru?r:e;
   const [side,setSide]=useState<TradeSide>('buy'),[amount,setAmount]=useState('25'),[error,setError]=useState(''),[receipt,setReceipt]=useState<TradeFill|null>(null);
   const [review,setReview]=useState<{order:TradeOrder;fill:TradeFill;actor:string;created:number}|null>(null);
@@ -47,7 +48,7 @@ export function TradeTicket({coin}:{coin:Coin}){
   if(!active && side==='buy')issue='INVALID_MARKET';
   else if(user && status!=='live')issue='OFFLINE';
   else if(!Number.isFinite(parsed)||parsed<=0)issue='INVALID_ORDER';
-  else try{preview=quoteTrade(a,order,coin,snapshot.time);}catch(e){issue=(e as {code?:string}).code||'INVALID_ORDER';}
+  else try{preview=quoteTrade(a,order,{...coin,impactTime:snapshot.time},snapshot.time);}catch(e){issue=(e as {code?:string}).code||'INVALID_ORDER';}
   const clear=()=>{setReview(null);setReceipt(null);setError('');};
   const choose=(s:TradeSide)=>{clear();setSide(s);setAmount(s==='buy'?'25':owned?String(owned):'');};
   const fraction=(p:number)=>{clear();const factor=side==='buy'?100:1000000,max=side==='buy'?a.cash:owned;setAmount(String(p===100?max:Math.floor(max*factor*p/100+1e-8)/factor));};
@@ -80,7 +81,8 @@ export function TradeTicket({coin}:{coin:Coin}){
     <div className="sim-fractions">{[25,50,100].map(p=><button data-testid={'trade-fraction-'+p} key={p} disabled={pending||!!review} onClick={()=>fraction(p)}>{p}%</button>)}</div>
     {q && <dl className="sim-quote">
       <div><dt>{t('Цена исполнения','Fill price')}</dt><dd>{unit(q.price,lang)} SIM</dd></div>
-      <div><dt>{t('Проскальзывание','Price impact')}</dt><dd>{number(q.impactBps/100,lang,3)}%</dd></div>
+      <div><dt>{t('Проскальзывание','Execution slippage')}</dt><dd>{number(q.impactBps/100,lang,3)}%</dd></div>
+      {q.amm&&<div><dt>{t('Цена пула после заявки','Pool mark after order')}</dt><dd>{unit(q.referencePrice*q.amm.flow.factor**2,lang)} SIM</dd></div>}
       <div><dt>{t('Комиссия','Fee')} · 0.20%</dt><dd>{money(q.fee,lang)} SIM</dd></div>
       <div className="sim-result"><dt>{side==='buy'?t('Токенов к получению','Tokens received'):t('К зачислению','Net proceeds')}</dt><dd>{side==='buy'?unit(q.quantity,lang)+' '+coin.ticker:money(q.cashDelta,lang)+' SIM'}</dd></div>
     </dl>}
@@ -91,7 +93,7 @@ export function TradeTicket({coin}:{coin:Coin}){
     </>:<button data-testid="trade-review" className="sim-order" disabled={!preview||!!issue||pending||busy} onClick={makeReview}>{side==='buy'?t('Рассчитать покупку','Review buy'):t('Рассчитать продажу','Review sell')} <ChevronRight size={14}/></button>}
     {receipt?<div className="sim-receipt" data-testid="trade-receipt" role="status"><Check size={14}/><span><b>{t('Исполнено','Filled')}</b> · {unit(receipt.quantity,lang)} {receipt.ticker}<br/>{signed(receipt.cashDelta,lang)} SIM · {unit(receipt.price,lang)} SIM/{receipt.ticker}</span></div>:null}
     {(error||(!review&&issue&&!receipt)) && <p className="sim-error" data-testid="trade-error" role="status">{errText(error||issue,ru)}</p>}
-    <p className="sim-explain">{!active?t('Архив: доступна только продажа по последней модельной цене. ','Archived: sell only, using the final model price. '):''}{t('Только игровые $ SIM. Пополнений и вывода нет.','Fictional $ SIM only. No deposits or withdrawals.')}</p>
+    <p className="sim-explain">{!active?t('Архив: только закрытие позиции через ваш замороженный пул; торговля NPC завершена. ','Archived: liquidate only against your private frozen pool; NPC trading has ended. '):''}{t('Заявка изменяет ваш личный виртуальный пул и график. Только игровые $ SIM; пополнений и вывода нет.','Your order moves your personal simulated pool and chart. Fictional $ SIM only; no deposits or withdrawals.')}</p>
   </section>;
 }
 
@@ -100,13 +102,13 @@ export function TradePortfolio({openCoin}:{openCoin:(id:string)=>void}){
   const [showAll,setShowAll]=useState(false),ru=lang==='ru',t=(r:string,e:string)=>ru?r:e;
   const rows=useMemo(()=>{
     const active=new Map(snap.coins.map(c=>[c.id,c]));
-    return (a?.positions||[]).map(p=>{const c=active.get(p.coinId) || market().detail(p.coinId)?.coin;return {p,price:c?.price,value:c ? c.price*p.quantity:null,active:active.has(p.coinId)};});
+    return (a?.positions||[]).map(p=>{const c=active.get(p.coinId) || market().detail(p.coinId)?.coin;let value:number|null=null; if(c) try{value=markPosition(p,c.price).value;}catch{/* Unrepresentable mark is unavailable, not zero. */} return {p,price:c?.price,value,active:active.has(p.coinId)};});
   },[a,snap]);
   if(!a)return null;
-  const marked=rows.every(r=>r.value!==null), assets=rows.reduce((v,r)=>v+(r.value||0),0),cost=rows.reduce((v,r)=>v+r.p.cost,0), pnl=assets-cost;
+  const marked=rows.every(r=>r.value!==null), assets=rows.reduce((v,r)=>v+Math.round((r.value||0)*100),0)/100,cost=rows.reduce((v,r)=>v+Math.round(r.p.cost*100),0)/100, pnl=Math.round((assets-cost)*100)/100;
   return <section className="sim-wallet" data-testid="trade-wallet">
     <div className="sim-kicker"><span className="sim-dot"/>{t('ИГРОВОЙ СЧЁТ','SIMULATED ACCOUNT')}<span>SIM</span></div>
-    <h2>{t('Торговый портфель','Trading portfolio')}</h2><p>{t('Стартовый баланс $500 SIM выдаётся один раз. Оценка активов меняется вместе с игровым рынком.','Each new game starts with $500 SIM once. Position values follow the simulated market.')}</p>
+    <h2>{t('Торговый портфель','Trading portfolio')}</h2><p>{t('Стартовый баланс $500 SIM выдаётся один раз. Оценка по текущей цене пула, не гарантированная сумма продажи.','Each game starts with $500 SIM once. Equity uses the pool mark, not guaranteed sale proceeds.')}</p>
     <div className="sim-metrics">
       <div><span>{t('Стоимость счёта','Account equity')}</span><b data-testid="trade-equity">{marked?money(a.cash+assets,lang):'—'}</b></div>
       <div><span>{t('Свободно · SIM','Available · SIM')}</span><b>{money(a.cash,lang)}</b></div>

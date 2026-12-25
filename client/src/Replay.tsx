@@ -35,7 +35,8 @@ export default function Replay() {
   const p = useWorld((x) => x.progress),
     l = p.settings.language,
     s = useWorld((x) => x.snapshot),
-    busy = useWorld((x) => x.busy);
+    busy = useWorld((x) => x.busy),
+    identity = useWorld(x => x.user?.id || 'guest');
   const t = (r: string, e: string) => tr(l, r, e);
   const [seed, setSeed] = useState(s.seed),
     [seedDraft, setDraft] = useState(s.seed),
@@ -50,13 +51,17 @@ export default function Replay() {
   const [erase, setErase] = useState('');
   const engine = useMemo(() => {
     const sc = seed.startsWith('px-scene:') ? seed.slice(9) : '';
-    return createMarket(seed, {
+    const market = createMarket(seed, {
       count: 120,
       ...(SCENARIOS.includes(sc as Scenario)
         ? { scenario: sc as Scenario }
         : {}),
     });
-  }, [seed]);
+    // Personal orders affect the matching saved live seed only. Unrelated seeded
+    // scenarios remain canonical independently reproducible worlds.
+    if (seed === s.seed) market.setPlayerFlow(p.trading.marketFlow ?? []);
+    return market;
+  }, [seed, s.seed, p.trading.marketFlow, identity]);
   const memo = useRef({ engine, tick: -1, ss: engine.snapshot() });
   if (memo.current.engine !== engine || memo.current.tick !== tick) {
     if (engine.tick !== tick) {
@@ -136,16 +141,20 @@ export default function Replay() {
                 <b>{c.ticker}</b>
                 <span>{pct(c.changePct)}</span>
                 <small>
-                  {compact(c.volume, l)} SU · {t('объём', 'activity')}
+                  {compact(c.volume, l)} SIM · {t('объём свопов', 'swap volume')}
                 </small>
               </div>
               <MarketChart
+                coinId={c.id}
+                contextId={seed + '|' + identity}
                 candles={engine.candles(c.id, tf, 160)}
                 events={detail.events}
+                fills={detail.fills}
                 timeframe={tf}
                 onTimeframe={setTf}
                 language={l}
                 price={c.price}
+                supply={c.supply}
                 ticker={c.ticker}
                 lowPower={p.settings.lowPower}
               />

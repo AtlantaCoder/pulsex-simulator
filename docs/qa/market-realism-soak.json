@@ -1,0 +1,108 @@
+{
+  "120": {
+    "count": 120,
+    "windowSeconds": 900,
+    "snapshots": 901,
+    "checkedCoinRows": 108120,
+    "wallMs": 10165,
+    "snapshotMs": {
+      "n": 891,
+      "p50": 1.5463,
+      "p95": 22.2943,
+      "p99": 48.0652,
+      "max": 330.9078
+    },
+    "chart30s60BarsMs": {
+      "n": 15,
+      "p50": 0.096,
+      "p95": 27.6717,
+      "p99": 27.6717,
+      "max": 27.6717
+    },
+    "postGcHeapMiB": [
+      14.33,
+      15.74,
+      16.97,
+      18.85,
+      19.49,
+      20.98,
+      21.72
+    ],
+    "retainedHeapDeltaMiB": 2.65,
+    "tokensEverSeen": 258,
+    "successiveQuotes": 107862,
+    "absoluteOneSecondPriceChangePct": {
+      "n": 107862,
+      "p50": 0,
+      "p95": 0.3449,
+      "p99": 1.1108,
+      "max": 97.1812
+    },
+    "absoluteFiveSecondPriceChangePct": {
+      "n": 106834,
+      "p50": 0,
+      "p95": 0.9656,
+      "p99": 3.2837,
+      "max": 99.0159
+    },
+    "maxRunupFromFirstObservedPricePct": 370.61918571149175,
+    "maxPeakToLaterTroughPct": 99.0217786291521,
+    "tokensWith10xFromFirstSeen": 0,
+    "tokensWith50PctDrawdown": 4,
+    "sampled1sBars": 1080,
+    "barsWithAnyWick": 85,
+    "barsWithZeroVolume": 938
+  },
+  "1000": {
+    "count": 1000,
+    "windowSeconds": 900,
+    "snapshots": 901,
+    "checkedCoinRows": 901000,
+    "wallMs": 16080,
+    "snapshotMs": {
+      "n": 891,
+      "p50": 10.6711,
+      "p95": 28.7127,
+      "p99": 100.2808,
+      "max": 269.8276
+    },
+    "chart30s60BarsMs": {
+      "n": 15,
+      "p50": 0.1473,
+      "p95": 1.121,
+      "p99": 1.121,
+      "max": 1.121
+    },
+    "postGcHeapMiB": [
+      48.7,
+      55.04,
+      62.97,
+      70.38,
+      77.88,
+      85.34,
+      92.96
+    ],
+    "retainedHeapDeltaMiB": 1.13
+  },
+  "release": "1.2",
+  "seed": "pulsex-lab-01",
+  "node": "v24.24.0",
+  "arch": "x64",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "method": "Accelerated deterministic game-only simulations. Not real venue observations and not mobile FPS.",
+  "week": {
+    "simulatedSeconds": 604800,
+    "spacingSeconds": 3600,
+    "snapshots": 168,
+    "checkedCoinRows": 168000,
+    "snapshotMs": {
+      "n": 168,
+      "p50": 195.2634,
+      "p95": 1012.8039,
+      "p99": 2663.3152,
+      "max": 2822.7697
+    },
+    "wallMs": 80635,
+    "retainedHeapDeltaMiB": 81.74
+  }
+}

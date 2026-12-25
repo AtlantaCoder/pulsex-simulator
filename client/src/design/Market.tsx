@@ -126,9 +126,10 @@ const StageIcon = ({ stage, size = 14 }: { stage: Stage; size?: number }) =>
     <FlagTriangleRight size={size} />
   );
 const share = (n: number) => Math.round(n) + '%';
-type Sort = 'fresh' | 'volume' | 'change' | 'cap' | 'holders';
+type Sort = 'fresh' | 'volume' | 'change' | 'cap' | 'holders' | 'swaps';
 const sortOptions: [Sort, string, string][] = [
   ['fresh', 'Сначала новые', 'Newest first'],
+  ['swaps', 'По сделкам (5м)', 'By swaps (5m)'],
   ['volume', 'По объёму', 'By activity'],
   ['change', 'По динамике', 'By change'],
   ['cap', 'По капитализации', 'By market cap'],
@@ -143,7 +144,9 @@ const sorter = (sort: Sort) => (a: Coin, b: Coin) =>
         ? b.holders - a.holders
         : sort === 'volume'
           ? b.volume - a.volume
-          : b.listedAt - a.listedAt) || a.id.localeCompare(b.id);
+          : sort === 'swaps'
+            ? b.buys5m + b.sells5m - a.buys5m - a.sells5m
+            : b.listedAt - a.listedAt) || a.id.localeCompare(b.id);
 function VirtualItems({
   items,
   h,
@@ -218,6 +221,7 @@ const Card = memo(function Card({
   newsTitle: string;
 }) {
   const ru = l === 'ru';
+  const txCount = c.buys5m + c.sells5m;
   return (
     <article className="pulse-card">
       <div className="card-top">
@@ -286,7 +290,7 @@ const Card = memo(function Card({
             width={90}
             height={22}
           />
-          <strong className={c.changePct >= 0 ? 'positive' : 'negative'}>
+          <strong className={c.changePct >= 0 ? 'positive' : 'negative'} title={ru ? 'Изменение марки за 5 минут' : '5-minute mark change'}>
             {signed(c.changePct)}
           </strong>
         </div>
@@ -304,10 +308,20 @@ const Card = memo(function Card({
           <Waves />
           {compact(c.liquidity)}
         </span>
-        <span title={ru ? 'Объём активности' : 'Activity volume'}>
+        <span title={ru ? 'Объём свопов за 1 час, SIM' : '1-hour swap volume, SIM'}>
           <AudioLines />
           {compact(c.volume)}
         </span>
+      </div>
+      <div className="card-flow" aria-label={ru ? 'Свопы за 5 минут' : '5-minute swaps'}>
+        <span className="flow-tag">5M</span>
+        <span className="flow-count">{txCount.toLocaleString('en-US')}</span>
+        <div className="flow-meter" role="img" aria-label={`${c.buys5m} ${ru ? 'покупок' : 'buys'} / ${c.sells5m} ${ru ? 'продаж' : 'sells'}`}>
+          {txCount > 0 && <><i style={{flexGrow:c.buys5m}} /><b style={{flexGrow:c.sells5m}} /></>}
+        </div>
+        <span className="positive" title={ru ? 'Покупки' : 'Buys'}>{compact(c.buys5m)}</span>
+        <span className="negative" title={ru ? 'Продажи' : 'Sells'}>{compact(c.sells5m)}</span>
+        <span className="flow-volume" title={ru ? 'Объём за 5 минут, SIM' : '5-minute SIM volume'}>{compact(c.volume5m)}</span>
       </div>
       <div className="card-signals">
         <span title={ru ? 'Доля разработчика' : 'Developer share'}>
@@ -729,7 +743,7 @@ export default function Market({
         <div className="summary-cell">
           <span className="metric-name">
             <AudioLines size={13} />
-            {tr('ОБЪЁМ', 'ACTIVITY VOL.')}
+            {tr('ОБЪЁМ 1Ч', '1H SWAP VOL.')}
           </span>
           <strong>
             <QuoteTick value={compact(volume)} /> <small>u</small>
@@ -969,7 +983,7 @@ export default function Market({
                 {groups[s].length ? (
                   <VirtualItems
                     items={groups[s]}
-                    h={layout === 'compact' ? 157 : 174}
+                    h={layout === 'compact' ? 175 : 192}
                     compactMode={layout === 'compact'}
                     render={(c) => (
                       <Card

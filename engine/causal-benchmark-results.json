@@ -1,0 +1,62 @@
+{
+  "source": "synthetic PulseX engine only",
+  "node": "v24.24.0",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "platform": "linux",
+  "arch": "x64",
+  "sampleCount": 90,
+  "benchmarkSeed": "market-v2-perf",
+  "perf": [
+    {
+      "count": 120,
+      "firstMs": 168.93313800000004,
+      "p50Ms": 1.0231400000000122,
+      "p95Ms": 3.1522160000000667,
+      "maxMs": 9.514672000000019,
+      "postGcHeapMiB": 14.77630615234375
+    },
+    {
+      "count": 1000,
+      "firstMs": 927.61406,
+      "p50Ms": 18.946508999999423,
+      "p95Ms": 100.39048400000001,
+      "maxMs": 240.32083000000011,
+      "postGcHeapMiB": 51.83967590332031
+    }
+  ],
+  "stress": [
+    {
+      "seed": "stress-viral",
+      "scenario": "viral",
+      "count": 1000,
+      "fromTick": 0,
+      "toTick": 3600,
+      "sampleEverySeconds": 30,
+      "metric": "trough-to-peak percentage",
+      "example": {
+        "coinId": "px-1ne8zbg-7-7",
+        "tick": 3000,
+        "pct": 3911.914411987498,
+        "fromMark": 2.1769480405970865,
+        "toMark": 87.33729218219396
+      }
+    },
+    {
+      "seed": "stress-fraud",
+      "scenario": "fraud",
+      "count": 1000,
+      "fromTick": 0,
+      "toTick": 3600,
+      "sampleEverySeconds": 30,
+      "metric": "peak-to-trough drawdown percentage",
+      "example": {
+        "coinId": "px-rx6r2l-jo-2",
+        "tick": 3600,
+        "pct": 99.6683090689888,
+        "fromMark": 95.45614492122598,
+        "toMark": 0.31661937579660965
+      }
+    }
+  ],
+  "limitations": "Non-isolated Node.js measurements, not real-device FPS or market observation. Stress cohorts are deliberately synthetic, not calibrated evidence of actual returns."
+}

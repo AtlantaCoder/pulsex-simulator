@@ -33,7 +33,7 @@ describe("independent SIM trade boundaries on disposable PostgreSQL",()=>{
   }
   const clock=(await app.inject({method:"GET",url:"/api/market"})).json();
   const e=createMarket(clock.seed,{count:clock.count});e.seek(clock.tick);
-  const c=e.snapshot().coins.find(x=>x.price>0.1 && x.price < 10)!;expect(c).toBeTruthy();coinId=c.id;price=c.price;
+  const c=e.snapshot().coins.find(x=>x.price>0.00001 && x.price < 10 && x.liquidity>2000)!;expect(c).toBeTruthy();coinId=c.id;price=c.price;
  });
  afterAll(async()=>{if(app)await app.close();await db.player.deleteMany({where:{username:{in:names}}});await db.$disconnect();});
  it("issues precisely one 500-SIM grant to two distinct new identities; network reads cannot repeat it",async()=>{
@@ -56,11 +56,11 @@ describe("independent SIM trade boundaries on disposable PostgreSQL",()=>{
   const first=await state(a);expect(first.revision).toBe(1);expect(first.history).toHaveLength(1);
   expect(first.cash).toBeGreaterThanOrEqual(100);expect(first.cash).toBeLessThan(101);
   expect(first.history[0].referencePrice).toBeCloseTo(price,8);
-  expect(first.history[0].price).toBeGreaterThanOrEqual(price);expect(first.history[0].fee).toBeGreaterThan(0);
+  expect(first.history[0].price).toBeGreaterThanOrEqual(price);expect(first.history[0].fee).toBeGreaterThan(0);expect(first.marketFlow).toHaveLength(1);
   const filled=orders[results.findIndex(r=>r.statusCode===200)];
   expect((await post(filled,a)).statusCode).toBe(200);expect(await state(a)).toEqual(first);
   expect([400,409]).toContain((await post({...filled,amount:2},a)).statusCode);
-  expect(await state(a)).toEqual(first);expect((await state(actors[1])).positions).toEqual([]);
+  expect(await state(a)).toEqual(first);const other=await state(actors[1]);expect(other.positions).toEqual([]);expect(other.marketFlow??[]).toEqual([]);
  });
  it("insufficient funds, unowned quantity, and exceeded price protection reject atomically; authorized full sell settles a positive cash-only account",async()=>{
   const a=actors[0],before=await state(a);

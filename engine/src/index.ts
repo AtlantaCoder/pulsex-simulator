@@ -1,84 +1,33 @@
-import {SCENARIOS, TIMEFRAMES, type Scenario, type MarketOptions, type MarketSnapshot, type Coin, type CoinDetail, type MarketEvent, type MarketEvent as E, type Activity, type NPC, type News, type Investigation, type Timeframe, type Candle} from './types';
+import {SCENARIOS, TIMEFRAMES, type Scenario, type MarketOptions, type MarketSnapshot, type Coin, type CoinDetail, type MarketEvent, type MarketEvent as E, type Activity, type NPC, type News, type Investigation, type Timeframe, type Candle, type MarketPrint, type PlayerMarketFlow} from './types';
 import {names,adjectives,nouns,colors,stories,sources,captions,roles,actorNames,acts,patterns,scenarioDescriptions,sig} from './content';
+import {CausalTape,TapeView} from './causal-market';
 export * from './types';
 export {translateEngineText,scenarioDescriptions} from './content';
 export const DEFAULT_SEED='pulse-observatory';
 export const EPOCH=1773849600; // fictional observation epoch, seconds UTC
 export const MAX_TICK=2147483647;
 const periods=[185,340,540,750,1100,1580,2700,10800,86400,86400*70];
-const seconds:Record<Timeframe,number>={'1S':1,'5S':5,'15S':15,'1M':60,'5M':300,'15M':900,'1H':3600,'4H':14400,'1D':86400};
+const seconds:Record<Timeframe,number>={'1S':1,'5S':5,'15S':15,'30S':30,'1M':60,'5M':300,'15M':900,'1H':3600,'4H':14400,'1D':86400};
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
 const finiteInt=(v:number,min:number,max:number)=>Number.isFinite(v)?clamp(Math.floor(v),min,max):min;
 const round=(v:number,p=100)=>Math.round(v*p)/p;
-const priceRound=(v:number)=>round(Math.max(0.000001,v),1e8);
 const mod=(n:number,d:number)=>((n%d)+d)%d;
 function mix(n:number){n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),0x45d9f3b);return(n^(n>>>16))>>>0}
 function hash(s:string){let n=2166136261;for(let i=0;i<s.length;i++)n=Math.imul(n^s.charCodeAt(i),16777619);return mix(n)}
 const u=(v:number)=>mix(v)/4294967296;
 interface Spec {id:string;lane:number;gen:number;group:number;born:number;period:number;storyTime:number;event:number;correction:number;h:number;name:string;ticker:string;scenario:Scenario;
- base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;dev:number;category:number;story:number;weights:number[];anomaly:boolean;phase:number;eventId:string;end:number;caseMemo?:Investigation;sparkMemo?:{bucket:number;values:number[]}}
+ base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;dev:number;category:number;story:number;weights:number[];anomaly:boolean;phase:number;eventId:string;end:number;caseMemo?:Investigation;sparkMemo?:{bucket:number;values:number[]};tape?:CausalTape;view?:TapeView;viewVersion?:number}
 function stepCurve(x:number,m:number,w:number){const z=clamp((x-m)/w,0,1);return z*z*(3-2*z)}
-function trajectory(k:Scenario,x:number){switch(k){
- case 'growth':return x*.56;case 'viral':return 1.8*stepCurve(x,.05,.22)-1.0*stepCurve(x,.48,.46);
- case 'fade':return .52*stepCurve(x,0,.2)-1.48*stepCurve(x,.29,.43);
- case 'panic':return .3*stepCurve(x,0,.25)-1.55*stepCurve(x,.44,.07)+.25*stepCurve(x,.63,.24);
- case 'recovery':return -.9*stepCurve(x,.13,.2)+1.35*stepCurve(x,.53,.42);
- case 'sideways':return .06*Math.sin(x*17);
- case 'abandoned':return .26*stepCurve(x,.02,.22)-1.75*stepCurve(x,.38,.43);
- case 'fraud':return 1.08*stepCurve(x,.02,.28)-3.4*stepCurve(x,.51,.041);
- case 'comeback':return -.34*stepCurve(x,.08,.23)+1.56*stepCurve(x,.55,.31);
-}}
-function tapeStep(t:number,s:Spec){
- // The seeded pre-session archive defines actual observations, not resampled random candles.
- if(t < -86400)return 3600;if(t < -3600)return 60;if(t < -300)return 15;
- // Mature, slow-moving cohorts get a fixed sparser cadence after their first live hour.
- return t>=3600&&t-s.born>3600?(s.period>=86400*7?120:s.period>=86400?15:1):1;
-}
-function eventRelative(t:number,s:Spec){const st=tapeStep(t,s);const lastDense=t>=3600&&st>1?Math.max(3599,s.born+3600):s.born;return Math.max(s.born,Math.min(t,lastDense),Math.floor(t/st)*st)}
 function latestMarketTime(t:number){return EPOCH+Math.floor(t)}
 function sentiment(t:number,phase:number){return .5+.23*Math.sin(t/773+phase)+.17*Math.sin(t/3769+phase*1.6)+.07*Math.sin(t/74+phase*.6)}
-function localWave(s:Spec,t:number) {const age=t-s.born, p=s.phase;return .52*Math.sin(age/(15+s.weights[0]*22)+p)+.29*Math.sin(age/(39+s.weights[1]*57)+p*2.7)+.19*Math.sin(age/(6+s.weights[2]*8)+p*.4)}
-function effects(s:Spec,t:number,marketPhase:number){
- const age=Math.max(0,t-s.born), x=clamp(age/s.period,0,1.3);
- const sentimentNow=sentiment(t,marketPhase), theme=Math.max(0,1-Math.abs(x-.23)/.25);
- const hype=s.attention*(.12+theme*.65+s.community*.22), launch=Math.exp(-age/Math.min(120,s.period*.08));
- const npcFlow=localWave(s,t)*(.06+s.auto*.04)+launch*(s.weights[6]*.09)+s.weights[4]*theme*.1;
- const investigationImpact=!s.anomaly?0:
-   (s.category===0?-1.5:s.category===1?-.7:s.category===4?-.5:s.category===5?-.32:s.category===8?-.8:-.12)*stepCurve(x,.515,.085);
- const shock=trajectory(s.scenario,x)+investigationImpact, liquidity=.19+.81*s.liq;
- const exponent=shock*(.71+s.control*.27)+((sentimentNow-.5)*.24+hype*.15+npcFlow)/(.75+liquidity*.28);
- const price=priceRound(s.base*Math.exp(exponent));
- return {price,shock,hype,launch,theme,x};
-}
-// Monotonic cumulative activity. Differences are exact and additive, from one second to a day.
-function cumulative(s:Spec,t:number):number{
- if(t<s.born)return 0;
- const age=t-s.born+1, warm=Math.min(120,s.period*.08),base=7+55*s.liq+13*s.community;
- const k=s.period, phase=s.phase;
- const launch=s.auto*110*warm*(1-Math.exp(-age/warm));
- const early=Math.min(age,k*.53),late=Math.max(0,age-early);
- const decay=s.scenario==='abandoned'||s.scenario==='fraud'||(s.anomaly&&s.category===8)?.15:1;
- const cyc=(x:number)=>x+1.6*(Math.cos(phase)-Math.cos(x/10+phase));
- const sourcePulse=Math.min(1,Math.max(0,(age-k*.06)/(k*.34)));
- const news=s.attention*(26+s.weights[4]*30)*k*.34*sourcePulse;
- return Math.round(100*(base*(cyc(early)+decay*(cyc(early+late)-cyc(early)))+launch+news))/100;
-}
-function activityVol(s:Spec,t:number,marketPhase:number){
- const {hype,launch,theme,x}=effects(s,t,marketPhase);
- const dry=(s.scenario==='abandoned'||s.scenario==='fraud')&&x>.55?.17:1;
- return Math.max(.001,(7+55*s.liq+50*s.auto*launch+44*hype+20*theme)*(1+.18*Math.sin(t/4+s.phase))*dry);
+function attention(s:Spec,t:number,price:number){const age=Math.max(0,t-s.born),x=clamp(age/s.period,0,1.3),theme=Math.max(0,1-Math.abs(x-.23)/.25);
+ return {x,theme,launch:Math.exp(-age/Math.min(120,s.period*.08)),hype:s.attention*(.12+theme*.65+s.community*.22),shock:Math.log(price/s.base)};
 }
 function rangeLimit<T>(cache:Map<string,T>,cap:number){while(cache.size>cap){const k=cache.keys().next().value as string|undefined;if(k===undefined)break;cache.delete(k)}}
-function selectedRole(s:Spec,age:number,ordinal:number){
- if(age<Math.min(28,s.period*.08)&&ordinal%2===0)return 6;
- if(age>s.period*.5&&s.scenario==='abandoned'&&ordinal%3===0)return 1;
- const r=u(s.h+ordinal*1973);
- const silentDeveloper=s.anomaly&&s.category===1&&age>s.period*.34;
- let sum=0; const w=s.weights.reduce((a,b,i)=>a+(silentDeveloper&&i===3?0:b),0);for(let i=0;i<9;i++){if(silentDeveloper&&i===3)continue;sum+=s.weights[i];if(r<=sum/w)return i}return 0;
-}
 export class MarketEngine {
  readonly seed:string;readonly count:number;readonly scenario?:Scenario;
  private clock=0; private key:number;private token:string;private phase:number;
+ private flowVersion=0;private playerFlow=new Map<string,PlayerMarketFlow[]>();
  private specCache=new Map<string,Spec>();private candleCache=new Map<string,Candle>();private snapCache:MarketSnapshot|null=null;
  constructor(seed:string,opts:MarketOptions={}){
   this.seed=String(seed??DEFAULT_SEED).slice(0,128)||DEFAULT_SEED;this.key=hash(this.seed);this.token=this.key.toString(36);
@@ -87,6 +36,12 @@ export class MarketEngine {
  get tick(){return this.clock}
  step(n=1){return this.seek(this.clock+finiteInt(n,0,MAX_TICK))}
  seek(tick:number){const t=finiteInt(tick,0,MAX_TICK);if(t!==this.clock){this.clock=t;this.snapCache=null}return this}
+ /** Per-account fictional flow only; no public/shared mutation and no real network. */
+ setPlayerFlow(flows:readonly PlayerMarketFlow[]=[]){
+  this.playerFlow.clear();for(const f of flows){if(!f||typeof f.coinId!=='string'||!Number.isFinite(f.time)||!Number.isFinite(f.factor)||f.factor<=0)continue;const list=this.playerFlow.get(f.coinId)??[];list.push(f);this.playerFlow.set(f.coinId,list)}
+  this.flowVersion++;this.snapCache=null;this.candleCache.clear();return this;
+ }
+ private tape(s:Spec){if(!s.tape)s.tape=new CausalTape(s,EPOCH,this.phase);if(!s.view||s.viewVersion!==this.flowVersion){s.view=new TapeView(s.tape,this.playerFlow.get(s.id));s.viewVersion=this.flowVersion;s.sparkMemo=undefined}return s.view}
  private groupInfo(lane:number){
   const group=Math.floor(lane/3);const period=periods[group%periods.length];
   const phase=group===0?Math.floor(period*.42):group===1?Math.floor(period*.015):Math.floor(period*(.05+.9*u(this.key+group*151)));
@@ -109,7 +64,7 @@ export class MarketEngine {
   if(anomaly&&[2,3,7,8].includes(category)){w[8]*=2.2;w[7]*=1.5}
   if(anomaly&&[0,6].includes(category))w[2]*=2;
   const spec:Spec={id,lane,gen,group:g.group,born,period:g.period,storyTime:b,event:born+Math.floor(g.period*.34),correction:born+Math.floor(g.period*.54),end:born+g.period-1,h,name:source?source.name+' Echo':newName,ticker:source?source.ticker+'X':newTicker,scenario:scene,
-   base:.02+u(h+76)**3*10,supply:150000+u(h+4)*1.8e6,liq:.15+.8*u(h+51),attention:.2+.76*u(h+291),community:u(h+307),auto:.1+.72*u(h+11),control:.12+.75*u(h+91),dev:.02+.25*u(h+72),category,story:common%stories.length,weights:w,anomaly,phase:u(h+5)*6.28,eventId:'news-'+this.token+'-'+g.group.toString(36)+'-'+(gen+1).toString(36)};
+   base:.02+u(h+76)**3*10,supply:Math.max(500,22000*Math.exp((u(h+4)-.5)*7.1+Math.max(0,u(h+136820)-.75)*5.5)/(.02+u(h+76)**3*10)),liq:.15+.8*u(h+51),attention:.2+.76*u(h+291),community:u(h+307),auto:.1+.72*u(h+11),control:.12+.75*u(h+91),dev:.02+.25*u(h+72),category,story:common%stories.length,weights:w,anomaly,phase:u(h+5)*6.28,eventId:'news-'+this.token+'-'+g.group.toString(36)+'-'+(gen+1).toString(36)};
   this.specCache.set(cacheKey,spec);rangeLimit(this.specCache,Math.max(32,this.count*4));return spec;
  }
  private lookup(id:string):Spec|null{
@@ -119,15 +74,12 @@ export class MarketEngine {
   const s=this.spec(lane,gen);return s.id===id?s:null;
  }
  private facts(s:Spec,at=this.tick):Coin{
-  const t=clamp(at,s.born,s.end),age=t-s.born;
-  const p=effects(s,eventRelative(t,s),this.phase);const historyStep=Math.max(1,Math.floor(Math.min(900,s.period*.25)/13));
+  const view=this.tape(s),t=clamp(view.visibleEnd(at),s.born,MAX_TICK),age=Math.min(t,s.end)-s.born,state=view.state(t),past5=view.state(t-300),pastHour=view.state(t-3600);
+  const p=attention(s,Math.min(t,s.end),state.price);const historyStep=Math.max(1,Math.floor(Math.min(300,s.period*.25)/13));
   const bucket=Math.floor(t/historyStep)*historyStep;
-  if(s.sparkMemo?.bucket!==bucket){
-   const values=Array.from({length:13},(_,i)=>effects(s,eventRelative(Math.max(s.born,bucket-(12-i)*historyStep),s),this.phase).price);
-   s.sparkMemo={bucket,values};
-  }
-  const sparkline=[...s.sparkMemo.values,p.price];
-  const changePct=round((p.price/(sparkline[0]||p.price)-1)*100);
+  if(s.sparkMemo?.bucket!==bucket){const values=Array.from({length:13},(_,i)=>view.state(Math.max(s.born-1,bucket-(12-i)*historyStep)).price);s.sparkMemo={bucket,values}}
+  const sparkline=[...s.sparkMemo.values,state.price];
+  const changePct=round((state.price/past5.price-1)*100);
   const half=Math.min(s.period*.3,540), migr=Math.min(s.period*.68,4400);
   const stage=age<half?'new':age<migr?'final':'migrated';
   const evidence=s.anomaly?stepCurve(p.x,.19,.15):0;
@@ -135,13 +87,14 @@ export class MarketEngine {
   const dev=round(clamp(s.dev*100,1,conc-2));
   const bot=round(clamp((s.auto*.55+p.launch*.25+s.weights[8]*p.theme*.13)*100+([2,3,7,8].includes(s.category)?evidence*18:0),1,97));
   const liqLoss=s.anomaly&&s.category===0&&t>=s.correction?.08:s.scenario==='fraud'&&p.x>.54?.22:1;
-  const liq=round(s.base*s.supply*((s.liq*.18+.035)*(1+p.hype*.4))*liqLoss);
   const sigs:string[]=[];if(conc>58)sigs.push(sig.concentration);if(bot>42)sigs.push(sig.bots);
   if(s.anomaly&&t>=s.event&&!sigs.includes(patterns[s.category][3]))sigs.push(patterns[s.category][3]);
   if(s.anomaly&&t>=s.correction&&!sigs.includes(patterns[s.category][2]))sigs.push(patterns[s.category][2]);
   const risk=Math.round(clamp(8+concentratedRisk(conc)+bot*.29+(s.anomaly&&t>=s.event?19:0)+(liqLoss<.5?17:0),3,98));
   return {id:s.id,name:s.name,ticker:s.ticker,avatarSeed:s.h,color:colors[s.h%colors.length],stage,listedAt:latestMarketTime(s.born),
-   price:p.price,marketCap:round(s.supply*p.price),liquidity:liq,volume:round(cumulative(s,eventRelative(t,s))-cumulative(s,t-3600<s.born?s.born-1:eventRelative(t-3600,s))),holders:Math.max(1,Math.round((70+s.community*2600)*(.18+p.hype*.62+.4*Math.min(1,age/(s.period*.26)))*Math.exp(p.shock*.32))),
+   price:state.price,marketCap:s.supply*state.price,liquidity:2*state.y,volume:Math.max(0,state.volume-pastHour.volume),supply:s.supply,baseReserve:state.x,quoteReserve:state.y,
+   buys5m:state.buys-past5.buys,sells5m:state.sells-past5.sells,volume5m:Math.max(0,state.volume-past5.volume),marketTime:latestMarketTime(at),lastTradeTime:latestMarketTime(state.last),
+   holders:Math.max(1,Math.round((70+s.community*2600)*(.18+p.hype*.62+.4*Math.min(1,age/(s.period*.26)))*Math.exp(clamp(p.shock,-6,6)*.32))),
    changePct,devPct:dev,topPct:conc,botPct:bot,risk,signals:sigs,sparkline,newsIds:[s.eventId]};
  }
  private newsFor(s:Spec):News{
@@ -190,17 +143,18 @@ export class MarketEngine {
   this.snapCache={seed:this.seed,tick:this.tick,time:latestMarketTime(this.tick),sentiment:Math.round(100*sentiment(this.tick,this.phase)),coins,news:news.slice(0,180),cases:cases.slice(0,150)};
   return this.snapCache;
  }
+ coin(id:string):Coin|null{const s=this.lookup(id);return s?this.facts(s):null}
  detail(id:string):CoinDetail|null{
-  const s=this.lookup(id);if(!s)return null;const at=Math.min(this.tick,s.end),age=at-s.born,coin=this.facts(s,at);
+  const s=this.lookup(id);if(!s)return null;const view=this.tape(s),at=view.visibleEnd(this.tick),coin=this.facts(s);
   const participants:NPC[]=roles.map((role,i)=>({id:s.id+':npc:'+i,name:actorNames[i],role,avatarSeed:mix(s.h+i*19),sharePct:0}));
   participants[3].sharePct=coin.devPct;const total=s.weights.reduce((acc,w,i)=>i===3?acc:acc+w,0);
   for(let i=0;i<9;i++){if(i!==3)participants[i].sharePct=round((coin.topPct-coin.devPct)*s.weights[i]/total)}
-  const cadence=Math.max(1,Math.floor(Math.min(90,s.period*.017))),endEvent=Math.floor(age/cadence);
-  const ordinals=Array.from(new Set([0,...Array.from({length:Math.min(32,endEvent+1)},(_,i)=>endEvent-i)])).sort((a,b)=>b-a);
-  const activity:Activity[]=ordinals.map(j=>{const when=s.born+j*cadence;const role=selectedRole(s,j*cadence,j);
-   return {id:s.id+':act:'+j,time:latestMarketTime(when),npcId:participants[role].id,action:acts[role],volume:round(activityVol(s,when,this.phase)*(1+.25*s.weights[role]))}});
+  const fills=view.recent(at,120).reverse();
+  const first=view.prints(s.born,s.born+1,1)[0];const latest=fills.slice(0,32);
+  if(first&&!latest.some(f=>f.id===first.id))latest.push(first);
+  const activity:Activity[]=latest.map(f=>{const idx=participants.findIndex(p=>p.id===f.npcId);return {id:f.id,time:f.time,npcId:f.npcId,action:idx>=0?acts[idx]:'Player',volume:f.notional,side:f.side,quantity:f.quantity,price:f.price,markPrice:f.markPrice,source:f.source}});
   const inv=this.caseFor(s);
-  return {coin,events:this.eventsFor(s),participants,activity,news:[this.newsFor(s)],cases:inv?[inv]:[],developer:participants[3]};
+  return {coin,events:this.eventsFor(s),participants,activity,fills,news:[this.newsFor(s)],cases:inv?[inv]:[],developer:participants[3]};
  }
  investigationKind(caseId:string):string|null{
   const s=typeof caseId==='string'&&caseId.startsWith('case:')?this.lookup(caseId.slice(5)):null;return s&&s.anomaly&&this.tick>=s.correction?patterns[s.category][0]:null;
@@ -210,36 +164,29 @@ export class MarketEngine {
   const s=this.lookup(caseId.slice(5));if(!s||!s.anomaly||this.tick<s.correction)return null;
   return {correct:optionIndex===s.h%4,explanation:patterns[s.category][4]};
  }
+ /** Ascending true prints in UTC second interval [from,to), hard bounded. */
+ fills(id:string,from:number,to:number,limit=5000):MarketPrint[]{
+  const s=this.lookup(id);if(!s||!Number.isFinite(from)||!Number.isFinite(to))return [];
+  const view=this.tape(s),a=Math.max(s.born,Math.ceil(from-EPOCH)),b=Math.min(view.visibleEnd(this.tick)+1,Math.ceil(to-EPOCH));
+  return view.prints(a,b,finiteInt(limit,1,50_000));
+ }
  candles(id:string,frame:Timeframe,limit=120):Candle[]{
   const s=this.lookup(id);if(!s||!TIMEFRAMES.includes(frame))return [];
-  const width=seconds[frame],end=Math.min(this.tick,s.end),endAbs=latestMarketTime(end),maxbars=finiteInt(limit,1,500);
+  const view=this.tape(s),width=seconds[frame],end=view.visibleEnd(this.tick),endAbs=latestMarketTime(end),maxbars=finiteInt(limit,1,500);
   const first=Math.max(Math.floor(latestMarketTime(s.born)/width)*width,Math.floor(endAbs/width)*width-(maxbars-1)*width),bars:Candle[]=[];
   for(let utc=first;utc<=endAbs;utc+=width){
    const key=s.id+':'+width+':'+utc;const cache=this.candleCache.get(key);
    const from=Math.max(s.born,utc-EPOCH),to=Math.min(end,utc+width-1-EPOCH);
-   // A sealed bucket is replay-safe only when the requested view includes its end.
-   const sealed=to===utc+width-1-EPOCH||to===s.end;
+   const sealed=to===utc+width-1-EPOCH;
    if(cache&&sealed){bars.push({...cache});continue}
-   const previous=eventRelative(Math.max(s.born,from-1),s);
-   const open=effects(s,previous,this.phase).price;
-   let high=open,low=open,close=open;
-   const volume=round(cumulative(s,eventRelative(to,s))-cumulative(s,from===s.born?s.born-1:previous));
-   let cursor=from;
-   while(cursor<=to){
-    const stride=tapeStep(cursor,s);
-    let at=Math.ceil(cursor/stride)*stride;
-    if(cursor===s.born)at=cursor;
-    if(at>to)break;
-    const px=effects(s,at,this.phase).price;
-    high=Math.max(high,px);low=Math.min(low,px);close=px;
-    // Historical tape is sparse before observation and dense during live play.
-    cursor=at+1;
-   }
-   const candle={time:utc,open,high,low,close,volume:round(volume)};bars.push(candle);
+   const previous=view.state(from-1),current=view.state(to),range=view.extrema(from,to+1);
+   const close=current.price,open=range.first??close,high=Math.max(open,close,range.high),low=Math.min(open,close,range.low);
+   const candle={time:utc,open,high,low,close,volume:current.buys+current.sells===previous.buys+previous.sells?0:Math.max(0,current.volume-previous.volume)};bars.push(candle);
    if(sealed)this.candleCache.set(key,{...candle});
   }
   rangeLimit(this.candleCache,2048);return bars;
  }
+
 }
 function concentratedRisk(pct:number){return Math.max(0,pct-38)*.7}
 export function createMarket(seed=DEFAULT_SEED,options:MarketOptions={}){return new MarketEngine(seed,options)}

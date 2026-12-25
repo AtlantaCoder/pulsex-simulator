@@ -1,0 +1,115 @@
+{
+  "scope": "Initial frozen 1.2 production UI + real loopback PostgreSQL and WebSocket; final default-chart/LOG-only polish tested independently in offline artifact.",
+  "browserMetrics": {
+    "browser": "158.0.8127.0",
+    "viewport": "1366x768",
+    "readyMs": 1324,
+    "domContentLoadedMs": 212,
+    "loadMs": 212,
+    "resources": 10,
+    "renderedCards": 24,
+    "marketSize": "120",
+    "frames": 90,
+    "p50Ms": 16.7,
+    "p95Ms": 33.4,
+    "longestMs": 66.6
+  },
+  "tests": [
+    {
+      "title": "12 live routes and responsive viewport 360\u00d7800",
+      "status": "passed",
+      "durationMs": 13951
+    },
+    {
+      "title": "12 live routes and responsive viewport 390\u00d7844",
+      "status": "passed",
+      "durationMs": 10391
+    },
+    {
+      "title": "12 live routes and responsive viewport 412\u00d7915",
+      "status": "passed",
+      "durationMs": 9010
+    },
+    {
+      "title": "12 live routes and responsive viewport 768\u00d71024",
+      "status": "passed",
+      "durationMs": 12815
+    },
+    {
+      "title": "12 live routes and responsive viewport 1366\u00d7768",
+      "status": "passed",
+      "durationMs": 14336
+    },
+    {
+      "title": "12 live routes and responsive viewport 1920\u00d71080",
+      "status": "passed",
+      "durationMs": 10089
+    },
+    {
+      "title": "12 live routes and responsive viewport 2560\u00d71440",
+      "status": "passed",
+      "durationMs": 10514
+    },
+    {
+      "title": "guest watchlist, portfolio, research notes, chart tabs and numeric timeframes",
+      "status": "passed",
+      "durationMs": 12046
+    },
+    {
+      "title": "search, combined filters, sorting, hover freeze and live recovery",
+      "status": "passed",
+      "durationMs": 12971
+    },
+    {
+      "title": "true account registration, authenticated progress reload, sign-out, sign-in",
+      "status": "passed",
+      "durationMs": 7760
+    },
+    {
+      "title": "replay fixed seed, scrubbing, speed controls, perspective, save/restore",
+      "status": "passed",
+      "durationMs": 6792
+    },
+    {
+      "title": "investigation debrief, profile history, achievements, training and settings",
+      "status": "passed",
+      "durationMs": 3966
+    },
+    {
+      "title": "news-to-coin graph and distinct propagation metadata",
+      "status": "passed",
+      "durationMs": 3619
+    },
+    {
+      "title": "mobile menu, stage selector, local session fallback and websocket reconnection",
+      "status": "passed",
+      "durationMs": 5273
+    },
+    {
+      "title": "same document real WebSocket reconnect after one simulated transport drop",
+      "status": "passed",
+      "durationMs": 3626
+    },
+    {
+      "title": "production navigation and render measurements",
+      "status": "passed",
+      "durationMs": 3512
+    },
+    {
+      "title": "desktop sidebar buttons, keyboard command and Escape focus restoration",
+      "status": "passed",
+      "durationMs": 18102
+    },
+    {
+      "title": "paper trades: registered account persists across reload and is isolated from guest",
+      "status": "failed",
+      "durationMs": 9883
+    }
+  ],
+  "rerun": {
+    "title": "paper trades: registered account persists across reload and is isolated from guest",
+    "status": "passed",
+    "durationMs": 12100,
+    "note": "Old test fixed arbitrary thin listing -> choose current deep pool from authoritative clock, $50 order, no regrant. Actual separate PostgreSQL 16.2 rerun."
+  }
+}

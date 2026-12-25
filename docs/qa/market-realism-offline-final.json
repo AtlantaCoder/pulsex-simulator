@@ -1,0 +1,70 @@
+{
+  "browser": "158.0.8127.0",
+  "artifactSHA256": "9e316bc93844344f8743bccb475dd941468b404145afde2372ea1d617460b984",
+  "legacySHA256": "23c7bf76c85f2f45597f8fcf94d09a5382c7328ecabdf7f90d3786b069b7652b",
+  "viewports": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "legacyCash": 450,
+      "oldPositionAndHistoryPreserved": true,
+      "afterNewBuyCash": 400,
+      "revision": 2,
+      "afterSellCash": 412.66,
+      "sellRevision": 3,
+      "playerSellFlowFactor": 0.9943318175725425,
+      "playerFlowFactor": 1.0231734256835756,
+      "chartFrameIntervals": {
+        "samples": 180,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 50,
+        "maxMs": 99.89999999999964,
+        "canvasRemounts": 0,
+        "sameCanvas": true
+      },
+      "allTimeframes": true,
+      "capPriceToggle": true,
+      "persistentPlayerTape": true,
+      "routes": 12,
+      "network": 0,
+      "consoleErrors": 0
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "legacyCash": 450,
+      "oldPositionAndHistoryPreserved": true,
+      "afterNewBuyCash": 400,
+      "revision": 2,
+      "afterSellCash": 412.44,
+      "sellRevision": 3,
+      "playerSellFlowFactor": 0.9999122580887703,
+      "playerFlowFactor": 1.0003676541197406,
+      "chartFrameIntervals": {
+        "samples": 180,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.799999999999272,
+        "maxMs": 283.3000000000002,
+        "canvasRemounts": 0,
+        "sameCanvas": true
+      },
+      "allTimeframes": true,
+      "capPriceToggle": true,
+      "persistentPlayerTape": true,
+      "routes": 12,
+      "network": 0,
+      "consoleErrors": 0
+    }
+  ],
+  "defaultChart": {
+    "name": "Static Yak STYA35",
+    "LOG": true,
+    "stableAcrossTicks": true,
+    "cash": 490,
+    "quoteReserve": 214413.62377911925
+  }
+}

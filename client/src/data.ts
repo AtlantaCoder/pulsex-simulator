@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 import { offlineEdition } from './edition';
 import { displayedGuestAccount, executeGuest, GUEST_TRADE_KEY } from './guest-trading';
-import type { TradeOrder, TradeFill } from '../../engine/src/trade-types';
-import { createMarket, type MarketSnapshot } from '@engine';
+import type { TradeOrder, TradeFill, TradeAccount } from '../../engine/src/trade-types';
+import { createMarket, EPOCH, MAX_TICK, type MarketSnapshot } from '@engine';
 import { safeGet, safeSet, type Lang } from './shared';
 import type { Progress, User, Mutation } from '../../server/src/contract';
 
@@ -72,7 +72,23 @@ type Engine = ReturnType<typeof createMarket>;
 let eng: Engine = createMarket(cachedClock?.seed || initialSeed, {
   count: cachedClock?.count || 120,
 });
-if (cachedClock) eng.seek(cachedClock.tick);
+// A durable receipt time is a known observed tick, even if a throttled tab
+// or crashing browser's clock checkpoint lags. Never jump across seed identities.
+function catchUpToOwnFills(account:TradeAccount){
+  const flow=account.marketFlow??[];if(!flow.length)return;
+  const tag=eng.snapshot().coins[0]?.id.split('-').slice(0,2).join('-');
+  if(!tag)return;
+  let tick=eng.tick;
+  for(const f of flow)if(f.coinId.startsWith(tag+'-')){
+    const at=f.time-EPOCH;
+    if(Number.isSafeInteger(at)&&at>=0&&at<=MAX_TICK)tick=Math.max(tick,at);
+  }
+  if(tick>eng.tick)eng.seek(tick);
+}
+const loadedGuest=displayedGuestAccount();
+if(cachedClock)eng.seek(cachedClock.tick);
+catchUpToOwnFills(loadedGuest);
+eng.setPlayerFlow(loadedGuest.marketFlow??[]);
 export const market = () => eng;
 type Conn = 'connecting' | 'live' | 'offline';
 interface State {
@@ -95,6 +111,16 @@ export const useWorld = create<State>(() => ({
 }));
 const set = useWorld.setState,
   get = useWorld.getState;
+// All account transitions replace the personal projection together with the
+// wallet, rather than letting an old identity's price influence survive login.
+let personalSignature=JSON.stringify(loadedGuest.marketFlow??[]);
+const projected = (a:TradeAccount) => {
+  const flow=a.marketFlow??[], signature=JSON.stringify(flow);
+  if(signature!==personalSignature){catchUpToOwnFills(a);eng.setPlayerFlow(flow);personalSignature=signature;}
+  return eng.snapshot();
+};
+function accountState(p:Progress){return {progress:p,snapshot:projected(p.trading)};}
+function rememberClock(){safeSet('clock',JSON.stringify({seed:eng.seed,tick:eng.tick,count:eng.count,revision:1}));}
 export function tell(ru: string, en: string) {
   set({ notice: get().progress.settings.language === 'ru' ? ru : en });
 }
@@ -143,7 +169,7 @@ async function syncIdentity(active: () => boolean = () => true) {
       const p=x.progress || guestProgress();
       // A slower /me issued before a fill must not roll a newer wallet back.
       if(x.user&&previous.user?.id===x.user.id&&previous.progress.trading?.revision>p.trading?.revision) p.trading=previous.progress.trading;
-      set({ user: x.user, progress: p });
+      set({ user: x.user, ...accountState(p) });
       return true;
     }
   } catch {
@@ -157,6 +183,8 @@ function sync(c: Clock) {
   const previous = get().snapshot;
   if (c.seed !== previous.seed || c.count !== activeCount) {
     eng = createMarket(c.seed, { count: c.count });
+    const flow=get().progress.trading.marketFlow??[];
+    eng.setPlayerFlow(flow);personalSignature=JSON.stringify(flow);
     activeCount = c.count;
   }
   if (eng.tick !== c.tick) {
@@ -172,7 +200,7 @@ let revision = 0;
 export function connectWorld() {
   const guestStorage = (event:StorageEvent) => {
     if((event.key===GUEST_TRADE_KEY || event.key===null) && !get().user) {
-      set({progress:{...get().progress,trading:displayedGuestAccount()}});
+      set(accountState({...get().progress,trading:displayedGuestAccount()}));
     }
   };
   window.addEventListener('storage',guestStorage);
@@ -181,7 +209,7 @@ export function connectWorld() {
       status: 'offline',
       ready: true,
       user: null,
-      progress: guestProgress(),
+      ...accountState(guestProgress()),
     });
     const persistFrame = () =>
       safeSet(
@@ -344,7 +372,7 @@ export async function auth(
     );
     if (epoch === authEpoch) {
       ++authEpoch;
-      set({ user: x.user, progress: x.progress });
+      set({ user: x.user, ...accountState(x.progress) });
     }
     return '';
   } catch (e) {
@@ -357,7 +385,7 @@ export async function logout() {
     await request('/api/auth/logout', {}, get().user?.id);
     if (epoch === authEpoch) {
       ++authEpoch;
-      set({ user: null, progress: guestProgress() });
+      set({ user: null, ...accountState(guestProgress()) });
     }
     return true;
   } catch (e) {
@@ -468,7 +496,7 @@ export function mutate(m: Mutation): Promise<boolean> {
         : localMutation(old.progress, m);
       if ((get().user?.id || 'guest') !== expected) return false;
       if (!old.user) { p.trading=displayedGuestAccount(); safeSet(PKEY, JSON.stringify({...p,trading:undefined})); }
-      set({ progress: p });
+      set(accountState(p));
       return true;
     } catch (e) {
       if (
@@ -515,17 +543,18 @@ export function submitTrade(order:TradeOrder, expected:string):Promise<TradeResu
         if(current.status!=='live') return {error:'OFFLINE'};
         next=await request<Progress>('/api/progress',{...order,action:'trade'},expected);
       } else {
-        const trading=await executeGuest(order,()=>{
+        const trading=await executeGuest(order,(account)=>{
           if(!same()) throw Error('IDENTITY_CHANGED');
-          const snap=get().snapshot, active=snap.coins.find(c=>c.id===order.coinId);
+          const snap=projected(account), active=snap.coins.find(c=>c.id===order.coinId);
           const coin=active || (order.side==='sell' ? eng.detail(order.coinId)?.coin : undefined);
           if(!coin) throw Error('INVALID_MARKET');
-          return {market:coin,time:snap.time};
+          return {market:{...coin,impactTime:snap.time},time:snap.time};
         });
         next={...get().progress,trading};
       }
       if(!same()) return {error:'IDENTITY_CHANGED'};
-      set({progress:next});
+      if(!current.user) rememberClock();
+      set(accountState(next));
       const fill=next.trading.history.find(f=>f.id===order.id);
       if(!fill) return {error:'NO_RECEIPT'};
       return {fill};
@@ -533,7 +562,7 @@ export function submitTrade(order:TradeOrder, expected:string):Promise<TradeResu
       if((e as {status?:number}).status===401 || (e as {status?:number}).status===409) {
         await syncIdentity(); if(!same()) return {error:'IDENTITY_CHANGED'};
       }
-      if(!get().user) set({progress:{...get().progress,trading:displayedGuestAccount()}});
+      if(!get().user) set(accountState({...get().progress,trading:displayedGuestAccount()}));
       return {error:(e as {code?:string})?.code || (e as Error)?.message || 'UNKNOWN'};
     } finally {set({busy:false});}
   };

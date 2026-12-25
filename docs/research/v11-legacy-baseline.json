@@ -1,0 +1,39 @@
+{
+  "release": "1.1.0",
+  "seed": "pulsex-lab-01",
+  "node": "v24.24.0",
+  "label": "SIMULATED pre-upgrade baseline only. Not Axiom observations.",
+  "window": "sim seconds 0 through 900, same slot same ID comparisons only",
+  "coinCount": 120,
+  "tokensEverSeen": 258,
+  "successiveQuotes": 107862,
+  "absoluteOneSecondPriceChangePct": {
+    "n": 107862,
+    "p50": 0.1679,
+    "p95": 1.2355,
+    "p99": 3.5046,
+    "max": 47.2695
+  },
+  "absoluteFiveSecondPriceChangePct": {
+    "n": 106834,
+    "p50": 0.8374,
+    "p95": 6.2055,
+    "p99": 17.8716,
+    "max": 93.6525
+  },
+  "maxRunupFromFirstObservedPricePct": 487.5230232779322,
+  "maxPeakToLaterTroughPct": 98.54120619548719,
+  "tokensWith10xFromFirstSeen": 0,
+  "tokensWith50PctDrawdown": 104,
+  "sampled1sBars": 1080,
+  "barsWithAnyWick": 0,
+  "barsWithZeroVolume": 0,
+  "snapshotMs": {
+    "n": 891,
+    "p50": 0.3381,
+    "p95": 1.0365,
+    "p99": 2.5852,
+    "max": 11.4686
+  },
+  "totalElapsedMs": 783
+}

@@ -183,3 +183,35 @@
     height: auto;
   }
 }
+/* Terminal controls remain dense, with a second localized metric row that wraps on narrow phones. */
+.px-chart-periods { flex: 1 1 auto; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.px-chart-periods button { flex: 1 0 auto; }
+.px-chart-switches { flex: 0 1 auto; }
+.px-chart-secondary {
+  display: flex; justify-content: space-between; align-items: center; gap: 7px;
+  padding: 5px 8px; border-bottom: 1px solid #24272e; flex-wrap: wrap;
+}
+.px-chart-metrics, .px-chart-more { display: flex; gap: 2px; align-items: center; }
+.px-chart-metrics { border: 1px solid #2a2e3b; border-radius: 4px; padding: 2px; }
+.px-chart-metrics button { font: 600 11px/1 system-ui; padding-inline: 8px; height: 24px; }
+.px-chart-more button { gap: 4px; padding-inline: 5px; }
+.px-chart-more button.px-chart-follow { color: #24d69a; background: #133027; }
+.px-chart-mark { font: 700 16px/1.1 "JetBrains Mono Variable", ui-monospace, monospace; color: #eef0ff !important; overflow-wrap:anywhere; }
+.px-ohlc { font-size: 10px; }
+.px-no-fills { color: #b6bdcc; opacity: .8; }
+.px-chart-legend { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; padding: 6px 10px; color: #9da4b4; font: 10px/1.35 system-ui; border-top: 1px solid #24272e; }
+.px-chart-legend span { display: inline-flex; gap: 4px; align-items: center; }
+.px-chart-legend b { color: #ebeffb; font: 700 10px/1 monospace; }
+.px-marker-buy, .px-marker-sell { width: 0; height: 0; border-inline: 4px solid transparent; }
+.px-marker-buy { border-bottom: 7px solid #24d69a; }
+.px-marker-sell { border-top: 7px solid #ff5263; }
+@media (max-width: 600px) {
+  .px-chart-periods { flex: 1 0 100%; justify-content: space-between; }
+  .px-chart-periods button { padding-inline: 3px; min-width: 24px; }
+  .px-chart-secondary { padding: 4px 5px; gap: 5px; }
+  .px-chart-metrics button { padding-inline: 6px; font-size: 10px; }
+  .px-chart-more { gap: 1px; }
+  .px-chart-more button { min-width: 23px; padding-inline: 3px; }
+  .px-chart-mark { font-size: 14px; }
+  .px-chart-legend { font-size: 9px; gap: 6px; padding: 5px 8px; }
+}

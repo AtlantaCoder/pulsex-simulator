@@ -15,13 +15,15 @@ import {
   translateEngineText,
   type Timeframe,
   type MarketEvent,
+  type MarketPrint,
   type NPC,
 } from '@engine';
 import { market, mutate, tell, useWorld } from './data';
 import MarketChart from './market-chart';
 import { TradeTicket } from './Trade';
 import { CoinAvatar } from './design/Visuals';
-import { compact, moment, number, pct } from './shared';
+import { compact, moment, number, pct, time } from './shared';
+import { priceText } from './chart-series';
 import './coin-page.css';
 type Props = {
   coinId: string;
@@ -80,7 +82,8 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
     [tab, setTab] = useState<Tab>('Activity'),
     [actorId, setActorId] = useState(''),
     [note, setNote] = useState(''),
-    [marked, setMarked] = useState('');
+    [marked, setMarked] = useState(''),
+    [markedFill, setMarkedFill] = useState('');
   const attempt = useRef('');
   const [noteKey, setNoteKey] = useState('');
   const identity = account?.id || 'guest';
@@ -110,7 +113,17 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
   useEffect(() => {
     setMarked('');
     setActorId('');
-  }, [coinId]);
+    setMarkedFill('');
+  }, [coinId, identity]);
+  useEffect(() => {
+    if (!markedFill || tab !== 'Activity') return;
+    const container = document.getElementById('cp-results');
+    const row = container?.querySelector('[data-marked-fill="true"]');
+    if (container && row) {
+      const a = container.getBoundingClientRect(), b = row.getBoundingClientRect();
+      if (b.top < a.top || b.bottom > a.bottom) container.scrollTop += b.top - a.top - 52;
+    }
+  }, [markedFill, tab]);
   const d = useMemo(() => market().detail(coinId), [coinId, snapshot]),
     candles = useMemo(
       () => market().candles(coinId, tf, 180),
@@ -134,8 +147,8 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
         ? d.developer
         : d.participants.find((x) => x.id === actorId),
     counts = new Map<string, number>();
-  for (const a of d.activity)
-    counts.set(a.npcId, (counts.get(a.npcId) || 0) + 1);
+  for (const f of d.fills)
+    counts.set(f.npcId, (counts.get(f.npcId) || 0) + 1);
   const setEvent = (ev: MarketEvent) => {
     if (ev.newsId) {
       openNews(ev.newsId);
@@ -144,7 +157,12 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
     setMarked(ev.id);
     setTab('History');
   };
-  const chartPrice = number(c.price, lang, c.price < 0.01 ? 8 : 4);
+  const setFill = (fill: MarketPrint) => {
+    setTab('Activity');
+    setActorId('');
+    setMarkedFill(fill.id);
+  };
+  const chartPrice = priceText(c.price);
   const stats: [
     [string, string],
     [string, string],
@@ -156,13 +174,18 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
     [t('Ликвидность', 'Liquidity'), compact(c.liquidity, lang)],
     [t('Держатели', 'Holders'), number(c.holders, lang, 0)],
   ];
-  const rows = d.activity
-    .filter((a) => !active || a.npcId === active.id)
+  const rows = d.fills
+    .filter((f) => !active || f.npcId === active.id)
     .slice()
-    .sort((a, b) => b.time - a.time)
-    .slice(0, 40);
+    .sort((a, b) => b.time - a.time || b.seq - a.seq);
+  const tape = rows.slice(0, 120);
+  if (markedFill && !tape.some(f => f.id === markedFill)) {
+    const selected = rows.find(f => f.id === markedFill);
+    if (selected) tape.push(selected);
+  }
   const role = (n: NPC) => {
     setActorId(n.id);
+    setMarkedFill('');
     setTab('Activity');
   };
   const star = () =>
@@ -224,15 +247,20 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
       <div className="cp-body">
         <div className="cp-main">
           <MarketChart
+            coinId={c.id}
+            contextId={identity}
             candles={candles}
             events={d.events}
+            fills={d.fills}
             timeframe={tf}
             onTimeframe={setTf}
             language={lang}
             price={c.price}
+            supply={c.supply}
             ticker={c.ticker}
             lowPower={progress.settings.lowPower}
             onEvent={setEvent}
+            onFill={setFill}
           />
           <div className="cp-table-section">
             <div
@@ -251,6 +279,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
                   onClick={() => {
                     setTab(x);
                     setMarked('');
+                    setMarkedFill('');
                     if (x === 'Activity') setActorId('');
                   }}
                 >
@@ -275,26 +304,34 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
                       </button>
                     </div>
                   )}
-                  {rows.length ? (
-                    <div className="cp-feed">
-                      {rows.map((a) => (
-                        <div key={a.id}>
-                          <time>{moment(a.time, lang)}</time>
-                          <span>
-                            <b>{actorById.get(a.npcId)?.name || a.npcId}</b>{' '}
-                            {translateEngineText(a.action, lang)}
-                          </span>
-                          <code>{compact(a.volume, lang)} SIM</code>
-                        </div>
-                      ))}
-                    </div>
+                  <div className="cp-tape-label">
+                    <span><i />{t('ЛЕНТА СВОПОВ SIM', 'SIM SWAP TAPE')}</span>
+                    <small>{t('Последние действия участников', 'Recent participant fills')} · {tape.length}</small>
+                  </div>
+                  {tape.length ? (
+                    <table className="cp-trade-tape" data-testid="market-tape">
+                      <thead><tr>
+                        <th>{t('Время UTC', 'Time UTC')}</th>
+                        <th>{t('Сторона / участник', 'Side / actor')}</th>
+                        <th>{t('Токены', 'Tokens')}</th>
+                        <th>{t('Исполнение / марка', 'Fill / mark')}</th>
+                        <th>{t('Объём SIM', 'SIM volume')}</th>
+                      </tr></thead>
+                      <tbody>{tape.map(f => (
+                        <tr key={f.id} data-marked-fill={f.id === markedFill} data-trade-side={f.side} data-trade-source={f.source} data-fill-id={f.id} data-time={f.time} data-price={f.price} data-mark-price={f.markPrice} data-notional={f.notional} data-quantity={f.quantity}>
+                          <td><time dateTime={new Date(f.time * 1000).toISOString()} title={moment(f.time, lang)}>{time(f.time)}</time></td>
+                          <td>
+                            <strong className={f.side === 'buy' ? 'positive' : 'negative'}>{f.side === 'buy' ? t('Покупка', 'Buy') : t('Продажа', 'Sell')}{f.source === 'player' && <em> SIM</em>}</strong>
+                            <small>{f.source === 'player' ? t('Игрок', 'Player') : actorById.get(f.npcId)?.name || translateEngineText(f.role, lang)}</small>
+                          </td>
+                          <td title={priceText(f.quantity)}>{compact(f.quantity, lang)}</td>
+                          <td><span title={t('Средняя цена исполнения', 'Average execution price')}>{priceText(f.price)}</span><small title={t('Марка AMM после сделки', 'AMM mark after fill')}>{priceText(f.markPrice)}</small></td>
+                          <td title={priceText(f.notional)}>{compact(f.notional, lang)}</td>
+                        </tr>
+                      ))}</tbody>
+                    </table>
                   ) : (
-                    <Empty
-                      text={t(
-                        'Новые действия появятся после следующего события.',
-                        'New activity appears after the next event.',
-                      )}
-                    />
+                    <Empty text={t('Нет свопов в доступной истории. Ожидается новая активность.', 'No swaps in the available history. Waiting for new activity.')} />
                   )}
                 </>
               )}

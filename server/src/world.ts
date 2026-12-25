@@ -1,4 +1,4 @@
-import { createMarket } from "../../engine/src/index.js";
+import { createMarket, type PlayerMarketFlow } from "../../engine/src/index.js";
 import type { Clock } from "./contract.js";
 export const LIVE_COUNT = 120;
 export function activeWorld(
@@ -7,6 +7,9 @@ export function activeWorld(
   now = () => Date.now(),
 ) {
   const engine = createMarket(seed, { count: LIVE_COUNT });
+  // Private account projection is only used synchronously inside a request;
+  // the public engine/clock never stores an account's orders or pool effects.
+  const personal = createMarket(seed, { count: LIVE_COUNT });
   function clock(): Clock {
     return {
       revision: 1,
@@ -29,8 +32,18 @@ export function activeWorld(
     }
     return snapshot;
   }
+  function personalQuote(id: string, flow: readonly PlayerMarketFlow[]) {
+    const snap=sample(), active=snap.coins.some(c=>c.id===id);
+    // Do not interleave asynchronous work while this scratch view is assigned.
+    personal.setPlayerFlow(flow).seek(snap.tick);
+    try {
+      const coin=personal.coin(id);
+      return { market:coin?{...coin,impactTime:snap.time}:null, time:snap.time, active };
+    } finally { personal.setPlayerFlow([]); }
+  }
   return {
     clock,
+    personalQuote,
     sample,
     coin: (id: string) => {
       sample();

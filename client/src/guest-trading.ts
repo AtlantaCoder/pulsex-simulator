@@ -36,9 +36,14 @@ async function serialized<T>(fn:()=>T): Promise<T> {
     };
   });
 }
-export async function executeGuest(order:TradeOrder, resolveQuote:() => {market:TradeMarket;time:number}):Promise<TradeAccount> {
+export async function executeGuest(order:TradeOrder, resolveQuote:(state:TradeAccount) => {market:TradeMarket;time:number}):Promise<TradeAccount> {
   return serialized(()=>{
-    const state=readStrict(), q=resolveQuote(), updated=applyTrade(state,order,q.market,q.time);
+    const state=readStrict();
+    // Retry an already accepted exact intent even if its coin has since closed.
+    // The ledger validates identical intent before needing a current quote.
+    const prior=state.history.find(f=>f.id===order.id);
+    if(prior)return applyTrade(state,order,{id:prior.coinId,ticker:prior.ticker,price:prior.referencePrice,liquidity:1,volume:0},prior.time);
+    const q=resolveQuote(state), updated=applyTrade(state,order,q.market,q.time);
     try { localStorage.setItem(GUEST_TRADE_KEY,JSON.stringify(updated)); } catch { throw Error('NO_STORAGE'); }
     return updated;
   });

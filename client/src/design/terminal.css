@@ -2027,3 +2027,14 @@ p {
 .sim-cash-link{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:30px;padding:3px 8px;white-space:nowrap;line-height:1;border:1px solid #2d413d;background:#11201c;color:#a8e7d4;border-radius:4px;font:550 11px/1.2 'JetBrains Mono Variable',monospace;font-variant-numeric:tabular-nums;cursor:pointer}
 .sim-cash-link:hover{border-color:#508477;background:#192b25}
 @media(max-width:540px){.topline .net-status{display:flex;font-size:0;gap:0;min-width:5px}.sim-cash-link{font-size:10px;padding:3px 6px}.topline .breadcrumb{min-width:0}.topline .breadcrumb strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+/* Live 5-minute swaps; a neutral meter is a real zero-fill interval. */
+.card-flow {display:flex; align-items:center; gap:5px; font:500 9px var(--mono); white-space:nowrap; min-width:0; color:#c0c6d1;}
+.card-flow .flow-tag {font-size:8px;letter-spacing:.04em;color:#838c9c;}
+.card-flow .flow-count {font-weight:650; color:#e7ebf3;}
+.flow-meter {min-width:14px;max-width:85px;height:4px;display:flex;overflow:hidden;flex:1;background:#272b34;border-radius:4px;}
+.flow-meter i,.flow-meter b {flex-basis:0; min-width:0;}
+.flow-meter i {background:var(--green);}
+.flow-meter b {background:#ed6272;}
+.flow-volume {margin-left:auto;color:#a6afbd;}
+@media (min-width:1024px) and (max-width:1190px) {.card-flow {gap:3px;} .flow-volume {display:none;}}

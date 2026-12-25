@@ -17,7 +17,7 @@ export const t=phrase;
 export function translateEngineText(text:string,locale:string){return locale.toLowerCase().startsWith('ru')?lex.get(text)??text:text}
 export const roles=[
  t('Regular observer','Обычный участник'),t('Newcomer','Новичок'),t('Large holder','Крупный держатель'),t('Developer','Разработчик'),
- t('Influencer','Инфлюенсер'),t('Automated participant','Автоматический участник'),t('Launch-time sniper NPC','Стартовый NPC-снайпер'),
+ t('Influencer','Инфлюенсер'),t('Automated scalper NPC','NPC-скальпер'),t('Launch-time sniper NPC','Стартовый NPC-снайпер'),
  t('Suspicious account','Подозрительная учётная запись'),t('Synthetic engagement NPC','NPC искусственной активности')];
 export const actorNames=['Mara Finch','Ellis Frame','Tarn Archive','Kei Studio','Rook Bulletin','Index Node','First Frame','Alias Nine','Echo Relay'];
 export const acts=[

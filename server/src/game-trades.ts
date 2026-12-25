@@ -27,15 +27,13 @@ export async function executePaperOrder(tx: Prisma.TransactionClient, playerId: 
     if (!prior[0].matches) throw new Problem(409, "DUPLICATE_CONFLICT");
     return;
   }
-  const snap = world.sample();
-  const active = snap.coins.find((coin) => coin.id === order.coinId);
+  const {market,time,active} = world.personalQuote(order.coinId,p.trading.marketFlow??[]);
   const held = p.trading.positions.some((pos) => pos.coinId === order.coinId && pos.quantity > 0);
   // Archive lookup is only reachable when closing an OWNED position. No purchases
   // against future IDs, reheated replay quotes or inactive projects.
-  const market = active ?? (order.side === "sell" && held ? world.coin(order.coinId) : null);
-  if (!market) throw new Problem(404, "PROJECT_UNAVAILABLE");
+  if (!market || (!active && !(order.side === "sell" && held))) throw new Problem(404, "PROJECT_UNAVAILABLE");
   try {
-    p.trading = applyTrade(p.trading, order, market, snap.time);
+    p.trading = applyTrade(p.trading, order, market, time);
   } catch (e) {
     if (!(e instanceof TradeError)) throw e;
     const status = e.code === "BAD_STATE" || e.code === "INVALID_MARKET" ? 503 :
