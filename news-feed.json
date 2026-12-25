@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-25T16:50:28.823Z",
+  "fetchedAt": "2026-12-25T17:45:26.421Z",
   "items": [
+    {
+      "id": "rss-c598039b4e29f4a884d7fd34da6",
+      "source": "BBC News",
+      "title": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+      "publishedAt": "2026-12-25T17:30:13.000Z"
+    },
+    {
+      "id": "rss-42244abf14d536b701e3a0f6102",
+      "source": "CoinDesk",
+      "title": "Inside Venice, bitcoin pioneer Erik Voorhees’ $1 billion private AI company",
+      "url": "https://www.coindesk.com/business/2026/12/25/inside-venice-bitcoin-pioneer-erik-voorhees-usd1-billion-private-ai-company",
+      "publishedAt": "2026-12-25T17:00:00.000Z",
+      "author": "Francisco Rodrigues"
+    },
     {
       "id": "rss-63aca8124531d582513ae6d36e0",
       "source": "BBC News",
@@ -34,21 +49,6 @@
       "url": "https://www.coindesk.com/opinion/2026/12/25/it-s-time-to-update-the-store-of-value-definition-in-the-age-of-ai-and-hacking",
       "publishedAt": "2026-12-25T15:00:00.000Z",
       "author": "Omkar Godbole"
-    },
-    {
-      "id": "rss-e8e1ba12e91f3f284a55dfa0e6a",
-      "source": "CoinDesk",
-      "title": "Coinbase exploited for more than $80 million through deposit-processing bug",
-      "url": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million",
-      "publishedAt": "2026-12-25T14:24:30.000Z",
-      "author": "Sheldon Reback"
-    },
-    {
-      "id": "rss-04aa949abf15ce5b9b12bf9cb69",
-      "source": "BBC News",
-      "title": "China warns of global economic chaos over US chip law",
-      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno",
-      "publishedAt": "2026-12-25T14:01:20.000Z"
     },
     {
       "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
