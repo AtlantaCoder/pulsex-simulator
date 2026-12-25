@@ -1,185 +1,231 @@
-import type {MarketPrint,PlayerMarketFlow,Scenario} from './types';
-import {roles} from './content';
+import type {MarketPrint,PlayerMarketFlow,Scenario,NPC} from './types';
+import {actorNames,cnActorNames,roles} from './content';
 
-// Fictional market calibration: observed rolling counts, not a reconstruction
-// of any real pair. Exact trade sizes/roles and extreme scenarios are synthetic.
-const anchors:readonly (readonly [number,number])[]=[[0,0],[.354,0],[.5,3],[.75,28],[.9,243],[.95,1318],[1,2756]];
+// Synthetic, self-contained participants. No real-world orders or feeds.
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
 function mix(n:number){n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),0x45d9f3b);return(n^(n>>>16))>>>0}
 const u=(v:number)=>mix(v)/4294967296;
 export const markPrice=(raw:number)=>raw;
-function activityQuantile(q:number){for(let i=1;i<anchors.length;i++){const [x,b]=anchors[i];if(q<=x){const [p,a]=anchors[i-1];const t=(q-p)/(x-p);return Math.expm1(Math.log1p(a)*(1-t)+Math.log1p(b)*t)}}return 2756}
 function upper<T>(a:readonly T[],x:number,key:(v:T)=>number){let l=0,r=a.length;while(l<r){const m=(l+r)>>>1;if(key(a[m])<=x)l=m+1;else r=m}return l}
-export interface TapeSpec {id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number}
-type Stream={count:number,total:number,seed:number,cluster:number,width:number,share:number,whale:number,whaleShare:number,curve:number,forceStart:boolean};
-type Window={start:number;end:number;y:number;k:number;openMark:number;buy:Stream;sell:Stream;volume:number;buys:number;sells:number;last:number;range?:Range};
+export interface TapeSpec {id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number;theme?:'cn';demandWave?:boolean;waveStart?:number;waveEnd?:number}
+const ROSTER=36, MAX_ATTEMPTS=192, STRIDE=6;
+const EPS=1e-12;
+type Agent={role:number;cash:number;tokens:number;cost:number;buys:number;sells:number;last:number;next:number;temper:number;patience:number;commitment:number;capital:number;initialCash:number;initialTokens:number;initialCost:number;mark:number};
 type Range={high:number;low:number;first?:number;last?:number};
-export type TapeState={time:number;x:number;y:number;price:number;volume:number;buys:number;sells:number;last:number};
+type Window={start:number;end:number;y:number;k:number;wave:boolean;openMark:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number;times:Float64Array;owners:Int16Array;values:Float64Array;buyPrefix:Uint16Array;holderPrefix:Uint8Array;shares:Float32Array;range?:Range};
+export type TapeState={time:number;x:number;y:number;price:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number};
 type RawPrint=MarketPrint&{raw:number};
-const rawMark=(y:number,k:number)=>y/(k/y);
 const emptyRange=():Range=>({high:0,low:Infinity});
 function include(r:Range,n:number){if(r.first===undefined)r.first=n;r.last=n;r.high=Math.max(r.high,n);r.low=Math.min(r.low,n)}
 function combine(r:Range,v:Range,f=1){if(v.first===undefined||v.last===undefined)return;if(r.first===undefined)r.first=v.first*f;r.last=v.last*f;r.high=Math.max(r.high,v.high*f);r.low=Math.min(r.low,v.low*f)}
-function createStream(n:number,total:number,seed:number,cluster:number,width:number,share:number,forceStart=false):Stream{
- return {count:n,total:n?total:0,seed,cluster,width,share,whale:Math.floor(u(seed+37)*n),whaleShare:n>1&&u(seed+39)<.16?(.035+.115*u(seed+41)):0,curve:.55*(u(seed+55)-.5),forceStart};
-}
-// Stratified quantiles through a background-plus-burst CDF. Position inside
-// each quantile is seeded, so direct lookup and sequential replay agree.
-function moment(w:Window,s:Stream,i:number){
- if(s.forceStart&&i===0)return w.start;
- const q=(i+u(s.seed+Math.imul(i+1,0x3c6ef35f)))/s.count;
- const bg=1-s.share,lo=bg*s.cluster,hi=lo+s.share+bg*s.width;
- const t=q<lo?q/bg:q>=hi?s.cluster+s.width+(q-hi)/bg:s.cluster+s.width*(q-lo)/(hi-lo);
- return w.start+clamp(t,0,.999999999)*(w.end-w.start);
-}
-function prefix(w:Window,s:Stream,t:number,inclusive=true){let lo=0,hi=s.count;while(lo<hi){const m=(lo+hi)>>>1,v=moment(w,s,m);if(inclusive?v<=t:v<t)lo=m+1;else hi=m}return lo}
-function volume(s:Stream,n:number){
- if(n<=0||s.count===0)return 0;if(n>=s.count)return s.total;
- const z=n/s.count, body=z+s.curve*Math.sin(z*2*Math.PI)/(2*Math.PI);
- return s.total*((1-s.whaleShare)*body+(n>s.whale?s.whaleShare:0));
-}
-// Participants react to fictional news/lifecycle and recent mark changes.
-// This models signed demand, never a prescribed price target.
+function indexAt(times:Float64Array,t:number,inclusive=true){let lo=0,hi=times.length;while(lo<hi){const m=(lo+hi)>>>1;if(inclusive?times[m]<=t:times[m]<t)lo=m+1;else hi=m}return lo}
 function scenarioBias(s:TapeSpec,age:number){const x=age/s.period;switch(s.scenario){
- case 'growth':return .14;case 'viral':return x<.43?.48:x<.73?-.26:.03;
- case 'fade':return x<.20?.24:-.32;case 'panic':return x<.40?.09:x<.66?-.72:.12;
+ case 'growth':return .18;case 'viral':return x<.43?.52:x<.73?-.26:.03;
+ case 'fade':return x<.20?.24:-.32;case 'panic':return x<.39?.09:x<.66?-.72:.12;
  case 'recovery':return x<.40?-.31:.34;case 'sideways':return -.01;
  case 'abandoned':return x<.30?.08:-.25;case 'fraud':return x<.49?.32:x<.72?-.87:-.28;
  case 'comeback':return x<.45?-.17:x<.83?.52:.02;
 }}
-function roleIndex(s:TapeSpec,ordinal:number,age:number,side:'buy'|'sell',large:boolean,rate:number){
- if(ordinal===0)return 6;if(large)return 2;
- const silent=s.anomaly&&s.category===1&&age>s.period*.34,regime=scenarioBias(s,age),launch=age<Math.min(30,s.period*.12);
- const weights=s.weights.map((n,i)=>{
-  if(silent&&i===3)return 0;
-  if(i===1)return n*(side==='buy'&&regime>.2||side==='sell'&&regime<-.2?2.1:1);
-  if(i===4)return n*(side==='buy'&&regime>.15?2:1);
-  if(i===5)return n*(.5+Math.min(4,rate));
-  if(i===6)return n*(launch&&side==='buy'?4:.25);
-  if(i===7||i===8)return n*(s.anomaly?1.4:.6);
-  return n;
- });
- const r=u(s.h+Math.imul(ordinal+1,1973))*weights.reduce((a,b)=>a+b,0);let sum=0;for(let i=0;i<weights.length;i++){sum+=weights[i];if(r<=sum)return i}return 0;
+function roster(s:TapeSpec,x:number,y:number,extreme:boolean){
+ const agents:Agent[]=[],free=s.supply-x;
+ let weights=0,capital=0;
+ for(let i=0;i<ROSTER;i++){
+  const seed=mix(s.h+Math.imul(i+1,0x1e35a7bd)),role=i%roles.length,temper=u(seed+5),patience=u(seed+7),commitment=.15+.75*u(seed+11);
+  const whale=role===2?3.5:role===3?2.3:role===0?1.3:1;
+  const cap=whale*(.35+1.5*u(seed+13));
+  const owned=role===2||role===3||role===0||u(seed+17)<.38?whale*(.04+u(seed+19)):0;
+  weights+=owned;capital+=cap;
+  agents.push({role,cash:cap,tokens:owned,cost:0,buys:0,sells:0,last:s.born-1,next:s.born,temper,patience,commitment,capital:0,initialCash:0,initialTokens:0,initialCost:0,mark:s.base});
+ }
+ for(const a of agents){
+  a.cash=y*(s.demandWave?13:extreme?18:6.5)*a.cash/capital;
+  a.tokens=free*.72*a.tokens/Math.max(weights,EPS);
+  a.cost=a.tokens*s.base*(.82+.36*a.temper);a.capital=a.cash+a.tokens*s.base;
+  a.initialCash=a.cash;a.initialTokens=a.tokens;a.initialCost=a.cost;
+ }
+ return agents;
 }
-/** Stateless seeded windows. Each stores only cumulative counts, budgets, and
- * start reserves. The millions of potential prints are resolved on demand. */
+function concentration(agents:Agent[],sorted:number[],supply:number){
+ let dev=0,bot=0,holders=0;for(const a of agents){if(a.tokens>EPS)holders++;if(a.role===3)dev+=a.tokens;if(a.role===5||a.role===6||a.role===8)bot+=a.tokens}
+ let top=0;for(let i=0;i<Math.min(5,sorted.length);i++)top+=agents[sorted[i]].tokens;
+ return {holders,devPct:100*dev/supply,topPct:100*Math.max(top,dev)/supply,botPct:100*bot/supply};
+}
+function activityRate(q:number){
+ if(q<.18)return .035+.12*q/.18;
+ if(q<.40)return .25+.95*(q-.18)/.22;
+ if(q<.72)return 1.5+3.1*(q-.40)/.32;
+ if(q<.92)return 5.2+3.4*(q-.72)/.20;
+ return 9.5+4.0*(q-.92)/.08;
+}
+/** Stateful fictional agents, bounded lifetime windows. Windows are produced
+ * lazily only to the requested tick; compact typed tapes preserve real fills
+ * and cumulative inventory/reserve counters for deterministic direct seek. */
 export class CausalTape {
  readonly born:number;readonly end:number;readonly initialX:number;readonly initialY:number;
- private readonly windows:Window[]=[];
- constructor(readonly spec:TapeSpec,readonly epoch:number,marketPhase:number){
+ private readonly windows:Window[]=[];private readonly bounds:number[];private readonly agents:Agent[];private readonly ordered:number[];
+ private y:number;private k:number;private lpX:number;private lpY:number;private turnover=0;private buys=0;private sells=0;private last:number;private lastPrice:number;
+ private counts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly initialCounts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly rank:number;private readonly extreme:boolean;private readonly size:number;
+ constructor(readonly spec:TapeSpec,readonly epoch:number,private readonly marketPhase:number){
   const s=spec;this.born=s.born;this.end=s.born+s.period-1;
-  // Paired liquidity and cap lie around observed broad scale, with vast fictional variation.
   const q=clamp((s.liq-.15)/.8,0,1),poolFraction=.04+.415*q**2.6;
   this.initialX=s.supply*poolFraction;this.initialY=this.initialX*s.base;
-  let y=this.initialY,k=this.initialX*y,turnover=0,buys=0,sells=0,last=s.born-1,previous=s.base,lastPrice=s.base;
-  const rank=u(s.h+136820),baseRate=activityQuantile(rank)/300;
-  const size=18.05*Math.exp((u(s.h+723)-.5)*3.18);
-  const extreme=u(s.h+933)>.94;
+  this.y=this.initialY;this.k=this.initialX*this.y;this.last=s.born-1;this.lastPrice=s.base;
+  this.rank=u(s.h+136820);this.extreme=u(s.h+933)>.86;this.size=18.05*Math.exp((u(s.h+723)-.5)*3.18);
+  this.agents=roster(s,this.initialX,this.initialY,this.extreme);
+  this.ordered=this.agents.map((_,i)=>i).sort((a,b)=>this.agents[b].tokens-this.agents[a].tokens);
+  this.lpX=Math.max(0,s.supply-this.initialX-this.agents.reduce((sum,a)=>sum+a.tokens,0));this.lpY=this.initialY*.6;
+  this.counts=concentration(this.agents,this.ordered,s.supply);this.initialCounts={...this.counts};
   const bounds=new Set<number>([0,s.period,Math.max(1,s.event-s.born),Math.max(1,s.correction-s.born)]);
+  if(s.demandWave){bounds.add(s.waveStart!-s.born);bounds.add(s.waveEnd!-s.born)}
   for(let i=1;i<48;i++)bounds.add(Math.floor(i*s.period/48));
   for(const a of [10,20,40,80,120,180,300,450,600,900,1200,1800,3600])if(a<s.period)bounds.add(a);
-  const times=[...bounds].filter(n=>n>=0&&n<=s.period).sort((a,b)=>a-b);
-  for(let i=0;i<times.length-1;i++){
-   const start=s.born+times[i],end=s.born+times[i+1],duration=end-start,age=(start+end)/2-s.born,x=age/s.period;
-   if(duration<=0)continue;const seed=mix(s.h+Math.imul(i+7,0x27d4eb2d));
-   const sentiment=.16*Math.sin((start+end)/2/773+marketPhase)+.08*Math.sin((start+end)/2/3769+marketPhase*1.6);
-   const price=rawMark(y,k),feedback=clamp(Math.log(price/previous)*.15,-.14,.14);
-   let bias=scenarioBias(s,age)*(extreme?.63:.22)+sentiment*.60+feedback*.55+.25*(u(seed+2)-.5)+.08*(s.attention-.5);
-   const appreciation=Math.log(price/s.base);
-   if(appreciation>1.3)bias-=.24*(appreciation-1.3);if(appreciation<-1.5&&s.scenario!=='fraud'&&s.scenario!=='abandoned')bias-=.13*(appreciation+1.5);
-   if(x>.70&&s.scenario==='abandoned')bias-=.12;
-   bias=clamp(bias,-.92,.88);
-   // LP inflow/outflow changes depth, not the marginal quote. Adverse liquidity
-   // loss is a fictional case event, with all subsequent price changes executed.
-   const isShock=start===s.correction&&(s.scenario==='fraud'||(s.anomaly&&s.category===0));
-   if(i){
-    const oldPrice=rawMark(y,k),oldX=k/y;
-    let scale=isShock?(extreme?.045+.16*u(seed+89):.28+.32*u(seed+89)):1+(u(seed+91)-.5)*.11+(bias>0?bias*.025:-.015);
-    if(x>.72&&(s.scenario==='abandoned'||s.scenario==='fraud'))scale*=.91;
-    scale=Math.min(scale,s.supply*.96/oldX);y=Math.max(.006,y*scale);k=y*y/oldPrice;
+  this.bounds=[...bounds].filter(n=>n>=0&&n<=s.period).sort((a,b)=>a-b).map(n=>n+s.born);
+ }
+ private reorder(id:number){
+  const a=this.ordered;let p=a.indexOf(id);const qty=this.agents[id].tokens;
+  while(p>0&&this.agents[a[p-1]].tokens<qty){a[p]=a[p-1];p--}
+  while(p<a.length-1&&this.agents[a[p+1]].tokens>qty){a[p]=a[p+1];p++}a[p]=id;
+ }
+ private ensure(index:number){while(this.windows.length<=index&&this.windows.length<this.bounds.length-1)this.generate(this.windows.length)}
+ private generate(i:number){
+  const s=this.spec,start=this.bounds[i],end=this.bounds[i+1],duration=end-start,age=(start+end)/2-s.born,life=age/s.period,seed=mix(s.h+Math.imul(i+7,0x27d4eb2d));
+  const bias=scenarioBias(s,age),sentiment=.11*Math.sin((start+end)/2/773+this.marketPhase)+.06*Math.sin((start+end)/2/3769+this.marketPhase*1.6);
+  const shock=start===s.correction&&(s.scenario==='fraud'||(s.anomaly&&s.category===0));
+  const themedWave=!!s.demandWave&&start>=s.waveStart!&&start<s.waveEnd!,cooling=!!s.demandWave&&start>=s.waveEnd!&&start<s.waveEnd!+Math.max(18,Math.min(90,s.waveEnd!-s.waveStart!));
+  const pump=this.extreme&&s.scenario==='viral'&&life>.045&&life<.43;
+  const panic=this.extreme&&(s.scenario==='fraud'&&life>.49&&life<.73||s.scenario==='panic'&&life>.42&&life<.64);
+  // Virtual LP treasury conserves both reserves and external participant inventory.
+  // Proportional inflow/outflow never creates a price print.
+  if(i){
+   const oldX=this.k/this.y,oldY=this.y;
+   let scale=shock?(this.extreme?.035+.08*u(seed+89):.34+.35*u(seed+89)):1+(u(seed+91)-.5)*.11+bias*.025;
+   if(life>.72&&(s.scenario==='abandoned'||s.scenario==='fraud'))scale*=.87;
+   if(scale>1)scale=Math.min(scale,1+this.lpX/oldX,1+this.lpY/oldY);
+   scale=Math.max(scale,Math.min(1,.005/oldY));
+   const x=oldX*scale,y=oldY*scale;this.lpX=Math.max(0,this.lpX+oldX-x);this.lpY=Math.max(0,this.lpY+oldY-y);this.y=y;this.k=x*y;
+  }
+  const w:Window={start,end,y:this.y,k:this.k,wave:themedWave,openMark:this.lastPrice,volume:this.turnover,buys:this.buys,sells:this.sells,last:this.last,...this.counts,times:new Float64Array(0),owners:new Int16Array(0),values:new Float64Array(0),buyPrefix:new Uint16Array(0),holderPrefix:new Uint8Array(0),shares:new Float32Array(0)};
+  const ageing=age<240?1.42:age<1800?1:clamp(Math.sqrt(1800/age),.045,.92);
+  const theme=(s.scenario==='viral'&&life<.45)||(s.scenario==='comeback'&&life>.45)?1.52:1;
+  const fade=life>.55&&(s.scenario==='abandoned'||s.scenario==='fraud')?.20:life>.85?.58:1;
+  const quiet=u(seed+4)<.07&&this.rank<.72,burst=quiet?0:.55+1.25*u(seed+6);
+  let rate=Math.min(18,activityRate(this.rank)*ageing*theme*fade*burst*(.85+.30*s.community));
+  if(pump||panic||shock)rate=Math.max(rate,4.0);if(themedWave)rate=Math.max(rate,9);
+  let n=Math.min(MAX_ATTEMPTS,Math.floor(rate*duration+u(seed+7)));if(!i)n=Math.max(1,n);if(shock)n=Math.max(n,Math.min(30,duration*3));
+  const times=new Float64Array(n),owners=new Int16Array(n),values=new Float64Array(n*STRIDE),buyPrefix=new Uint16Array(n),holders=new Uint8Array(n),shares=new Float32Array(n*3);
+  const cluster=.04+.65*u(seed+17),width=.10+(1-cluster-.1)*(.18+.45*u(seed+19)),share=.30+.52*u(seed+21),bg=1-share,lo=bg*cluster,hi=lo+share+bg*width;
+  let used=0,localBuys=0,localVolume=0;
+  // Persistent temperament and financial state decide actual participation.
+  // These are fictional character responses, not suggestions for real trading.
+  for(let j=0;j<n;j++){
+   const key=mix(seed+Math.imul(j+1,0x3c6ef35f)),q=(j+u(key+1))/n;
+   const frac=q<lo?q/bg:q>=hi?cluster+width+(q-hi)/bg:cluster+width*(q-lo)/(hi-lo);
+   const at=!i&&!j?start:start+Math.min(duration-1,Math.floor(clamp(frac,0,.999999999)*duration));
+   let actor=!i&&!j?6:themedWave&&j%3===0?2+roles.length*Math.floor(u(key+7)*(ROSTER/roles.length)):Math.floor(u(key+7)*ROSTER),a=this.agents[actor];
+   if(j||i){for(let choice=0;choice<4&&at<a.next;choice++){actor=(actor+1+Math.floor(u(key+31+choice)*ROSTER))%ROSTER;a=this.agents[actor]}if(at<a.next)continue}
+   const oldTokens=a.tokens,role=a.role,baseX=this.k/this.y,mark=this.y/baseX,held=a.tokens>EPS,wealth=a.cash+a.tokens*mark;
+   const exposure=wealth>EPS?a.tokens*mark/wealth:0,avg=held?a.cost/a.tokens:mark,change=held&&avg>EPS?clamp(Math.log(mark/avg),-3,3):0;
+   const recent=clamp(Math.log(mark/a.mark),-.5,.5),attention=s.attention*(.75+.25*Math.sin((at-s.born)/Math.max(5,s.period)*6)),fear=panic||shock?-.82:bias*.48;
+   const impatience=(1-a.patience)*.10,liquid=a.cash>Math.max(.0000001,this.y*1e-9);
+   let buy=liquid?clamp(.27+.25*attention+.22*(bias+sentiment)+.14*recent-.40*exposure+.12*a.temper,0,1):0;
+   let sell=held?clamp(.23+impatience+.14*exposure-.20*fear+.15*change+.18*Math.max(0,-change)*(1-a.patience),0,1):0;
+   if(role===0){buy*=.83;sell*=.68} // patient community holder
+   if(role===1){buy*=1.13+Math.max(0,recent);sell*=1.12+Math.max(0,-recent)} // newer, more reactive
+   if(role===2){buy*=.72;sell*=.72} // occasional larger actor
+   if(role===3){sell*=.48;if(s.anomaly&&s.category===1&&life>.34){buy*=.03;sell*=.08}}
+   if(role===4)buy*=1+.28*attention;
+   if(role===5){buy*=1.20;sell*=1.25} // highly active fictional scalper
+   if(role===6&&age>120){buy*=.62;sell*=.80}
+   if(role===7&&s.anomaly)sell*=1.1;
+   if(role===8&&s.anomaly)buy*=1.15;
+   if(pump){buy=liquid?Math.max(.72,buy):0;sell*=.05}
+   // An original fictional language-based community event changes attention,
+   // not the price equation. Finite well-funded characters can make larger
+   // budget-limited purchases. The crowd may cool off or reduce positions later.
+   if(themedWave){if(role===2){buy=liquid?Math.max(.92,buy):0;sell*=.035}else{buy*=1.25;sell*=.72}}
+   if(cooling&&held&&change>0){sell*=1.38;buy*=.78}
+   if(panic||shock){sell=held?Math.max(this.extreme?.80:.55,sell):0;buy*=.05}
+   if(!i&&!j&&liquid){buy=1;sell=0}
+   const sum=buy+sell;
+   if(sum<=0||i&&u(key+9)>Math.min(.94,sum))continue;
+   const isBuy=buy>0&&(sell<=0||u(key+11)*sum<buy);
+   // Every purchase debits finite cash; every sale debits existing token units.
+   // Partial exits retain an average basis; no NPC can create inventory or money.
+   const big=role===2||role===3,depth=big?.0025+.014*u(key+13):.0008+.0044*u(key+13);
+   const stress=pump&&isBuy||panic&&!isBuy||shock&&!isBuy||themedWave&&role===2&&isBuy;
+   const cap=themedWave&&role===2&&isBuy?.035+.105*u(key+15):stress?(this.extreme?.07+.30*u(key+15):.025+.075*u(key+15)):depth;
+   let quantity=0,notional=0,newY=this.y,newX=baseX;
+   const minPrice=s.base*(this.extreme?.008:.08),maxPrice=s.base*(this.extreme?40:10);
+   if(isBuy&&liquid){
+    const nominal=this.size*(.38+2.25*u(key+19))*(big?2.8:1)*(role===5?.72:1);
+    const spend=Math.min(a.cash*(stress?.18+.45*u(key+21):.035+.16*a.commitment),this.y*cap,stress?Infinity:nominal,Math.max(0,Math.sqrt(this.k*maxPrice)-this.y));
+    if(spend>Math.max(EPS,this.y*1e-10)){newY=this.y+spend;newX=this.k/newY;quantity=baseX-newX;notional=newY-this.y}
+    if(quantity>EPS&&notional>EPS){a.cash=Math.max(0,a.cash-notional);a.tokens+=quantity;a.cost+=notional;a.buys++;localBuys++}
+   }else if(!isBuy&&held){
+    const partial=stress?.35+.58*u(key+23):.06+.42*u(key+23)*(1.2-a.patience);
+    const qty=Math.min(a.tokens*partial,baseX*cap,Math.max(0,Math.sqrt(this.k/minPrice)-baseX));
+    if(qty>Math.max(EPS,baseX*1e-10)){newX=baseX+qty;newY=this.k/newX;quantity=newX-baseX;notional=this.y-newY}
+    if(quantity>EPS&&notional>EPS){const removed=a.tokens>0?a.cost*(quantity/a.tokens):0;a.tokens=Math.max(0,a.tokens-quantity);a.cost=Math.max(0,a.cost-removed);a.cash+=notional;a.sells++}
    }
-   const ageing=age<120?1.32:age>3600?clamp(Math.sqrt(3600/age),.045,.90):1;
-   const theme=(s.scenario==='viral'&&x<.45)||(s.scenario==='comeback'&&x>.45)?2.0:1;
-   const fade=x>.55&&(s.scenario==='abandoned'||s.scenario==='fraud')?.16:x>.83?.55:1;
-   const burst=.22+2.0*u(seed+4)**2;
-   const rate=Math.min(11,1.6*baseRate*ageing*theme*fade*burst*(.8+.4*s.community));
-   let n=Math.min(4096,Math.floor(rate*duration+u(seed+6)));
-   // Very sparse projects may still produce first launch and isolated news prints;
-   // scenario-specific adverse cases always include actual simulation flow.
-   if(i===0)n=Math.max(1,n);
-   if(isShock)n=Math.max(2,n);
-   const pump=extreme&&s.scenario==='viral'&&x>.06&&x<.42;
-   const panic=(s.scenario==='panic'&&x>.44&&x<.60&&extreme)||(isShock&&s.scenario==='fraud');
-   if(pump||panic)n=Math.max(2,n);
-   let nb=Math.floor(n*(.5+.43*bias)+u(seed+8));
-   nb=clamp(nb,0,n);if(i===0)nb=Math.max(1,nb);if(pump)nb=Math.max(1,nb);if(panic||isShock)nb=Math.min(n-1,nb);
-   const ns=n-nb,mean=Math.min(size*(.55+.95*u(seed+11)),y*(.0017+.0042*u(seed+73)));
-   let b=nb*mean*(1+.58*Math.max(0,bias)),sell=ns*mean*(1+.58*Math.max(0,-bias));
-   // Small prints remain possible for thin pools, without imposing synthetic
-   // dollar notionals that exceed the available virtual depth.
-   if(i===0)b*=1+.31*scenarioBias(s,age)+.16*u(seed+71);
-   if(pump)b+=y*(.21+.25*u(seed+13));
-   if(panic||isShock)sell+=y*(extreme?.87+.05*u(seed+15):.07+.10*u(seed+15));
-   // A side's prefix may arrive before the other, so reserve-safe budgets are
-   // guaranteed for every possible event ordering, not only closing balances.
-   const yMin=Math.max(k/(s.supply*.999),Math.sqrt(k*s.base*(extreme?.01:.12)),.005),yMax=Math.sqrt(k*Math.min(1e5,s.base*(extreme?40:10)));
-   const safeSell=Math.max(0,Math.min(y*.92,y-yMin)),safeBuy=Math.max(0,yMax-y);
-   const common=Math.min(b,sell),signed=b-sell,ordinaryNet=y*Math.min(.062,.004+.0041*Math.sqrt(n));
-   const capNet=pump||panic||isShock?y*.93:ordinaryNet,net=clamp(signed,-capNet,capNet),balanced=Math.min(common,y*.20,safeSell*.86,safeBuy*.86);
-   b=Math.min(safeBuy,balanced+Math.max(0,net));sell=Math.min(safeSell,balanced+Math.max(0,-net));
-   if(!nb)b=0;if(!ns)sell=0;if(!(b>1e-10*y)) {b=0;nb=0}if(!(sell>1e-10*y))sell=0;const actualS=sell>0?ns:0;
-   const cluster=.04+.63*u(seed+17),width=.10+(1-cluster-.1)*(.18+.45*u(seed+19)),share=.30+.52*u(seed+21);
-   const buy=createStream(nb,b,seed+29,cluster,width,share,i===0),sv=createStream(actualS,sell,seed+53,cluster,width,share);
-   const w:Window={start,end,y,k,openMark:lastPrice,buy,sell:sv,volume:turnover,buys,sells,last};this.windows.push(w);
-   const lastBuy=nb?Math.floor(moment(w,buy,nb-1)):last,lastSell=actualS?Math.floor(moment(w,sv,actualS-1)):last;
-   last=Math.max(last,lastBuy,lastSell);turnover+=b+sell;buys+=nb;sells+=actualS;previous=rawMark(y,k);y=y+b-sell;if(nb+actualS)lastPrice=rawMark(y,k);
+   if(!(quantity>EPS&&notional>EPS&&newY>0))continue;
+   // Cooldown persists across window boundaries. Short-horizon characters can
+   // revisit sooner; holders/whales wait and retain position through noise.
+   const cooldown=role===5?1+Math.floor(a.patience*3):role===6?1+Math.floor(a.patience*5):role===2||role===3?4+Math.floor(a.patience*18):2+Math.floor(a.patience*9);
+   a.next=at+(stress?1:cooldown);a.last=at;a.mark=mark;this.y=newY;this.lastPrice=this.y/(this.k/this.y);this.last=at;this.turnover+=notional;if(isBuy)this.buys++;else this.sells++;
+   this.reorder(actor);
+   const deltaPct=100*(a.tokens-oldTokens)/s.supply;
+   const devPct=clamp(this.counts.devPct+(role===3?deltaPct:0),0,100),botPct=clamp(this.counts.botPct+(role===5||role===6||role===8?deltaPct:0),0,100);
+   let top=0;for(let r=0;r<5;r++)top+=this.agents[this.ordered[r]].tokens;
+   this.counts={holders:this.counts.holders+Number(a.tokens>EPS)-Number(oldTokens>EPS),devPct,botPct,topPct:clamp(Math.max(devPct,100*top/s.supply),0,100)};
+   localVolume+=notional;times[used]=at;owners[used]=(actor+1)*(isBuy?1:-1);
+   const k=used*STRIDE;values[k]=quantity;values[k+1]=notional;values[k+2]=newY;values[k+3]=localVolume;values[k+4]=this.lastPrice;values[k+5]=a.next;
+   buyPrefix[used]=localBuys;holders[used]=this.counts.holders;shares[used*3]=this.counts.devPct;shares[used*3+1]=this.counts.topPct;shares[used*3+2]=this.counts.botPct;used++;
   }
+  w.times=times.slice(0,used);w.owners=owners.slice(0,used);w.values=values.slice(0,used*STRIDE);w.buyPrefix=buyPrefix.slice(0,used);w.holderPrefix=holders.slice(0,used);w.shares=shares.slice(0,used*3);this.windows.push(w);
  }
+ private windowAt(t:number){const idx=clamp(upper(this.bounds,t,n=>n)-1,0,this.bounds.length-2);this.ensure(idx);return this.windows[idx]}
  state(at:number):TapeState{
-  const t=Math.floor(Math.min(this.end,at));if(t<this.born)return {time:t,x:this.initialX,y:this.initialY,price:markPrice(this.initialY/this.initialX),volume:0,buys:0,sells:0,last:this.born-1};
-  const w=this.windows[Math.max(0,upper(this.windows,t,z=>z.start)-1)];
-  const nb=prefix(w,w.buy,t+1,false),ns=prefix(w,w.sell,t+1,false),b=volume(w.buy,nb),s=volume(w.sell,ns),y=w.y+b-s,x=w.k/y;
-  const last=Math.max(w.last,nb?Math.floor(moment(w,w.buy,nb-1)):w.last,ns?Math.floor(moment(w,w.sell,ns-1)):w.last);
-  return {time:t,x,y,price:nb+ns?markPrice(y/x):w.openMark,volume:w.volume+b+s,buys:w.buys+nb,sells:w.sells+ns,last};
+  const t=Math.floor(Math.min(this.end,at));if(t<this.born)return {time:t,x:this.initialX,y:this.initialY,price:this.initialY/this.initialX,volume:0,buys:0,sells:0,last:this.born-1,...this.initialCounts};
+  const w=this.windowAt(t),n=indexAt(w.times,t),i=n-1,j=i*STRIDE,y=n?w.values[j+2]:w.y,buy=n?w.buyPrefix[i]:0;
+  return {time:t,x:w.k/y,y,price:n?w.values[j+4]:w.openMark,volume:w.volume+(n?w.values[j+3]:0),buys:w.buys+buy,sells:w.sells+n-buy,last:n?w.times[i]:w.last,
+   holders:n?w.holderPrefix[i]:w.holders,devPct:n?w.shares[i*3]:w.devPct,topPct:n?w.shares[i*3+1]:w.topPct,botPct:n?w.shares[i*3+2]:w.botPct};
  }
- private scan(w:Window,from:number,to:number,visit:(b:boolean,idx:number,nb:number,ns:number,y0:number,y1:number)=>boolean|void){
-  let nb=prefix(w,w.buy,from,false),ns=prefix(w,w.sell,from,false),yb=volume(w.buy,nb),ys=volume(w.sell,ns);
-  while(nb<w.buy.count||ns<w.sell.count){
-   const tb=nb<w.buy.count?moment(w,w.buy,nb):Infinity,ts=ns<w.sell.count?moment(w,w.sell,ns):Infinity;
-   if(Math.min(tb,ts)>=to)break;
-   const before=w.y+yb-ys,b=tb<=ts,idx=b?nb:ns;
-   if(b){nb++;yb=volume(w.buy,nb)}else{ns++;ys=volume(w.sell,ns)}
-   const after=w.y+yb-ys;if(visit(b,idx,nb,ns,before,after)===false)return false;
-  }
-  return true;
- }
- // True extrema from executed post-swap spots. Complete-window summaries are
- // memoized, so day/hour charts do not repeatedly expand historical prints.
+ private prepareRange(from:number,to:number){if(to<=this.born||from>this.end)return;this.windowAt(Math.min(this.end,to-1))}
  extrema(from:number,to:number):Range{
-  const r=emptyRange();if(to<=from)return r;
-  const first=Math.max(0,upper(this.windows,from,z=>z.start)-1);
+  const r=emptyRange();if(to<=from)return r;this.prepareRange(from,to);
+  const first=Math.max(0,upper(this.bounds,from,n=>n)-1);
   for(let i=first;i<this.windows.length;i++){
    const w=this.windows[i];if(w.start>=to)break;if(w.end<=from)continue;
    const full=from<=w.start&&to>=w.end;
    if(full&&w.range){combine(r,w.range);continue}
-   const v=emptyRange();this.scan(w,Math.max(from,w.start),Math.min(to,w.end),(_b,_idx,_nb,_ns,_y0,y1)=>{include(v,rawMark(y1,w.k))});
-   if(full)w.range=v;combine(r,v);
-  }
-  return r;
+   const v=emptyRange(),lo=indexAt(w.times,from,false),hi=indexAt(w.times,to,false);
+   for(let j=lo;j<hi;j++)include(v,w.values[j*STRIDE+4]);if(full)w.range=v;combine(r,v);
+  }return r;
  }
  prints(from:number,to:number,limit:number):RawPrint[]{
-  const out:RawPrint[]=[];if(to<=from||limit<=0)return out;
-  const first=Math.max(0,upper(this.windows,from,z=>z.start)-1);
+  const out:RawPrint[]=[];if(to<=from||limit<=0)return out;this.prepareRange(from,to);
+  const first=Math.max(0,upper(this.bounds,from,n=>n)-1);
   for(let i=first;i<this.windows.length;i++){
    const w=this.windows[i];if(w.start>=to||out.length>=limit)break;if(w.end<=from)continue;
-   this.scan(w,Math.max(from,w.start),Math.min(to,w.end),(b,idx,nb,ns,y0,y1)=>{
-    const time=this.epoch+Math.floor(moment(w,b?w.buy:w.sell,idx)),seq=w.buys+w.sells+nb+ns,notional=Math.abs(y1-y0),quantity=Math.abs(w.k/y0-w.k/y1);
-    if(notional>0&&quantity>0){const role=roleIndex(this.spec,seq-1,time-this.epoch-this.born,b?'buy':'sell',notional>y0*.0125,(w.buy.count+w.sell.count)/(w.end-w.start)),raw=rawMark(y1,w.k);
-     out.push({id:`${this.spec.id}:fill:${seq}`,time,seq,side:b?'buy':'sell',notional,quantity,price:notional/quantity,markPrice:markPrice(raw),npcId:`${this.spec.id}:npc:${role}`,role:roles[role],source:'npc',raw});}
-    return out.length<limit;
-   });
-  }
-  return out;
+   const lo=indexAt(w.times,from,false),hi=indexAt(w.times,to,false);
+   for(let j=lo;j<hi&&out.length<limit;j++){
+    const seq=w.buys+w.sells+j+1,k=j*STRIDE,quantity=w.values[k],notional=w.values[k+1],raw=w.values[k+4],signed=w.owners[j],actor=Math.abs(signed)-1;
+    out.push({id:`${this.spec.id}:fill:${seq}`,time:this.epoch+w.times[j],seq,side:signed>0?'buy':'sell',quantity,notional,price:notional/quantity,markPrice:raw,npcId:`${this.spec.id}:npc:${actor}`,role:roles[this.agents[actor].role],source:'npc',...(this.spec.theme?{theme:this.spec.theme,...(w.wave&&signed>0&&this.agents[actor].role===2?{wave:true}:{})}:{}),raw});
+   }
+  }return out;
+ }
+ /** Shared crowd account state at the requested simulated time, independent of
+  * the player's projected private tape. Replays only actual retained fills. */
+ participants(at:number):NPC[]{
+  const t=Math.floor(Math.min(this.end,at));if(t>=this.born)this.windowAt(t);
+  const a=this.agents.map(p=>({cash:p.initialCash,tokens:p.initialTokens,cost:p.initialCost,buys:0,sells:0,last:null as number|null,next:this.born}));
+  for(const w of this.windows){if(w.start>t)break;const n=indexAt(w.times,t);for(let i=0;i<n;i++){
+   const id=Math.abs(w.owners[i])-1,b=a[id],quantity=w.values[i*STRIDE],notional=w.values[i*STRIDE+1];
+   if(w.owners[i]>0){b.cash=Math.max(0,b.cash-notional);b.tokens+=quantity;b.cost+=notional;b.buys++}
+   else{b.cost=Math.max(0,b.cost*(1-quantity/b.tokens));b.tokens=Math.max(0,b.tokens-quantity);b.cash+=notional;b.sells++}b.last=w.times[i];b.next=w.values[i*STRIDE+5];
+  }}
+  return a.map((b,i)=>{const p=this.agents[i],last=b.last,role=p.role;
+   return {id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
  }
 }
 

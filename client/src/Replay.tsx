@@ -19,6 +19,7 @@ import {
 } from '@engine';
 import { mutate, tell, useWorld } from './data';
 import MarketChart from './market-chart';
+import { mergeFills, personalPrints } from './market-history';
 import { compact, pct, time, tr } from './shared';
 const sceneNames: Record<Scenario, [string, string]> = {
   growth: ['Медленный рост', 'Quiet growth'],
@@ -74,6 +75,10 @@ export default function Replay() {
   const ss = memo.current.ss,
     c = ss.coins[index] || ss.coins[0];
   const detail = c ? engine.detail(c.id) : null;
+  const flows = seed===s.seed?p.trading.marketFlow:undefined;
+  const latestVisibleOwn=(flows??[]).reduce((last,f)=>f.coinId===c?.id&&f.time<=ss.time&&!f.anchor?Math.max(last,f.time):last,-Infinity);
+  const ownFills=useMemo(()=>c?personalPrints(engine,c.id,flows,latestVisibleOwn):[],[engine,c?.id,flows,latestVisibleOwn]);
+  const chartFills=mergeFills(detail?.fills??[],ownFills);
   useEffect(() => {
     if (!playing) return;
     const id = setInterval(
@@ -149,7 +154,9 @@ export default function Replay() {
                 contextId={seed + '|' + identity}
                 candles={engine.candles(c.id, tf, 160)}
                 events={detail.events}
-                fills={detail.fills}
+                fills={chartFills}
+                activity={{buys:c.buys10s,sells:c.sells10s}}
+                waveActive={c.waveActive}
                 timeframe={tf}
                 onTimeframe={setTf}
                 language={l}

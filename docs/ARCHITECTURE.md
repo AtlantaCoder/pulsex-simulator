@@ -43,3 +43,9 @@ A deterministic, network-free ledger models market orders only in the fictional 
 ## Version transition and research
 
 The 1.2 model computes different historical marks than 1.1 using the same stable token identities. Saved seeds/ticks are interpreted by the current model, rather than silently pretending their prior screenshots are identical. Cash, cost basis, receipts, positions, progress and observation records are retained. The complete previous release remains backed up for recovery. See [market observation](research/market-observation.md) for user-approved research and limits.
+
+## Crowd model (1.3)
+
+Persistent fictional NPC inventories and capital budgets now generate the underlying public simulated swap stream, not just role labels attached to already generated orders. Each account has seeded temperament, attention, holdings, basis and recent decisions; inactive agents may wait rather than trade. Swaps settle against the imaginary reserve pair, and participant cash/token ledgers are finite. Reserve states and the ordered fill stream still produce the reference chart, capitalization and volume. The 10-second and 5-minute board statistics are queries over that same tape. Personal user impact remains private.
+
+A price process revision changes the regenerated fictional history. New model-tagged private fills are only projected into the matching market model, while earlier wallet receipts and their original cash/quantity/basis effects remain intact. Guest 1.3 migrates from the older ledger once under the same cross-tab coordination lock, and uses an independent key to prevent obsolete browser tabs from overwriting the migrated account. Close obsolete tabs to use the current game. Never import later edits from the older local wallet.

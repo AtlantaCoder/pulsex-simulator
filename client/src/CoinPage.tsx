@@ -6,7 +6,8 @@ import {
   ChevronDown,
   Eye,
   Flag,
-  ListFilter,
+  Pause,
+  Play,
   NotebookPen,
   ShieldCheck,
   Users,
@@ -22,6 +23,9 @@ import { market, mutate, tell, useWorld } from './data';
 import MarketChart from './market-chart';
 import { TradeTicket } from './Trade';
 import { CoinAvatar } from './design/Visuals';
+import { BotAvatar } from './BotAvatar';
+import { BotIdentity, BotProfile, BotRoster, LiveMarketFlow, StateLabel } from './crowd-ui';
+import { mergeFills, personalPrints } from './market-history';
 import { compact, moment, number, pct, time } from './shared';
 import { priceText } from './chart-series';
 import './coin-page.css';
@@ -60,11 +64,8 @@ function Actor({
 }) {
   return (
     <div className="cp-actor">
-      <CoinAvatar id={actor.id} seed={actor.avatarSeed} size={29} />
-      <div>
-        <strong>{actor.name}</strong>
-        <small>{translateEngineText(actor.role, lang)}</small>
-      </div>
+      <BotIdentity actor={actor} lang={lang} size={34} />
+      <StateLabel state={actor.state} lang={lang} />
       {children}
     </div>
   );
@@ -78,17 +79,20 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
   const lang = progress.settings.language,
     ru = lang === 'ru',
     t = (a: string, b: string) => (ru ? a : b);
-  const [tf, setTf] = useState<Timeframe>('5S'),
+  const [tf, setTf] = useState<Timeframe>('1S'),
     [tab, setTab] = useState<Tab>('Activity'),
     [actorId, setActorId] = useState(''),
     [note, setNote] = useState(''),
     [marked, setMarked] = useState(''),
-    [markedFill, setMarkedFill] = useState('');
+    [markedFill, setMarkedFill] = useState(''),
+    [tapeFilter, setTapeFilter] = useState<'all'|'buy'|'sell'|'player'>('all'),
+    [tapePause, setTapePause] = useState<{context:string;fills:MarketPrint[]}|null>(null);
   const attempt = useRef('');
   const [noteKey, setNoteKey] = useState('');
   const identity = account?.id || 'guest';
   const storageKey = identity + '|' + coinId,
     saved = progress.notes[coinId] || '';
+  const pausedTape = tapePause?.context===storageKey?tapePause.fills:null;
   const observed = progress.watchlist.includes(coinId),
     inBook = progress.portfolio.some((c) => c.coinId === coinId);
   const already = progress.studied.includes(coinId);
@@ -114,6 +118,8 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
     setMarked('');
     setActorId('');
     setMarkedFill('');
+    setTapePause(null);
+    setTapeFilter('all');
   }, [coinId, identity]);
   useEffect(() => {
     if (!markedFill || tab !== 'Activity') return;
@@ -129,6 +135,13 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
       () => market().candles(coinId, tf, 180),
       [coinId, tf, snapshot],
     );
+  // Re-resolve actual saved player swaps when the latest visible order changes.
+  // NPC tape retention must not erase player chart markers. Never invent a print
+  // from a receipt, and never leak a previous signed-in identity's trades.
+  const flows = progress.trading.marketFlow;
+  const latestVisibleOwn = (flows ?? []).reduce((last,f) => f.coinId===coinId&&f.time<=snapshot.time&&!f.anchor?Math.max(last,f.time):last,-Infinity);
+  const ownFills = useMemo(() => personalPrints(market(),coinId,flows,latestVisibleOwn),[coinId,flows,latestVisibleOwn,identity,snapshot.seed]);
+  const allFills = useMemo(() => mergeFills(d?.fills ?? [],ownFills),[d,ownFills]);
   if (!d)
     return (
       <section className="workspace">
@@ -145,10 +158,8 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
     active =
       d.developer.id === actorId
         ? d.developer
-        : d.participants.find((x) => x.id === actorId),
-    counts = new Map<string, number>();
-  for (const f of d.fills)
-    counts.set(f.npcId, (counts.get(f.npcId) || 0) + 1);
+        : d.participants.find((x) => x.id === actorId);
+  const liveCoin = snapshot.coins.some(x=>x.id===c.id);
   const setEvent = (ev: MarketEvent) => {
     if (ev.newsId) {
       openNews(ev.newsId);
@@ -160,6 +171,8 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
   const setFill = (fill: MarketPrint) => {
     setTab('Activity');
     setActorId('');
+    setTapeFilter('all');
+    setTapePause(null);
     setMarkedFill(fill.id);
   };
   const chartPrice = priceText(c.price);
@@ -174,11 +187,9 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
     [t('Ликвидность', 'Liquidity'), compact(c.liquidity, lang)],
     [t('Держатели', 'Holders'), number(c.holders, lang, 0)],
   ];
-  const rows = d.fills
-    .filter((f) => !active || f.npcId === active.id)
-    .slice()
-    .sort((a, b) => b.time - a.time || b.seq - a.seq);
-  const tape = rows.slice(0, 120);
+  const rows = (pausedTape ?? allFills)
+    .filter(f=>(!active||f.npcId===active.id)&&(tapeFilter==='all'||(tapeFilter==='player'?f.source==='player':f.side===tapeFilter)));
+  const tape = rows.slice(0, 100);
   if (markedFill && !tape.some(f => f.id === markedFill)) {
     const selected = rows.find(f => f.id === markedFill);
     if (selected) tape.push(selected);
@@ -186,7 +197,10 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
   const role = (n: NPC) => {
     setActorId(n.id);
     setMarkedFill('');
+    setTapeFilter('all');
+    setTapePause(null);
     setTab('Activity');
+    const panel=document.getElementById('cp-results');if(panel)panel.scrollTop=0;
   };
   const star = () =>
       void mutate({ action: 'watch', coinId, enabled: !observed }),
@@ -201,8 +215,9 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
               {t('ДОСЬЕ ПРОЕКТА', 'PROJECT INTELLIGENCE')}
             </span>
             <h1>
-              {c.name} <em>{c.ticker}</em>
+              <span lang={c.theme==='cn'?'zh-Hans':undefined}>{c.name}</span> <em>{c.ticker}</em>
             </h1>
+            {c.theme==='cn'&&<span className="cp-theme-label" data-testid="coin-theme-cn"><b lang="zh-Hans" className="cp-theme-cn">{c.themeName||'中文'}</b>{t('Вымышленная китайскоязычная тема','Fictional Chinese-language theme')}</span>}
           </div>
         </div>
         <label className="cp-select">
@@ -246,12 +261,15 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
       <button type="button" className="sim-shortcut" onClick={()=>{const node=document.getElementById('sim-trade-ticket');node?.focus({preventScroll:true});node?.scrollIntoView({block:'start'});}}>{t('К торговле SIM','Open SIM ticket')} <ArrowRight size={13}/></button>
       <div className="cp-body">
         <div className="cp-main">
+          <LiveMarketFlow coin={c} at={snapshot.time} live={liveCoin} lang={lang} count={d.participants.length} onBots={()=>{setTab('Top Participants');setActorId('');setMarkedFill('');const panel=document.getElementById('cp-results');if(panel)panel.scrollTop=0;}} />
           <MarketChart
             coinId={c.id}
             contextId={identity}
             candles={candles}
             events={d.events}
-            fills={d.fills}
+            fills={allFills}
+            activity={{buys:c.buys10s,sells:c.sells10s}}
+            waveActive={c.waveActive}
             timeframe={tf}
             onTimeframe={setTf}
             language={lang}
@@ -280,7 +298,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
                     setTab(x);
                     setMarked('');
                     setMarkedFill('');
-                    if (x === 'Activity') setActorId('');
+                    if (x === 'Activity') {setActorId('');setTapeFilter('all');setTapePause(null);}
                   }}
                 >
                   {ru ? ruTabs[x] : x}
@@ -295,21 +313,17 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
             >
               {tab === 'Activity' && (
                 <>
-                  {active && (
-                    <div className="cp-filter">
-                      <ListFilter size={14} />
-                      <strong>{active.name}</strong>
-                      <button onClick={() => setActorId('')}>
-                        {t('Все участники', 'All participants')}
-                      </button>
-                    </div>
-                  )}
+                  {active && <BotProfile actor={active} lang={lang} fills={allFills} at={snapshot.time} close={()=>{setActorId('');setTapeFilter('all');}} />}
                   <div className="cp-tape-label">
-                    <span><i />{t('ЛЕНТА СВОПОВ SIM', 'SIM SWAP TAPE')}</span>
-                    <small>{t('Последние действия участников', 'Recent participant fills')} · {tape.length}</small>
+                    <span><i className={pausedTape||!liveCoin?'is-paused':''}/>{pausedTape?t('ЛЕНТА НА ПАУЗЕ','TAPE PAUSED'):liveCoin?t('ЛЕНТА СВОПОВ SIM','SIM SWAP TAPE'):t('АРХИВ СВОПОВ SIM','SIM SWAP ARCHIVE')}</span>
+                    <small>{t('Ваша ветка','Your market branch')} · {tape.length}</small>
+                  </div>
+                  <div className="cp-tape-toolbar" role="group" aria-label={t('Фильтр ленты','Tape filter')}>
+                    <div>{(['all','buy','sell','player'] as const).map(f=><button type="button" key={f} aria-pressed={tapeFilter===f} onClick={()=>{setTapeFilter(f);setMarkedFill('');if(f==='player')setActorId('');}}>{f==='all'?t('Все','All'):f==='buy'?t('Покупки','Buys'):f==='sell'?t('Продажи','Sells'):t('Мои','Mine')}</button>)}</div>
+                    <button type="button" aria-pressed={!!pausedTape} data-testid="pause-tape" onClick={()=>setTapePause(current=>current?.context===storageKey?null:{context:storageKey,fills:allFills})}>{pausedTape?<Play size={11}/>:<Pause size={11}/>} {pausedTape?t('Продолжить','Resume'):t('Пауза','Pause')}</button>
                   </div>
                   {tape.length ? (
-                    <table className="cp-trade-tape" data-testid="market-tape">
+                    <table className="cp-trade-tape" data-testid="market-tape" data-paused={!!pausedTape}>
                       <thead><tr>
                         <th>{t('Время UTC', 'Time UTC')}</th>
                         <th>{t('Сторона / участник', 'Side / actor')}</th>
@@ -317,18 +331,19 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
                         <th>{t('Исполнение / марка', 'Fill / mark')}</th>
                         <th>{t('Объём SIM', 'SIM volume')}</th>
                       </tr></thead>
-                      <tbody>{tape.map(f => (
-                        <tr key={f.id} data-marked-fill={f.id === markedFill} data-trade-side={f.side} data-trade-source={f.source} data-fill-id={f.id} data-time={f.time} data-price={f.price} data-mark-price={f.markPrice} data-notional={f.notional} data-quantity={f.quantity}>
+                      <tbody>{tape.map(f => {
+                        const actor=actorById.get(f.npcId);
+                        return <tr key={f.id} className={!pausedTape&&!progress.settings.lowPower&&liveCoin&&f.time>=snapshot.time-1?'cp-fresh-fill':''} data-marked-fill={f.id === markedFill} data-trade-side={f.side} data-trade-source={f.source} data-actor-id={f.npcId} data-bot-language={f.theme==='cn'?'zh':undefined} data-wave={f.wave===true} data-fill-id={f.id} data-time={f.time} data-price={f.price} data-mark-price={f.markPrice} data-notional={f.notional} data-quantity={f.quantity}>
                           <td><time dateTime={new Date(f.time * 1000).toISOString()} title={moment(f.time, lang)}>{time(f.time)}</time></td>
                           <td>
-                            <strong className={f.side === 'buy' ? 'positive' : 'negative'}>{f.side === 'buy' ? t('Покупка', 'Buy') : t('Продажа', 'Sell')}{f.source === 'player' && <em> SIM</em>}</strong>
-                            <small>{f.source === 'player' ? t('Игрок', 'Player') : actorById.get(f.npcId)?.name || translateEngineText(f.role, lang)}</small>
+                            <strong className={f.side === 'buy' ? 'positive' : 'negative'}>{f.side === 'buy' ? t('Покупка', 'Buy') : t('Продажа', 'Sell')}{f.source === 'player' && <em> SIM</em>}{f.wave&&<em className="cp-wave-print" title={t('Фактический своп во время вымышленного всплеска спроса','Actual swap during the fictional demand wave')}> W</em>}</strong>
+                            {actor&&f.source==='npc'?<button className="cp-tape-actor" type="button" data-bot-id={actor.id} onClick={()=>role(actor)} aria-label={t('Профиль '+actor.name,'Profile '+actor.name)}><BotAvatar seed={actor.avatarSeed} size={21}/><span><b lang={actor.theme==='cn'?'zh-Hans':undefined}>{actor.name}</b><small>{actor.theme==='cn'&&<span className="cp-bot-language" lang="zh-Hans">中文 · </span>}{translateEngineText(actor.role,lang)}</small></span></button>:<small>{f.source==='player'?t('Вы · SIM','You · SIM'):translateEngineText(f.role,lang)}</small>}
                           </td>
                           <td title={priceText(f.quantity)}>{compact(f.quantity, lang)}</td>
                           <td><span title={t('Средняя цена исполнения', 'Average execution price')}>{priceText(f.price)}</span><small title={t('Марка AMM после сделки', 'AMM mark after fill')}>{priceText(f.markPrice)}</small></td>
                           <td title={priceText(f.notional)}>{compact(f.notional, lang)}</td>
-                        </tr>
-                      ))}</tbody>
+                        </tr>;
+                      })}</tbody>
                     </table>
                   ) : (
                     <Empty text={t('Нет свопов в доступной истории. Ожидается новая активность.', 'No swaps in the available history. Waiting for new activity.')} />
@@ -336,41 +351,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
                 </>
               )}
               {(tab === 'Holders' || tab === 'Top Participants') && (
-                <>
-                  <p className="cp-hint">
-                    {tab === 'Holders'
-                      ? t(
-                          'Доля владения в игровой модели. Выберите участника для истории его действий.',
-                          'Modeled ownership shares. Select a participant to inspect their activity.',
-                        )
-                      : t(
-                          'Рейтинг по числу действий в доступной истории.',
-                          'Ranked by activity in the available history.',
-                        )}
-                  </p>
-                  {[...d.participants]
-                    .sort((a, b) =>
-                      tab === 'Holders'
-                        ? b.sharePct - a.sharePct
-                        : (counts.get(b.id) || 0) - (counts.get(a.id) || 0),
-                    )
-                    .map((n) => (
-                      <button
-                        className="cp-actor-link"
-                        key={n.id}
-                        onClick={() => role(n)}
-                      >
-                        <Actor actor={n} lang={lang}>
-                          <strong>
-                            {tab === 'Holders'
-                              ? number(n.sharePct, lang, 2) + '%'
-                              : counts.get(n.id) || 0}
-                          </strong>
-                          <ArrowRight size={14} />
-                        </Actor>
-                      </button>
-                    ))}
-                </>
+                <BotRoster actors={d.participants} holding={tab==='Holders'} lang={lang} select={role} />
               )}
               {tab === 'Developer' && (
                 <div className="cp-subsection">
@@ -379,8 +360,8 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
                     {t('Баланс разработчика составляет', 'The developer holds')}{' '}
                     <strong>{number(c.devPct, lang)}%</strong>{' '}
                     {t(
-                      'виртуального предложения. Изучите действия владельца и сопоставьте их с новостями.',
-                      'of the fictional supply. Compare the developer’s behavior with the news timeline.',
+                      'виртуального предложения. Изучите фактические действия этого NPC и сопоставьте их с новостями.',
+                      'of the fictional supply. Inspect this NPC’s actual actions and compare them with the news timeline.',
                     )}
                   </p>
                   <button

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 · Fictional persistent trader crowd
+- A seeded population of individual virtual participants has its own SIM cash, token inventory, cost basis, activity cadence and patience. Participants react to changing market conditions, prior positions and their own risk preference; actual executable orders produce the same reserve-backed tape, OHLCV and chart history.
+- Broader foreground market activity in newer and actively traded cohorts, with quiet mature listings retained. Board displays actual 10-second swap counts and last event, prioritizes activity in Pulse, and can sort by immediate trades. Default Charts pins an active adequately liquid project, and the coin detail exposes bot profiles and recent execution history.
+- Seeded new Chinese-language meme themes and fictional large-holder demand waves add variety without copying real coins, people, communities or feeds.
+- Preserve all previous balances, positions, receipt revisions, observation IDs and progress. Older simulation model receipts remain wallet history and are not represented as executions of a different regenerated NPC pool; open marks may change with the upgraded model. No real money, exchanges or external feeds.
+
 ## 1.2.0 · Causal fictional swap market
 - Real market texture: distinct quiet and active projects, stochastic seeded bursts, varied participants, organic cycles and fictional adverse episodes. No simulated price moves without a modeled flow event.
 - Price, capitalization, liquidity, exact swap volume, counts, candles and execution tape share one deterministic market history. Added 30-second timeframe and market-cap chart mode.

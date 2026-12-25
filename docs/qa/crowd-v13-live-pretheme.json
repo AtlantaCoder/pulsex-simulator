@@ -1,0 +1,102 @@
+{
+  "browser": "158.0.8127.0",
+  "artifactSHA256": "8d31b07e68d2a0e7abb7e5a442420ef308f98b1b12571c0b950e52760a50f7a3",
+  "viewports": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "coin": "Night Otter NIOT13",
+      "metrics": {
+        "elapsedMs": 35205,
+        "observations": 75,
+        "headChanges": 36,
+        "newUniqueRows": 188,
+        "buys": 126,
+        "sells": 62,
+        "uniqueActors": 36,
+        "actorsBothSides": 26,
+        "activeTapeSeconds": 35,
+        "uniqueDisplayedMarks": 36,
+        "canvasRemounts": 0,
+        "counterConsistent": true,
+        "distinctLiveCounterStates": 34,
+        "frameSamples": 1760,
+        "p50FrameMs": 16.69999999999709,
+        "p95FrameMs": 33.399999999999636,
+        "maxFrameMs": 350,
+        "firstRows": 100,
+        "sameCanvas": true,
+        "positiveValues": true
+      },
+      "actorStats": {
+        "cash": 2284.163221542991,
+        "tokens": 7.690810428562273,
+        "buys": 72,
+        "sells": 47,
+        "state": "holding"
+      },
+      "startingCash": 500,
+      "cashAfterBuy": 490,
+      "cashAfterSell": 494.85,
+      "revision": 2,
+      "tradeFlowFactors": [
+        1.001317879741261,
+        0.9993501607143984
+      ],
+      "invalidBudgetsNoDebit": true,
+      "persistentAfterReload": true,
+      "consoleErrors": 0,
+      "additionalNetwork": 0
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "coin": "Night Otter NIOT13",
+      "metrics": {
+        "elapsedMs": 35401,
+        "observations": 76,
+        "headChanges": 36,
+        "newUniqueRows": 200,
+        "buys": 132,
+        "sells": 68,
+        "uniqueActors": 36,
+        "actorsBothSides": 27,
+        "activeTapeSeconds": 35,
+        "uniqueDisplayedMarks": 36,
+        "canvasRemounts": 0,
+        "counterConsistent": true,
+        "distinctLiveCounterStates": 34,
+        "frameSamples": 1809,
+        "p50FrameMs": 16.699999999999818,
+        "p95FrameMs": 33.39999999999782,
+        "maxFrameMs": 266.7000000000007,
+        "firstRows": 100,
+        "sameCanvas": true,
+        "positiveValues": true
+      },
+      "actorStats": {
+        "cash": 2287.242211386907,
+        "tokens": 6.938137327278483,
+        "buys": 71,
+        "sells": 47,
+        "state": "cooldown"
+      },
+      "startingCash": 500,
+      "cashAfterBuy": 490,
+      "cashAfterSell": 494.98,
+      "revision": 2,
+      "tradeFlowFactors": [
+        1.0013330189122964,
+        0.9993339344828174
+      ],
+      "invalidBudgetsNoDebit": true,
+      "persistentAfterReload": true,
+      "consoleErrors": 0,
+      "additionalNetwork": 0
+    }
+  ]
+}

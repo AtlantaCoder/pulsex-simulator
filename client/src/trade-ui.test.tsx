@@ -3,10 +3,11 @@ import {beforeEach,afterEach,describe,it,expect,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
 import { TradeTicket, TradePortfolio, BalanceBadge } from './Trade';
 import { market,submitTrade,useWorld,auth,logout } from './data';
-import { displayedGuestAccount,executeGuest,GUEST_TRADE_KEY } from './guest-trading';
+import { displayedGuestAccount,executeGuest,migrateGuestAccount,GUEST_TRADE_KEY,LEGACY_GUEST_TRADE_KEY,GUEST_MIGRATION_KEY } from './guest-trading';
 import { emptyProgress } from '../../server/src/contract';
 import { applyTrade } from '../../engine/src/trading';
 import { createMarket } from '@engine';
+import oldFixture from '../../engine/fixtures/v12-retained-paper-account.json';
 
 beforeEach(()=>{
   localStorage.clear();
@@ -48,6 +49,27 @@ describe('simulated trade UI + guest accounting',()=>{
     const first=await executeGuest(order,()=>({market:m,time:market().snapshot().time}));
     const retry=await executeGuest(order,()=>{throw Error('NO_ACTIVE_MARKET');});
     expect(retry).toEqual(first);expect(displayedGuestAccount().history).toHaveLength(1);
+  });
+  it('migrates the real v1.2 guest wallet byte-for-byte, never accepts later stale-tab edits',async()=>{
+    const raw=JSON.stringify(oldFixture.account), locks=vi.fn((_key:string,fn:()=>unknown)=>Promise.resolve().then(fn));
+    Object.defineProperty(navigator,'locks',{configurable:true,value:{request:locks}});
+    expect((await migrateGuestAccount()).cash).toBe(500);
+    expect(localStorage.getItem(GUEST_TRADE_KEY)).toBeNull();
+    expect(localStorage.getItem(GUEST_MIGRATION_KEY)).toBeNull();
+    localStorage.setItem(LEGACY_GUEST_TRADE_KEY,raw);
+    const original=await migrateGuestAccount();expect(original).toEqual(oldFixture.account);
+    expect(locks.mock.calls.every(call=>call[0]===LEGACY_GUEST_TRADE_KEY)).toBe(true);
+    expect(localStorage.getItem(GUEST_TRADE_KEY)).toBe(raw);
+    localStorage.setItem(LEGACY_GUEST_TRADE_KEY,'null'); // Simulates stale, incompatible code after the one-time cutover.
+    expect(displayedGuestAccount()).toEqual(original);expect(await migrateGuestAccount()).toEqual(original);
+    localStorage.removeItem(GUEST_TRADE_KEY); // Partial deletion is not a fresh grant.
+    await expect(migrateGuestAccount()).rejects.toThrow('BAD_STATE');expect(displayedGuestAccount().cash).toBe(0);
+    expect(localStorage.getItem(GUEST_MIGRATION_KEY)).toBe('1');
+  });
+  it('fails closed on a malformed legacy source instead of importing a second grant',async()=>{
+    localStorage.setItem(LEGACY_GUEST_TRADE_KEY,'null');
+    await expect(migrateGuestAccount()).rejects.toThrow('BAD_STATE');
+    expect(displayedGuestAccount().cash).toBe(0);expect(localStorage.getItem(GUEST_TRADE_KEY)).toBeNull();
   });
   it('preserves a corrupt existing guest ledger and never issues another grant',async()=>{
     const m=pick();localStorage.setItem(GUEST_TRADE_KEY,'null');expect(displayedGuestAccount().cash).toBe(0);

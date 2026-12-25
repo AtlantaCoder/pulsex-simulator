@@ -14,6 +14,7 @@ import { TradePortfolio } from './Trade';
 import { CoinAvatar } from './design/Visuals';
 import { clearNotice, connectWorld, market, mutate, useWorld } from './data';
 import { tr } from './shared';
+import { defaultChart } from './default-chart';
 const CoinPage = lazy(() => import('./CoinPage'));
 const NewsPage = lazy(() => import('./NewsPage'));
 const Replay = lazy(() => import('./Replay'));
@@ -101,11 +102,7 @@ export default function App() {
   // Pin that choice in the route once: do not switch charts as quotes change.
   useEffect(() => {
     if (!ready || r.page !== 'charts' || r.id || !s.coins.length) return;
-    const candidates = s.coins.filter(c => c.liquidity >= 5000 && s.time - c.listedAt >= 120);
-    const pool = candidates.length ? candidates : s.coins.filter(c => c.liquidity >= 2000);
-    const pick = [...(pool.length ? pool : s.coins)].sort((a,b) =>
-      (b.buys5m + b.sells5m) - (a.buys5m + a.sells5m) || b.liquidity - a.liquidity
-    )[0];
+    const pick = defaultChart(s.coins,s.time);
     if (pick) {
       history.replaceState(null, '', '#charts/' + encodeURIComponent(pick.id));
       setRoute({page:'charts',id:pick.id});
@@ -158,7 +155,7 @@ export default function App() {
   }, [r.page, s, p.watchlist, p.portfolio]);
   const filtered = s.coins
     .filter((c) =>
-      (c.name + ' ' + c.ticker)
+      (c.name+' '+c.ticker+' '+(c.themeName||''))
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
     )
@@ -283,7 +280,7 @@ export default function App() {
                 >
                   <CoinAvatar id={c.id} size={29} />
                   <strong>{c.ticker}</strong>
-                  <span>{c.name}</span>
+                  <span title={c.themeName?c.name:undefined}>{c.themeName||c.name}</span>
                   <ArrowRight size={14} />
                 </button>
               ))

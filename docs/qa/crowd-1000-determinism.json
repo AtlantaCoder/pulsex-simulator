@@ -1,0 +1,12 @@
+{
+  "seed": "pulsex-lab-01",
+  "count": 1000,
+  "steps": 90,
+  "rows": 91000,
+  "sameDirectSeekHash": "01243d3fa85f18ab756a1d43dcd6151a3e557ce6af82fe74460d64260629a6c5",
+  "sameRewindHash": "5cceea6085c3599a3cdc12830f7bbfbd3ccca67aa02494bbeab4bf8c49203523",
+  "warmP50Ms": 40.48531300000013,
+  "warmP95Ms": 101.77053299999898,
+  "coldDirectMs": 2651.444638000001,
+  "postGcTwoEnginesMiB": 167.49539947509766
+}

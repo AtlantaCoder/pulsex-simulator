@@ -18,6 +18,8 @@ type Props = {
   candles: Candle[];
   events: MarketEvent[];
   fills: MarketPrint[];
+  activity?: {buys:number;sells:number};
+  waveActive?: boolean;
   timeframe: Timeframe;
   onTimeframe: (v: Timeframe) => void;
   language: 'ru' | 'en';
@@ -47,7 +49,7 @@ const bucket = (t: number, tf: Timeframe) => Math.floor(t / period[tf]) * period
 const volumeText = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
 
 export default function MarketChart({
-  coinId, contextId = '', candles, events, fills, timeframe, onTimeframe, language, price, supply, ticker,
+  coinId, contextId = '', candles, events, fills, activity, waveActive = false, timeframe, onTimeframe, language, price, supply, ticker,
   lowPower = false, onEvent, onFill,
 }: Props) {
   const ru = language === 'ru';
@@ -67,6 +69,8 @@ export default function MarketChart({
   const key = contextId + '/' + coinId + '/' + timeframe;
   const recent = candles.at(-1), stats = hoverTime === null ? recent : (candles.find(x => x.time === hoverTime) ?? prices.current.get(hoverTime) ?? recent);
   const scaledStats = stats ? scaledCandle(stats, metric, supply) : undefined;
+  const priorClose=candles.at(-2)?.close??recent?.open??price;
+  const direction=price>priorClose?'up':price<priorClose?'down':'same';
   const displayPrice = metric === 'marketCap' ? price * supply : price;
   const minMove = minPriceStep(displayPrice);
   const labels = useMemo(() => ({
@@ -224,7 +228,7 @@ export default function MarketChart({
       for (const f of [...fills].sort((a,b) => a.time-b.time || a.seq-b.seq)) {
         const t = bucket(f.time, timeframe);
         if (!stamps.has(t)) continue;
-        const id = `trade:${t}:${f.side}:${f.source}`;
+        const id = `trade:${t}:${f.side}:${f.source}:${f.wave?'wave':'normal'}`;
         const existing = grouped.get(id);
         grouped.set(id,{ t, fill: f, count: (existing?.count || 0) + 1 });
       }
@@ -236,8 +240,8 @@ export default function MarketChart({
         targets.set(id, { type: 'trade', fill: f });
         symbols.push({ id, time: epoch(g.t), position: buy ? 'belowBar' : 'aboveBar',
           color: own ? (buy ? '#70edc4' : '#ff9eae') : buy ? '#239878' : '#b94f5a',
-          shape: buy ? 'arrowUp' : 'arrowDown', size: own ? 1.15 : .62,
-          text: own ? (buy ? 'B' : 'S') + (g.count > 1 ? '×' + g.count : '') : '', });
+          shape: buy ? 'arrowUp' : 'arrowDown', size: own ? 1.15 : f.wave ? .9 : .62,
+          text: own ? (buy ? 'B' : 'S') + (g.count > 1 ? '×' + g.count : '') : f.wave ? 'W' : '', });
       }
     }
     symbols.sort((a,b) => Number(a.time)-Number(b.time) || String(a.id).localeCompare(String(b.id)));
@@ -308,7 +312,9 @@ export default function MarketChart({
       <div className="px-chart-quote">
         <Activity size={13} /><strong>{ticker}</strong><span> / SIM</span>
         <span className="px-chart-interval">{timeframe} · {metric === 'marketCap' ? 'MC' : 'AMM'} · {log ? 'LOG' : 'LIN'}</span>
-        <strong className="px-chart-mark" data-testid="chart-mark" data-mark={displayPrice} title={ru ? 'Текущая марка пула · не средняя цена исполнения' : 'Current pool mark · not average execution price'}>{priceText(displayPrice, metric)}</strong>
+        <strong className="px-chart-mark" data-direction={direction} data-testid="chart-mark" data-mark={displayPrice} title={ru ? 'Текущая марка пула · не средняя цена исполнения' : 'Current pool mark · not average execution price'}>{priceText(displayPrice, metric)}</strong>
+        {activity&&<span data-testid="chart-flow-count" className="px-chart-flow-count"><i className={activity.buys+activity.sells?'active':''}/><b>{activity.buys+activity.sells}</b> {ru?'своп. / 10с':'swaps / 10s'}</span>}
+        {waveActive&&<span className="px-chart-wave" data-testid="wave-active" title={ru?'Вымышленное событие спроса, отмеченное моделью. Не торговый сигнал.':'Fictional demand event flagged by the model. Not a trading signal.'}>{ru?'ВСПЛЕСК СПРОСА':'DEMAND WAVE'} · SIM</span>}
         {scaledStats && <div className="px-ohlc" data-testid="chart-ohlcv" data-open={scaledStats.open} data-high={scaledStats.high} data-low={scaledStats.low} data-close={scaledStats.close} data-volume={scaledStats.volume}>
           {(['open','high','low','close'] as const).map(f => <span key={f}>{f[0].toUpperCase()} <b>{priceText(scaledStats[f], metric)}</b></span>)}
           <span>V <b>{volumeText.format(scaledStats.volume)}</b></span>
@@ -320,7 +326,7 @@ export default function MarketChart({
       <div className="px-chart-legend">
         <span><i className="px-marker-buy" />{ru ? 'Покупки' : 'Buys'}</span>
         <span><i className="px-marker-sell" />{ru ? 'Продажи' : 'Sells'}</span>
-        <span><b>B/S</b>{ru ? 'Игрок' : 'Player'}</span>
+        <span><b>B/S</b>{ru ? 'Игрок' : 'Player'}</span>{fills.some(f=>f.wave)&&<span><b>W</b>{ru?'Своп во время всплеска':'Demand-wave swap'}</span>}
         <span>{ru ? 'OHLC — марка AMM · объём — сумма свопов SIM' : 'OHLC — AMM mark · volume — SIM swap notional'}</span>
       </div>
       <footer className="px-chart-credit"><span>{ru ? 'Вымышленные сделки · не рыночные котировки' : 'Fictional swaps · not market quotes'} · UTC</span>

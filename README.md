@@ -2,7 +2,7 @@
 
 **[Play PulseX in the browser](https://atlantacoder.github.io/pulsex-simulator/)** · Guest edition hosted on GitHub Pages. Progress stays on this device. The server-backed version with accounts and synchronized progress is included in this repository.
 
-**A fictional swap-driven market game with a $500 SIM paper account.** Follow a fictional headline, compare the projects it inspires, and investigate whether observed activity supports the claim. Save a frame to replay the same sequence later.
+**A fictional swap-driven market game with a $500 SIM paper account and persistent NPC trader crowd.** Follow a fictional headline, compare the projects it inspires, and investigate whether observed activity supports the claim. Save a frame to replay the same sequence later.
 
 [Русский](README_RU.md) · [Architecture](docs/ARCHITECTURE.md) · [API](server/API.md) · [Deployment](docs/DEPLOYMENT.md) · [QA](QA_REPORT.md) · [Security report](SECURITY_REPORT.md)
 
@@ -44,7 +44,7 @@ Each new paper ledger starts with $500 SIM once, not every time the page loads. 
 
 | Area | What it does |
 |---|---|
-| Discover · Pulse · Trending | Explore the event-driven market by stage, search, filters and movement. |
+| Discover · Pulse · Trending | Explore the event-driven market by stage, live 10-second and 5-minute transactions, search, filters and movement. |
 | Charts | Price and capitalization candles/line, exact simulated swap volume, simulated buy/sell execution tape, news/evidence markers, interactive crosshair and full-screen view. |
 | Watchlist · Portfolio | Save projects and compare their development with the point when observation began. |
 | News | Fictional authors, source trails, corrections, related projects and community responses. |
@@ -95,3 +95,11 @@ Guest observations live in this browser; clearing site data removes them. Regist
 ## Code and assets
 
 React · TypeScript · Vite · Tailwind CSS · Zustand · Motion · TradingView Lightweight Charts™ · Lucide · Fastify · WebSocket · Prisma · PostgreSQL. [MIT license for original work](LICENSE); bundled libraries and fonts keep their own licenses. TradingView Lightweight Charts™ Copyright (с) 2025 TradingView, Inc. [TradingView](https://www.tradingview.com/). See [third-party notices](docs/THIRD_PARTY.md), [contribution guide](CONTRIBUTING.md) and [security reporting](SECURITY.md).
+
+### Version 1.3: trader population
+
+[Activity benchmark and limitations](docs/research/crowd-comparison.md)
+
+Persistent fictional NPCs make executable decisions using their own SIM resources, inventory, prior positions and heterogeneous tempos. The active population is more visible on the market board while old dormant projects remain intentionally quiet. All new marks, token quantities, volume and candles still derive from actual game executions. The historical portfolio remains intact; an older market model is not silently projected as real executions of the new pool. The game has no live market feeds, payment, custody, transfer or exchange integration.
+
+New randomly seeded Chinese-language meme themes and fictional large-holder demand events have no real-world identity or association. Their moves arise from funded in-game orders rather than labels or guaranteed price changes.

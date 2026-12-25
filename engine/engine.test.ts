@@ -26,8 +26,10 @@ describe('deterministic educational market',()=>{
   }
  });
  it('differentiates all nine named price/participation trajectories',()=>{
-  const values=SCENARIOS.map(s=>createMarket('same',{count:3,scenario:s}).seek(41).snapshot().coins[0].price);
-  expect(new Set(values).size).toBe(9);
+  // A quiet second may legitimately share the same mark across scenarios.
+  // Compare actual causal price and execution-count paths across three lanes.
+  const values=SCENARIOS.map(s=>{const m=createMarket('same',{count:3,scenario:s});return JSON.stringify(Array.from({length:21},(_,i)=>m.seek(i*5).snapshot().coins.map(c=>[c.price,c.buys5m,c.sells5m])))});
+  expect(new Set(values).size).toBe(SCENARIOS.length);
  });
  it('links every story to coins actually listed and records news/events in order',()=>{
   const m=createMarket('desk',{count});for(const t of [0,119,404,1380]){const s=m.seek(t).snapshot();for(const n of s.news){

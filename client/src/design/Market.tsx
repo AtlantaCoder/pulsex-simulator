@@ -126,9 +126,10 @@ const StageIcon = ({ stage, size = 14 }: { stage: Stage; size?: number }) =>
     <FlagTriangleRight size={size} />
   );
 const share = (n: number) => Math.round(n) + '%';
-type Sort = 'fresh' | 'volume' | 'change' | 'cap' | 'holders' | 'swaps';
+type Sort = 'fresh' | 'volume' | 'change' | 'cap' | 'holders' | 'swaps' | 'live';
 const sortOptions: [Sort, string, string][] = [
   ['fresh', 'Сначала новые', 'Newest first'],
+  ['live', 'Живые сделки (10с)', 'Live trades (10s)'],
   ['swaps', 'По сделкам (5м)', 'By swaps (5m)'],
   ['volume', 'По объёму', 'By activity'],
   ['change', 'По динамике', 'By change'],
@@ -146,7 +147,9 @@ const sorter = (sort: Sort) => (a: Coin, b: Coin) =>
           ? b.volume - a.volume
           : sort === 'swaps'
             ? b.buys5m + b.sells5m - a.buys5m - a.sells5m
-            : b.listedAt - a.listedAt) || a.id.localeCompare(b.id);
+            : sort === 'live'
+              ? (b.buys10s+b.sells10s)-(a.buys10s+a.sells10s)
+              : b.listedAt - a.listedAt) || a.id.localeCompare(b.id);
 function VirtualItems({
   items,
   h,
@@ -222,6 +225,8 @@ const Card = memo(function Card({
 }) {
   const ru = l === 'ru';
   const txCount = c.buys5m + c.sells5m;
+  const recent = c.buys10s + c.sells10s;
+  const live = now - c.lastTradeTime <= 2 && recent > 0;
   return (
     <article className="pulse-card">
       <div className="card-top">
@@ -234,9 +239,10 @@ const Card = memo(function Card({
           <span>
             <b>
               {c.ticker}
+              {c.theme==='cn' && <i className="market-theme-cn" title={ru?'Вымышленная монета с китайскоязычной темой':'Fictional Chinese-language themed token'}>中文</i>}
               <ArrowUpRight size={11} />
             </b>
-            <small>{c.name}</small>
+            <small title={c.themeName?c.name:undefined}>{c.themeName||c.name}</small>
           </span>
         </button>
         <button
@@ -322,6 +328,13 @@ const Card = memo(function Card({
         <span className="positive" title={ru ? 'Покупки' : 'Buys'}>{compact(c.buys5m)}</span>
         <span className="negative" title={ru ? 'Продажи' : 'Sells'}>{compact(c.sells5m)}</span>
         <span className="flow-volume" title={ru ? 'Объём за 5 минут, SIM' : '5-minute SIM volume'}>{compact(c.volume5m)}</span>
+      </div>
+      <div className="card-activity-live" aria-label={ru ? 'Фактические свопы за 10 секунд' : 'Actual swaps in the last 10 seconds'}>
+        <span className={'activity-indicator ' + (live ? 'running' : recent?'recent':'idle')}><i aria-hidden="true" key={c.lastTradeTime} />{live ? 'LIVE' : recent ? '10S' : ru ? 'ТИХО' : 'QUIET'}</span>
+        <span className="card-recent-count">{recent.toLocaleString('en-US')} <small>{ru ? 'сд.' : 'tx'}</small></span>
+        <span className="activity-sides"><b className="positive">↑{compact(c.buys10s)}</b><b className="negative">↓{compact(c.sells10s)}</b></span>
+        {c.waveActive && <span className="theme-wave" title={ru?'Вымышленная волна спроса крупных игровых участников':'Fictional large-holder demand wave'}>{ru?'ВОЛНА':'WAVE'}</span>}
+        <span className="activity-last" title={ru ? 'Последняя сделка' : 'Last trade'}>{age(now-c.lastTradeTime,l)} {ru?'назад':'ago'}</span>
       </div>
       <div className="card-signals">
         <span title={ru ? 'Доля разработчика' : 'Developer share'}>
@@ -473,11 +486,12 @@ export default function Market({
   const ru = lang === 'ru',
     tr = (a: string, b: string) => (ru ? a : b);
   const [q, setQ] = useState(''),
-    [sort, setSort] = useState<Sort>(page === 'trending' ? 'change' : 'fresh'),
+    [sort, setSort] = useState<Sort>(page === 'trending' ? 'change' : page === 'pulse' ? 'swaps' : 'fresh'),
     [stage, setStage] = useState<Stage | 'all'>('all'),
     [severity, setSeverity] = useState<'all' | 'low' | 'high'>('all'),
     [minCap, setMinCap] = useState(''),
     [growth, setGrowth] = useState(false),
+    [cnTheme,setCnTheme]=useState(false),
     [filterOpen, setFilterOpen] = useState(false),
     [mobileStage, setMobileStage] = useState<Stage>('new'),
     [direction, setDirection] = useState<number>(() => {
@@ -537,15 +551,15 @@ export default function Market({
     return relevant
       .filter(
         (c) =>
-          (!v || (c.name + ' ' + c.ticker).toLocaleLowerCase().includes(v)) &&
+          (!v || (c.name+' '+c.ticker+' '+(c.themeName||'')).toLocaleLowerCase().includes(v)) &&
           (stage === 'all' || stage === c.stage) &&
           (severity === 'all' ||
             (severity === 'high' ? risk(c) >= 60 : risk(c) < 35)) &&
           (!minCap || c.marketCap >= Number(minCap)) &&
-          (!growth || c.changePct > 0),
+          (!growth || c.changePct > 0) && (!cnTheme || c.theme === 'cn'),
       )
       .sort(sorter(sort));
-  }, [relevant, q, stage, severity, minCap, growth, sort]);
+  }, [relevant, q, stage, severity, minCap, growth, cnTheme, sort]);
   const groups = useMemo(
     () => ({
       new: filtered.filter((c) => c.stage === 'new'),
@@ -561,13 +575,14 @@ export default function Market({
     Number(stage !== 'all') +
     Number(severity !== 'all') +
     Number(Boolean(minCap)) +
-    Number(growth);
+    Number(growth) + Number(cnTheme);
   const reset = () => {
     setQ('');
     setStage('all');
     setSeverity('all');
     setMinCap('');
     setGrowth(false);
+    setCnTheme(false);
   };
   const rotate = () => {
     const v = (direction + 1) % 3;
@@ -581,7 +596,8 @@ export default function Market({
   const heading = titles[page] ?? titles.pulse!;
   const feedLatest = liveSnapshot.news[0],
     flags = liveSnapshot.coins.filter((c) => risk(c) >= 60).length,
-    volume = liveSnapshot.coins.reduce((s, c) => s + c.volume, 0);
+    volume = liveSnapshot.coins.reduce((s, c) => s + c.volume, 0),
+    liveTrades=liveSnapshot.coins.reduce((n,c)=>n+c.buys10s+c.sells10s,0);
   const tLabel = (x: Stage) => stageLabels[x][ru ? 0 : 1];
   const openStart = () => {
     location.hash = 'discover';
@@ -597,8 +613,8 @@ export default function Market({
         <button className="asset-name" onClick={() => open(c.id)}>
           <CoinAvatar id={c.id} size={32} />
           <span>
-            <strong>{c.ticker}</strong>
-            <small>{c.name}</small>
+            <strong>{c.ticker}{c.theme==='cn'&&<i className="market-theme-cn" title={ru?'Вымышленная китайскоязычная тема':'Fictional Chinese-language theme'}>中文</i>}</strong>
+            <small title={c.themeName?c.name:undefined}>{c.themeName||c.name}</small>
           </span>
         </button>
         <span className="asset-cap">{compact(c.marketCap)}</span>
@@ -739,6 +755,7 @@ export default function Market({
             {tr('ПРОЕКТЫ', 'PROJECTS')}
           </span>
           <strong>{liveSnapshot.coins.length.toLocaleString('en-US')}</strong>
+          <span className="market-live-total" title={tr('Фактические сделки всех открытых проектов за 10 секунд','Actual trades across active projects over 10 seconds')}><i aria-hidden="true" /> <QuoteTick value={compact(liveTrades)} /> {tr('сд. / 10с','tx / 10s')}</span>
         </div>
         <div className="summary-cell">
           <span className="metric-name">
@@ -875,6 +892,7 @@ export default function Market({
                 />
                 {tr('Только положительная динамика', 'Positive change only')}
               </label>
+              <label className="filter-theme"><input type="checkbox" checked={cnTheme} onChange={e=>setCnTheme(e.target.checked)} />{tr('Китайскоязычные мем-темы', 'Chinese-language meme themes')}</label>
               <div className="filter-end">
                 <button className="small-action" onClick={reset}>
                   <RotateCcw size={12} />
@@ -983,7 +1001,7 @@ export default function Market({
                 {groups[s].length ? (
                   <VirtualItems
                     items={groups[s]}
-                    h={layout === 'compact' ? 175 : 192}
+                    h={layout === 'compact' ? 193 : 210}
                     compactMode={layout === 'compact'}
                     render={(c) => (
                       <Card

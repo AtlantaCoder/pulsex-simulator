@@ -1,0 +1,20 @@
+/* Original Noto Sans CJK SC, modified small subset, SIL OFL 1.1. No external URL. */
+@font-face {
+  font-family: 'PulseX Han';
+  src: url('./assets/pulsex-han.woff') format('woff');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+4E2D, U+4E66, U+4E91, U+4EAE, U+4F1A, U+4F1E, U+50CF, U+5149, U+518C, U+536B, U+53F0, U+56DE, U+56E2, U+58F0, U+5B87, U+5B99, U+5BA4, U+5C0F, U+5C40, U+5F57, U+5F71, U+5FAE, U+6536, U+6587, U+661F, U+6668, U+6708, U+673A, U+677E, U+677F, U+6842, U+6C14, U+6CE1, U+6E38, U+6ED1, U+6F2B, U+706F, U+718A, U+732B, U+7535, U+753B, U+7684, U+77F3, U+793E, U+7A97, U+7AD9, U+7AEF, U+7AF9, U+7B7E, U+7CD6, U+7D20, U+7EB8, U+821F, U+82B1, U+8336, U+84DD, U+8BAF, U+8C61, U+8F6F, U+901A, U+90AE, U+96E8, U+9732, U+9752, U+97F3, U+9875, U+98CE, U+997C, U+9CB8, U+9F20;
+}
+:root {
+  --sans: 'Inter Variable', Inter, 'PulseX Han', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --display: 'Geist Variable', 'Inter Variable', 'PulseX Han', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', 'SFMono-Regular', Consolas, 'PulseX Han', 'Noto Sans CJK SC', 'PingFang SC', monospace;
+}
+[lang="zh-Hans"], .market-theme-cn, .cp-theme-cn, .cp-bot-language {
+  font-family: 'PulseX Han', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+.card-identity small, .asset-name small, .cp-project h1, .cp-select select, .cp-tape-actor b, .cp-bot-identity strong {
+  font-family: var(--sans);
+}

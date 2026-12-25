@@ -1,0 +1,225 @@
+{
+  "release": "1.3.0",
+  "seed": "pulsex-lab-01",
+  "node": "v24.24.0",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "scope": "Wholly fictional market; consecutive simulated ticks with actual fill counts recovered from candle volume/tape, not a financial market or mobile FPS measurement.",
+  "runs": [
+    {
+      "count": 120,
+      "sampledSeconds": 180,
+      "rows": 21720,
+      "all": {
+        "sampledRows": 840,
+        "counts5m": {
+          "n": 840,
+          "p25": 14.75,
+          "p50": 118,
+          "p75": 551,
+          "p90": 934.2,
+          "p95": 1097.05,
+          "p99": 1350.94,
+          "max": 1678
+        },
+        "zeroPct": 9.29,
+        "active500Pct": 28.57,
+        "counts10s": {
+          "n": 840,
+          "p25": 0,
+          "p50": 4,
+          "p75": 21,
+          "p90": 50,
+          "p95": 59,
+          "p99": 73,
+          "max": 92
+        }
+      },
+      "newOrFinal": {
+        "sampledRows": 408,
+        "counts5m": {
+          "n": 408,
+          "p25": 80.5,
+          "p50": 283,
+          "p75": 660.5,
+          "p90": 1031.1,
+          "p95": 1160.85,
+          "p99": 1402.69,
+          "max": 1650
+        },
+        "zeroPct": 0,
+        "active500Pct": 35.78,
+        "counts10s": {
+          "n": 408,
+          "p25": 3,
+          "p50": 12,
+          "p75": 39,
+          "p90": 58.3,
+          "p95": 66.65,
+          "p99": 79,
+          "max": 92
+        }
+      },
+      "migrated": {
+        "sampledRows": 432,
+        "counts5m": {
+          "n": 432,
+          "p25": 4,
+          "p50": 36,
+          "p75": 283.5,
+          "p90": 764.6,
+          "p95": 978.8,
+          "p99": 1231.6,
+          "max": 1678
+        },
+        "zeroPct": 18.06,
+        "active500Pct": 21.76,
+        "counts10s": {
+          "n": 432,
+          "p25": 0,
+          "p50": 1,
+          "p75": 8,
+          "p90": 24,
+          "p95": 37.45,
+          "p99": 55.69,
+          "max": 63
+        }
+      },
+      "sameIdOneSecondChangedPct": 43.29,
+      "newOrFinalOneSecondChangedPct": 60.42,
+      "migratedOneSecondChangedPct": 27.16,
+      "selectedChartAtEnd": {
+        "coinId": "px-m6hq1n-12-1",
+        "initial60sFills": 341,
+        "initial120sFills": 681,
+        "bars": 120,
+        "nonemptyBars": 117,
+        "wickBars": 67,
+        "fills": 649,
+        "buys": 468,
+        "sells": 181,
+        "repeatTraders": 36,
+        "distinctTraders": 36
+      },
+      "snapshotMs": {
+        "n": 181,
+        "p25": 6.050522,
+        "p50": 9.356497,
+        "p75": 13.531775,
+        "p90": 18.131652,
+        "p95": 22.332822,
+        "p99": 35.848279,
+        "max": 1978.9365
+      },
+      "wallMs": 4059.487844,
+      "postGcHeapMiB": 23.17
+    },
+    {
+      "count": 1000,
+      "sampledSeconds": 180,
+      "rows": 181000,
+      "all": {
+        "sampledRows": 7000,
+        "counts5m": {
+          "n": 7000,
+          "p25": 14,
+          "p50": 140,
+          "p75": 538.25,
+          "p90": 944.2,
+          "p95": 1191.05,
+          "p99": 1633,
+          "max": 2260
+        },
+        "zeroPct": 7.97,
+        "active500Pct": 27.09,
+        "counts10s": {
+          "n": 7000,
+          "p25": 0,
+          "p50": 4,
+          "p75": 20,
+          "p90": 47,
+          "p95": 59,
+          "p99": 74,
+          "max": 103
+        }
+      },
+      "newOrFinal": {
+        "sampledRows": 3626,
+        "counts5m": {
+          "n": 3626,
+          "p25": 71,
+          "p50": 241,
+          "p75": 643,
+          "p90": 1024,
+          "p95": 1230.5,
+          "p99": 1630,
+          "max": 1922
+        },
+        "zeroPct": 0,
+        "active500Pct": 33.23,
+        "counts10s": {
+          "n": 3626,
+          "p25": 2,
+          "p50": 10,
+          "p75": 34,
+          "p90": 57,
+          "p95": 65,
+          "p99": 78,
+          "max": 103
+        }
+      },
+      "migrated": {
+        "sampledRows": 3374,
+        "counts5m": {
+          "n": 3374,
+          "p25": 4,
+          "p50": 32,
+          "p75": 363.75,
+          "p90": 836.7,
+          "p95": 1137.35,
+          "p99": 1640.24,
+          "max": 2260
+        },
+        "zeroPct": 16.54,
+        "active500Pct": 20.48,
+        "counts10s": {
+          "n": 3374,
+          "p25": 0,
+          "p50": 1,
+          "p75": 8,
+          "p90": 26,
+          "p95": 40,
+          "p99": 61,
+          "max": 80
+        }
+      },
+      "sameIdOneSecondChangedPct": 42.44,
+      "newOrFinalOneSecondChangedPct": 56.83,
+      "migratedOneSecondChangedPct": 27.24,
+      "selectedChartAtEnd": {
+        "coinId": "px-m6hq1n-8k-1",
+        "initial60sFills": 310,
+        "initial120sFills": 561,
+        "bars": 120,
+        "nonemptyBars": 116,
+        "wickBars": 52,
+        "fills": 260,
+        "buys": 125,
+        "sells": 135,
+        "repeatTraders": 35,
+        "distinctTraders": 36
+      },
+      "snapshotMs": {
+        "n": 181,
+        "p25": 23.681012,
+        "p50": 28.007584,
+        "p75": 34.816465,
+        "p90": 51.599355,
+        "p95": 63.21348,
+        "p99": 96.134832,
+        "max": 2335.1836
+      },
+      "wallMs": 8495.506636999999,
+      "postGcHeapMiB": 22.6
+    }
+  ]
+}

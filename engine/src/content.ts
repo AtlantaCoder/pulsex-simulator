@@ -37,6 +37,18 @@ export const stories=[
  [t('Arcade championship ends in an unlikely draw','Аркадный чемпионат завершился неожиданной ничьей'),t('A simulated arcade match has created a shared catchphrase. Several communities are using it independently.','Вымышленный матч породил общую крылатую фразу. Несколько сообществ независимо друг от друга стали её использовать.')],
  [t('Archive corrects a miscaptioned poster','Архив исправил неверную подпись к плакату'),t('The archive published a correction after comparing its own record with the circulating claim.','Архив опубликовал поправку, сопоставив свою запись с популярной версией.')],
 ] as const;
+// Original fictional Chinese-language meme studio. Names are invented in-game;
+// language is a community theme, never an ethnicity or nationality attribute.
+export const cnMemeNames=[['云团漫游','YUNTU'],['月饼彗星','BINGSTAR'],['纸灯小宇宙','PAPERLIT'],['松鼠茶会','TEATREE'],['软糖小卫星','GUMSAT'],['星星邮局','STARPOST'],['小猫收音机','MEOWRAD'],['蓝鲸的雨伞','WHALEUM'],['熊猫滑板社','PANDASK'],['像素桂花','PIXFLOW'],['气泡气象站','BUBBLEWX'],['月亮书签','MOONTAG']] as const;
+export const cnActorNames=['云页','星灯','纸舟','竹影','月光邮局','小风窗','晨露','青石','回声册'];
+export const cnSources=['纸舟电台','微光通讯','云端画室'];
+export const cnStories=[
+ [t('A paper-lantern meme circulates in the fictional Chinese-language community','В вымышленном китайскоязычном сообществе обсуждают мем с бумажным фонариком'),t('An original fictional drawing by the in-game studio inspired a series of invented projects. No external market or real asset is referenced.','Оригинальный вымышленный рисунок игровой студии вдохновил несколько придуманных проектов. Реальные активы и рынки здесь не используются.')],
+ [t('The fictional cloud-cat sticker becomes popular','В вымышленном китайскоязычном чате набирает популярность стикер с облачным котом'),t('The fictional community is sharing an animated sticker, and some in-world participants are paying attention to related projects.','Вымышленное сообщество делится анимированным стикером; часть игровых участников заинтересовалась связанными проектами.')],
+ [t('The fictional moon postcard club attracts new members','Вымышленный китайскоязычный клуб лунных открыток привлекает новых участников'),t('An imaginary creative event prompted new original memes. Attention may rise or fade as the simulation unfolds.','Воображаемое творческое событие породило новые оригинальные мемы. Интерес может расти или угасать по мере развития симуляции.')],
+] as const;
+export const cnWaveLabel=t('Fictional large-holder demand wave in the Chinese-language community','Игровая волна спроса крупных участников китайскоязычного сообщества');
+export const cnCoolingLabel=t('The fictional demand wave ends; later prices depend on actual swaps','Игровая волна спроса завершилась; дальнейшая цена зависит от реальных внутриигровых сделок');
 export const captions={
  origin:t('First fictional report','Первое вымышленное сообщение'), relay:t('Picked up by the community','Подхвачено сообществом'), check:t('Independent desk adds context','Независимая редакция добавила контекст'),
  open:t('Project first observed','Проект впервые замечен'), attention:t('Community attention increased','Внимание сообщества выросло'), migrate:t('Project reached its next stage','Проект перешёл на следующий этап'),

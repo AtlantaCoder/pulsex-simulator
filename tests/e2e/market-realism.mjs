@@ -21,19 +21,20 @@ const origin='http://127.0.0.1:'+server.address().port+'/pulsex-simulator/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--disable-dev-shm-usage']});
 const report={browser:browser.version(),artifactSHA256:createHash('sha256').update(current).digest('hex'),legacySHA256:legacy&&createHash('sha256').update(legacy).digest('hex'),viewports:[]};
 const id=(page,name)=>page.getByTestId(name);
-const ledger=(page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1:guestTrading')||'null'));
+const ledger=(page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1.3:guestTrading')||localStorage.getItem('pulsex:v1:guestTrading')||'null'));
+const legacyLedger=(page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1:guestTrading')||'null'));
 const progress=(page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1:guestProgress')||'null'));
 async function route(page,name){await page.evaluate(hash=>location.hash=hash,name);await expect(page).toHaveTitle(new RegExp(name.split('/')[0],'i'));await expect(page.locator('#px-content h1')).toBeVisible()}
 async function overflow(page){assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.body.scrollWidth<=innerWidth+1&&!/\b(NaN|Infinity)\b/.test(document.body.innerText)),'horizontal overflow/nonfinite labels')}
-async function order(page,side,amount){
- const initial=await ledger(page),rev=initial?.revision??0;
+async function order(page,side,amount,read=ledger){
+ const initial=await read(page),rev=initial?.revision??0;
  for(let retry=0;retry<6;retry++){
   await id(page,'trade-'+side).click();await id(page,'trade-amount').fill(amount);
   await id(page,'trade-review').click();await expect(id(page,'trade-confirm')).toBeVisible();
-  assert.equal((await ledger(page))?.revision??0,rev,'preview changed balance');
+  assert.equal((await read(page))?.revision??0,rev,'preview changed balance');
   await id(page,'trade-confirm').click();
-  await expect.poll(async()=> (await ledger(page))?.revision===rev+1 || await id(page,'trade-error').isVisible(),{timeout:8000}).toBe(true);
-  const a=await ledger(page);
+  await expect.poll(async()=> (await read(page))?.revision===rev+1 || await id(page,'trade-error').isVisible(),{timeout:8000}).toBe(true);
+  const a=await read(page);
   if(a?.revision===rev+1){await expect(id(page,'trade-receipt')).toBeVisible();return a}
   assert.equal(a?.revision??0,rev);const err=await id(page,'trade-error').innerText();
   if(!/цен|price|quot|котир/i.test(err))throw Error('Non-price order failure: '+err);
@@ -63,18 +64,19 @@ try{
   const errors=[],extra=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   page.on('request',req=>{if(req.url().startsWith('http')&&(req.url()!==origin||req.resourceType()!=='document'))extra.push(req.resourceType()+':'+req.url())});
   page.on('websocket',ws=>extra.push('websocket:'+ws.url()));
-  await page.goto(origin+'#pulse');await expect(page.locator('.pulse-card:visible').first()).toBeVisible();
-  const card=page.locator('.pulse-card:visible').first();await card.locator('.card-star').click();await card.locator('.card-add').click();await card.locator('.card-identity').click();await expect(page.locator('#coin-note')).toBeVisible();
-  await page.locator('#coin-note').fill('v1.1 upgrade QA, keep my observations');await page.locator('.cp-notes button').click();
+  await page.goto(origin+'#charts');await expect(page.locator('#coin-note')).toBeVisible();
+  await page.getByRole('button',{name:'В избранное',exact:true}).click();await page.getByRole('button',{name:'В портфель наблюдения',exact:true}).click();
+  await page.locator('#coin-note').fill('Prior release upgrade QA, keep my observations');await page.locator('.cp-notes button').click();
   const note=await progress(page);let old=null;
-  if(legacy){old=await order(page,'buy','50');assert.equal(old.cash,450);assert.equal(old.revision,1)}
-  document=current;await page.reload();await expect(page.locator('#coin-note')).toHaveValue('v1.1 upgrade QA, keep my observations');
+  let staleTab=null;
+  if(legacy){old=await order(page,'buy','50',legacyLedger);assert.equal(old.cash,450);assert.equal(old.revision,1);if(w===390){staleTab=await context.newPage();await staleTab.goto(origin+'#charts');await expect(staleTab.getByTestId('trade-balance').first()).toContainText('450');}}
+  document=current;await page.reload();await expect(page.locator('#coin-note')).toHaveValue('Prior release upgrade QA, keep my observations');
   await expect(id(page,'trade-balance').first()).toContainText(legacy?/450/:/500/);
-  const restored=await ledger(page);
+  const restored=await ledger(page);assert(await page.evaluate(()=>localStorage.getItem('pulsex:v1.3:guestTrading')!==null),'current wallet must be migrated to new version key');
   if(old){assert.equal(restored.cash,old.cash);assert.equal(restored.revision,old.revision);assert.deepEqual(restored.positions,old.positions);assert.deepEqual(restored.history,old.history)}
   const pg=await progress(page);assert.deepEqual(pg.notes,note.notes);assert.deepEqual(pg.portfolio,note.portfolio);assert.deepEqual(pg.watchlist,note.watchlist);
   // Pick a current listing by the existing discovery journey, not by inserting fabricated order state.
-  await route(page,'pulse');await page.locator('.pulse-card:visible').first().locator('.card-identity').click();const chart=page.locator('.px-chart');await expect(chart.locator('canvas').first()).toBeVisible();
+  await route(page,'charts');const chart=page.locator('.px-chart');await expect(chart.locator('canvas').first()).toBeVisible();
   for(const tf of ['1S','5S','15S','30S','1M','5M','15M','1H','4H','1D']){const button=chart.getByRole('button',{name:tf,exact:true});await button.click();await expect(button).toHaveAttribute('aria-pressed','true');await expect(id(page,'chart-ohlcv')).toBeVisible();}
   await chart.getByRole('button',{name:'1S',exact:true}).click();
   const priceMark=Number(await id(page,'chart-mark').getAttribute('data-mark'));assert(priceMark>0);await chart.getByRole('button',{name:'Капитализация',exact:true}).click();await expect(chart).toHaveAttribute('data-metric','marketCap');await expect(chart.getByRole('button',{name:'Капитализация',exact:true})).toHaveAttribute('aria-pressed','true');
@@ -96,7 +98,7 @@ try{
   await page.getByRole('tab',{name:/Активность|Activity/}).click();await expect(page.locator('[data-trade-source="player"][data-trade-side="buy"]').first()).toBeVisible();
   const sellQty=Math.floor(fill.quantity*250000)/1e6,sold=await order(page,'sell',String(sellQty));
   assert.equal(sold.revision,filled.revision+1);assert(sold.cash>filled.cash);
-  const sell=sold.history[0];assert(sell.side==='sell'&&sell.amm?.flow.factor<1);
+  const sell=sold.history[0];assert(sell.side==='sell'&&sell.amm?.flow.factor<1);if(old){assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1:guestTrading'))),old,'legacy snapshot preserved unchanged');}
   assert(Math.abs(sold.positions.find(p=>p.coinId===fill.coinId).quantity-(filled.positions.find(p=>p.coinId===fill.coinId).quantity-sellQty))<1e-8);
   await page.getByRole('tab',{name:/Активность|Activity/}).click();
   await expect(page.locator('[data-trade-source="player"][data-fill-id="player:'+sell.amm.flow.id+'"]')).toBeVisible();
@@ -107,8 +109,16 @@ try{
   await route(page,activeRoute);await chart.getByRole('button',{name:'Капитализация',exact:true}).click();await chart.scrollIntoViewIfNeeded();await chart.screenshot({path:output+'/chart-cap-'+w+'.png',animations:'disabled'});await page.screenshot({path:output+'/cap-'+w+'.png',animations:'disabled'});
   await expect(chart.getByRole('button',{name:'Капитализация',exact:true})).toHaveAttribute('aria-pressed','true');
   for(const r of ['pulse','discover','trending','charts','watchlist','portfolio','news','replay','investigations','achievements','profile','settings']){await route(page,r);await overflow(page);}
+  if(staleTab){
+   // A real v1.2 document remained running on the same origin throughout
+   // migration. Its later old-format trade changes only the legacy ledger.
+   await staleTab.bringToFront();const laterOld=await order(staleTab,'buy','5',legacyLedger);
+   assert.equal(laterOld.revision,old.revision+1);assert.equal(laterOld.cash,445);
+   await page.bringToFront();assert.deepEqual(await ledger(page),sold);await page.reload();await expect(id(page,'trade-balance').first()).toBeVisible();assert.deepEqual(await ledger(page),sold);
+   await staleTab.close();
+  }
   assert.deepEqual(errors,[]);assert.deepEqual(extra,[]);
-  report.viewports.push({viewport:[w,h],legacyCash:old?.cash??null,oldPositionAndHistoryPreserved:!!old,afterNewBuyCash:filled.cash,revision:filled.revision,afterSellCash:sold.cash,sellRevision:sold.revision,playerSellFlowFactor:sell.amm.flow.factor,playerFlowFactor:fill.amm.flow.factor,chartFrameIntervals:metrics,allTimeframes:true,capPriceToggle:true,persistentPlayerTape:true,routes:12,network:extra.length,consoleErrors:errors.length});
+  report.viewports.push({viewport:[w,h],legacyCash:old?.cash??null,oldPositionAndHistoryPreserved:!!old,afterNewBuyCash:filled.cash,revision:filled.revision,afterSellCash:sold.cash,sellRevision:sold.revision,staleLegacyTabWriteIsolated:!!staleTab,playerSellFlowFactor:sell.amm.flow.factor,playerFlowFactor:fill.amm.flow.factor,chartFrameIntervals:metrics,allTimeframes:true,capPriceToggle:true,persistentPlayerTape:true,routes:12,network:extra.length,consoleErrors:errors.length});
   await context.close();
  }
  console.log(JSON.stringify(report,null,2));await writeFile(output+'/results.json',JSON.stringify(report,null,2)+'\n');

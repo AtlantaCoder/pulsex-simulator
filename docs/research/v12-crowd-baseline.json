@@ -1,0 +1,165 @@
+{
+  "release": "1.2.0",
+  "seed": "pulsex-lab-01",
+  "node": "v24.24.0",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "scope": "Wholly fictional market; consecutive simulated ticks with actual fill counts recovered from candle volume/tape, not a financial market or mobile FPS measurement.",
+  "runs": [
+    {
+      "count": 120,
+      "sampledSeconds": 180,
+      "rows": 21720,
+      "all": {
+        "sampledRows": 840,
+        "counts5m": {
+          "n": 840,
+          "p25": 0,
+          "p50": 2,
+          "p75": 20,
+          "p90": 131.3,
+          "p95": 574.1,
+          "p99": 1487.16,
+          "max": 3281
+        },
+        "zeroPct": 30.12,
+        "active500Pct": 5.71
+      },
+      "newOrFinal": {
+        "sampledRows": 408,
+        "counts5m": {
+          "n": 408,
+          "p25": 1,
+          "p50": 5,
+          "p75": 30.25,
+          "p90": 156.8,
+          "p95": 536.75,
+          "p99": 2201.13,
+          "max": 3281
+        },
+        "zeroPct": 9.07,
+        "active500Pct": 5.64
+      },
+      "migrated": {
+        "sampledRows": 432,
+        "counts5m": {
+          "n": 432,
+          "p25": 0,
+          "p50": 0.5,
+          "p75": 7,
+          "p90": 59,
+          "p95": 582.55,
+          "p99": 1357.95,
+          "max": 1541
+        },
+        "zeroPct": 50,
+        "active500Pct": 5.79
+      },
+      "sameIdOneSecondChangedPct": 11.36,
+      "newOrFinalOneSecondChangedPct": 15.77,
+      "migratedOneSecondChangedPct": 7.2,
+      "selectedChartAtEnd": {
+        "coinId": "px-m6hq1n-34-1",
+        "initial60sFills": 231,
+        "initial120sFills": 684,
+        "bars": 120,
+        "nonemptyBars": 120,
+        "wickBars": 96,
+        "fills": 716,
+        "buys": 374,
+        "sells": 342,
+        "repeatTraders": 9,
+        "distinctTraders": 9
+      },
+      "snapshotMs": {
+        "n": 181,
+        "p25": 1.983406,
+        "p50": 3.501699,
+        "p75": 5.188851,
+        "p90": 7.380249,
+        "p95": 8.608303,
+        "p99": 15.387138,
+        "max": 199.71422
+      },
+      "wallMs": 1065.054544,
+      "postGcHeapMiB": 17.63
+    },
+    {
+      "count": 1000,
+      "sampledSeconds": 180,
+      "rows": 181000,
+      "all": {
+        "sampledRows": 7000,
+        "counts5m": {
+          "n": 7000,
+          "p25": 0,
+          "p50": 2,
+          "p75": 25,
+          "p90": 189,
+          "p95": 740.05,
+          "p99": 2256.04,
+          "max": 4038
+        },
+        "zeroPct": 30.3,
+        "active500Pct": 6.11
+      },
+      "newOrFinal": {
+        "sampledRows": 3626,
+        "counts5m": {
+          "n": 3626,
+          "p25": 1,
+          "p50": 3,
+          "p75": 36,
+          "p90": 322.5,
+          "p95": 1009,
+          "p99": 2443.25,
+          "max": 4038
+        },
+        "zeroPct": 17.9,
+        "active500Pct": 8.11
+      },
+      "migrated": {
+        "sampledRows": 3374,
+        "counts5m": {
+          "n": 3374,
+          "p25": 0,
+          "p50": 1,
+          "p75": 14,
+          "p90": 104,
+          "p95": 412.1,
+          "p99": 1735.31,
+          "max": 2769
+        },
+        "zeroPct": 43.63,
+        "active500Pct": 3.97
+      },
+      "sameIdOneSecondChangedPct": 11.81,
+      "newOrFinalOneSecondChangedPct": 15.77,
+      "migratedOneSecondChangedPct": 7.63,
+      "selectedChartAtEnd": {
+        "coinId": "px-m6hq1n-34-1",
+        "initial60sFills": 231,
+        "initial120sFills": 684,
+        "bars": 120,
+        "nonemptyBars": 120,
+        "wickBars": 96,
+        "fills": 716,
+        "buys": 374,
+        "sells": 342,
+        "repeatTraders": 9,
+        "distinctTraders": 9
+      },
+      "snapshotMs": {
+        "n": 181,
+        "p25": 6.553278,
+        "p50": 7.835093,
+        "p75": 10.074966,
+        "p90": 19.586781,
+        "p95": 47.891821,
+        "p99": 200.9864,
+        "max": 517.71532
+      },
+      "wallMs": 3468.3171410000004,
+      "postGcHeapMiB": 18.54
+    }
+  ]
+}

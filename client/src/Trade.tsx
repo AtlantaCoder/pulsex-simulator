@@ -105,10 +105,12 @@ export function TradePortfolio({openCoin}:{openCoin:(id:string)=>void}){
     return (a?.positions||[]).map(p=>{const c=active.get(p.coinId) || market().detail(p.coinId)?.coin;let value:number|null=null; if(c) try{value=markPosition(p,c.price).value;}catch{/* Unrepresentable mark is unavailable, not zero. */} return {p,price:c?.price,value,active:active.has(p.coinId)};});
   },[a,snap]);
   if(!a)return null;
+  const legacyAMM=(a.marketFlow??[]).some(f=>!f.model)||a.history.some(f=>!f.amm);
   const marked=rows.every(r=>r.value!==null), assets=rows.reduce((v,r)=>v+Math.round((r.value||0)*100),0)/100,cost=rows.reduce((v,r)=>v+Math.round(r.p.cost*100),0)/100, pnl=Math.round((assets-cost)*100)/100;
   return <section className="sim-wallet" data-testid="trade-wallet">
     <div className="sim-kicker"><span className="sim-dot"/>{t('ИГРОВОЙ СЧЁТ','SIMULATED ACCOUNT')}<span>SIM</span></div>
     <h2>{t('Торговый портфель','Trading portfolio')}</h2><p>{t('Стартовый баланс $500 SIM выдаётся один раз. Оценка по текущей цене пула, не гарантированная сумма продажи.','Each game starts with $500 SIM once. Equity uses the pool mark, not guaranteed sale proceeds.')}</p>
+    {legacyAMM&&<p className="sim-explain">{t('Рынок 1.3: прежние сделки и баланс сохранены, позиции оценены по новой модели. Старые сделки 1.2 не повторяются в новом графике. Обновите старые вкладки: после переноса их новые заявки не меняют этот портфель.','Market 1.3: your prior receipts and cash are preserved; positions are re-marked on the new model. Old v1.2 swaps are not replayed in the new chart. Reload any old tabs: their later local trades do not change this wallet.')}</p>}
     <div className="sim-metrics">
       <div><span>{t('Стоимость счёта','Account equity')}</span><b data-testid="trade-equity">{marked?money(a.cash+assets,lang):'—'}</b></div>
       <div><span>{t('Свободно · SIM','Available · SIM')}</span><b>{money(a.cash,lang)}</b></div>
@@ -125,7 +127,7 @@ export function TradePortfolio({openCoin}:{openCoin:(id:string)=>void}){
     <section className="sim-section" data-testid="trade-history"><h3><ReceiptText size={15}/>{t('История сделок','Fill history')}<small>{a.history.length}</small></h3>
       {a.history.length?<>{(showAll?a.history:a.history.slice(0,5)).map(f=><div className="sim-fill" key={f.id}>
         {f.side==='buy'?<ArrowDownLeft size={16} className="sim-up"/>:<ArrowUpRight size={16} className="sim-down"/>}
-        <span><strong>{f.side==='buy'?t('Покупка','Buy'):t('Продажа','Sell')} · {f.ticker}</strong><small>{moment(f.time,lang)} UTC · {unit(f.quantity,lang)} × {unit(f.price,lang)} SIM</small></span>
+        <span><strong>{f.side==='buy'?t('Покупка','Buy'):t('Продажа','Sell')} · {f.ticker}{f.amm?!f.amm.flow.model?' · v1.2':'':' · v1.1'}</strong><small>{moment(f.time,lang)} UTC · {unit(f.quantity,lang)} × {unit(f.price,lang)} SIM</small></span>
         <span><strong>{signed(f.cashDelta,lang)} SIM</strong><small>{t('Комиссия','Fee')}: {money(f.fee,lang)}</small></span>
       </div>)}{a.history.length>5&&<button className="sim-more" onClick={()=>setShowAll(!showAll)}>{showAll?t('Свернуть','Show fewer'):t('Вся история','Show all fills')}</button>}</>:<div className="sim-empty">{t('Здесь появятся цена исполнения, объём и комиссия ваших сделок.','Your fills, sizes and simulated fees appear here after an order.')}</div>}
     </section>

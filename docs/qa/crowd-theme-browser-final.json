@@ -1,0 +1,45 @@
+{
+  "browser": "158.0.8127.0",
+  "artifactSHA256": "392f855fc5adc594228f0c155648a6d1fcb7807108d9c9f65a20e34f516ddf64",
+  "fixture": {
+    "seed": "pulsex-lab-01",
+    "count": 120,
+    "tick": 160,
+    "id": "px-m6hq1n-0-2",
+    "ticker": "LOCA11",
+    "name": "Loop Carousel",
+    "themeName": "熊猫滑板社"
+  },
+  "viewports": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "actualThemeBadge": true,
+      "hanLoaded": true,
+      "actualWaveTapeRow": true,
+      "waveBadgeObserved": true,
+      "filteredList": true,
+      "actualBotProfile": true,
+      "noOverflow": true,
+      "consoleErrors": 0,
+      "network": 0
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "actualThemeBadge": true,
+      "hanLoaded": true,
+      "actualWaveTapeRow": true,
+      "waveBadgeObserved": true,
+      "filteredList": true,
+      "actualBotProfile": true,
+      "noOverflow": true,
+      "consoleErrors": 0,
+      "network": 0
+    }
+  ]
+}

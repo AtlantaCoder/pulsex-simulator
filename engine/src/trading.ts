@@ -2,6 +2,7 @@ import type {TradeOrder,TradeMarket,TradeAccount,TradeFill,TradeErrorCode,TradeP
 import type {PlayerMarketFlow} from './types';
 export * from './trade-types';
 export const START_CASH=500, FEE_BPS=20, LOT_SCALE=1e6, MAX_HISTORY=100;
+export const CURRENT_TRADE_MODEL='crowd-1' as const;
 export class TradeError extends Error {constructor(public readonly code:TradeErrorCode){super(code);this.name='TradeError'}}
 export function initialTradeAccount():TradeAccount {return {version:1,revision:0,cash:START_CASH,realized:0,fees:0,positions:[],history:[]}}
 
@@ -46,7 +47,7 @@ function settledGross(side:'buy'|'sell',notional:number){
   return side==='buy'?Math.ceil(exact):Math.floor(exact);
 }
 function validMarketFlow(f:unknown):f is PlayerMarketFlow{
-  if(!record(f)||!idOK(f.id)||!idOK(f.coinId)||!whole(f.time,0,Number.MAX_SAFE_INTEGER)||!numeric(f.factor,1e-9,1e9)||(f.side!=='buy'&&f.side!=='sell'))return false;
+  if(!record(f)||(f.model!==undefined&&f.model!==CURRENT_TRADE_MODEL)||!idOK(f.id)||!idOK(f.coinId)||!whole(f.time,0,Number.MAX_SAFE_INTEGER)||!numeric(f.factor,1e-9,1e9)||(f.side!=='buy'&&f.side!=='sell'))return false;
   if(f.anchor===true)return f.quantity===0&&f.notional===0&&f.price===0;
   if(f.anchor!==undefined||units(f.quantity,LOT_SCALE,MAX_LOTS)===null||!numeric(f.quantity,1e-6,1e9)||!numeric(f.notional,1e-9,1e13)||!numeric(f.price,1e-12,1e7)||!numeric(f.factor,2/3-1e-8,1.5+1e-8))return false;
   return close(f.notional,f.price*f.quantity)&&(f.side==='buy'?f.factor>1:f.factor<1);
@@ -75,20 +76,22 @@ function validFill(f:unknown):f is TradeFill{
   if(up(BigInt(gross)*BigInt(FEE_BPS),10_000n)!==BigInt(fee))return false;
   return f.side==='buy'?delta===-gross-fee&&realized===0&&-delta<=cents(f.amount):delta===gross-fee&&delta>0&&qty===lots(f.amount);
 }
-function equalFlow(a:PlayerMarketFlow,b:PlayerMarketFlow){return a.id===b.id&&a.coinId===b.coinId&&a.time===b.time&&a.side===b.side&&a.factor===b.factor&&a.quantity===b.quantity&&a.notional===b.notional&&a.price===b.price&&a.anchor===b.anchor;}
+function equalFlow(a:PlayerMarketFlow,b:PlayerMarketFlow){return a.id===b.id&&a.coinId===b.coinId&&a.time===b.time&&a.side===b.side&&a.factor===b.factor&&a.quantity===b.quantity&&a.notional===b.notional&&a.price===b.price&&a.anchor===b.anchor&&a.model===b.model;}
+const flowKey=(f:PlayerMarketFlow)=>(f.model??'legacy')+':'+f.coinId;
+const anchorId=(f:PlayerMarketFlow)=>'anchor:'+(f.model?f.model+':':'')+f.coinId;
 function validFlowHistory(flow:unknown,history:TradeFill[],revision:number):boolean{
   if(flow===undefined)return !history.some(f=>f.amm!==undefined);
   if(!Array.isArray(flow)||flow.length>MAX_PERSONAL_FLOWS+MAX_PERSONAL_ANCHORS)return false;
   const ids=new Map<string,PlayerMarketFlow>(), anchors=new Set<string>(), times=new Map<string,number>(), products=new Map<string,number>();
-  let recent=0;
+  let recent=0, enteredCurrentModel=false;
   for(const f of flow){
     if(!validMarketFlow(f)||ids.has(f.id)||(times.get(f.coinId)??0)>f.time)return false;
-    if(f.anchor===true){if(recent||anchors.has(f.coinId)||f.id!=='anchor:'+f.coinId)return false;anchors.add(f.coinId);}
-    else { if(f.id.startsWith('anchor:'))return false; recent++; }
+    if(f.anchor===true){const k=flowKey(f);if(recent||anchors.has(k)||f.id!==anchorId(f))return false;anchors.add(k);}
+    else { if(f.id.startsWith('anchor:')||(enteredCurrentModel&&!f.model))return false; if(f.model)enteredCurrentModel=true; recent++; }
     if(anchors.size>MAX_PERSONAL_ANCHORS||recent>MAX_PERSONAL_FLOWS||recent>revision)return false;
-    const product=(products.get(f.coinId)??1)*f.factor;
+    const k=flowKey(f), product=(products.get(k)??1)*f.factor;
     if(!numeric(product,1e-9,1e9))return false;
-    products.set(f.coinId,product);ids.set(f.id,f);times.set(f.coinId,f.time);
+    products.set(k,product);ids.set(f.id,f);times.set(f.coinId,f.time);
   }
   if(anchors.size&&(recent!==MAX_PERSONAL_FLOWS||anchors.size>revision-recent))return false;
   if(history.length===revision&&recent!==history.filter(f=>f.amm!==undefined).length)return false;
@@ -214,7 +217,7 @@ function quoteAMM(a:TradeAccount,o:TradeOrder,m:TradeMarket,time:number,p:TradeP
   for(const v of [gross,fee,delta,realized,BigInt(cents(a.cash))+delta,BigInt(cents(a.realized))+realized,BigInt(cents(a.fees))+fee])if(v>BigInt(MAX_CENTS)||v < -BigInt(MAX_CENTS))fail('LIMIT');
   const eventTime=m.impactTime??time;
   if(eventTime!==time)fail('INVALID_MARKET');
-  const flow:PlayerMarketFlow={id:o.id,coinId:o.coinId,time:eventTime,side:o.side,factor:pool.factor,quantity,notional:pool.notional,price};
+  const flow:PlayerMarketFlow={id:o.id,coinId:o.coinId,time:eventTime,side:o.side,factor:pool.factor,quantity,notional:pool.notional,price,model:CURRENT_TRADE_MODEL};
   const result:TradeFill={id:o.id,coinId:o.coinId,side:o.side,amount:o.amount,...(o.limitPrice===undefined?{}:{limitPrice:o.limitPrice}),revision:a.revision+1,ticker:m.ticker,time,referencePrice:m.price,price,quantity,gross:cash(Number(gross)),fee:cash(Number(fee)),impactBps:Math.round(Math.abs(price/m.price-1)*10000),cashDelta:cash(Number(delta)),realized:cash(Number(realized)),amm:{baseReserve:x,quoteReserve:y,flow}};
   if(!validFill(result))fail('INVALID_MARKET');
   return result;
@@ -222,19 +225,19 @@ function quoteAMM(a:TradeAccount,o:TradeOrder,m:TradeMarket,time:number,p:TradeP
 function appendFlow(a:TradeAccount,f:PlayerMarketFlow,positions:TradePosition[]):PlayerMarketFlow[]{
   const all=a.marketFlow??[], anchors=all.filter(p=>p.anchor===true), recent=all.filter(p=>p.anchor!==true);
   if(all.some(p=>p.id===f.id))fail('DUPLICATE_CONFLICT');
-  const product=all.filter(p=>p.coinId===f.coinId).reduce((v,p)=>v*p.factor,1)*f.factor;
+  const product=all.filter(p=>flowKey(p)===flowKey(f)).reduce((v,p)=>v*p.factor,1)*f.factor;
   if(!numeric(product,1e-9,1e9))fail('LIMIT');
   const last=all.filter(p=>p.coinId===f.coinId).at(-1);
   if(last&&f.time<last.time)fail('STALE_ORDER');
   recent.push(f);
   while(recent.length>MAX_PERSONAL_FLOWS){
-    const oldest=recent.shift()!, idx=anchors.findIndex(p=>p.coinId===oldest.coinId), before=idx<0?1:anchors[idx].factor;
-    const anchor:PlayerMarketFlow={id:'anchor:'+oldest.coinId,coinId:oldest.coinId,time:oldest.time,side:oldest.side,quantity:0,notional:0,price:0,factor:before*oldest.factor,anchor:true};
+    const oldest=recent.shift()!, idx=anchors.findIndex(p=>flowKey(p)===flowKey(oldest)), before=idx<0?1:anchors[idx].factor;
+    const anchor:PlayerMarketFlow={id:anchorId(oldest),coinId:oldest.coinId,time:oldest.time,side:oldest.side,quantity:0,notional:0,price:0,factor:before*oldest.factor,anchor:true,...(oldest.model?{model:oldest.model}:{})};
     if(idx<0)anchors.push(anchor);else anchors[idx]=anchor;
   }
   const held=new Set(positions.map(p=>p.coinId));
   while(anchors.length>MAX_PERSONAL_ANCHORS){
-    const at=anchors.findIndex(p=>!held.has(p.coinId)&&!recent.some(r=>r.coinId===p.coinId));
+    const at=anchors.findIndex(p=>!held.has(p.coinId)&&!recent.some(r=>flowKey(r)===flowKey(p)));
     if(at<0)fail('LIMIT');anchors.splice(at,1);
   }
   return [...anchors,...recent];

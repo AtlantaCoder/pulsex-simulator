@@ -55,6 +55,16 @@ describe('live chart bridge with actual engine payloads',()=>{
     fireEvent.click(screen.getByRole('button',{name:'Trade markers'}));
     expect(canvas?.getAttribute('data-trade-markers')).toBe('0');
   });
+  it('marks an actual model wave fill and never shows a live demand wave when not active',()=>{
+    const p=base(),wave:MarketPrint={...f('npc-wave','buy','npc'),wave:true,theme:'cn'};
+    const view=render(<MarketChart {...p} fills={[wave]} waveActive/>);
+    expect(screen.getByTestId('wave-active').textContent).toContain('DEMAND WAVE');
+    const rendered=spies.marker.setMarkers.mock.calls.at(-1)?.[0];
+    expect(rendered.some((m:{text?:string})=>m.text==='W')).toBe(true);
+    view.rerender(<MarketChart {...p} fills={[f('regular','sell','npc')]} waveActive={false}/>);
+    expect(screen.queryByTestId('wave-active')).toBeNull();
+    expect(spies.marker.setMarkers.mock.calls.at(-1)?.[0].some((m:{text?:string})=>m.text==='W')).toBe(false);
+  });
   it('uses 30S and resets data only for context identity change',()=>{
     const p=base(), view=render(<MarketChart {...p}/>);
     fireEvent.click(screen.getByRole('button',{name:'30S'}));

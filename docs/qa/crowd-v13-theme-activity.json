@@ -1,0 +1,113 @@
+{
+  "label": "v1.3-final",
+  "method": "Fictional engine only, seed pulsex-lab-01, default selection at tick 0 and live future intervals; cohort sampled at 31 ticks, repeated overlapping windows, no real market observations.",
+  "defaultCoin": {
+    "id": "px-m6hq1n-12-1",
+    "ticker": "NIOT13",
+    "initialLiquidity": 14638.74298221742,
+    "initial5m": 1196,
+    "age": 218,
+    "windows": [
+      {
+        "window": [
+          0,
+          30
+        ],
+        "prints": 182,
+        "buy": 117,
+        "sell": 65,
+        "distinctActors": 36,
+        "actorProfilesBothDirections": 27,
+        "activeSeconds": 30
+      },
+      {
+        "window": [
+          0,
+          60
+        ],
+        "prints": 341,
+        "buy": 235,
+        "sell": 106,
+        "distinctActors": 36,
+        "actorProfilesBothDirections": 30,
+        "activeSeconds": 59
+      },
+      {
+        "window": [
+          30,
+          60
+        ],
+        "prints": 159,
+        "buy": 118,
+        "sell": 41,
+        "distinctActors": 36,
+        "actorProfilesBothDirections": 22,
+        "activeSeconds": 29
+      },
+      {
+        "window": [
+          60,
+          90
+        ],
+        "prints": 168,
+        "buy": 120,
+        "sell": 48,
+        "distinctActors": 36,
+        "actorProfilesBothDirections": 23,
+        "activeSeconds": 30
+      },
+      {
+        "window": [
+          90,
+          120
+        ],
+        "prints": 171,
+        "buy": 119,
+        "sell": 52,
+        "distinctActors": 36,
+        "actorProfilesBothDirections": 30,
+        "activeSeconds": 28
+      }
+    ]
+  },
+  "all30": {
+    "n": 3720,
+    "p50": 17,
+    "p75": 78,
+    "p90": 142,
+    "p95": 173,
+    "max": 259,
+    "zero": 643
+  },
+  "all60": {
+    "n": 3720,
+    "p50": 33,
+    "p75": 145,
+    "p90": 275,
+    "p95": 335,
+    "max": 502,
+    "zero": 498
+  },
+  "activeCohortDefinition": "rolling 5m fills >=100",
+  "active30": {
+    "n": 2122,
+    "p50": 63,
+    "p75": 120,
+    "p90": 167,
+    "p95": 190,
+    "max": 259,
+    "zero": 18
+  },
+  "active60": {
+    "n": 2122,
+    "p50": 126,
+    "p75": 234,
+    "p90": 328,
+    "p95": 369,
+    "max": 502,
+    "zero": 3
+  },
+  "sampled1sBars": 109482,
+  "nonzero1sBars": 49711,
+  "barsWithWicks": 15536
+}

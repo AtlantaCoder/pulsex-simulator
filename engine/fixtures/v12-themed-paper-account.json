@@ -1,0 +1,66 @@
+{
+  "seed": "pulsex-lab-01",
+  "count": 120,
+  "tick": 500,
+  "account": {
+    "version": 1,
+    "revision": 1,
+    "cash": 480,
+    "realized": 0,
+    "fees": 0.04,
+    "positions": [
+      {
+        "coinId": "px-m6hq1n-10-2",
+        "ticker": "TUCA111",
+        "quantity": 2.583161,
+        "cost": 20
+      }
+    ],
+    "history": [
+      {
+        "id": "review-old-themed-position",
+        "coinId": "px-m6hq1n-10-2",
+        "side": "buy",
+        "amount": 20,
+        "revision": 1,
+        "ticker": "TUCA111",
+        "time": 1773850100,
+        "referencePrice": 7.536601422385677,
+        "price": 7.726965186637633,
+        "quantity": 2.583161,
+        "gross": 19.96,
+        "fee": 0.04,
+        "impactBps": 253,
+        "cashDelta": -20,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 104.85186189143478,
+          "quoteReserve": 790.2266914707736,
+          "flow": {
+            "id": "review-old-themed-position",
+            "coinId": "px-m6hq1n-10-2",
+            "time": 1773850100,
+            "side": "buy",
+            "factor": 1.0252585686283646,
+            "quantity": 2.583161,
+            "notional": 19.959995118480055,
+            "price": 7.726965186637633
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "review-old-themed-position",
+        "coinId": "px-m6hq1n-10-2",
+        "time": 1773850100,
+        "side": "buy",
+        "factor": 1.0252585686283646,
+        "quantity": 2.583161,
+        "notional": 19.959995118480055,
+        "price": 7.726965186637633
+      }
+    ]
+  },
+  "commit": "c27b6e0"
+}

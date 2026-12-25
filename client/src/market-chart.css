@@ -215,3 +215,10 @@
   .px-chart-mark { font-size: 14px; }
   .px-chart-legend { font-size: 9px; gap: 6px; padding: 5px 8px; }
 }
+.px-chart-mark[data-direction='up'] { color:#43d9a8!important; }
+.px-chart-mark[data-direction='down'] { color:#ff727f!important; }
+.px-chart-flow-count { display:inline-flex; gap:4px; align-items:center; background:#1b2334; border:1px solid #2e3a51; border-radius:3px; padding:2px 4px; color:#b3c2d7; font:10px/1.3 system-ui; white-space:nowrap; }
+.px-chart-flow-count i { width:5px; height:5px; border-radius:50%; background:#868f9d; }
+.px-chart-flow-count i.active { background:#24d69a; }
+.px-chart-flow-count b { color:#e7edf9; font-family:ui-monospace,monospace; }
+.px-chart-wave { padding:2px 4px; border:1px solid #715e3d; border-radius:3px; color:#e7c586; background:#2b251b; font:650 9px/1.3 system-ui; }

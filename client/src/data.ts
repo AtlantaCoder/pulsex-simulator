@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { offlineEdition } from './edition';
-import { displayedGuestAccount, executeGuest, GUEST_TRADE_KEY } from './guest-trading';
+import { displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
 import type { TradeOrder, TradeFill, TradeAccount } from '../../engine/src/trade-types';
 import { createMarket, EPOCH, MAX_TICK, type MarketSnapshot } from '@engine';
 import { safeGet, safeSet, type Lang } from './shared';
@@ -198,12 +198,19 @@ function sync(c: Clock) {
 }
 let revision = 0;
 export function connectWorld() {
+  let guestActive=true;
+  const syncGuest=()=>{if(guestActive&&!get().user)set(accountState({...get().progress,trading:displayedGuestAccount()}));};
+  // Copy on the same legacy mutex before current writes. Read back the latest
+  // authoritative wallet, not a stale migration result racing another tab.
+  const migrate=()=>{void migrateGuestAccount().then(syncGuest,syncGuest);};
   const guestStorage = (event:StorageEvent) => {
-    if((event.key===GUEST_TRADE_KEY || event.key===null) && !get().user) {
-      set(accountState({...get().progress,trading:displayedGuestAccount()}));
+    if(!get().user){
+      if(event.key===LEGACY_GUEST_TRADE_KEY)migrate();
+      else if(event.key===GUEST_TRADE_KEY||event.key===null)syncGuest();
     }
   };
   window.addEventListener('storage',guestStorage);
+  migrate();
   if (offlineEdition) {
     set({
       status: 'offline',
@@ -228,6 +235,7 @@ export function connectWorld() {
     }, 1000);
     window.addEventListener('pagehide', persistFrame);
     return () => {
+      guestActive=false;
       window.clearInterval(timer);
       window.removeEventListener('pagehide', persistFrame);
       window.removeEventListener('storage',guestStorage);
@@ -350,7 +358,7 @@ export function connectWorld() {
   };
   window.addEventListener('focus', focus);
   return () => {
-    disposed = true;
+    disposed = true;guestActive=false;
     clearTimeout(rt);
     clearInterval(local);
     window.removeEventListener('online', wake);

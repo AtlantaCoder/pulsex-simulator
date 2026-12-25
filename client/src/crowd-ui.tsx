@@ -1,0 +1,51 @@
+import { Activity, ArrowRight, Clock3, Users, Wallet } from 'lucide-react';
+import { translateEngineText, type Coin, type MarketPrint, type NPC } from '@engine';
+import { BotAvatar } from './BotAvatar';
+import { compact, moment, number, time, type Lang } from './shared';
+import { priceText } from './chart-series';
+
+const tr=(lang:Lang,ru:string,en:string)=>lang==='ru'?ru:en;
+const stateLabels={watching:['Наблюдает','Watching'],holding:['Держит','Holding'],cooldown:['Пауза','Cooldown']} as const;
+export function StateLabel({state,lang}:{state:NPC['state'];lang:Lang}) {
+  const pair=stateLabels[state];
+  return <span data-bot-state={state} className={'cp-bot-state cp-bot-'+state}>{pair?tr(lang,pair[0],pair[1]):state}</span>;
+}
+const ageLabel=(age:number,lang:Lang)=> age<60?`${age}${tr(lang,'с','s')}`:age<3600?`${Math.floor(age/60)}${tr(lang,'м','m')}`:`${Math.floor(age/3600)}${tr(lang,'ч','h')}`;
+export function LiveMarketFlow({coin,at,live,lang,count,onBots}:{coin:Coin;at:number;live:boolean;lang:Lang;count:number;onBots:()=>void}){
+  const b=coin.buys10s,s=coin.sells10s,total=b+s,ratio=total?b/total*100:0;
+  const since=coin.lastTradeTime>=coin.listedAt?ageLabel(Math.max(0,at-coin.lastTradeTime),lang):'—';
+  return <section className="cp-crowd-flow" data-testid="market-activity" data-swaps={total} data-buys={b} data-sells={s} data-volume={coin.volume10s} aria-label={tr(lang,'Свопы рынка за 10 секунд','Market swaps in 10 seconds')}>
+    <div className="cp-flow-main"><div className="cp-flow-kicker"><Activity size={13}/>{live?tr(lang,'ЖИВОЙ ПОТОК SIM','LIVE SIM FLOW'):tr(lang,'СНИМОК АРХИВА','ARCHIVE SNAPSHOT')}</div><div className="cp-flow-number"><strong>{total}</strong><span>{tr(lang,'свопов / 10с','swaps / 10s')}</span></div></div>
+    <div className="cp-flow-balance"><div><span className="positive">{tr(lang,'Покупки','Buys')} <b>{b}</b></span><span className="negative"><b>{s}</b> {tr(lang,'Продажи','Sells')}</span></div><i className={total?'has-swaps':'none'}><i style={{width:ratio+'%'}}/></i></div>
+    <div className="cp-flow-volume"><small>{tr(lang,'Объём / 10с','Volume / 10s')}</small><strong>{compact(coin.volume10s,lang)} <em>SIM</em></strong><small><Clock3 size={10}/> {tr(lang,'Последний','Last')} · {since}</small></div>
+    <button type="button" className="cp-flow-bots" data-testid="open-bot-roster" onClick={onBots}><Users size={15}/><span><b>{count}</b> {tr(lang,'NPC-трейдера','NPC traders')}</span><ArrowRight size={13}/></button>
+  </section>;
+}
+export function BotIdentity({actor,lang,size=28}:{actor:NPC;lang:Lang;size?:number}){
+  return <div className="cp-bot-identity"><BotAvatar seed={actor.avatarSeed} size={size}/><div><strong lang={actor.theme==='cn'?'zh-Hans':undefined}>{actor.name}</strong><small>{actor.theme==='cn'&&<span className="cp-bot-language" lang="zh-Hans">中文 · </span>}{translateEngineText(actor.role,lang)}</small></div></div>;
+}
+export function BotProfile({actor,lang,fills,at,close}:{actor:NPC;lang:Lang;fills:readonly MarketPrint[];at:number;close:()=>void}){
+  const recent=fills.filter(f=>f.source==='npc'&&f.npcId===actor.id).slice(0,5);
+  return <section className="cp-bot-profile" data-testid="bot-profile" data-bot-id={actor.id} data-bot-language={actor.theme==='cn'?'zh':undefined} data-bot-state={actor.state} data-token-holdings={actor.tokens} data-cash={actor.cash} data-cost-basis={actor.costBasis} data-buys={actor.buys} data-sells={actor.sells}>
+    <header><BotIdentity actor={actor} lang={lang} size={46}/><div className="cp-bot-header-tags"><span className="cp-npc-badge">NPC · SIM</span>{actor.theme==='cn'&&<span className="cp-npc-badge cp-bot-language" aria-label={tr(lang,'Китайскоязычный вымышленный NPC','Fictional Chinese-speaking NPC')} lang="zh-Hans">中文</span>}<StateLabel state={actor.state} lang={lang}/></div><button type="button" className="cp-bot-close" onClick={close} aria-label={tr(lang,'Все участники','All participants')}>×</button></header>
+    <div className="cp-bot-base-label">{tr(lang,'БАЗОВЫЙ СЧЁТ NPC · ОБЩАЯ МОДЕЛЬ','BASE NPC ACCOUNT · SHARED MODEL')}</div>
+    <div className="cp-bot-stats">
+      <div><small><Wallet size={11}/> {tr(lang,'Баланс','Cash balance')}</small><strong>{compact(actor.cash,lang)} SIM</strong></div>
+      <div><small>{tr(lang,'Токены','Token holdings')}</small><strong>{compact(actor.tokens,lang)}</strong><small>{tr(lang,'Себестоимость','Cost basis')}: {compact(actor.costBasis,lang)} SIM</small></div>
+      <div><small>{tr(lang,'Сделки','Lifetime swaps')}</small><strong><span className="positive">{actor.buys} B</span><span className="negative">{actor.sells} S</span></strong></div>
+      <div><small>{tr(lang,'Доля предложения','Supply share')}</small><strong>{number(actor.sharePct,lang,4)}%</strong></div>
+    </div>
+    <div className="cp-bot-profile-caption"><Clock3 size={12}/>{tr(lang,'Последняя сделка NPC','Last NPC swap')} · {actor.lastTradeTime===null?'—':moment(actor.lastTradeTime,lang)}{actor.lastTradeTime===null?'':` (${ageLabel(Math.max(0,at-actor.lastTradeTime),lang)})`}</div>
+    {recent.length>0&&<div className="cp-bot-recent"><span>{tr(lang,'Последние сделки · ваша ветка','Recent swaps · your market branch')}</span>{recent.map(f=><div key={f.id}><time>{time(f.time)}</time><b className={f.side==='buy'?'positive':'negative'}>{f.side==='buy'?tr(lang,'Покупка','Buy'):tr(lang,'Продажа','Sell')}</b><span>{priceText(f.notional)} SIM</span><span title={tr(lang,'Кол-во токенов','Token quantity')}>{compact(f.quantity,lang)}</span></div>)}</div>}
+    <p>{tr(lang,'Вымышленный трейдер. Баланс и позиция относятся к общей модели NPC; личный торговый поток изменяет только вашу ветку рынка. Это не торговый сигнал.','Fictional trader. Balance and holdings belong to the shared NPC model; personal swaps affect your market branch only. Not a trading signal.')}</p>
+  </section>;
+}
+export function BotRoster({actors,holding,lang,select}:{actors:readonly NPC[];holding:boolean;lang:Lang;select:(n:NPC)=>void}){
+  const list=[...actors].sort((a,b)=>holding?b.tokens-a.tokens:(b.buys+b.sells)-(a.buys+a.sells)||b.tokens-a.tokens);
+  return <div className="cp-bot-roster" data-testid="bot-roster">
+    <div className="cp-bot-roster-head"><span><Users size={14}/>{tr(lang,'ВЫМЫШЛЕННЫЕ ТРЕЙДЕРЫ','FICTIONAL TRADERS')} · {list.length}</span><small>{holding?tr(lang,'Базовые позиции','Base holdings'):tr(lang,'Базовые сделки','Base swaps')}</small></div>
+    {list.map(n=><button type="button" key={n.id} data-bot-id={n.id} data-bot-language={n.theme==='cn'?'zh':undefined} data-bot-state={n.state} className="cp-bot-row" onClick={()=>select(n)}>
+      <BotIdentity actor={n} lang={lang}/><StateLabel state={n.state} lang={lang}/><span className="cp-bot-row-balance"><strong>{holding?`${number(n.sharePct,lang,4)}%`:n.buys+n.sells}</strong><small>{holding?`${compact(n.tokens,lang)} ${tr(lang,'токенов','tokens')}`:tr(lang,'свопов','swaps')}</small></span><ArrowRight size={13}/>
+    </button>)}
+  </div>;
+}

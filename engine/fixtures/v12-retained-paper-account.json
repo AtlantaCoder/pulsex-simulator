@@ -1,0 +1,145 @@
+{
+  "baseCommit": "c27b6e0",
+  "seed": "v13-crowd-upgrade-review",
+  "count": 120,
+  "tick": 41,
+  "account": {
+    "version": 1,
+    "revision": 2,
+    "cash": 451.48,
+    "realized": 1.49,
+    "fees": 0.21,
+    "positions": [
+      {
+        "coinId": "px-1mxpc7i-1h-1",
+        "ticker": "CHOT1I",
+        "quantity": 12.820144,
+        "cost": 50.01
+      }
+    ],
+    "history": [
+      {
+        "id": "review-v12-held-sell",
+        "coinId": "px-1mxpc7i-1h-1",
+        "side": "sell",
+        "amount": 6.410071,
+        "revision": 2,
+        "ticker": "CHOT1I",
+        "time": 1773849641,
+        "referencePrice": 4.277223116103674,
+        "price": 4.140730699541794,
+        "quantity": 6.410071,
+        "gross": 26.54,
+        "fee": 0.06,
+        "impactBps": 319,
+        "cashDelta": 26.48,
+        "realized": 1.49,
+        "amm": {
+          "baseReserve": 194.460457544243,
+          "quoteReserve": 831.7507641763331,
+          "flow": {
+            "id": "review-v12-held-sell",
+            "coinId": "px-1mxpc7i-1h-1",
+            "time": 1773849641,
+            "side": "sell",
+            "factor": 0.9680885441659595,
+            "quantity": 6.410071,
+            "notional": 26.542377775942565,
+            "price": 4.140730699541794
+          }
+        }
+      },
+      {
+        "id": "review-v12-held-buy",
+        "coinId": "px-1mxpc7i-1h-1",
+        "side": "buy",
+        "amount": 75,
+        "revision": 1,
+        "ticker": "CHOT1I",
+        "time": 1773849632,
+        "referencePrice": 3.5420393365532177,
+        "price": 3.892311977276994,
+        "quantity": 19.230215,
+        "gross": 74.85,
+        "fee": 0.15,
+        "impactBps": 989,
+        "cashDelta": -75,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 213.690672544243,
+          "quoteReserve": 756.9007680062214,
+          "flow": {
+            "id": "review-v12-held-buy",
+            "coinId": "px-1mxpc7i-1h-1",
+            "time": 1773849632,
+            "side": "buy",
+            "factor": 1.0988901046662651,
+            "quantity": 19.230215,
+            "notional": 74.84999617011171,
+            "price": 3.892311977276994
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "review-v12-held-buy",
+        "coinId": "px-1mxpc7i-1h-1",
+        "time": 1773849632,
+        "side": "buy",
+        "factor": 1.0988901046662651,
+        "quantity": 19.230215,
+        "notional": 74.84999617011171,
+        "price": 3.892311977276994
+      },
+      {
+        "id": "review-v12-held-sell",
+        "coinId": "px-1mxpc7i-1h-1",
+        "time": 1773849641,
+        "side": "sell",
+        "factor": 0.9680885441659595,
+        "quantity": 6.410071,
+        "notional": 26.542377775942565,
+        "price": 4.140730699541794
+      }
+    ]
+  },
+  "private": {
+    "id": "px-1mxpc7i-1h-1",
+    "spot": 4.00859395470271,
+    "prints": [
+      {
+        "id": "player:review-v12-held-buy",
+        "orderId": "review-v12-held-buy",
+        "time": 1773849632,
+        "seq": 10000000,
+        "side": "buy",
+        "quantity": 19.230215,
+        "notional": 74.84999617011171,
+        "price": 3.892311977276994,
+        "markPrice": 4.277223116103674,
+        "npcId": "player",
+        "role": "Player",
+        "source": "player"
+      },
+      {
+        "id": "player:review-v12-held-sell",
+        "orderId": "review-v12-held-sell",
+        "time": 1773849641,
+        "seq": 10000001,
+        "side": "sell",
+        "quantity": 6.410071,
+        "notional": 26.542377775942565,
+        "price": 4.140730699541794,
+        "markPrice": 4.00859395470271,
+        "npcId": "player",
+        "role": "Player",
+        "source": "player"
+      }
+    ]
+  },
+  "public": {
+    "id": "px-1mxpc7i-1h-1",
+    "spot": 3.5420393365532177
+  }
+}

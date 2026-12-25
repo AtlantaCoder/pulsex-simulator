@@ -1,0 +1,72 @@
+{
+  "browser": "158.0.8127.0",
+  "artifactSHA256": "75b8464e830cb2ac14d9fe5fb6a6f6e1ddaf30101199ee702e795fd61d576cba",
+  "legacySHA256": "9e316bc93844344f8743bccb475dd941468b404145afde2372ea1d617460b984",
+  "viewports": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "legacyCash": 450,
+      "oldPositionAndHistoryPreserved": true,
+      "afterNewBuyCash": 400,
+      "revision": 2,
+      "afterSellCash": 411.76,
+      "sellRevision": 3,
+      "staleLegacyTabWriteIsolated": true,
+      "playerSellFlowFactor": 0.9983766894021814,
+      "playerFlowFactor": 1.0067044442117024,
+      "chartFrameIntervals": {
+        "samples": 180,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.30000000000018,
+        "maxMs": 133.1999999999989,
+        "canvasRemounts": 0,
+        "sameCanvas": true
+      },
+      "allTimeframes": true,
+      "capPriceToggle": true,
+      "persistentPlayerTape": true,
+      "routes": 12,
+      "network": 0,
+      "consoleErrors": 0
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "legacyCash": 450,
+      "oldPositionAndHistoryPreserved": true,
+      "afterNewBuyCash": 400,
+      "revision": 2,
+      "afterSellCash": 412.04,
+      "sellRevision": 3,
+      "staleLegacyTabWriteIsolated": false,
+      "playerSellFlowFactor": 0.9998812275235308,
+      "playerFlowFactor": 1.0004712547423653,
+      "chartFrameIntervals": {
+        "samples": 180,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 66.70000000000073,
+        "maxMs": 316.60000000000036,
+        "canvasRemounts": 0,
+        "sameCanvas": true
+      },
+      "allTimeframes": true,
+      "capPriceToggle": true,
+      "persistentPlayerTape": true,
+      "routes": 12,
+      "network": 0,
+      "consoleErrors": 0
+    }
+  ],
+  "defaultChart": {
+    "name": "Raster Modem RAMO1T",
+    "LOG": true,
+    "stableAcrossTicks": true,
+    "cash": 490,
+    "quoteReserve": 114347.07764863352
+  }
+}

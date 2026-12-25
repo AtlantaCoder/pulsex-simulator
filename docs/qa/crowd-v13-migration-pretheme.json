@@ -1,0 +1,72 @@
+{
+  "browser": "158.0.8127.0",
+  "artifactSHA256": "8d31b07e68d2a0e7abb7e5a442420ef308f98b1b12571c0b950e52760a50f7a3",
+  "legacySHA256": "9e316bc93844344f8743bccb475dd941468b404145afde2372ea1d617460b984",
+  "viewports": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "legacyCash": 450,
+      "oldPositionAndHistoryPreserved": true,
+      "afterNewBuyCash": 400,
+      "revision": 2,
+      "afterSellCash": 412.07,
+      "sellRevision": 3,
+      "staleLegacyTabWriteIsolated": true,
+      "playerSellFlowFactor": 0.9983625235506255,
+      "playerFlowFactor": 1.0066768844247842,
+      "chartFrameIntervals": {
+        "samples": 180,
+        "p50Ms": 16.69999999999891,
+        "p95Ms": 16.799999999999272,
+        "maxMs": 66.79999999999927,
+        "canvasRemounts": 0,
+        "sameCanvas": true
+      },
+      "allTimeframes": true,
+      "capPriceToggle": true,
+      "persistentPlayerTape": true,
+      "routes": 12,
+      "network": 0,
+      "consoleErrors": 0
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "legacyCash": 450,
+      "oldPositionAndHistoryPreserved": true,
+      "afterNewBuyCash": 400,
+      "revision": 2,
+      "afterSellCash": 412.46,
+      "sellRevision": 3,
+      "staleLegacyTabWriteIsolated": false,
+      "playerSellFlowFactor": 0.9982749342734671,
+      "playerFlowFactor": 1.0068624788550753,
+      "chartFrameIntervals": {
+        "samples": 180,
+        "p50Ms": 16.69999999999891,
+        "p95Ms": 33.399999999999636,
+        "maxMs": 216.70000000000073,
+        "canvasRemounts": 0,
+        "sameCanvas": true
+      },
+      "allTimeframes": true,
+      "capPriceToggle": true,
+      "persistentPlayerTape": true,
+      "routes": 12,
+      "network": 0,
+      "consoleErrors": 0
+    }
+  ],
+  "defaultChart": {
+    "name": "Night Otter NIOT13",
+    "LOG": true,
+    "stableAcrossTicks": true,
+    "cash": 490,
+    "quoteReserve": 7374.556136189404
+  }
+}
