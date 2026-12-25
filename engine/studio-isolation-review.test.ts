@@ -74,7 +74,7 @@ describe('independent private studio boundaries and v1.3 paper-account continuit
   expect(after.history.slice(1)).toEqual(fixture.account.history);
   expect(after.positions[0].quantity).toBeCloseTo(held.quantity-1,6);
   expect(after.cash).toBeCloseTo(wallet.cash+after.history[0].cashDelta,2);
-  expect(after.history[0].amm?.flow.model).toBe('crowd-2');
+  expect(after.history[0].amm?.flow.model).toBe('crowd-3');
   expect(wallet).toEqual(fixture.account);
  });
  it('guest-only fixed grant changes only cash and a receipt; supports a later purchase over the former balance',()=>{

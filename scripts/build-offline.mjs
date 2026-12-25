@@ -65,7 +65,7 @@ const html =
   Buffer.from(icon).toString('base64') +
   '"><title>PulseX Offline · Учебная игра</title><style>' +
   style +
-  '</style></head><body><div id="root"></div><noscript>Для симуляции нужен JavaScript. / Enable JavaScript to run the simulation.</noscript><script type="module">' +
+  '</style></head><body><div id="root"><div id="pulse-startup" role="status" aria-live="polite" style="min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#08090c;color:#f4f5f7;font-family:system-ui,sans-serif"><div style="width:min(310px,100%);border-top:2px solid #8798ff;padding-top:20px"><strong style="font-size:27px;letter-spacing:-.04em">PulseX</strong><p style="margin:16px 0 6px;font-size:15px">Подготавливаем игровой рынок…</p><p style="margin:0;color:#a8afbc;font-size:12px;line-height:1.55">Preparing the simulated market. На слабых устройствах первый запуск может занять несколько секунд.</p><span style="display:block;color:#89d4be;margin-top:18px;font:11px ui-monospace,monospace">SIMULATION · LOCAL DATA</span></div></div></div><noscript>Для симуляции нужен JavaScript. / Enable JavaScript to run the simulation.</noscript><script type="module">' +
   body +
   '</script>' +
   credits +

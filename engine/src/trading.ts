@@ -2,7 +2,7 @@ import type {TradeOrder,TradeMarket,TradeAccount,TradeFill,TradeErrorCode,TradeP
 import type {PlayerMarketFlow} from './types';
 export * from './trade-types';
 export const START_CASH=500, FEE_BPS=20, LOT_SCALE=1e6, MAX_HISTORY=100;
-export const CURRENT_TRADE_MODEL='crowd-2' as const;
+export const CURRENT_TRADE_MODEL='crowd-3' as const;
 export class TradeError extends Error {constructor(public readonly code:TradeErrorCode){super(code);this.name='TradeError'}}
 export function initialTradeAccount():TradeAccount {return {version:1,revision:0,cash:START_CASH,realized:0,fees:0,positions:[],history:[]}}
 
@@ -47,7 +47,7 @@ function settledGross(side:'buy'|'sell',notional:number){
   return side==='buy'?Math.ceil(exact):Math.floor(exact);
 }
 function validMarketFlow(f:unknown):f is PlayerMarketFlow{
-  if(!record(f)||(f.model!==undefined&&f.model!=='crowd-1'&&f.model!==CURRENT_TRADE_MODEL)||!idOK(f.id)||!idOK(f.coinId)||!whole(f.time,0,Number.MAX_SAFE_INTEGER)||!numeric(f.factor,1e-9,1e9)||(f.side!=='buy'&&f.side!=='sell'))return false;
+  if(!record(f)||(f.model!==undefined&&f.model!=='crowd-1'&&f.model!=='crowd-2'&&f.model!==CURRENT_TRADE_MODEL)||!idOK(f.id)||!idOK(f.coinId)||!whole(f.time,0,Number.MAX_SAFE_INTEGER)||!numeric(f.factor,1e-9,1e9)||(f.side!=='buy'&&f.side!=='sell'))return false;
   if(f.anchor===true)return f.quantity===0&&f.notional===0&&f.price===0;
   if(f.anchor!==undefined||units(f.quantity,LOT_SCALE,MAX_LOTS)===null||!numeric(f.quantity,1e-6,1e9)||!numeric(f.notional,1e-9,1e13)||!numeric(f.price,1e-12,1e7)||!numeric(f.factor,2/3-1e-8,1.5+1e-8))return false;
   return close(f.notional,f.price*f.quantity)&&(f.side==='buy'?f.factor>1:f.factor<1);
@@ -87,7 +87,7 @@ function validFlowHistory(flow:unknown,history:TradeFill[],revision:number):bool
   for(const f of flow){
     if(!validMarketFlow(f)||ids.has(f.id)||(times.get(f.coinId)??0)>f.time)return false;
     if(f.anchor===true){const k=flowKey(f);if(recent||anchors.has(k)||f.id!==anchorId(f))return false;anchors.add(k);}
-    else { const generation=f.model===CURRENT_TRADE_MODEL?2:f.model==='crowd-1'?1:0; if(f.id.startsWith('anchor:')||generation<enteredModel)return false; enteredModel=generation;recent++; }
+    else { const generation=f.model===CURRENT_TRADE_MODEL?3:f.model==='crowd-2'?2:f.model==='crowd-1'?1:0; if(f.id.startsWith('anchor:')||generation<enteredModel)return false; enteredModel=generation;recent++; }
     if(anchors.size>MAX_PERSONAL_ANCHORS||recent>MAX_PERSONAL_FLOWS||recent>revision)return false;
     const k=flowKey(f), product=(products.get(k)??1)*f.factor;
     if(!numeric(product,1e-9,1e9))return false;

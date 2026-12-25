@@ -15,7 +15,7 @@ assert.throws(()=>appendStudioAttention(state,{coinId:second},meta('sw',100,at+1
 const next=appendStudioAttention(state,{coinId:second},meta('sw',100,at+120));assert.equal(next.attention.length,2);
 assert.throws(()=>appendStudioAttention(before,{coinId:id('sc',200)},w),{code:'NOT_FOUND'});
 let max=state;for(let i=1;i<STUDIO_MAX_ATTENTION;i++)max=appendStudioAttention(max,{coinId:key},meta('sw',200+i,at+i*120));assert(isStudioState(max));assert.throws(()=>appendStudioAttention(max,{coinId:key},meta('sw',230,at+STUDIO_MAX_ATTENTION*120)),{code:'LIMIT'});
-const build=s=>createMarket(seed,{count}).setStudio(s),eng=build(state).seek(at-1),control=build(before).seek(at-1);
+const build=s=>createMarket(seed,{count,model:'crowd-2'}).setStudio(s),eng=build(state).seek(at-1),control=build(before).seek(at-1);
 const facts=e=>e.snapshot().coins.map(c=>[c.id,c.price,c.volume,c.baseReserve,c.quoteReserve]);assert.deepEqual(facts(eng),facts(control));assert(!eng.newsById(w.id));assert(!eng.coin(key).interestWave);assert.equal(eng.coin(key).topic,'politics');assert.equal(eng.coin(second).topic,'ai');
 const beforeNPC=eng.detail(key).participants;assert(beforeNPC.length===72&&beforeNPC.every(n=>n.initialCash>0&&n.cash>=0&&n.tokens>=0&&!n.awareNews?.some(x=>x.id===w.id)));
 eng.seek(at);control.seek(at);assert.deepEqual(facts(eng),facts(control),'No artificial price, volume or reserve changes on command tick');
@@ -31,10 +31,10 @@ const after=eng.detail(key).participants;assert(after.every(n=>n.cash>=0&&n.toke
 const candle=eng.candles(key,'1S',60);for(const q of candle){const tx=trade.filter(x=>x.time===q.time);assert(q.low>0&&q.high>=q.low);assert(Math.abs(q.volume-tx.reduce((s,x)=>s+x.notional,0))<Math.max(.0001,q.volume*1e-7));if(tx.length)assert(Math.abs(q.close/tx.at(-1).markPrice-1)<1e-8);}
 assert.deepEqual(eng.fills(key,EPOCH,EPOCH+at+1,50000),control.fills(key,EPOCH,EPOCH+at+1,50000));
 const replay=build(state).seek(at+60);assert.deepEqual(replay.fills(key,from,to,50000),trade);
-const other=createMarket('private-other-owner',{count}).setStudio(state).seek(at+60);assert(!other.newsById(w.id));assert(!other.coin(key));assert(!build(before).seek(at+60).newsById(w.id));
+const other=createMarket('private-other-owner',{count,model:'crowd-2'}).setStudio(state).seek(at+60);assert(!other.newsById(w.id));assert(!other.coin(key));assert(!build(before).seek(at+60).newsById(w.id));
 eng.seek(at+90);assert(!eng.coin(key).interestWave);eng.seek(at-1);assert(!eng.newsById(w.id));assert.deepEqual(facts(eng),facts(control.seek(at-1)));
 const variant=appendStudioCoin(initialStudioState(),{...political,name:'Neural AI',description:'AI neural robot simulation',theme:'ai'},meta('sc',1,start));
-const politicalWorld=createMarket(seed,{count}).setStudio(appendStudioCoin(initialStudioState(),political,meta('sc',1,start))).seek(start+89),aiWorld=createMarket(seed,{count}).setStudio(variant).seek(start+89);
+const politicalWorld=createMarket(seed,{count,model:'crowd-2'}).setStudio(appendStudioCoin(initialStudioState(),political,meta('sc',1,start))).seek(start+89),aiWorld=createMarket(seed,{count,model:'crowd-2'}).setStudio(variant).seek(start+89);
 const politicsTape=politicalWorld.fills(key,EPOCH+start,EPOCH+start+90,50000),aiTape=aiWorld.fills(key,EPOCH+start,EPOCH+start+90,50000);
 const executions=rows=>rows.map(f=>[f.time,f.npcId,f.side,f.quantity,f.notional,f.markPrice]);
 assert.notDeepEqual(executions(politicsTape),executions(aiTape),'same identity and seed, theme must change actual funded decisions, not only annotation');

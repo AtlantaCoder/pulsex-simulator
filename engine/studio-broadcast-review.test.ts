@@ -26,7 +26,7 @@ describe('independent private broadcast integrity',()=>{
   const original=prior.posts[0];const retried=appendStudioPost(recent,original,{id:original.id,seed,createdTick:tick+123,requestId:original.requestId});
   expect(retried).toBe(recent);expect(retried.posts[0]).toEqual(original);
   for(const s of [prior,recent]){
-   const e=setup(s).setPlayerFlow(a.marketFlow).seek(tick);
+   const e=createMarket(seed,{count,model:'crowd-2'}).setStudio(s).setPlayerFlow(a.marketFlow).seek(tick);
    for(const h of fixture.history){
     expect(hash(e.fills(h.id,EPOCH+70,EPOCH+tick+1))).toBe(h.fills);
     expect(hash(e.candles(h.id,'1S',140))).toBe(h.candles);expect(e.coin(h.id)?.price).toBe(h.end);

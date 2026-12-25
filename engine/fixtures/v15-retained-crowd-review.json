@@ -1,0 +1,207 @@
+{
+  "commit": "e45853a",
+  "seed": "v160-audit-old-wallet",
+  "count": 6,
+  "tick": 171,
+  "studio": {
+    "version": 1,
+    "coins": [
+      {
+        "name": "Fictional Fern",
+        "ticker": "FRNX",
+        "description": "Original study project",
+        "theme": "nature",
+        "id": "sc-fe04b3d2-8e10-42ec-a370-000000000001",
+        "seed": "v160-audit-old-wallet",
+        "createdTick": 21,
+        "requestId": "review-retained-sc-1",
+        "broadcastLaunch": true,
+        "contextual": true
+      }
+    ],
+    "posts": [
+      {
+        "coinId": "sc-fe04b3d2-8e10-42ec-a370-000000000001",
+        "title": "A made up fern",
+        "body": "Only an imaginary experiment",
+        "kind": "fake",
+        "id": "sn-fe04b3d2-8e10-42ec-a370-000000000002",
+        "seed": "v160-audit-old-wallet",
+        "createdTick": 45,
+        "requestId": "review-retained-sn-2",
+        "broadcast": true,
+        "contextual": true
+      }
+    ],
+    "attention": [
+      {
+        "coinId": "sc-fe04b3d2-8e10-42ec-a370-000000000001",
+        "id": "sw-fe04b3d2-8e10-42ec-a370-000000000003",
+        "seed": "v160-audit-old-wallet",
+        "createdTick": 90,
+        "requestId": "review-retained-sw-3"
+      }
+    ]
+  },
+  "account": {
+    "version": 1,
+    "guestGrant": {
+      "id": "studio-owner-1000",
+      "cents": 100000,
+      "afterRevision": 0
+    },
+    "revision": 2,
+    "cash": 900.37,
+    "realized": -1.62,
+    "fees": 1.41,
+    "positions": [
+      {
+        "coinId": "sc-fe04b3d2-8e10-42ec-a370-000000000001",
+        "ticker": "FRNX",
+        "quantity": 11411.519787,
+        "cost": 598.01
+      }
+    ],
+    "history": [
+      {
+        "id": "release-v15-partial-sale",
+        "coinId": "sc-fe04b3d2-8e10-42ec-a370-000000000001",
+        "side": "sell",
+        "amount": 992.306068,
+        "revision": 2,
+        "ticker": "FRNX",
+        "time": 1773849771,
+        "referencePrice": 0.0511333748494421,
+        "price": 0.05087416057396732,
+        "quantity": 992.306068,
+        "gross": 50.48,
+        "fee": 0.11,
+        "impactBps": 51,
+        "cashDelta": 50.37,
+        "realized": -1.62,
+        "amm": {
+          "baseReserve": 194752.92458135643,
+          "quoteReserve": 9958.374295643627,
+          "flow": {
+            "id": "release-v15-partial-sale",
+            "coinId": "sc-fe04b3d2-8e10-42ec-a370-000000000001",
+            "time": 1773849771,
+            "side": "sell",
+            "factor": 0.9949306245434019,
+            "quantity": 992.306068,
+            "notional": 50.48273824195413,
+            "price": 0.05087416057396732,
+            "model": "crowd-2"
+          }
+        }
+      },
+      {
+        "id": "release-v15-funded-buy",
+        "coinId": "sc-fe04b3d2-8e10-42ec-a370-000000000001",
+        "side": "buy",
+        "amount": 650,
+        "revision": 1,
+        "ticker": "FRNX",
+        "time": 1773849672,
+        "referencePrice": 0.04912986902357377,
+        "price": 0.05229838015534013,
+        "quantity": 12403.825855,
+        "gross": 648.7,
+        "fee": 1.3,
+        "impactBps": 645,
+        "cashDelta": -650,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 204733.38201081028,
+          "quoteReserve": 10058.524242944402,
+          "flow": {
+            "id": "release-v15-funded-buy",
+            "coinId": "sc-fe04b3d2-8e10-42ec-a370-000000000001",
+            "time": 1773849672,
+            "side": "buy",
+            "factor": 1.0644925621569645,
+            "quantity": 12403.825855,
+            "notional": 648.6999999454267,
+            "price": 0.05229838015534013,
+            "model": "crowd-2"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "release-v15-funded-buy",
+        "coinId": "sc-fe04b3d2-8e10-42ec-a370-000000000001",
+        "time": 1773849672,
+        "side": "buy",
+        "factor": 1.0644925621569645,
+        "quantity": 12403.825855,
+        "notional": 648.6999999454267,
+        "price": 0.05229838015534013,
+        "model": "crowd-2"
+      },
+      {
+        "id": "release-v15-partial-sale",
+        "coinId": "sc-fe04b3d2-8e10-42ec-a370-000000000001",
+        "time": 1773849771,
+        "side": "sell",
+        "factor": 0.9949306245434019,
+        "quantity": 992.306068,
+        "notional": 50.48273824195413,
+        "price": 0.05087416057396732,
+        "model": "crowd-2"
+      }
+    ]
+  },
+  "history": [
+    {
+      "id": "px-1yk16is-0-2",
+      "fills": "702345832f3d5413cb66365a52b9f2aabbd63d94ebe5a5360afa3be59ca5ce64",
+      "candles": "e398207d26a36d378d7a66e3cd701176a680d796dea7bf66d13d545708ac7cc8",
+      "price": 79.83188391674327,
+      "aware": "c7395e6721aabf68200bf238ccb1409a27f47f2137ce0c9a4b3643681a19444d"
+    },
+    {
+      "id": "px-1yk16is-1-2",
+      "fills": "e43c7d5b97a72e0106e4f8c5222f3710798a7a908ed007ceeb39ad49322d277b",
+      "candles": "2be1b11d24fc634251dfb825df63aec312fb9344cde91d42569c9fb90806517a",
+      "price": 0.20426236815800122,
+      "aware": "7c370b83a160ab66d94c588e093eede137400bd0f00cafc19978e6906df7f58b"
+    },
+    {
+      "id": "px-1yk16is-2-2",
+      "fills": "2bbe89894397bc1e256efb98071175502be1c523b9ce2e3e88eceb2df6fa5e50",
+      "candles": "0d040e2db61f3cfc14091c5f48c836ce2be2b10e79c435cf054b0786637e41c6",
+      "price": 0.4836757974219205,
+      "aware": "cc55fd5b5cd0b03d34e7cf85b69d186bb20b800e764aef34dd0b1b2e8fe166bd"
+    },
+    {
+      "id": "px-1yk16is-3-1",
+      "fills": "4ca01f21f541c9e353750361e74b1fb45eed40e51e41520c8d50a0e8f9605d7a",
+      "candles": "78f6db1ee5f91a7f0b746a723407b5e6c81c549b90a304b3772c2b9c3f834937",
+      "price": 0.47364899451332065,
+      "aware": "d1cc85bd896f6738a5e636f821cc437b2886f973b824d3a484d9cc316bea7ca2"
+    },
+    {
+      "id": "px-1yk16is-4-1",
+      "fills": "360b51c43ad04eaa2b9cc9cf81440b748c3b7d14e74a8e39e355bed80f079fb5",
+      "candles": "7ec8e57d58b8a9161ccbba00d4491d3066ec9b14858aeea7bd2767ca43303feb",
+      "price": 2.8428986934436855,
+      "aware": "d1cc85bd896f6738a5e636f821cc437b2886f973b824d3a484d9cc316bea7ca2"
+    },
+    {
+      "id": "px-1yk16is-5-1",
+      "fills": "e37a99fd310af0657949f877068e195b62af7eccec094ca235a6306eee7d22c5",
+      "candles": "7ec1adfe3070f64db439aad4391bc2ddcd8dae3066641decf5b62220a30c3cab",
+      "price": 0.4283225500045885,
+      "aware": "d1cc85bd896f6738a5e636f821cc437b2886f973b824d3a484d9cc316bea7ca2"
+    },
+    {
+      "id": "sc-fe04b3d2-8e10-42ec-a370-000000000001",
+      "fills": "5baf804f6f84c55a24fa7a8d5fd3b596a279eab1aa6240b6bebdde667d3d1491",
+      "candles": "aa43bf4906ac7be55ae88a8556075f27c9b2c23b2708282893ed78d022c582cc",
+      "price": 0.05061626035297861,
+      "aware": "d1cc85bd896f6738a5e636f821cc437b2886f973b824d3a484d9cc316bea7ca2"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "pulsex-simulator",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
   "description": "An event-driven, fictional market for investigative play. No financial integrations.",

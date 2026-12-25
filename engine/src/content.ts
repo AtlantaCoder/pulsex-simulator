@@ -14,6 +14,22 @@ export const colors=['#8c9aff','#62d5b5','#e3bc75','#ec959c','#89c3e3','#a0d39a'
 const lex=new Map<string,string>();
 function phrase(en:string,ru:string){lex.set(en,ru);return en}
 export const t=phrase;
+export const crowdProfiles=[
+ {style:t('Patient observer','Терпеливый наблюдатель'),goal:t('Preserve simulated capital','Сохранить игровой капитал')},
+ {style:t('Exploring newcomer','Любопытный новичок'),goal:t('Learn market patterns','Изучать поведение рынка')},
+ {style:t('Selective large holder','Избирательный крупный держатель'),goal:t('Manage concentration','Управлять концентрацией')},
+ {style:t('Project-focused participant','Участник конкретного проекта'),goal:t('Observe project development','Наблюдать развитие проекта')},
+ {style:t('Narrative enthusiast','Любитель сюжетов'),goal:t('Follow fictional community news','Следить за игровыми новостями')},
+ {style:t('Short-horizon observer','Участник короткого горизонта'),goal:t('Study short-term movement','Изучать короткие колебания')},
+ {style:t('New-listing specialist','Наблюдатель новых монет'),goal:t('Explore new listings','Изучать новые монеты')},
+ {style:t('Cautious analyst','Осторожный аналитик'),goal:t('Limit uncertain exposure','Ограничивать неопределённые позиции')},
+ {style:t('Contrarian observer','Независимый наблюдатель'),goal:t('Test competing hypotheses','Проверять разные гипотезы')},
+] as const;
+export const failureCaptions={
+ liquidity:t('A fictional project lost accessible liquidity. Observe reserve and participant changes; apparent price alone does not establish safety.','У вымышленного проекта снизилась доступная ликвидность. Сравните резервы и действия участников: одна цена не доказывает безопасность.'),
+ abandoned:t('Attention to this fictional project declined. Inactive projects may remain quoted but become harder to exchange.','Внимание к этому игровому проекту снизилось. Даже при наличии котировки обмен может стать затруднительным.'),
+ confidence:t('Confidence in the fictional project deteriorated. Compare actual fills, concentration and remaining reserves before drawing conclusions.','Доверие к вымышленному проекту ухудшилось. Сравните реальные игровые сделки, концентрацию и остаточные резервы перед выводом.'),
+} as const;
 export const studioCaptions={
  interestTitle:t('Fictional attention exercise','Игровая волна внимания'),
  interestBody:t('The sandbox is exploring a synthetic attention event. NPCs may observe, buy, sell or ignore it. No price outcome is guaranteed.','В симуляции запущена игровая волна внимания. NPC могут наблюдать, покупать, продавать или игнорировать её. Изменение цены не гарантировано.'),

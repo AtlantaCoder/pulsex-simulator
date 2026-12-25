@@ -1,8 +1,8 @@
 import {npcInterests} from './studio-context';
 import type {NewsBus} from './news-bus';
 import {STUDIO_NEWS_DURATION,type StudioEvent,type StudioTheme} from './studio';
-import type {MarketPrint,PlayerMarketFlow,Scenario,NPC} from './types';
-import {actorNames,cnActorNames,roles} from './content';
+import type {MarketPrint,PlayerMarketFlow,Scenario,NPC,MarketModel} from './types';
+import {actorNames,cnActorNames,roles,crowdProfiles} from './content';
 
 // Synthetic, self-contained participants. No real-world orders or feeds.
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
@@ -10,13 +10,13 @@ function mix(n:number){n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),
 const u=(v:number)=>mix(v)/4294967296;
 export const markPrice=(raw:number)=>raw;
 function upper<T>(a:readonly T[],x:number,key:(v:T)=>number){let l=0,r=a.length;while(l<r){const m=(l+r)>>>1;if(key(a[m])<=x)l=m+1;else r=m}return l}
-export interface TapeSpec {id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number;theme?:'cn';demandWave?:boolean;waveStart?:number;waveEnd?:number;studioQuote?:number;studioPosts?:readonly StudioEvent[];topic?:StudioTheme;newsBus?:NewsBus}
-export const NPC_ROSTER_SIZE=72;
-const ROSTER=NPC_ROSTER_SIZE, MAX_ATTEMPTS=224, STRIDE=5;
+export interface TapeSpec {model?:MarketModel;id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number;theme?:'cn';demandWave?:boolean;waveStart?:number;waveEnd?:number;studioQuote?:number;studioPosts?:readonly StudioEvent[];topic?:StudioTheme;newsBus?:NewsBus}
+export const NPC_ROSTER_SIZE=336, LEGACY_NPC_ROSTER_SIZE=72;
+const LEGACY_MAX_ATTEMPTS=224, MAX_ATTEMPTS=640, STRIDE=5;
 const EPS=1e-12;
-type Agent={interests?:StudioTheme[];role:number;cash:number;tokens:number;cost:number;buys:number;sells:number;last:number;next:number;temper:number;patience:number;commitment:number;capital:number;initialCash:number;initialTokens:number;initialCost:number;mark:number};
+type Agent={interests?:StudioTheme[];role:number;risk:number;style:number;cash:number;tokens:number;cost:number;buys:number;sells:number;last:number;next:number;temper:number;patience:number;commitment:number;capital:number;initialCash:number;initialTokens:number;initialCost:number;mark:number};
 type Range={high:number;low:number;first?:number;last?:number};
-type Window={start:number;end:number;y:number;k:number;wave:boolean;openMark:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number;times:Uint32Array;cooldown:Uint8Array;storyReacts:Uint8Array;owners:Int8Array;values:Float64Array;buyPrefix:Uint16Array;holderPrefix:Uint8Array;shares:Float32Array;range?:Range};
+type Window={start:number;end:number;y:number;k:number;wave:boolean;openMark:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number;times:Uint32Array;cooldown:Uint8Array;storyReacts:Uint8Array;owners:Int16Array;values:Float64Array;buyPrefix:Uint16Array;holderPrefix:Uint16Array;shares:Float32Array;range?:Range};
 export type TapeState={time:number;x:number;y:number;price:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number};
 type RawPrint=MarketPrint&{raw:number};
 const emptyRange=():Range=>({high:0,low:Infinity});
@@ -30,16 +30,18 @@ function scenarioBias(s:TapeSpec,age:number){const x=age/s.period;switch(s.scena
  case 'abandoned':return x<.30?.08:-.25;case 'fraud':return x<.49?.32:x<.72?-.87:-.28;
  case 'comeback':return x<.45?-.17:x<.83?.52:.02;
 }}
-function roster(s:TapeSpec,x:number,y:number,extreme:boolean){
+function roster(s:TapeSpec,x:number,y:number,extreme:boolean,size:number,modern:boolean){
  const agents:Agent[]=[],free=s.supply-x;
  let weights=0,capital=0;
- for(let i=0;i<ROSTER;i++){
+ for(let i=0;i<size;i++){
   const seed=mix(s.h+Math.imul(i+1,0x1e35a7bd)),role=i%roles.length,temper=u(seed+5),patience=u(seed+7),commitment=.15+.75*u(seed+11);
-  const whale=role===2?3.5:role===3?2.3:role===0?1.3:1;
+  const whale=(role===2?3.5:role===3?2.3:role===0?1.3:1)*(modern&&role===2&&mix(seed+91)%8===0?3.5+3*u(seed+93):1);
+  const risk=clamp(.17+.49*temper+.25*(1-patience)+.08*(u(seed+27)-.5),.03,.97);
+  const style=modern&&u(seed+29)<.22?(role+1+mix(seed+31)%8)%crowdProfiles.length:role;
   const cap=whale*(.35+1.5*u(seed+13));
   const owned=role===2||role===3||role===0||u(seed+17)<.38?whale*(.04+u(seed+19)):0;
   weights+=owned;capital+=cap;
-  agents.push({role,cash:cap,tokens:owned,cost:0,buys:0,sells:0,last:s.born-1,next:s.born,temper,patience,commitment,capital:0,initialCash:0,initialTokens:0,initialCost:0,mark:s.base});
+  agents.push({role,risk,style,cash:cap,tokens:owned,cost:0,buys:0,sells:0,last:s.born-1,next:s.born,temper,patience,commitment,capital:0,initialCash:0,initialTokens:0,initialCost:0,mark:s.base});
  }
  for(const a of agents){
   a.cash=y*(s.demandWave?13:extreme?18:6.5)*a.cash/capital;
@@ -74,11 +76,17 @@ export class CausalTape {
  }
  // The most recent window is often only partly observable. Keep one compact
  // pre-window checkpoint to regenerate its tail after a newly authored event.
- private readonly tailAgents=new Float64Array(ROSTER*8);
+ private readonly tailAgents:Float64Array;
+ private readonly rosterSize:number;private readonly modern:boolean;
+ private readonly ranks:Uint16Array;private opportunities=0;private tailOpportunities=0;
+ private readonly seen:Uint8Array;
+ private participantMemo?:{tick:number;bus?:NewsBus;value:NPC[]};
+
  private tailState?:[number,number,number,number,number,number,number,number,number,TapeState['holders'],number,number,number];
  private captureTail(){
+  this.tailOpportunities=this.opportunities;
   this.tailState=[this.y,this.k,this.lpX,this.lpY,this.turnover,this.buys,this.sells,this.last,this.lastPrice,this.counts.holders,this.counts.devPct,this.counts.topPct,this.counts.botPct];
-  for(let i=0;i<ROSTER;i++){const a=this.agents[i],j=i*8;this.tailAgents[j]=a.cash;this.tailAgents[j+1]=a.tokens;this.tailAgents[j+2]=a.cost;this.tailAgents[j+3]=a.buys;this.tailAgents[j+4]=a.sells;this.tailAgents[j+5]=a.last;this.tailAgents[j+6]=a.next;this.tailAgents[j+7]=a.mark}
+  for(let i=0;i<this.rosterSize;i++){const a=this.agents[i],j=i*8;this.tailAgents[j]=a.cash;this.tailAgents[j+1]=a.tokens;this.tailAgents[j+2]=a.cost;this.tailAgents[j+3]=a.buys;this.tailAgents[j+4]=a.sells;this.tailAgents[j+5]=a.last;this.tailAgents[j+6]=a.next;this.tailAgents[j+7]=a.mark}
  }
  /** Return false only for older-window retrospective updates (rebuild needed).
   * Existing prepublication windows are immutable and can be reused. */
@@ -87,20 +95,22 @@ export class CausalTape {
   if(tick<w.start||!this.tailState)return false;
   const [y,k,lpX,lpY,turnover,buys,sells,last,lastPrice,holders,devPct,topPct,botPct]=this.tailState;
   this.y=y;this.k=k;this.lpX=lpX;this.lpY=lpY;this.turnover=turnover;this.buys=buys;this.sells=sells;this.last=last;this.lastPrice=lastPrice;
-  this.counts={holders,devPct,topPct,botPct};for(let i=0;i<ROSTER;i++){const a=this.agents[i],j=i*8;a.cash=this.tailAgents[j];a.tokens=this.tailAgents[j+1];a.cost=this.tailAgents[j+2];a.buys=this.tailAgents[j+3];a.sells=this.tailAgents[j+4];a.last=this.tailAgents[j+5];a.next=this.tailAgents[j+6];a.mark=this.tailAgents[j+7]}
-  this.ordered.sort((a,b)=>this.agents[b].tokens-this.agents[a].tokens||a-b);this.windows.pop();return true;
+  this.opportunities=this.tailOpportunities;this.participantMemo=undefined;this.counts={holders,devPct,topPct,botPct};for(let i=0;i<this.rosterSize;i++){const a=this.agents[i],j=i*8;a.cash=this.tailAgents[j];a.tokens=this.tailAgents[j+1];a.cost=this.tailAgents[j+2];a.buys=this.tailAgents[j+3];a.sells=this.tailAgents[j+4];a.last=this.tailAgents[j+5];a.next=this.tailAgents[j+6];a.mark=this.tailAgents[j+7]}
+  this.ordered.sort((a,b)=>this.agents[b].tokens-this.agents[a].tokens||a-b);for(let i=0;i<this.rosterSize;i++)this.ranks[this.ordered[i]]=i;this.windows.pop();return true;
  }
  private readonly bounds:number[];private readonly agents:Agent[];private readonly ordered:number[];
  private y:number;private k:number;private lpX:number;private lpY:number;private turnover=0;private buys=0;private sells=0;private last:number;private lastPrice:number;
  private counts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly initialCounts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly rank:number;private readonly extreme:boolean;private readonly size:number;
  constructor(readonly spec:TapeSpec,readonly epoch:number,private readonly marketPhase:number){
   const s=spec;this.born=s.born;this.end=s.born+s.period-1;
+  this.modern=s.model!=='crowd-2';this.rosterSize=this.modern?NPC_ROSTER_SIZE:LEGACY_NPC_ROSTER_SIZE;
+  this.tailAgents=new Float64Array(this.rosterSize*8);this.ranks=new Uint16Array(this.rosterSize);this.seen=new Uint8Array(this.rosterSize);
   const q=clamp((s.liq-.15)/.8,0,1),poolFraction=.04+.415*q**2.6;
   this.initialX=s.studioQuote!==undefined?s.studioQuote/s.base:s.supply*poolFraction;this.initialY=s.studioQuote??this.initialX*s.base;
   this.y=this.initialY;this.k=this.initialX*this.y;this.last=s.born-1;this.lastPrice=s.base;
   this.rank=u(s.h+136820);this.extreme=u(s.h+933)>.86;this.size=18.05*Math.exp((u(s.h+723)-.5)*3.18);
-  this.agents=roster(s,this.initialX,this.initialY,this.extreme);
-  this.ordered=this.agents.map((_,i)=>i).sort((a,b)=>this.agents[b].tokens-this.agents[a].tokens);
+  this.agents=roster(s,this.initialX,this.initialY,this.extreme,this.rosterSize,this.modern);
+  this.ordered=this.agents.map((_,i)=>i).sort((a,b)=>this.agents[b].tokens-this.agents[a].tokens);for(let i=0;i<this.rosterSize;i++)this.ranks[this.ordered[i]]=i;
   this.lpX=Math.max(0,s.supply-this.initialX-this.agents.reduce((sum,a)=>sum+a.tokens,0));this.lpY=this.initialY*.6;
   this.counts=concentration(this.agents,this.ordered,s.supply);this.initialCounts={...this.counts};
   const bounds=new Set<number>([0,s.period,Math.max(1,s.event-s.born),Math.max(1,s.correction-s.born)]);
@@ -110,9 +120,9 @@ export class CausalTape {
   this.bounds=[...bounds].filter(n=>n>=0&&n<=s.period).sort((a,b)=>a-b).map(n=>n+s.born);
  }
  private reorder(id:number){
-  const a=this.ordered;let p=a.indexOf(id);const qty=this.agents[id].tokens;
-  while(p>0&&this.agents[a[p-1]].tokens<qty){a[p]=a[p-1];p--}
-  while(p<a.length-1&&this.agents[a[p+1]].tokens>qty){a[p]=a[p+1];p++}a[p]=id;
+  const a=this.ordered;let p=this.ranks[id];const qty=this.agents[id].tokens;
+  while(p>0&&this.agents[a[p-1]].tokens<qty){a[p]=a[p-1];this.ranks[a[p]]=p;p--}
+  while(p<a.length-1&&this.agents[a[p+1]].tokens>qty){a[p]=a[p+1];this.ranks[a[p]]=p;p++}a[p]=id;this.ranks[id]=p;
  }
  private ensure(index:number){while(this.windows.length<=index&&this.windows.length<this.bounds.length-1)this.generate(this.windows.length)}
  private generate(i:number){
@@ -133,14 +143,21 @@ export class CausalTape {
    scale=Math.max(scale,Math.min(1,.005/oldY));
    const x=oldX*scale,y=oldY*scale;this.lpX=Math.max(0,this.lpX+oldX-x);this.lpY=Math.max(0,this.lpY+oldY-y);this.y=y;this.k=x*y;
   }
-  const w:Window={start,end,y:this.y,k:this.k,wave:themedWave,openMark:this.lastPrice,volume:this.turnover,buys:this.buys,sells:this.sells,last:this.last,...this.counts,times:new Uint32Array(0),cooldown:new Uint8Array(0),storyReacts:new Uint8Array(0),owners:new Int8Array(0),values:new Float64Array(0),buyPrefix:new Uint16Array(0),holderPrefix:new Uint8Array(0),shares:new Float32Array(0)};
+  const w:Window={start,end,y:this.y,k:this.k,wave:themedWave,openMark:this.lastPrice,volume:this.turnover,buys:this.buys,sells:this.sells,last:this.last,...this.counts,times:new Uint32Array(0),cooldown:new Uint8Array(0),storyReacts:new Uint8Array(0),owners:new Int16Array(0),values:new Float64Array(0),buyPrefix:new Uint16Array(0),holderPrefix:new Uint16Array(0),shares:new Float32Array(0)};
   const ageing=age<240?1.42:age<1800?1:clamp(Math.sqrt(1800/age),.045,.92);
   const theme=(s.scenario==='viral'&&life<.45)||(s.scenario==='comeback'&&life>.45)?1.52:1;
   const fade=life>.55&&(s.scenario==='abandoned'||s.scenario==='fraud')?.20:life>.85?.58:1;
   const quiet=u(seed+4)<.07&&this.rank<.72,burst=quiet?0:.55+1.25*u(seed+6);
   let rate=Math.min(18,activityRate(this.rank)*1.32*ageing*theme*fade*burst*(.85+.30*s.community));
   if(pump||panic||shock)rate=Math.max(rate,4.0);if(themedWave)rate=Math.max(rate,9);
-  let n=Math.min(MAX_ATTEMPTS,Math.floor(rate*duration+u(seed+7)));if(!i)n=Math.max(1,n);if(shock)n=Math.max(n,Math.min(30,duration*3));
+  if(this.modern){
+   // Each ordinary opportunity rotates through a permutation of the roster.
+   // Short listing lifetimes have a minimum opportunity budget; failure/age
+   // still cools the market. This is eligibility, never a forced trade.
+   const floor=Math.min(6.5,this.rosterSize*3.2/s.period)*(life>.55&&(s.scenario==='abandoned'||s.scenario==='fraud')?.33:1);
+   rate=Math.min(42,rate*2.45+floor*(quiet?.65:1));
+  }
+  let n=Math.min(this.modern?MAX_ATTEMPTS:LEGACY_MAX_ATTEMPTS,Math.floor(rate*duration+u(seed+7)));if(!i)n=Math.max(1,n);if(shock)n=Math.max(n,Math.min(30,duration*3));
   // Stories add private, budget-constrained *opportunities*, never price deltas. Use
   // a fixed three-second grid so overlapping headlines cannot multiply effort.
   const extraTimes=new Set<number>();for(const post of s.studioPosts??[]){
@@ -148,7 +165,7 @@ export class CausalTape {
    for(let t=Math.ceil(left/3)*3;t<=right;t+=3)extraTimes.add(t);
   }
   const extras=extraTimes.size?[...extraTimes].sort((a,b)=>a-b):undefined;
-  const capacity=n+extraTimes.size,times=new Uint32Array(capacity),cooldowns=new Uint8Array(capacity),storyReacts=new Uint8Array(capacity),owners=new Int8Array(capacity),values=new Float64Array(capacity*STRIDE),buyPrefix=new Uint16Array(capacity),holders=new Uint8Array(capacity),shares=new Float32Array(capacity*3);
+  const capacity=n+extraTimes.size,times=new Uint32Array(capacity),cooldowns=new Uint8Array(capacity),storyReacts=new Uint8Array(capacity),owners=new Int16Array(capacity),values=new Float64Array(capacity*STRIDE),buyPrefix=new Uint16Array(capacity),holders=new Uint16Array(capacity),shares=new Float32Array(capacity*3);
   const cluster=.04+.65*u(seed+17),width=.10+(1-cluster-.1)*(.18+.45*u(seed+19)),share=.30+.52*u(seed+21),bg=1-share,lo=bg*cluster,hi=lo+share+bg*width;
   let used=0,localBuys=0,localVolume=0;
   // Persistent temperament and financial state decide actual participation.
@@ -162,8 +179,9 @@ export class CausalTape {
    if(added){at=extras![extra++];key=mix(s.h+Math.imul(at+1,0x243f6a89))}else ordinary++;
    const story=this.storyAt(at);
    const opening=!added&&!i&&!j;
-   let actor=opening?6:themedWave&&j%3===0?2+roles.length*Math.floor(u(key+7)*(ROSTER/roles.length)):Math.floor(u(key+7)*ROSTER),a=this.agents[actor];
-   if(!opening){for(let choice=0;choice<4&&at<a.next;choice++){actor=(actor+1+Math.floor(u(key+31+choice)*ROSTER))%ROSTER;a=this.agents[actor]}if(at<a.next)continue}
+   const cycle=(s.h%this.rosterSize+(this.opportunities+j)*5)%this.rosterSize;
+   let actor=opening?6:themedWave&&j%3===0?2+roles.length*Math.floor(u(key+7)*Math.ceil((this.rosterSize-2)/roles.length)):this.modern&&!added?cycle:Math.floor(u(key+7)*this.rosterSize),a=this.agents[actor];
+   if(!opening){for(let choice=0;choice<4&&at<a.next;choice++){actor=(actor+1+Math.floor(u(key+31+choice)*this.rosterSize))%this.rosterSize;a=this.agents[actor]}if(at<a.next)continue}
    const oldTokens=a.tokens,role=a.role,baseX=this.k/this.y,mark=this.y/baseX,held=a.tokens>EPS,wealth=a.cash+a.tokens*mark;
    const exposure=wealth>EPS?a.tokens*mark/wealth:0,avg=held?a.cost/a.tokens:mark,change=held&&avg>EPS?clamp(Math.log(mark/avg),-3,3):0;
    const recent=clamp(Math.log(mark/a.mark),-.5,.5),attention=s.attention*(.75+.25*Math.sin((at-s.born)/Math.max(5,s.period)*6)),fear=panic||shock?-.82:bias*.48;
@@ -179,6 +197,18 @@ export class CausalTape {
    if(role===6&&age>120){buy*=.62;sell*=.80}
    if(role===7&&s.anomaly)sell*=1.1;
    if(role===8&&s.anomaly)buy*=1.15;
+   if(this.modern){
+    // Persistent styles differ in simulated time horizon and risk tolerance.
+    // Already held inventory, previous observed mark and weighted basis
+    // influence choices, and an actor can always remain inactive.
+    const restraint=clamp(exposure-(.22+.58*a.risk),-.8,.8);
+    buy*=clamp(.91+.25*a.risk-.42*restraint,.48,1.35);
+    sell*=clamp(.92+.36*restraint+.13*(1-a.risk),.52,1.45);
+    if(a.style===0||a.style===7){buy*=.72+.38*a.risk;sell*=1+.20*Math.max(0,-change)}
+    if(a.style===5||a.style===6){buy*=1+.15*Math.max(0,recent);sell*=1+.22*Math.max(0,change)}
+    if(a.style===8){buy*=1+.18*Math.max(0,-recent);sell*=1+.14*Math.max(0,recent)}
+    if(a.style===2){buy*=.84;sell*=.9+.20*Math.max(0,change)}
+   }
    if(pump){buy=liquid?Math.max(.72,buy):0;sell*=.05}
    // An original fictional language-based community event changes attention,
    // not the price equation. Finite well-funded characters can make larger
@@ -248,7 +278,7 @@ export class CausalTape {
    // Cooldown persists across window boundaries. Short-horizon characters can
    // revisit sooner; holders/whales wait and retain position through noise.
    const cooldown=role===5?1+Math.floor(a.patience*3):role===6?1+Math.floor(a.patience*5):role===2||role===3?4+Math.floor(a.patience*18):2+Math.floor(a.patience*9);
-   a.next=at+(stress?1:cooldown);a.last=at;a.mark=mark;this.y=newY;this.lastPrice=this.y/(this.k/this.y);this.last=at;this.turnover+=notional;if(isBuy)this.buys++;else this.sells++;
+   a.next=at+(stress?1:this.modern?Math.max(1,Math.floor(cooldown*(.70+.64*a.patience))):cooldown);a.last=at;a.mark=mark;this.y=newY;this.lastPrice=this.y/(this.k/this.y);this.last=at;this.turnover+=notional;if(isBuy)this.buys++;else this.sells++;
    this.reorder(actor);
    const deltaPct=100*(a.tokens-oldTokens)/s.supply;
    const devPct=clamp(this.counts.devPct+(role===3?deltaPct:0),0,100),botPct=clamp(this.counts.botPct+(role===5||role===6||role===8?deltaPct:0),0,100);
@@ -258,7 +288,7 @@ export class CausalTape {
    const k=used*STRIDE;values[k]=quantity;values[k+1]=notional;values[k+2]=newY;values[k+3]=localVolume;values[k+4]=this.lastPrice;cooldowns[used]=a.next-at;storyReacts[used]=reacted?1:0;
    buyPrefix[used]=localBuys;holders[used]=this.counts.holders;shares[used*3]=this.counts.devPct;shares[used*3+1]=this.counts.topPct;shares[used*3+2]=this.counts.botPct;used++;
   }
-  w.times=times.slice(0,used);w.cooldown=cooldowns.slice(0,used);w.storyReacts=storyReacts.slice(0,used);w.owners=owners.slice(0,used);w.values=values.slice(0,used*STRIDE);w.buyPrefix=buyPrefix.slice(0,used);w.holderPrefix=holders.slice(0,used);w.shares=shares.slice(0,used*3);this.windows.push(w);
+  w.times=times.slice(0,used);w.cooldown=cooldowns.slice(0,used);w.storyReacts=storyReacts.slice(0,used);w.owners=owners.slice(0,used);w.values=values.slice(0,used*STRIDE);w.buyPrefix=buyPrefix.slice(0,used);w.holderPrefix=holders.slice(0,used);w.shares=shares.slice(0,used*3);this.opportunities+=n;this.windows.push(w);
  }
  private windowAt(t:number){const idx=clamp(upper(this.bounds,t,n=>n)-1,0,this.bounds.length-2);this.ensure(idx);return this.windows[idx]}
  state(at:number):TapeState{
@@ -266,6 +296,19 @@ export class CausalTape {
   const w=this.windowAt(t),n=indexAt(w.times,t-w.start),i=n-1,j=i*STRIDE,y=n?w.values[j+2]:w.y,buy=n?w.buyPrefix[i]:0;
   return {time:t,x:w.k/y,y,price:n?w.values[j+4]:w.openMark,volume:w.volume+(n?w.values[j+3]:0),buys:w.buys+buy,sells:w.sells+n-buy,last:n?w.start+w.times[i]:w.last,
    holders:n?w.holderPrefix[i]:w.holders,devPct:n?w.shares[i*3]:w.devPct,topPct:n?w.shares[i*3+1]:w.topPct,botPct:n?w.shares[i*3+2]:w.botPct};
+ }
+ activeActors(at:number):{active10s:number;active60s:number}{
+  const now=Math.floor(at),end=Math.min(this.end,now);if(end<this.born||now-end>=60)return {active10s:0,active60s:0};
+  this.windowAt(end);this.seen.fill(0);let active10s=0,active60s=0;
+  const from=now-59,first=Math.max(0,upper(this.bounds,from,n=>n)-1);
+  for(let i=first;i<this.windows.length;i++){
+   const w=this.windows[i];if(w.start>end)break;if(w.end<=from)continue;
+   const lo=indexAt(w.times,from-w.start,false),hi=indexAt(w.times,end-w.start);
+   for(let j=lo;j<hi;j++){const actor=Math.abs(w.owners[j])-1,flags=this.seen[actor];
+    if(!(flags&1)){active60s++;this.seen[actor]|=1}
+    if(w.start+w.times[j]>=now-9&&!(flags&2)){active10s++;this.seen[actor]|=2}
+   }
+  }return {active10s,active60s};
  }
  private prepareRange(from:number,to:number){if(to<=this.born||from>this.end)return;this.windowAt(Math.min(this.end,to-1))}
  extrema(from:number,to:number):Range{
@@ -295,17 +338,19 @@ export class CausalTape {
   * the player's projected private tape. Replays only actual retained fills. */
  participants(at:number):NPC[]{
   const t=Math.floor(Math.min(this.end,at));if(t>=this.born)this.windowAt(t);
-  const a=this.agents.map(p=>({cash:p.initialCash,tokens:p.initialTokens,cost:p.initialCost,buys:0,sells:0,last:null as number|null,next:this.born}));
+  if(this.participantMemo?.tick===t&&this.participantMemo.bus===this.spec.newsBus)return this.participantMemo.value;
+  const a=this.agents.map(p=>({lastSide:null as 'buy'|'sell'|null,lastMark:null as number|null,cash:p.initialCash,tokens:p.initialTokens,cost:p.initialCost,buys:0,sells:0,last:null as number|null,next:this.born}));
   for(const w of this.windows){if(w.start>t)break;const n=indexAt(w.times,t-w.start);for(let i=0;i<n;i++){
    const id=Math.abs(w.owners[i])-1,b=a[id],quantity=w.values[i*STRIDE],notional=w.values[i*STRIDE+1];
    if(w.owners[i]>0){b.cash=Math.max(0,b.cash-notional);b.tokens+=quantity;b.cost+=notional;b.buys++}
-   else{b.cost=Math.max(0,b.cost*(1-quantity/b.tokens));b.tokens=Math.max(0,b.tokens-quantity);b.cash+=notional;b.sells++}b.last=w.start+w.times[i];b.next=b.last+w.cooldown[i];
+   else{b.cost=Math.max(0,b.cost*(1-quantity/b.tokens));b.tokens=Math.max(0,b.tokens-quantity);b.cash+=notional;b.sells++}b.last=w.start+w.times[i];b.next=b.last+w.cooldown[i];b.lastSide=w.owners[i]>0?'buy':'sell';b.lastMark=w.values[i*STRIDE+4];
   }}
   const received=this.spec.newsBus?.receivedThrough(this.born,this.end,t);
   const contextual=received?.some(p=>p.contextual);
   const awareNews=received?.map(p=>({id:p.id,time:this.epoch+Math.max(this.born,p.createdTick)}));
-  return a.map((b,i)=>{const p=this.agents[i],last=b.last,role=p.role;
-   return {...(contextual?{interests:npcInterests(this.spec.h,i)}:{}),...(awareNews?.length?{awareNews}:{}),id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
+  const value:NPC[]=a.map((b,i)=>{const p=this.agents[i],last=b.last,role=p.role;
+   return {...(this.modern?{profile:{...crowdProfiles[p.style],risk:Math.round(p.risk*100)},memory:{lastSide:b.lastSide,lastMark:b.lastMark,trades:b.buys+b.sells}}:{}),...(contextual?{interests:npcInterests(this.spec.h,i)}:{}),...(awareNews?.length?{awareNews}:{}),id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
+  this.participantMemo={tick:t,bus:this.spec.newsBus,value};return value;
  }
 }
 

@@ -41,6 +41,7 @@ export default function Replay() {
   const t = (r: string, e: string) => tr(l, r, e);
   const [seed, setSeed] = useState(s.seed),
     [seedDraft, setDraft] = useState(s.seed),
+    [model,setModel]=useState<'crowd-2'|'crowd-3'>('crowd-3'),
     [tick, seek] = useState(s.tick),
     [speed, setSpeed] = useState(1),
     [playing, setPlaying] = useState(false),
@@ -53,7 +54,7 @@ export default function Replay() {
   const engine = useMemo(() => {
     const sc = seed.startsWith('px-scene:') ? seed.slice(9) : '';
     const market = createMarket(seed, {
-      count: 120,
+      count: 120,model,
       ...(SCENARIOS.includes(sc as Scenario)
         ? { scenario: sc as Scenario }
         : {}),
@@ -62,7 +63,7 @@ export default function Replay() {
     // scenarios remain canonical independently reproducible worlds.
     if(seed===s.seed){market.setStudio(p.studio);market.setPlayerFlow(p.trading.marketFlow??[]);}
     return market;
-  }, [seed, s.seed, p.trading.marketFlow, p.studio, identity]);
+  }, [seed, model, s.seed, p.trading.marketFlow, p.studio, identity]);
   const memo = useRef({ engine, tick: -1, ss: engine.snapshot() });
   if (memo.current.engine !== engine || memo.current.tick !== tick) {
     if (engine.tick !== tick) {
@@ -90,9 +91,9 @@ export default function Replay() {
   useEffect(() => {
     if (tick >= range) setPlaying(false);
   }, [tick, range]);
-  const choose = (k: string, n: number) => {
+  const choose = (k: string, n: number, version:'crowd-2'|'crowd-3'='crowd-3') => {
     setPlaying(false);
-    setSeed(k);
+    setSeed(k);setModel(version);
     setDraft(k);
     seek(n);
     setIndex(0);
@@ -114,11 +115,12 @@ export default function Replay() {
             )}
           </p>
         </div>
-        <span className="px-tag">REPLAY / {playing ? 'RUN' : 'HOLD'}</span>
+        <span className="px-tag" data-testid="replay-model" data-model={model}>REPLAY / {model==='crowd-2'?'LEGACY 1.5':'1.6'} / {playing ? 'RUN' : 'HOLD'}</span>
       </header>
       <div className="px-split">
         <div className="panel px-replay">
           <div className="px-tools">
+            <select data-testid="replay-model-select" aria-label={t('Версия рынка','Market model')} value={model} onChange={e=>{setPlaying(false);setModel(e.target.value as 'crowd-2'|'crowd-3');setIndex(0);}}><option value="crowd-3">{t('Рынок 1.6','Market 1.6')}</option><option value="crowd-2">{t('Архив 1.5','Archive 1.5')}</option></select>
             <select
               value={index}
               aria-label={t('Проект повтора', 'Replay project')}
@@ -151,7 +153,7 @@ export default function Replay() {
               </div>
               <MarketChart
                 coinId={c.id}
-                contextId={seed + '|' + identity}
+                contextId={seed + '|' + identity+'|'+model}
                 candles={engine.candles(c.id, tf, 160)}
                 events={detail.events}
                 fills={chartFills}
@@ -298,7 +300,7 @@ export default function Replay() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              if (seedDraft.trim()) choose(seedDraft.trim(), 0);
+              if (seedDraft.trim()) choose(seedDraft.trim(), 0,model);
             }}
             className="px-form"
           >
@@ -332,7 +334,7 @@ export default function Replay() {
                   action: 'saveReplay',
                   label: label.trim(),
                   seed,
-                  tick,
+                  tick,model,
                 }))
               ) {
                 setLabel('');
@@ -371,10 +373,10 @@ export default function Replay() {
           )}
           {p.replays.map((v) => (
             <div className="px-save" key={v.id}>
-              <button onClick={() => choose(v.seed, v.tick)}>
+              <button onClick={() => choose(v.seed, v.tick,v.model??'crowd-2')}>
                 <b>{v.label}</b>
                 <small>
-                  T+{v.tick} · {v.seed}
+                  T+{v.tick} · {v.seed} · {v.model==='crowd-3'?'1.6':'1.5'}
                 </small>
               </button>
               <button

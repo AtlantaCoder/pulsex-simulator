@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import type { FastifyInstance } from "fastify";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createMarket, EPOCH, quoteTrade } from "../engine/src/index.js";
+import { createMarket, EPOCH, quoteTrade, NPC_ROSTER_SIZE } from "../engine/src/index.js";
 import { publicLane, hash, canPublishAt } from "../engine/src/world-identity.js";
 import type { Progress } from "./src/contract.js";
 import { makeApp } from "./src/app.js";
@@ -69,11 +69,11 @@ describe("PostgreSQL instant fictional NPC broadcast",()=>{
     expect(await db.gameTradeReceipt.count({where:{playerId:a.id}})).toBe(1);
     const live=projection(c,current), isolated=projection(c,otherBefore), delivery=live.newsById(persisted.id)?.delivery;
     const time=EPOCH+c.tick;
-    expect(delivery).toMatchObject({scope:"sandbox",at:time,pools:c.count+1,recipients:(c.count+1)*72});
+    expect(delivery).toMatchObject({scope:"sandbox",at:time,pools:c.count+1,recipients:(c.count+1)*NPC_ROSTER_SIZE});
     expect(isolated.newsById(persisted.id)).toBeNull();
     for(const id of [target,...unrelated]){
       const privateDetail=live.detail(id)!, oldDetail=expected.detail(id)!;
-      expect(privateDetail.participants).toHaveLength(72);
+      expect(privateDetail.participants).toHaveLength(NPC_ROSTER_SIZE);
       for(const participant of privateDetail.participants)
         expect(participant.awareNews).toContainEqual({id:persisted.id,time});
       expect(privateDetail.coin.price).toBe(oldDetail.coin.price);

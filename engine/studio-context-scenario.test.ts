@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {appendStudioCoin,appendStudioPost,appendStudioAttention,classifyStudioTopic,createMarket,EPOCH,initialStudioState,isStudioState,STUDIO_ATTENTION_COOLDOWN,STUDIO_NEWS_DURATION,initialTradeAccount} from './src';
+import {appendStudioCoin,appendStudioPost,appendStudioAttention,classifyStudioTopic,createMarket,EPOCH,initialStudioState,isStudioState,STUDIO_ATTENTION_COOLDOWN,STUDIO_NEWS_DURATION,initialTradeAccount,NPC_ROSTER_SIZE} from './src';
 const count=9,seed='v15-context-fiction',created=15,at=105;
 const uuid=(i:number)=>'cd1b7b08-739b-455f-aba4-'+String(i).padStart(12,'0');
 const meta=(type:string,n:number,t:number)=>({id:type+'-'+uuid(n),requestId:uuid(n+100),seed,createdTick:t});
@@ -26,7 +26,7 @@ describe('fictional thematic NPC behavior and bounded scenario control',()=>{
   const warm=market().seek(at),prev=warm.snapshot(),cold=market(wave);
   const pre=prev.coins.map(c=>[c.id,warm.fills(c.id,EPOCH+at-15,EPOCH+at+1)] as const);
   warm.setStudio(wave);expect(wave.posts).toHaveLength(0);expect(wave.attention).toHaveLength(1);
-  expect(warm.newsById(sw)).toMatchObject({scenarioKind:'interest-wave',fictional:true,topic:'politics',time:EPOCH+at,delivery:{at:EPOCH+at,pools:count+1,recipients:(count+1)*72}});
+  expect(warm.newsById(sw)).toMatchObject({scenarioKind:'interest-wave',fictional:true,topic:'politics',time:EPOCH+at,delivery:{at:EPOCH+at,pools:count+1,recipients:(count+1)*NPC_ROSTER_SIZE}});
   expect(warm.coin(id)?.interestWave).toEqual({id:sw,startsAt:EPOCH+at,endsAt:EPOCH+at+STUDIO_NEWS_DURATION});
   for(const [key,fills] of pre)expect(warm.fills(key,EPOCH+at-15,EPOCH+at+1)).toEqual(fills);
   for(const old of prev.coins){const c=warm.coin(old.id)!;expect([c.price,c.volume,c.baseReserve,c.quoteReserve]).toEqual([old.price,old.volume,old.baseReserve,old.quoteReserve]);expect(warm.detail(old.id)!.participants.every(p=>p.awareNews?.some(a=>a.id===sw&&a.time===EPOCH+at))).toBe(true);}

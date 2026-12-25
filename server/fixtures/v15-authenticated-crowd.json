@@ -1,0 +1,151 @@
+{
+  "commit": "e45853a",
+  "seed": "v15-server-crowd-prior",
+  "count": 120,
+  "tick": 170,
+  "studio": {
+    "version": 1,
+    "coins": [
+      {
+        "name": "Orchid Well One",
+        "ticker": "ORCWL",
+        "description": "Original virtual orchid.",
+        "theme": "animals",
+        "id": "sc-9915acbd-79f8-45be-9132-9fee89f74721",
+        "seed": "v15-server-crowd-prior",
+        "createdTick": 17,
+        "requestId": "v15-existing-coin-1",
+        "broadcastLaunch": true,
+        "contextual": true
+      }
+    ],
+    "posts": [
+      {
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74721",
+        "title": "Fictional Orchid report",
+        "body": "Only an imaginary experiment.",
+        "kind": "report",
+        "id": "sn-9915acbd-79f8-45be-9132-9fee89f74722",
+        "seed": "v15-server-crowd-prior",
+        "createdTick": 32,
+        "requestId": "v15-existing-post-1",
+        "broadcast": true,
+        "contextual": true
+      }
+    ],
+    "attention": [
+      {
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74721",
+        "id": "sw-9915acbd-79f8-45be-9132-9fee89f74723",
+        "seed": "v15-server-crowd-prior",
+        "createdTick": 113,
+        "requestId": "v15-existing-wave-1"
+      }
+    ]
+  },
+  "account": {
+    "version": 1,
+    "revision": 2,
+    "cash": 467.89,
+    "realized": -2.11,
+    "fees": 0.1,
+    "positions": [
+      {
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74721",
+        "ticker": "ORCWL",
+        "quantity": 657.116859,
+        "cost": 30
+      }
+    ],
+    "history": [
+      {
+        "id": "v15-server-partial",
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74721",
+        "side": "sell",
+        "amount": 219.038953,
+        "revision": 2,
+        "ticker": "ORCWL",
+        "time": 1773849770,
+        "referencePrice": 0.03617463427972539,
+        "price": 0.03614198340677059,
+        "quantity": 219.038953,
+        "gross": 7.91,
+        "fee": 0.02,
+        "impactBps": 9,
+        "cashDelta": 7.89,
+        "realized": -2.11,
+        "amm": {
+          "baseReserve": 242459.1286034781,
+          "quoteReserve": 8770.870305011726,
+          "flow": {
+            "id": "v15-server-partial",
+            "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74721",
+            "time": 1773849770,
+            "side": "sell",
+            "factor": 0.9990974097290849,
+            "quantity": 219.038953,
+            "notional": 7.916502204762404,
+            "price": 0.03614198340677059,
+            "model": "crowd-2"
+          }
+        }
+      },
+      {
+        "id": "v15-server-first",
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74721",
+        "side": "buy",
+        "amount": 40,
+        "revision": 1,
+        "ticker": "ORCWL",
+        "time": 1773849645,
+        "referencePrice": 0.04536914956388612,
+        "price": 0.04556267212096329,
+        "quantity": 876.155812,
+        "gross": 39.92,
+        "fee": 0.08,
+        "impactBps": 43,
+        "cashDelta": -40,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 206280.8625100677,
+          "quoteReserve": 9358.78730338669,
+          "flow": {
+            "id": "v15-server-first",
+            "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74721",
+            "time": 1773849645,
+            "side": "buy",
+            "factor": 1.0042655099100912,
+            "quantity": 876.155812,
+            "notional": 39.919999989032355,
+            "price": 0.04556267212096329,
+            "model": "crowd-2"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "v15-server-first",
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74721",
+        "time": 1773849645,
+        "side": "buy",
+        "factor": 1.0042655099100912,
+        "quantity": 876.155812,
+        "notional": 39.919999989032355,
+        "price": 0.04556267212096329,
+        "model": "crowd-2"
+      },
+      {
+        "id": "v15-server-partial",
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74721",
+        "time": 1773849770,
+        "side": "sell",
+        "factor": 0.9990974097290849,
+        "quantity": 219.038953,
+        "notional": 7.916502204762404,
+        "price": 0.03614198340677059,
+        "model": "crowd-2"
+      }
+    ]
+  }
+}

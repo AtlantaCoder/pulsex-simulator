@@ -1,0 +1,60 @@
+{
+  "seed": "qa-v16-population",
+  "count": 120,
+  "population": {
+    "funded": 40320,
+    "pools": 120,
+    "perPool": 336,
+    "actualDistinctExecutingNPCsIn181Seconds": 25114,
+    "executedBothSides": 12791,
+    "actualUnique10Seconds": 6574,
+    "actualUnique60Seconds": 18446,
+    "totalActualFills": 97762,
+    "buyFills": 53907,
+    "sellFills": 43855,
+    "actualFillsWithActorIndexAtLeast256": 23529,
+    "maxSeenActorIndex": 335,
+    "initialCash": 21988995.358500272,
+    "initialTokens": 76037312.96992286,
+    "goals": {
+      "Observe project development": 4415,
+      "Manage concentration": 4502,
+      "Follow fictional community news": 4364,
+      "Study short-term movement": 4451,
+      "Test competing hypotheses": 4492,
+      "Limit uncertain exposure": 4478,
+      "Explore new listings": 4480,
+      "Preserve simulated capital": 4590,
+      "Learn market patterns": 4548
+    },
+    "styleCount": 9
+  },
+  "checkedBarCount": 881,
+  "finiteCoinRows": 120,
+  "deterministicSameSeed": true,
+  "olderExactCrowd2Tape": true,
+  "legacyReceiptsAndBonusPreservedAfterNewTrade": true,
+  "fictionalRisk": {
+    "id": "px-9204kg-0-1",
+    "tick": 30,
+    "kind": "liquidity-loss",
+    "phase": "resolved",
+    "time": 1773849625,
+    "explanation": "A fictional project lost accessible liquidity. Observe reserve and participant changes; apparent price alone does not establish safety.",
+    "reservesBefore": 6171.903671740296,
+    "reservesAfter": 3121.806808723108,
+    "actualRiskWindowFills": 42
+  },
+  "performance": {
+    "coldSnapshotMs": 11015.163649999999,
+    "auditWallMs": 21718.51311,
+    "warmTickChartP50Ms": 84.53204199999891,
+    "warmTickChartP95Ms": 133.6343909999996,
+    "warmTickChartMaxMs": 138.79549499999848,
+    "postGcHeapMiB": [
+      67.38495635986328,
+      69.04056549072266
+    ],
+    "method": "Targeted accelerated Node process. Not physical mobile FPS or server concurrency."
+  }
+}

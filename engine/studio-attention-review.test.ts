@@ -18,7 +18,7 @@ describe('independent private fictional interest-wave audit',()=>{
   const a=wallet();expect(isTradeAccount(a)).toBe(true);expect(applyGuestStudioGrant(a)).toBe(a);
   for(const s of [state(),scenario()]){
    expect(isStudioState(s)).toBe(true);
-   const e=setup(s).seek(tick);expect(e.newsById(meta.id)).toBeNull();
+   const e=createMarket(seed,{count,model:'crowd-2'}).setStudio(s).setPlayerFlow(a.marketFlow).seek(tick);expect(e.newsById(meta.id)).toBeNull();
    for(const h of fixture.history){
     expect(e.coin(h.id)?.price).toBe(h.price);
     expect(hash(e.fills(h.id,EPOCH+21,EPOCH+tick+1))).toBe(h.fills);

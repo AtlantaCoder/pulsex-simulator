@@ -1,0 +1,219 @@
+{
+  "commit": "e45853a",
+  "seed": "qa-v16-old-ledger",
+  "count": 120,
+  "tick": 130,
+  "studio": {
+    "version": 1,
+    "coins": [
+      {
+        "name": "Fictional robot",
+        "ticker": "OLDSIM",
+        "description": "A wholly imaginary AI simulation",
+        "theme": "ai",
+        "id": "sc-00000000-0000-4000-8000-000000000001",
+        "seed": "qa-v16-old-ledger",
+        "createdTick": 10,
+        "requestId": "old-v15-sc-1",
+        "broadcastLaunch": true,
+        "contextual": true
+      }
+    ],
+    "posts": [
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "title": "Imaginary robot story",
+        "body": "Entirely fictional private dispatch.",
+        "kind": "fake",
+        "id": "sn-00000000-0000-4000-8000-000000000002",
+        "seed": "qa-v16-old-ledger",
+        "createdTick": 30,
+        "requestId": "old-v15-sn-2",
+        "broadcast": true,
+        "contextual": true
+      }
+    ],
+    "attention": [
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "id": "sw-00000000-0000-4000-8000-000000000003",
+        "seed": "qa-v16-old-ledger",
+        "createdTick": 70,
+        "requestId": "old-v15-sw-3"
+      }
+    ]
+  },
+  "account": {
+    "version": 1,
+    "guestGrant": {
+      "id": "studio-owner-1000",
+      "cents": 100000,
+      "afterRevision": 0
+    },
+    "revision": 2,
+    "cash": 1481.05,
+    "realized": 1.06,
+    "fees": 0.13,
+    "positions": [
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "ticker": "OLDSIM",
+        "quantity": 344.889393,
+        "cost": 20.01
+      }
+    ],
+    "history": [
+      {
+        "id": "old-v15-sell",
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "side": "sell",
+        "amount": 344.889392,
+        "revision": 2,
+        "ticker": "OLDSIM",
+        "time": 1773849700,
+        "referencePrice": 0.06129964314908219,
+        "price": 0.0611819037733742,
+        "quantity": 344.889392,
+        "gross": 21.1,
+        "fee": 0.05,
+        "impactBps": 19,
+        "cashDelta": 21.05,
+        "realized": 1.06,
+        "amm": {
+          "baseReserve": 179217.78051665114,
+          "quoteReserve": 10985.98599164125,
+          "flow": {
+            "id": "old-v15-sell",
+            "coinId": "sc-00000000-0000-4000-8000-000000000001",
+            "time": 1773849700,
+            "side": "sell",
+            "factor": 0.998079281221562,
+            "quantity": 344.889392,
+            "notional": 21.100989593801533,
+            "price": 0.0611819037733742,
+            "model": "crowd-2"
+          }
+        }
+      },
+      {
+        "id": "old-v15-buy",
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "side": "buy",
+        "amount": 40,
+        "revision": 1,
+        "ticker": "OLDSIM",
+        "time": 1773849655,
+        "referencePrice": 0.05766740186376663,
+        "price": 0.05787362679631003,
+        "quantity": 689.778785,
+        "gross": 39.92,
+        "fee": 0.08,
+        "impactBps": 36,
+        "cashDelta": -40,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 193575.04198334235,
+          "quoteReserve": 11162.9697368489,
+          "flow": {
+            "id": "old-v15-buy",
+            "coinId": "sc-00000000-0000-4000-8000-000000000001",
+            "time": 1773849655,
+            "side": "buy",
+            "factor": 1.0035761093074835,
+            "quantity": 689.778785,
+            "notional": 39.91999997510217,
+            "price": 0.05787362679631003,
+            "model": "crowd-2"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "old-v15-buy",
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "time": 1773849655,
+        "side": "buy",
+        "factor": 1.0035761093074835,
+        "quantity": 689.778785,
+        "notional": 39.91999997510217,
+        "price": 0.05787362679631003,
+        "model": "crowd-2"
+      },
+      {
+        "id": "old-v15-sell",
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "time": 1773849700,
+        "side": "sell",
+        "factor": 0.998079281221562,
+        "quantity": 344.889392,
+        "notional": 21.100989593801533,
+        "price": 0.0611819037733742,
+        "model": "crowd-2"
+      }
+    ]
+  },
+  "oldMarketAtFixture": {
+    "id": "sc-00000000-0000-4000-8000-000000000001",
+    "name": "Fictional robot",
+    "ticker": "OLDSIM",
+    "topic": "ai",
+    "interestWave": {
+      "id": "sw-00000000-0000-4000-8000-000000000003",
+      "startsAt": 1773849670,
+      "endsAt": 1773849760
+    },
+    "creator": "player",
+    "description": "A wholly imaginary AI simulation",
+    "studioTheme": "ai",
+    "avatarSeed": 1928374467,
+    "color": "#ec959c",
+    "stage": "new",
+    "listedAt": 1773849610,
+    "listedUntil": 1774454409,
+    "price": 0.0676217969528023,
+    "marketCap": 67621.7969528023,
+    "liquidity": 23996.674707002774,
+    "volume": 6668.512035628775,
+    "supply": 1000000,
+    "baseReserve": 177432.98602188608,
+    "quoteReserve": 11998.337353501387,
+    "buys5m": 112,
+    "sells5m": 60,
+    "volume5m": 6668.512035628775,
+    "buys10s": 9,
+    "sells10s": 10,
+    "volume10s": 532.9432593873535,
+    "marketTime": 1773849730,
+    "lastTradeTime": 1773849728,
+    "holders": 70,
+    "changePct": 35.24,
+    "devPct": 17.61,
+    "topPct": 17.61,
+    "botPct": 8.83,
+    "risk": 11,
+    "signals": [],
+    "sparkline": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05200793330895344,
+      0.05791876273997689,
+      0.05753931373038504,
+      0.058932427350290514,
+      0.06638135343545609,
+      0.0676217969528023
+    ],
+    "newsIds": [
+      "launch:sc-00000000-0000-4000-8000-000000000001",
+      "sn-00000000-0000-4000-8000-000000000002",
+      "sw-00000000-0000-4000-8000-000000000003"
+    ]
+  },
+  "verifiedOldRoster": 72
+}

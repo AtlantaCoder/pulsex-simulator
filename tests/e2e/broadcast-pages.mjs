@@ -18,13 +18,13 @@ let doc=prior;const path='/pulsex-simulator/',srv=createServer((req,res)=>{if(re
 await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));const origin='http://127.0.0.1:'+srv.address().port+path;
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--disable-dev-shm-usage']});
 const report={browser:browser.version(),artifactSHA256:digest(current),previousSHA256:digest(previous),previousSourceGeneratedMigrationFixture:previousFixture.commit,viewports:[]};
-const id=(p,k)=>p.getByTestId(k),K0='pulsex:v1.4:',K='pulsex:v1.5:';
+const id=(p,k)=>p.getByTestId(k),K0='pulsex:v1.4:',K='pulsex:v1.6:';
 const read=(p,k)=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)||'null'),k),nav=(p,r)=>p.evaluate(x=>location.hash=x,r);
 async function overflow(p){assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.body.scrollWidth<=innerWidth+1&&!/\b(NaN|Infinity)\b/.test(document.body.innerText)));}
 async function mint(p,name,ticker){await id(p,'studio-token-name').fill(name);await id(p,'studio-token-ticker').fill(ticker);await id(p,'studio-token-theme').selectOption('space');await id(p,'studio-token-description').fill('Безобидный персонаж вымышленного рынка.');await id(p,'studio-token-create').click();}
 async function publish(p,coin,kind,title){await id(p,'studio-news-coin').selectOption(coin);await id(p,'studio-news-kind').selectOption(kind);await id(p,'studio-news-title').fill(title);await id(p,'studio-news-body').fill('Вымышленная игровая заметка о лунных совах.');await id(p,'studio-news-publish').click();}
 async function profile(p,coin,news){
- await nav(p,'charts/'+coin);await expect(p.locator('.px-chart-canvas canvas').first()).toBeVisible();await id(p,'open-bot-roster').click();const roster=id(p,'bot-roster');await expect(roster).toBeVisible();assert.equal(Number(await roster.getAttribute('data-total')),72);
+ await nav(p,'charts/'+coin);await expect(p.locator('.px-chart-canvas canvas').first()).toBeVisible();await id(p,'open-bot-roster').click();const roster=id(p,'bot-roster');await expect(roster).toBeVisible();assert.equal(Number(await roster.getAttribute('data-total')),336);
  await roster.locator('button[data-bot-id]').first().click();const prof=id(p,'bot-profile');await expect(prof).toBeVisible();const inbox=id(p,'bot-news-inbox');await expect(inbox).toBeVisible();
  const msg=inbox.locator('[data-aware-news-id="'+news.id+'"]');await expect(msg).toBeVisible();await expect(msg).toContainText(news.title);assert.equal(Number(await msg.getAttribute('data-seen-at')),EPOCH+news.createdTick);
  assert(Number(await prof.getAttribute('data-cash'))>=0&&Number(await prof.getAttribute('data-token-holdings'))>=0);
@@ -45,7 +45,7 @@ try{
   const result=id(p,'studio-broadcast-receipt');await expect(result).toBeVisible();
   const updated=await read(p,K+'guestStudio'),msg=updated.posts.at(-1),state=updated;assert.equal(msg.title,title);assert.equal(msg.broadcast,true);
   const activeEngine=createMarket(msg.seed,{count:120}).setStudio(state).seek(msg.createdTick);
-  const snap=activeEngine.snapshot(),active=snap.coins.filter(c=>c.listedAt<=snap.time&&c.listedUntil>=snap.time),count=active.length*72;
+  const snap=activeEngine.snapshot(),active=snap.coins.filter(c=>c.listedAt<=snap.time&&c.listedUntil>=snap.time),count=active.length*336;
   assert.equal(Number(await result.getAttribute('data-recipients')),count);assert.equal(Number(await result.getAttribute('data-pools')),active.length);assert.equal(Number(await result.getAttribute('data-delivered-at')),EPOCH+msg.createdTick);
   await result.scrollIntoViewIfNeeded();await overflow(p);await p.screenshot({path:output+'/broadcast-studio-'+w+'.png',animations:'disabled'});
   await id(p,'studio-open-news').first().click();await expect(p.locator('#news-evidence h2')).toHaveText(title);const delivery=p.locator('#news-evidence [data-studio-delivery="'+msg.id+'"]');await expect(delivery).toBeVisible();await expect(p.locator('#news-evidence')).toContainText(/игровой фейк|fictional falsehood/i);

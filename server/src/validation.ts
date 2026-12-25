@@ -122,8 +122,9 @@ export function readMutation(v: unknown): Mutation {
         caseId: o.caseId,
         optionIndex: o.optionIndex,
       };
-    case "saveReplay":
-      keys(o, ["action", "label", "seed", "tick"]);
+    case "saveReplay": {
+      const explicitModel=Object.hasOwn(o,"model");
+      keys(o, ["action", "label", "seed", "tick",...(explicitModel?["model"]:[])]);
       if (
         !safeText(o.label, 72) ||
         !o.label.trim() ||
@@ -132,7 +133,8 @@ export function readMutation(v: unknown): Mutation {
         typeof o.tick !== "number" ||
         !Number.isInteger(o.tick) ||
         o.tick < 0 ||
-        o.tick > 0x7fffffff
+        o.tick > 0x7fffffff ||
+        (explicitModel && o.model!=="crowd-2" && o.model!=="crowd-3")
       )
         return reject("Invalid replay");
       return {
@@ -140,7 +142,9 @@ export function readMutation(v: unknown): Mutation {
         label: o.label.trim(),
         seed: o.seed,
         tick: o.tick,
+        ...(o.model==="crowd-2"||o.model==="crowd-3"?{model:o.model}:{}),
       };
+    }
     case "deleteReplay":
       keys(o, ["action", "id"]);
       if (!isId(o.id)) return reject("Invalid replay ID");

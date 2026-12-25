@@ -1,10 +1,11 @@
 import { create } from 'zustand';
-import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, V142_GUEST_STUDIO_KEY, V141_GUEST_STUDIO_KEY, LEGACY_GUEST_STUDIO_KEY, migrateGuestStudio, readGuestStudio } from './guest-studio';
+import {durableTick} from './durable-tick';
+import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, V15_GUEST_STUDIO_KEY, V142_GUEST_STUDIO_KEY, V141_GUEST_STUDIO_KEY, LEGACY_GUEST_STUDIO_KEY, migrateGuestStudio, readGuestStudio } from './guest-studio';
 import { initialStudioState, appendStudioCoin, appendStudioPost, appendStudioAttention, validateCoinDraft, validatePostDraft, type StudioState } from '@engine';
 import { offlineEdition } from './edition';
-import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, V142_GUEST_TRADE_KEY, V141_GUEST_TRADE_KEY, V14_GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
+import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, V15_GUEST_TRADE_KEY, V142_GUEST_TRADE_KEY, V141_GUEST_TRADE_KEY, V14_GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
 import type { TradeOrder, TradeFill, TradeAccount } from '../../engine/src/trade-types';
-import { createMarket, EPOCH, MAX_TICK, type MarketSnapshot } from '@engine';
+import { createMarket, EPOCH, type MarketSnapshot } from '@engine';
 import { safeGet, safeSet, type Lang } from './shared';
 import type { Progress, User, Mutation } from '../../server/src/contract';
 
@@ -78,15 +79,7 @@ let eng: Engine = createMarket(cachedClock?.seed || initialSeed, {
 // A durable receipt time is a known observed tick, even if a throttled tab
 // or crashing browser's clock checkpoint lags. Never jump across seed identities.
 function catchUpToOwnFills(account:TradeAccount, studio:StudioState){
-  const flow=account.marketFlow??[];
-  const tag=eng.snapshot().coins.find(c=>c.id.startsWith('coin-')||!c.id.startsWith('sc-'))?.id.split('-').slice(0,2).join('-');
-  const own=studio.coins.filter(c=>c.seed===eng.seed);
-  let tick=eng.tick;
-  for(const x of [...own,...studio.posts.filter(x=>x.seed===eng.seed),...(studio.attention??[]).filter(x=>x.seed===eng.seed)])tick=Math.max(tick,x.createdTick);
-  for(const f of flow)if((tag && f.coinId.startsWith(tag+'-'))||own.some(c=>c.id===f.coinId)){
-    const at=f.time-EPOCH;
-    if(Number.isSafeInteger(at)&&at>=0&&at<=MAX_TICK)tick=Math.max(tick,at);
-  }
+  const tick=durableTick(eng.seed,eng.tick,account,studio);
   if(tick>eng.tick)eng.seek(tick);
 }
 const loadedGuest=displayedGuestAccount();
@@ -106,8 +99,11 @@ interface State {
   notice: string;
   ready: boolean;
 }
+// Only test fixtures use synchronous eager state. A real browser starts with
+// the static preparation message and mounts interactive controls after real prime.
+const testBoot=import.meta.env?.MODE==='test';
 export const useWorld = create<State>(() => ({
-  snapshot: eng.snapshot(),
+  snapshot: testBoot?eng.snapshot():{seed:eng.seed,tick:eng.tick,time:EPOCH+eng.tick,sentiment:0,coins:[],news:[],cases:[]},
   status: 'connecting',
   user: null,
   progress: guestProgress(),
@@ -121,13 +117,29 @@ const set = useWorld.setState,
 // wallet, rather than letting an old identity's price influence survive login.
 let personalSignature=JSON.stringify(loadedGuest.marketFlow??[]);
 let studioSignature=JSON.stringify(initialStudio);
-const projected = (a:TradeAccount, studio:StudioState=initialStudioState()) => {
+const installProjection = (a:TradeAccount, studio:StudioState=initialStudioState()) => {
   const next=JSON.stringify(studio), changed=next!==studioSignature;
   if(changed){eng.setStudio(studio);studioSignature=next;}
   const flow=a.marketFlow??[], signature=JSON.stringify(flow);
   if(changed||signature!==personalSignature){catchUpToOwnFills(a,studio);eng.setPlayerFlow(flow);personalSignature=signature;}
-  return eng.snapshot();
 };
+const projected=(a:TradeAccount,studio?:StudioState)=>{installProjection(a,studio);return eng.snapshot();};
+let startup:Promise<void>|undefined;
+export function prepareWorld():Promise<void>{
+  if(testBoot)return Promise.resolve();
+  return startup??=(async()=>{
+    await new Promise<void>(resolve=>setTimeout(resolve,0));
+    let progress=guestProgress();installProjection(progress.trading,progress.studio);
+    let snapshot=await eng.prime();
+    // Another tab may have migrated/updated records while this tab warmed its
+    // exact model. Reconcile once before exposing any interactive controls.
+    const latest=guestProgress();
+    if(JSON.stringify(latest.trading.marketFlow??[])!==personalSignature||JSON.stringify(latest.studio??initialStudioState())!==studioSignature){
+      installProjection(latest.trading,latest.studio);snapshot=await eng.prime();
+    }
+    progress=latest;set({snapshot,progress});
+  })().catch(error=>{startup=undefined;throw error;});
+}
 function accountState(p:Progress){return {progress:p,snapshot:projected(p.trading,p.studio)};}
 function rememberClock(){safeSet('clock',JSON.stringify({seed:eng.seed,tick:eng.tick,count:eng.count,revision:1}));}
 export function tell(ru: string, en: string) {
@@ -219,7 +231,7 @@ export function connectWorld() {
   const migrate=()=>{void Promise.allSettled([migrateGuestAccount(),migrateGuestStudio()]).then(syncGuest);};
   const guestStorage = (event:StorageEvent) => {
     if(!get().user){
-      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY||event.key===V14_GUEST_TRADE_KEY||event.key===LEGACY_GUEST_STUDIO_KEY||event.key===V141_GUEST_TRADE_KEY||event.key===V141_GUEST_STUDIO_KEY||event.key===V142_GUEST_STUDIO_KEY||event.key===V142_GUEST_TRADE_KEY)migrate();
+      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY||event.key===V14_GUEST_TRADE_KEY||event.key===LEGACY_GUEST_STUDIO_KEY||event.key===V141_GUEST_TRADE_KEY||event.key===V141_GUEST_STUDIO_KEY||event.key===V142_GUEST_STUDIO_KEY||event.key===V142_GUEST_TRADE_KEY||event.key===V15_GUEST_TRADE_KEY||event.key===V15_GUEST_STUDIO_KEY)migrate();
       else if(event.key===GUEST_TRADE_KEY||event.key===GUEST_STUDIO_KEY||event.key===null)syncGuest();
     }
   };
@@ -474,7 +486,7 @@ function localMutation(p: Progress, m: Mutation): Progress {
     case 'saveReplay':
       if (
         next.replays.some(
-          (r) => r.seed === m.seed && r.tick === m.tick && r.label === m.label,
+          (r) => r.seed === m.seed && r.tick === m.tick && r.label === m.label && (r.model??'crowd-2')===(m.model??'crowd-2'),
         )
       )
         break;
@@ -483,7 +495,7 @@ function localMutation(p: Progress, m: Mutation): Progress {
         id: crypto.randomUUID(),
         label: m.label.slice(0, 72),
         seed: m.seed,
-        tick: m.tick,
+        tick: m.tick,...(m.model?{model:m.model}:{}),
       });
       break;
     case 'deleteReplay':

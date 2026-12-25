@@ -1,5 +1,11 @@
 # Architecture and ownership
 
+## 1.6 · Crowd-3 and compatibility boundary
+
+The default synthetic market uses the expanded `crowd-3` participant model. There are 336 persistent separately funded participant accounts per live pool. At the canonical 120-pool clock this is 40,320 individual accounts, plus separate active authored pools. The bounded scheduler allocates opportunities across the roster over time; neither the roster count nor receipt of a broadcast implies that every character executes at each tick. The active population indicator derives unique actual NPC IDs from the same authoritative execution tape that drives volume and candles. Actor codes and holder counts use wider numeric storage for the enlarged roster. Per-pool initial reserves and funding are collectively finite; increasing the participant count does not credit the player. Goals and fictional risk preferences affect simulated decisions, not direct prices.
+
+The `crowd-2` replay option preserves the v1.5 tape and previously compatible personal flows. New trades carry the `crowd-3` model identifier. Prior historical receipts, positions, average basis and guest grants persist and are never forged into new-model tape prints. New guest storage keys are migrated under the previous cross-tab lock. Old replay records without an explicit model open the legacy 1.5 option; newer saved frames carry the selected model. The real-world financial and publication boundary remains unchanged.
+
 ## 1.5 · Context and fictional attention events
 
 The existing Studio schema gains a bounded optional attention-event collection rather than changing old records. A new accepted `pump` request contains only its target listing and request ID; the server or local guest reducer selects the immutable ID and current simulation tick. The private event becomes a retained in-game dispatch whose identity is derived from that record. Its 90-tick attention window, per-Studio 120-tick cooldown and sixteen-event cap are shared policy. No input supplies proposed price, increase, actor funds or token quantity. Idempotent retries return their original event. Creation changes no wallet or inventory.

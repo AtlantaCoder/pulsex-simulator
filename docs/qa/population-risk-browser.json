@@ -1,0 +1,14 @@
+{
+  "sha": "bd64d4cde4023c62eece4ed0852883c8ee3537af0121946cb4f2c6473c90b699",
+  "browser": "158.0.8127.0",
+  "viewport": [
+    390,
+    844
+  ],
+  "actualScenarioKind": "liquidity-loss",
+  "actualModelEvent": "resolved",
+  "eventTime": 1773849625,
+  "actualBefore": 6171.903671740296,
+  "actualAfter": 3121.806808723108,
+  "consoleErrors": 0
+}

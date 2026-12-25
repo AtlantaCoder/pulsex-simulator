@@ -1,0 +1,15 @@
+{
+  "sha": "d28a26292b72965e128a25c4d882bdbae24591d7068e3a488429768a79c9b165",
+  "browser": "158.0.8127.0",
+  "viewport": [
+    390,
+    844
+  ],
+  "actualScenarioKind": "liquidity-loss",
+  "actualModelEvent": "resolved",
+  "eventTime": 1773849625,
+  "actualBefore": 6171.903671740296,
+  "actualAfter": 3121.806808723108,
+  "consoleErrors": 0,
+  "releaseStage": "PRE cold-start yielding optimization; genuine exact d28a262... artifact. Final artifact retested separately."
+}

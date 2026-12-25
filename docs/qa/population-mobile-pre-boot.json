@@ -1,0 +1,29 @@
+{
+  "sha": "d28a26292b72965e128a25c4d882bdbae24591d7068e3a488429768a79c9b165",
+  "previousSHA256": "598db7fe8c5711210a18c739c081983b533ab9cbddd94727adfcb16bb38a50a1",
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "158.0.8127.0",
+  "measuredOldToNewPopulationReadyMs": 19417,
+  "measuredChartReadyMs": 3213,
+  "fundedPopulation": 40656,
+  "active10Seconds": 7035,
+  "active60Seconds": 19184,
+  "rosterPerPool": 336,
+  "renderedRowsAtMost24": true,
+  "highActorProfile": 335,
+  "goalVisible": true,
+  "persistentPriorPumpInbox": true,
+  "actualLiveTapeUpdated": true,
+  "legacyAndModernReplaySelector": true,
+  "checkedTapeRows": 100,
+  "oldWalletBonusAndReceiptsMigrated": true,
+  "newTradeModel": "crowd-3",
+  "priorNewsAndAttentionIdentical": true,
+  "reloadedWalletCash": 1476.05,
+  "consoleErrors": 0,
+  "externalRequests": 0,
+  "releaseStage": "PRE cold-start yielding optimization; genuine exact d28a262... artifact. Final artifact retested separately."
+}

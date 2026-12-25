@@ -1,4 +1,4 @@
-import { createMarket, EPOCH, type PlayerMarketFlow } from "../../engine/src/index.js";
+import { createMarket, EPOCH, CURRENT_TRADE_MODEL, type PlayerMarketFlow } from "../../engine/src/index.js";
 import { canPublishAt } from "../../engine/src/world-identity.js";
 import { STUDIO_LIFETIME_TICKS, type StudioState } from "../../engine/src/studio.js";
 import type { Clock } from "./contract.js";
@@ -8,10 +8,10 @@ export function activeWorld(
   startedAt: Date,
   now = () => Date.now(),
 ) {
-  const engine = createMarket(seed, { count: LIVE_COUNT });
+  const engine = createMarket(seed, { count: LIVE_COUNT, model:CURRENT_TRADE_MODEL });
   // Private account projection is only used synchronously inside a request;
   // the public engine/clock never stores an account's orders or pool effects.
-  const personal = createMarket(seed, { count: LIVE_COUNT });
+  const personal = createMarket(seed, { count: LIVE_COUNT, model:CURRENT_TRADE_MODEL });
   function clock(): Clock {
     return {
       revision: 1,

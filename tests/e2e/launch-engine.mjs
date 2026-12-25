@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 const count=120,seed='qa-launch-dec25',createdTick=40,id='sc-00000000-0000-4000-8000-000000000001',meta={id,seed,createdTick,requestId:'launch-fixture'},launchId='launch:'+id;
 const early=appendStudioCoin(initialStudioState(),{name:'Private fictional comet',ticker:'COMETQA',description:'Entirely fictional launch.',theme:'space'},meta);assert(early.coins[0].broadcastLaunch===true&&isStudioState(early));assert.equal(early.posts.length,0);
-const build=s=>createMarket(seed,{count}).setStudio(s),old=structuredClone(early);delete old.coins[0].broadcastLaunch;assert(isStudioState(old));
+const build=s=>createMarket(seed,{count,model:'crowd-2'}).setStudio(s),old=structuredClone(early);delete old.coins[0].broadcastLaunch;assert(isStudioState(old));
 const e=build(early).seek(createdTick-1),baseline=build(old).seek(createdTick-1);
 const facts=g=>g.snapshot().coins.map(c=>[c.id,c.price,c.volume]);assert.deepEqual(facts(e),facts(baseline));assert.equal(e.coin(id),null);assert.equal(e.newsById(launchId),null);
 for(const c of e.snapshot().coins)assert(e.detail(c.id).participants.every(n=>!n.awareNews?.some(x=>x.id===launchId)));
@@ -23,6 +23,6 @@ for(const c of common){const before=e.fills(c.id,EPOCH,EPOCH+createdTick+1,50000
  for(const bar of e.candles(c.id,'1S',90)){const tx=f.filter(x=>x.time===bar.time);assert(bar.low>0&&bar.high>=bar.low);assert(Math.abs(bar.volume-tx.reduce((s,x)=>s+x.notional,0))<Math.max(.0001,bar.volume*1e-7));if(tx.length)assert(Math.abs(bar.close/tx.at(-1).markPrice-1)<1e-8);ohlc++;}
 }
 assert(changed>1&&tagged>0&&buys>0&&sells>0);
-const other=createMarket(seed,{count}).seek(createdTick+5);assert(!other.newsById(launchId));assert(other.snapshot().coins.every(c=>c.id!==id));e.seek(createdTick-1);assert(!e.newsById(launchId));assert(!e.coin(id));
+const other=createMarket(seed,{count,model:'crowd-2'}).seek(createdTick+5);assert(!other.newsById(launchId));assert(other.snapshot().coins.every(c=>c.id!==id));e.seek(createdTick-1);assert(!e.newsById(launchId));assert(!e.coin(id));
 const report={seed,count,publishTick:createdTick,poolsAtLaunch:121,verifiedNPCs:checked,lateEntrantNPCs:72,featuredThroughExclusiveTick:createdTick+90,priorFillTapeUntouchedAtEvent:true,actualSampledPools:common.length,actualChangedTapes:changed,actualTaggedFills:tagged,actualTaggedBuys:buys,actualTaggedSells:sells,verifiedCandles:ohlc,privateWorldIsolated:true,launchNewsDoesNotConsumePostQuota:true};
 const dir=process.env.PULSE_QA_ARTIFACTS||'test-results/launch';await mkdir(dir,{recursive:true});await writeFile(dir+'/engine.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));

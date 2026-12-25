@@ -1,7 +1,7 @@
 import { applyStudioMutation } from "./studio.js";
 import { randomUUID } from "node:crypto";
-import { Prisma, type PrismaClient } from "@prisma/client";
-import { checkedProgress, executePaperOrder } from "./game-trades.js";
+import { type PrismaClient } from "@prisma/client";
+import { checkedProgress, executePaperOrder, savePaperLedger } from "./game-trades.js";
 import type { Mutation } from "./contract.js";
 import { Problem } from "./validation.js";
 import type { World } from "./world.js";
@@ -42,7 +42,12 @@ export async function changeProgress(
         const saved=await tx.playerState.findUniqueOrThrow({where:{playerId:id},select:{data:true}});
         return checkedProgress(saved.data);
       } else if (m.action === "trade") {
-        await executePaperOrder(tx, id, p, m, world);
+        const changed=await executePaperOrder(tx, id, p, m, world);
+        // A retry never reserializes or rewrites prior state. Read the same
+        // Prisma projection used for a new receipt so response numbers agree.
+        if (changed) await savePaperLedger(tx,id,p);
+        const saved=await tx.playerState.findUniqueOrThrow({where:{playerId:id},select:{data:true}});
+        return checkedProgress(saved.data);
       } else if ("coinId" in m) {
         const coin = world.personalQuote(m.coinId,p.trading.marketFlow??[],p.studio).market;
         if (
@@ -114,7 +119,8 @@ export async function changeProgress(
             if (
               !p.replays.some(
                 (r) =>
-                  r.seed === m.seed && r.tick === m.tick && r.label === m.label,
+                  r.seed === m.seed && r.tick === m.tick && r.label === m.label &&
+                  (r.model??"crowd-2")===(m.model??"crowd-2"),
               )
             ) {
               capacity(p.replays.length, 60);
@@ -123,6 +129,7 @@ export async function changeProgress(
                 seed: m.seed,
                 tick: m.tick,
                 label: m.label,
+                ...(m.model?{model:m.model}:{}),
               });
             }
             break;
@@ -141,11 +148,9 @@ export async function changeProgress(
             break;
         }
       p.level = 1 + Math.floor(p.xp / 100);
-      const saved = await tx.playerState.update({
-        where: { playerId: id },
-        data: { data: p as unknown as Prisma.InputJsonValue },
-        select: { data: true },
-      });
+      const rest=Object.fromEntries(Object.entries(p).filter(([key])=>key!=="trading"&&key!=="studio"));
+      await tx.$executeRaw`UPDATE "PlayerState" SET data=data||${JSON.stringify(rest)}::jsonb WHERE "playerId"=${id}::uuid`;
+      const saved=await tx.playerState.findUniqueOrThrow({where:{playerId:id},select:{data:true}});
       // The persisted projection is the single authoritative response, including
       // JSONB/Prisma numeric canonicalization. Retry and reload return identical data.
       return checkedProgress(saved.data);

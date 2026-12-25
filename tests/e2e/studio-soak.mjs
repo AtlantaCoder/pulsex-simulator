@@ -10,7 +10,7 @@ const a=meta('sc',1,12),b=meta('sc',2,14);
 const draft=(ticker)=>({name:'Lunar Badger '+ticker,ticker,description:'A fictional character in a private game scenario.',theme:'space'});
 const story=(kind,coinId=a.id)=>({title:'Dispatch '+kind,body:'Fictional studio signal for a synthetic local market.',kind,coinId});
 let base=appendStudioCoin(initialStudioState(),draft('BADGER'),a);base=appendStudioCoin(base,draft('MOON'),b);for(const coin of base.coins){delete coin.broadcastLaunch;delete coin.contextual;}
-const pair=x=>createMarket(seed,{count:3}).setStudio(x);
+const pair=x=>createMarket(seed,{count:3,model:'crowd-2'}).setStudio(x);
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const close=(a,b)=>Math.abs(a-b)<Math.max(1e-8,Math.abs(a)*1e-6);
 const events=[];
@@ -48,7 +48,7 @@ assert.throws(()=>appendStudioPost(capped,story('fake'),meta('sn',98,300)),{code
 assert.throws(()=>appendStudioPost(base,{...story('rumor'),title:'<em>QA</em>'},meta('sn',80,133)),{code:'INVALID'});
 const stats={}, rounds=[[120,60,3600],[1000,360,3600]];
 for(const [count,step,end] of rounds){
- const game=createMarket(seed,{count}).setStudio(capped),times=[],heaps=[];let coinRows=0,rosterRows=0,records=0;let cohort;const started=performance.now();
+ const game=createMarket(seed,{count,model:'crowd-2'}).setStudio(capped),times=[],heaps=[];let coinRows=0,rosterRows=0,records=0;let cohort;const started=performance.now();
  for(let t=0;t<=end;t+=step){const before=performance.now(),snap=game.seek(t).snapshot();times.push(performance.now()-before);
   assert.equal(snap.coins.length,count+capped.coins.filter(c=>c.createdTick<=t).length);assert(snap.news.every(n=>n.time<=snap.time&&n.fictional));
   for(const c of snap.coins){assert(c.price>0&&c.baseReserve>0&&c.quoteReserve>0&&c.holders>=0&&Number.isFinite(c.price+c.volume+c.marketCap));assert(close(c.price,c.quoteReserve/c.baseReserve));coinRows++}

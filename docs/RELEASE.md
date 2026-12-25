@@ -1,5 +1,9 @@
 # PulseX v1 · Release notes
 
+## Version 1.6 · Expanded population
+
+PulseX now gives 120 canonical pools 336 distinct funded NPCs each (40,320 base accounts). The market header counts actual roster population separately from unique NPCs that executed a swap in the shown time windows. Inspect goals, risk and recent actual behavior, with educational fictional adverse-event explanations. Participants may buy with finite SIM balances, sell existing units, or wait. Numbers are from the game's deterministic execution history, not a claim about a real market. Legacy paper receipts, one-time credit, saved Studio and archive views are retained; new live positions are marked using crowd-3, and crowd-2 remains available in Replay. No external market integration or real settlement.
+
 ## Version 1.5 · Contextual NPCs and private simulated attention
 
 In Studio choose an active fictional project to trigger a bounded attention wave, shown as “Pump (simulation)”. This is a private game scenario with actual NPC delivery evidence, not guaranteed gain, a cash award or a real-world trading tactic. Repeated triggers are limited in simulation time and count; participants may buy, sell or ignore according to the engine. Fourteen theme labels and local text classification help NPCs interpret newly authored game-only headlines and coins by relevance and credibility. Names of real people in text are only recognized as category hints, not verified claims. The prior guest wallet, SIM grant, private Studio and historical execution records are maintained.

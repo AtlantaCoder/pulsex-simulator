@@ -12,7 +12,7 @@ const a=meta('sc',1,createdTick),b=meta('sc',2,createdTick),late=meta('sc',3,pub
 let pre=appendStudioCoin(initialStudioState(),mint('ORBQA'),a);pre=appendStudioCoin(pre,mint('NESTQA'),b);pre=appendStudioCoin(pre,mint('LATEQA'),late);for(const coin of pre.coins){delete coin.broadcastLaunch;delete coin.contextual;}
 const draft=(kind)=>({coinId:a.id,title:'Fictional studio signal '+kind,body:'A synthetic exercise about imagined orbital marmots.',kind});
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
-const build=state=>createMarket(seed,{count}).setStudio(state);
+const build=state=>createMarket(seed,{count,model:'crowd-2'}).setStudio(state);
 const market=build(pre).seek(publishTick),snap=market.snapshot(),active=snap.coins.filter(c=>c.listedAt<=snap.time&&c.listedUntil>=snap.time),activeIds=active.map(c=>c.id);
 assert(activeIds.includes(a.id)&&activeIds.includes(b.id)&&!activeIds.includes(late.id));
 let recipientCount=0;for(const c of active){const roster=market.detail(c.id).participants;assert.equal(roster.length,72);assert(roster.every(p=>p.initialCash>0&&p.cash>=0&&p.tokens>=0));recipientCount+=roster.length}

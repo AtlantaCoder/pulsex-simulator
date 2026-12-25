@@ -1,0 +1,9 @@
+{
+  "seed": "qa-chunk-equivalence",
+  "count": 12,
+  "tick": 130,
+  "exactSnapshotEqual": true,
+  "cachedSnapshotEqual": true,
+  "exactFocusDetailEqual": true,
+  "restartedOnTickAndPrivateChange": true
+}

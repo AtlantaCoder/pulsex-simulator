@@ -1,0 +1,61 @@
+{
+  "sha256": "bd64d4cde4023c62eece4ed0852883c8ee3537af0121946cb4f2c6473c90b699",
+  "bytes": 1395144,
+  "artifact": "pages/index.html",
+  "tests": [
+    {
+      "menuResponse": 856.2000000000698,
+      "viewport": [
+        390,
+        844
+      ],
+      "mobileEmulation": true,
+      "cpuThrottle": 1,
+      "bootWall": 12623,
+      "ready": 11590.300000000047,
+      "staticAt": 712.5,
+      "startupSeen": true,
+      "appAt": 10352,
+      "paint": [
+        {
+          "name": "first-paint",
+          "at": 416
+        },
+        {
+          "name": "first-contentful-paint",
+          "at": 868
+        }
+      ],
+      "coldLong": {
+        "count": 64,
+        "max": 925,
+        "sum": 9050
+      },
+      "warmLong": {
+        "count": 19,
+        "max": 192,
+        "sum": 1932
+      },
+      "warmDuration": 10167.20000000007,
+      "warmFrameGaps": {
+        "n": 402,
+        "p95": 50,
+        "max": 283.3000000000011
+      },
+      "immediate": {
+        "now": 12646,
+        "funded": "40320",
+        "active": "6850",
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "afterWarm": {
+        "funded": "40320",
+        "active": "7084",
+        "active60": "18979"
+      },
+      "errors": [],
+      "nonDocumentRequests": []
+    }
+  ]
+}

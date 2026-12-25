@@ -1,13 +1,13 @@
-import {SCENARIOS, TIMEFRAMES, type Scenario, type MarketOptions, type MarketSnapshot, type Coin, type CoinDetail, type MarketEvent, type MarketEvent as E, type Activity, type News, type Investigation, type Timeframe, type Candle, type MarketPrint, type PlayerMarketFlow} from './types';
-import {names,adjectives,nouns,colors,stories,sources,captions,actorNames,acts,patterns,scenarioDescriptions,sig,cnMemeNames,cnActorNames,cnStories,cnSources,cnWaveLabel,cnCoolingLabel,studioCaptions} from './content';
+import {SCENARIOS, TIMEFRAMES, type Scenario, type MarketModel,type SimFailure,type MarketOptions, type MarketSnapshot, type Coin, type CoinDetail, type MarketEvent, type MarketEvent as E, type Activity, type News, type Investigation, type Timeframe, type Candle, type MarketPrint, type PlayerMarketFlow} from './types';
+import {names,adjectives,nouns,colors,stories,sources,captions,actorNames,acts,patterns,scenarioDescriptions,sig,cnMemeNames,cnActorNames,cnStories,cnSources,cnWaveLabel,cnCoolingLabel,studioCaptions,failureCaptions} from './content';
 import {hash,mix,publicLane} from './world-identity';
 import {classifyStudioTopic} from './studio-context';
 export {classifyStudioTopic} from './studio-context';
 import {NewsBus,EMPTY_NEWS_BUS} from './news-bus';
-import {CausalTape,TapeView,NPC_ROSTER_SIZE} from './causal-market';
+import {CausalTape,TapeView,NPC_ROSTER_SIZE,LEGACY_NPC_ROSTER_SIZE} from './causal-market';
 import {initialStudioState,isStudioState,StudioError,STUDIO_NEWS_DURATION,STUDIO_LIFETIME_TICKS,type StudioCoin,type StudioEvent,type StudioTheme,type StudioState} from './studio';
 export * from './studio';
-export {NPC_ROSTER_SIZE} from './causal-market';
+export {NPC_ROSTER_SIZE,LEGACY_NPC_ROSTER_SIZE} from './causal-market';
 export * from './types';
 export {translateEngineText,scenarioDescriptions} from './content';
 export const DEFAULT_SEED='pulse-observatory';
@@ -19,18 +19,19 @@ const finiteInt=(v:number,min:number,max:number)=>Number.isFinite(v)?clamp(Math.
 const round=(v:number,p=100)=>Math.round(v*p)/p;
 const mod=(n:number,d:number)=>((n%d)+d)%d;
 const u=(v:number)=>mix(v)/4294967296;
-interface Spec {id:string;lane:number;gen:number;group:number;born:number;period:number;storyTime:number;event:number;correction:number;h:number;name:string;ticker:string;scenario:Scenario;
+interface Spec {model:MarketModel;id:string;lane:number;gen:number;group:number;born:number;period:number;storyTime:number;event:number;correction:number;h:number;name:string;ticker:string;scenario:Scenario;
  studio?:StudioCoin;studioQuote?:number;studioPosts?:StudioEvent[];topic?:StudioTheme;newsBus?:NewsBus;theme?:'cn';themeName?:string;demandWave?:boolean;waveStart?:number;waveEnd?:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;dev:number;category:number;story:number;weights:number[];anomaly:boolean;phase:number;eventId:string;end:number;caseMemo?:Investigation;sparkMemo?:{bucket:number;values:number[]};tape?:CausalTape;view?:TapeView;viewVersion?:number}
 function latestMarketTime(t:number){return EPOCH+Math.floor(t)}
 function sentiment(t:number,phase:number){return .5+.23*Math.sin(t/773+phase)+.17*Math.sin(t/3769+phase*1.6)+.07*Math.sin(t/74+phase*.6)}
 function rangeLimit<T>(cache:Map<string,T>,cap:number){while(cache.size>cap){const k=cache.keys().next().value as string|undefined;if(k===undefined)break;cache.delete(k)}}
 export class MarketEngine {
- readonly seed:string;readonly count:number;readonly scenario?:Scenario;
+ readonly seed:string;readonly count:number;readonly scenario?:Scenario;readonly model:MarketModel;readonly rosterSize:number;
  private clock=0; private key:number;private token:string;private phase:number;
  private studioKey='';private newsBus:NewsBus=EMPTY_NEWS_BUS;private studioCoins=new Map<string,Spec>();private studioPosts=new Map<string,StudioEvent>();private launchPosts=new Map<string,StudioEvent>();private postLists=new Map<string,StudioEvent[]>();
  private flowVersion=0;private playerFlow=new Map<string,PlayerMarketFlow[]>();
- private specCache=new Map<string,Spec>();private tapeCache=new Map<string,Spec>();private candleCache=new Map<string,Candle>();private snapCache:MarketSnapshot|null=null;
+ private specCache=new Map<string,Spec>();private tapeCache=new Map<string,Spec>();private candleCache=new Map<string,Candle>();private snapCache:MarketSnapshot|null=null;private snapRevision=0;
  constructor(seed:string,opts:MarketOptions={}){
+  this.model=opts.model==='crowd-2'?'crowd-2':'crowd-3';this.rosterSize=this.model==='crowd-2'?LEGACY_NPC_ROSTER_SIZE:NPC_ROSTER_SIZE;
   this.seed=String(seed??DEFAULT_SEED).slice(0,128)||DEFAULT_SEED;this.key=hash(this.seed);this.token=this.key.toString(36);
   this.phase=u(this.key)*6.28;this.count=finiteInt(opts.count??120,1,1000);this.scenario=SCENARIOS.includes(opts.scenario as Scenario)?opts.scenario:undefined;
  }
@@ -39,7 +40,7 @@ export class MarketEngine {
   return [...this.studioCoins.values()].some(s=>s.born<=this.tick&&this.tick<=s.end&&s.ticker.toUpperCase()===name)}
 
  step(n=1){return this.seek(this.clock+finiteInt(n,0,MAX_TICK))}
- seek(tick:number){const t=finiteInt(tick,0,MAX_TICK);if(t!==this.clock){this.clock=t;this.snapCache=null}return this}
+ seek(tick:number){const t=finiteInt(tick,0,MAX_TICK);if(t!==this.clock){this.clock=t;this.snapCache=null;this.snapRevision++}return this}
  /** Install only the active viewer's saved context. Public engines remain empty.
   * A shared bounded bus supplies the NPCs in this one world, not external users.
   * Earlier unaffected windows and dormant historical listings are retained. */
@@ -87,18 +88,18 @@ export class MarketEngine {
    else {this.tapeCache.delete(c.id);this.studioCoins.set(c.id,this.authoredSpec({...c}))}
   }
   for(const id of oldCoins.keys())if(!this.studioCoins.has(id))this.tapeCache.delete(id);
-  this.studioKey=key;this.snapCache=null;this.candleCache.clear();return this;
+  this.studioKey=key;this.snapCache=null;this.snapRevision++;this.candleCache.clear();return this;
  }
  private authoredSpec(c:StudioCoin):Spec{
   const h=hash(this.seed+':'+c.id),born=c.createdTick;
   // Custom listings last a simulation week. The record remains accessible
   // afterward, including opening time, immutable ID, private orders and history.
   const period=STUDIO_LIFETIME_TICKS,seed=String(c.id),scenario:Scenario=SCENARIOS[hash(seed+':life')%SCENARIOS.length];
-  return {studio:c,studioPosts:this.postLists.get(c.id),newsBus:this.newsBus,topic:authoredTopic(c),id:c.id,lane:-1,gen:0,group:-1,born,period,storyTime:born,event:born+Math.floor(period*.34),correction:born+Math.floor(period*.54),end:born+period-1,h,name:c.name,ticker:c.ticker,scenario,...(c.theme==='cn'?{theme:'cn',themeName:c.name}:{}),base:.05,supply:1_000_000,studioQuote:10_000,liq:.55,attention:.35+.50*u(h+291),community:.15+.75*u(h+307),auto:.12+.60*u(h+11),control:.12+.7*u(h+91),dev:.02+.20*u(h+72),category:0,story:0,weights:Array.from({length:9},(_,i)=>.2+.65*u(h+i*1091)),anomaly:false,phase:u(h+5)*6.28,eventId:'launch:'+c.id};
+  return {model:this.model,studio:c,studioPosts:this.postLists.get(c.id),newsBus:this.newsBus,topic:authoredTopic(c),id:c.id,lane:-1,gen:0,group:-1,born,period,storyTime:born,event:born+Math.floor(period*.34),correction:born+Math.floor(period*.54),end:born+period-1,h,name:c.name,ticker:c.ticker,scenario,...(c.theme==='cn'?{theme:'cn',themeName:c.name}:{}),base:.05,supply:1_000_000,studioQuote:10_000,liq:.55,attention:.35+.50*u(h+291),community:.15+.75*u(h+307),auto:.12+.60*u(h+11),control:.12+.7*u(h+91),dev:.02+.20*u(h+72),category:0,story:0,weights:Array.from({length:9},(_,i)=>.2+.65*u(h+i*1091)),anomaly:false,phase:u(h+5)*6.28,eventId:'launch:'+c.id};
  }
  private deliveryAt(tick:number){
   const pools=this.count+[...this.studioCoins.values()].filter(s=>s.born<=tick&&tick<=s.end).length;
-  return {scope:'sandbox' as const,at:latestMarketTime(tick),pools,recipients:pools*NPC_ROSTER_SIZE};
+  return {scope:'sandbox' as const,at:latestMarketTime(tick),pools,recipients:pools*this.rosterSize};
  }
  private postNews(p:StudioEvent):News{
   const launch=p.id.startsWith('launch:')?this.studioCoins.get(p.coinId):undefined;
@@ -114,8 +115,8 @@ export class MarketEngine {
 
  /** Per-account fictional flow only; no public/shared mutation and no real network. */
  setPlayerFlow(flows:readonly PlayerMarketFlow[]=[]){
-  this.playerFlow.clear();for(const f of flows){if(!f||f.model!=='crowd-2'||typeof f.coinId!=='string'||!Number.isFinite(f.time)||!Number.isFinite(f.factor)||f.factor<=0)continue;const list=this.playerFlow.get(f.coinId)??[];list.push(f);this.playerFlow.set(f.coinId,list)}
-  this.flowVersion++;this.snapCache=null;this.candleCache.clear();return this;
+  this.playerFlow.clear();for(const f of flows){if(!f||f.model!==this.model||typeof f.coinId!=='string'||!Number.isFinite(f.time)||!Number.isFinite(f.factor)||f.factor<=0)continue;const list=this.playerFlow.get(f.coinId)??[];list.push(f);this.playerFlow.set(f.coinId,list)}
+  this.flowVersion++;this.snapCache=null;this.snapRevision++;this.candleCache.clear();return this;
  }
  private tape(s:Spec){if(!s.tape)s.tape=new CausalTape(s,EPOCH,this.phase);this.tapeCache.delete(s.id);this.tapeCache.set(s.id,s);while(this.tapeCache.size>this.count+64){const id=this.tapeCache.keys().next().value as string|undefined;if(id===undefined)break;const retired=this.tapeCache.get(id)!;retired.tape=undefined;retired.view=undefined;retired.sparkMemo=undefined;this.tapeCache.delete(id)}if(!s.view||s.viewVersion!==this.flowVersion){s.view=new TapeView(s.tape,this.playerFlow.get(s.id));s.viewVersion=this.flowVersion;s.sparkMemo=undefined}return s.view}
  private groupInfo(lane:number){return publicLane(this.key,lane)}
@@ -140,7 +141,7 @@ export class MarketEngine {
   const source=anomaly&&category===5&&lane%3!==0?this.spec(lane-lane%3,gen):null;
   if(anomaly&&[2,3,7,8].includes(category)){w[8]*=2.2;w[7]*=1.5}
   if(anomaly&&[0,6].includes(category))w[2]*=2;
-  const spec:Spec={id,lane,gen,group:g.group,born,period:g.period,storyTime:b,event:born+Math.floor(g.period*.34),correction:born+Math.floor(g.period*.54),end:born+g.period-1,h,name:source?source.name+' Echo':newName,ticker:source?source.ticker+'X':newTicker,scenario:scene,...(theme?{theme,themeName:cn[0],demandWave,waveStart,waveEnd}:{}),
+  const spec:Spec={model:this.model,id,lane,gen,group:g.group,born,period:g.period,storyTime:b,event:born+Math.floor(g.period*.34),correction:born+Math.floor(g.period*.54),end:born+g.period-1,h,name:source?source.name+' Echo':newName,ticker:source?source.ticker+'X':newTicker,scenario:scene,...(theme?{theme,themeName:cn[0],demandWave,waveStart,waveEnd}:{}),
    base:.02+u(h+76)**3*10,supply:Math.max(500,22000*Math.exp((u(h+4)-.5)*7.1+Math.max(0,u(h+136820)-.75)*5.5)/(.02+u(h+76)**3*10)),liq:.15+.8*u(h+51),attention:.2+.76*u(h+291),community:u(h+307),auto:.1+.72*u(h+11),control:.12+.75*u(h+91),dev:.02+.25*u(h+72),category,story:common%stories.length,weights:w,anomaly,phase:u(h+5)*6.28,eventId:'news-'+this.token+'-'+g.group.toString(36)+'-'+(gen+1).toString(36)};
   spec.topic=theme==='cn'?'cn':classifyStudioTopic(spec.name);spec.studioPosts=this.postLists.get(id);spec.newsBus=this.newsBus;this.specCache.set(cacheKey,spec);rangeLimit(this.specCache,Math.max(32,this.count*4));return spec;
  }
@@ -150,6 +151,16 @@ export class MarketEngine {
   if(!m||m[1]!==this.token)return null;const lane=parseInt(m[2],36),gen=parseInt(m[3],36)-1;
   if(lane>=this.count||gen< -1||gen>this.generation(lane))return null;
   const s=this.spec(lane,gen);return s.id===id?s:null;
+ }
+ private failureAt(s:Spec,at:number):SimFailure|undefined{
+  if(this.model==='crowd-2')return undefined;
+  const t=Math.min(at,s.end),liquidity=s.scenario==='fraud'||s.anomaly&&s.category===0;
+  let kind:SimFailure['kind'],warning:number,resolved:number,explanation:string;
+  if(liquidity){kind='liquidity-loss';warning=s.event;resolved=s.correction;explanation=failureCaptions.liquidity}
+  else if(s.scenario==='abandoned'){kind='abandoned';warning=s.born+Math.floor(s.period*.55);resolved=s.born+Math.floor(s.period*.72);explanation=failureCaptions.abandoned}
+  else if(s.scenario==='panic'){kind='confidence-collapse';warning=s.event;resolved=s.correction;explanation=failureCaptions.confidence}
+  else return undefined;
+  if(t<warning)return undefined;return {kind,phase:t>=resolved?'resolved':'warning',time:latestMarketTime(t>=resolved?resolved:warning),explanation};
  }
  private facts(s:Spec,at=this.tick):Coin{
   const view=this.tape(s),t=clamp(view.visibleEnd(at),s.born,MAX_TICK),age=Math.min(t,s.end)-s.born,state=view.state(t),past10=view.state(t-10),past5=view.state(t-300),pastHour=view.state(t-3600);
@@ -166,8 +177,9 @@ export class MarketEngine {
   if(s.anomaly&&t>=s.event&&!sigs.includes(patterns[s.category][3]))sigs.push(patterns[s.category][3]);
   if(s.anomaly&&t>=s.correction&&!sigs.includes(patterns[s.category][2]))sigs.push(patterns[s.category][2]);
   const risk=Math.round(clamp(8+concentratedRisk(conc)+bot*.29+(s.anomaly&&t>=s.event?19:0)+(liqLoss<.5?17:0),3,98));
+  const failure=this.failureAt(s,t),population=this.model==='crowd-3'?view.tape.activeActors(at):undefined;
   const own=this.visiblePosts(s),context=own.find(p=>p.contextual),wave=own.find(p=>p.scenarioKind&&at>=p.createdTick&&at<p.createdTick+STUDIO_NEWS_DURATION);
-  return {id:s.id,name:s.name,ticker:s.ticker,...(s.studio?.contextual||context?{topic:s.topic??'classic'}:{}),...(wave?{interestWave:{id:wave.id,startsAt:latestMarketTime(wave.createdTick),endsAt:latestMarketTime(wave.createdTick+STUDIO_NEWS_DURATION)}}:{}),...(s.studio?{creator:'player' as const,description:s.studio.description,studioTheme:s.studio.theme,...(s.studio.broadcastLaunch&&at>=s.born&&at<s.born+STUDIO_NEWS_DURATION?{featuredLaunch:true as const}:{})}:{}),avatarSeed:s.h,color:colors[s.h%colors.length],stage,...(s.theme?{theme:s.theme,themeName:s.themeName,waveActive:!!s.demandWave&&t>=s.waveStart!&&t<s.waveEnd!}:{}),listedAt:latestMarketTime(s.born),listedUntil:latestMarketTime(s.end),
+  return {id:s.id,name:s.name,ticker:s.ticker,...(population?{npcCount:this.rosterSize,npcActive10s:population.active10s,npcActive60s:population.active60s}:{}),...(failure?{failure}:{}),...(s.studio?.contextual||context?{topic:s.topic??'classic'}:{}),...(wave?{interestWave:{id:wave.id,startsAt:latestMarketTime(wave.createdTick),endsAt:latestMarketTime(wave.createdTick+STUDIO_NEWS_DURATION)}}:{}),...(s.studio?{creator:'player' as const,description:s.studio.description,studioTheme:s.studio.theme,...(s.studio.broadcastLaunch&&at>=s.born&&at<s.born+STUDIO_NEWS_DURATION?{featuredLaunch:true as const}:{})}:{}),avatarSeed:s.h,color:colors[s.h%colors.length],stage,...(s.theme?{theme:s.theme,themeName:s.themeName,waveActive:!!s.demandWave&&t>=s.waveStart!&&t<s.waveEnd!}:{}),listedAt:latestMarketTime(s.born),listedUntil:latestMarketTime(s.end),
    price:state.price,marketCap:s.supply*state.price,liquidity:2*state.y,volume:Math.max(0,state.volume-pastHour.volume),supply:s.supply,baseReserve:state.x,quoteReserve:state.y,
    buys5m:state.buys-past5.buys,sells5m:state.sells-past5.sells,volume5m:state.buys+state.sells===past5.buys+past5.sells?0:Math.max(0,state.volume-past5.volume),buys10s:state.buys-past10.buys,sells10s:state.sells-past10.sells,volume10s:state.buys+state.sells===past10.buys+past10.sells?0:Math.max(0,state.volume-past10.volume),marketTime:latestMarketTime(at),lastTradeTime:latestMarketTime(state.last),
    holders:Math.max(1,state.holders),
@@ -197,7 +209,8 @@ export class MarketEngine {
  }
  private eventsFor(s:Spec,broad=false):MarketEvent[]{
   const ev=(t:number,kind:E['kind'],label:string,newsId?:string):E=>({id:s.id+':'+kind+':'+t,time:latestMarketTime(t),kind,label,...newsId?{newsId}:{}});
-  return [ev(s.storyTime,'news',s.studio?s.name+' · Studio':(s.theme?cnStories[s.story%cnStories.length]:stories[s.story])[0],s.eventId),ev(s.born,'stage',captions.open),ev(s.born+Math.floor(s.period*.18),'signal',captions.attention),
+  const failure=this.failureAt(s,s.end),warning=failure?this.failureAt(s,failure.time-EPOCH-1):undefined;
+  return [...(warning?[ev(warning.time-EPOCH,'signal',warning.explanation)]:[]),...(failure?[ev(failure.time-EPOCH,'resolution',failure.explanation)]:[]),ev(s.storyTime,'news',s.studio?s.name+' · Studio':(s.theme?cnStories[s.story%cnStories.length]:stories[s.story])[0],s.eventId),ev(s.born,'stage',captions.open),ev(s.born+Math.floor(s.period*.18),'signal',captions.attention),
    ...(s.demandWave?[ev(s.waveStart!,'signal',cnWaveLabel,s.eventId),ev(s.waveEnd!,'signal',cnCoolingLabel,s.eventId)]:[]),...(s.anomaly?[ev(s.event,'signal',patterns[s.category][3]),ev(s.correction,'resolution',patterns[s.category][2])]:[]),ev(s.correction+1,'news',scenarioDescriptions[s.scenario],s.eventId),
    ev(s.born+Math.floor(Math.min(s.period*.68,4400)),'stage',captions.migrate),ev(s.born+Math.floor(s.period*.88),'signal',captions.late),...(broad?this.feedPosts(s).filter(p=>p.broadcast||p.coinId===s.id):this.visiblePosts(s)).map(p=>({...ev(Math.max(s.born,p.createdTick),'news',p.title,p.id),id:p.id+':event'}))]
    .filter(e=>e.time<=latestMarketTime(Math.min(this.tick,s.end))).sort((a,b)=>a.time-b.time);
@@ -208,8 +221,7 @@ export class MarketEngine {
   const alternatives=Array.from({length:3},(_,i)=>distractors[(i+s.h)%distractors.length]);alternatives.splice(correct,0,pat[2]);
   return s.caseMemo={id:'case:'+s.id,coinId:s.id,title:pat[1],time:latestMarketTime(s.correction),options:alternatives,signals:[pat[2],pat[3]],explanation:pat[4],timeline:this.eventsFor(s).filter(e=>e.time<=latestMarketTime(s.correction)),kind:pat[0]};
  }
- snapshot():MarketSnapshot{
-  if(this.snapCache)return this.snapCache;
+ private *snapshotSteps():Generator<void,MarketSnapshot,void>{
   const coins:Coin[]=[], news:News[]=[],saved=new Set<string>(),cases:Investigation[]=[];
   for(let i=0;i<this.count;i++){const gen=this.generation(i),s=this.spec(i,gen);coins.push(this.facts(s));
    if(!saved.has(s.eventId)){saved.add(s.eventId);news.push(this.newsFor(s))}
@@ -218,11 +230,34 @@ export class MarketEngine {
    // Include the most recently resolved case per lane, including completions before observation.
    const cs=this.tick>=s.correction?s:gen>=0?this.spec(i,gen-1):null;
    if(cs){const c=this.caseFor(cs);if(c)cases.push(c)}
+   yield;
   }
-  for(const s of this.studioCoins.values())if(s.born<=this.tick){if(this.tick<=s.end)coins.push(this.facts(s));news.push(this.newsFor(s))}
+  for(const s of this.studioCoins.values())if(s.born<=this.tick){if(this.tick<=s.end)coins.push(this.facts(s));news.push(this.newsFor(s));yield}
   for(const p of this.studioPosts.values()){const n=this.newsById(p.id);if(n)news.push(n)}
   news.sort((a,b)=>b.time-a.time||(a.id<b.id?-1:a.id>b.id?1:0));cases.sort((a,b)=>b.time-a.time||(a.id<b.id?-1:a.id>b.id?1:0));
-  this.snapCache={seed:this.seed,tick:this.tick,time:latestMarketTime(this.tick),sentiment:Math.round(100*sentiment(this.tick,this.phase)),coins,news:news.slice(0,180),cases:cases.slice(0,150)};
+  const npcPopulation=this.model==='crowd-3'?{total:coins.length*this.rosterSize,perPool:this.rosterSize,active10s:coins.reduce((n,c)=>n+(c.npcActive10s??0),0),active60s:coins.reduce((n,c)=>n+(c.npcActive60s??0),0)}:undefined;
+  return {...(npcPopulation?{npcPopulation}:{}),seed:this.seed,tick:this.tick,time:latestMarketTime(this.tick),sentiment:Math.round(100*sentiment(this.tick,this.phase)),coins,news:news.slice(0,180),cases:cases.slice(0,150)};
+ }
+ snapshot():MarketSnapshot{
+  if(this.snapCache)return this.snapCache;
+  const work=this.snapshotSteps();
+  for(let result=work.next();;result=work.next())if(result.done)return this.snapCache=result.value;
+ }
+ /** Build the exact same real snapshot in cooperative slices at browser startup.
+  * If time or private context changes during a yield, discard partial assembly
+  * and use the new revision. No partial data or synthetic quotes are published. */
+ async prime():Promise<MarketSnapshot>{
+  while(!this.snapCache){
+   const revision=this.snapRevision,work=this.snapshotSteps();let deadline=performance.now()+10;
+   for(let result=work.next();;result=work.next()){
+    if(result.done){if(revision===this.snapRevision)return this.snapCache??(this.snapCache=result.value);break}
+    if(performance.now()>=deadline){
+     await new Promise<void>(resolve=>setTimeout(resolve,0));
+     if(revision!==this.snapRevision||this.snapCache)break;
+     deadline=performance.now()+10;
+    }
+   }
+  }
   return this.snapCache;
  }
  coin(id:string):Coin|null{const s=this.lookup(id);return s?this.facts(s):null}

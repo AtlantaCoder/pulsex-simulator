@@ -1,0 +1,135 @@
+{
+  "node": "v24.24.0",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "scope": "Wholly fictional market, 120 live pools. Active counts measured from actual executed NPC fills, not UI labels. Node process timings under concurrent workload, not mobile FPS.",
+  "runs": [
+    {
+      "model": "crowd-2",
+      "rosterPerPool": 72,
+      "coldMs": 8388.276651,
+      "p50Ms": 33.35803300000043,
+      "p95Ms": 83.15741100000014,
+      "maxMs": 249.61374400000022,
+      "prints": 21522,
+      "buys": 11582,
+      "sells": 9940,
+      "activePoolSecondsRatio": 0.4762962962962963,
+      "checkedRows": 10800,
+      "totalDistinctActors": 4886,
+      "distinctListings": 131,
+      "stablePools": 109,
+      "stableCoverage": {
+        "min": 0,
+        "median": 41,
+        "p90": 72,
+        "max": 72
+      },
+      "selected": {
+        "ticker": "NIME2N",
+        "id": "px-m6hq1n-2m-1",
+        "priorSelectedFromPast": true,
+        "fills": 980,
+        "actors": 72
+      },
+      "samples": [
+        {
+          "tick": 30,
+          "population": null,
+          "cumulativeDistinctActors": 3485,
+          "cumulativeFills": 7620
+        },
+        {
+          "tick": 60,
+          "population": null,
+          "cumulativeDistinctActors": 4280,
+          "cumulativeFills": 14207
+        },
+        {
+          "tick": 90,
+          "population": null,
+          "cumulativeDistinctActors": 4886,
+          "cumulativeFills": 21522
+        }
+      ],
+      "heapMiB": 24.96434783935547,
+      "arrayBuffersMiB": 17.31356716156006
+    },
+    {
+      "model": "crowd-3",
+      "rosterPerPool": 336,
+      "coldMs": 6134.228578999999,
+      "p50Ms": 19.685723999999027,
+      "p95Ms": 40.47007999999914,
+      "maxMs": 163.81043399999908,
+      "prints": 64582,
+      "buys": 37544,
+      "sells": 27038,
+      "activePoolSecondsRatio": 0.6769444444444445,
+      "checkedRows": 10800,
+      "totalDistinctActors": 23618,
+      "distinctListings": 131,
+      "stablePools": 109,
+      "stableCoverage": {
+        "min": 0,
+        "median": 187,
+        "p90": 333,
+        "max": 336
+      },
+      "selected": {
+        "ticker": "NIME2N",
+        "id": "px-m6hq1n-2m-1",
+        "priorSelectedFromPast": true,
+        "fills": 2759,
+        "actors": 336
+      },
+      "samples": [
+        {
+          "tick": 30,
+          "population": {
+            "total": 40320,
+            "perPool": 336,
+            "active10s": 6710,
+            "active60s": 19469
+          },
+          "cumulativeDistinctActors": 14774,
+          "cumulativeFills": 22697
+        },
+        {
+          "tick": 60,
+          "population": {
+            "total": 40320,
+            "perPool": 336,
+            "active10s": 6290,
+            "active60s": 19008
+          },
+          "cumulativeDistinctActors": 19718,
+          "cumulativeFills": 42561
+        },
+        {
+          "tick": 90,
+          "population": {
+            "total": 40320,
+            "perPool": 336,
+            "active10s": 6736,
+            "active60s": 19050
+          },
+          "cumulativeDistinctActors": 23618,
+          "cumulativeFills": 64582
+        }
+      ],
+      "heapMiB": 40.669471740722656,
+      "arrayBuffersMiB": 49.41429805755615
+    }
+  ],
+  "farSeek": {
+    "count": 1000,
+    "ms": 45008.97251000001,
+    "allFinite": true,
+    "population": {
+      "total": 336000,
+      "perPool": 336,
+      "active10s": 54297,
+      "active60s": 159218
+    }
+  }
+}

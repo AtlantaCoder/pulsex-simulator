@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0 · Expanded fictional population
+- Increase each currently active pool from 72 to 336 independently funded, persistent NPC trader accounts (120 pools = 40,320); spread decision opportunities across cohorts rather than fake activity or force synchronized fills.
+- Inspect individual goals, risk behavior and recent actual swaps. Expand synthetic adverse-market scenarios and educational risk evidence.
+- Preserve prior wallet and Studio history with explicit old/current simulated tape model boundaries and no duplicate guest credit. Keep prices causal and transfers entirely within the game.
+
 ## 1.5.0 · Contextual NPCs and private simulated attention
 - Add a time-limited, capped attention-wave command for active tokens, with actual private delivery receipts and cooldown indicator. Participant decisions remain funded, uncertain and constrained by the existing simulator; no direct price overwrite or asset grant.
 - Expand the theme taxonomy from four to fourteen, classify newly authored fictional coin/post text locally and use theme affinity for synthetic NPC decisions. No real market/news feed or real-person claim is generated.

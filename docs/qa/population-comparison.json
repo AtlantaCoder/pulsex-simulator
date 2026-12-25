@@ -1,0 +1,18 @@
+{
+  "seed": "qa-v16-population",
+  "count": 120,
+  "fromTick": 40,
+  "toTick": 220,
+  "method": "Same 181-second interval, same seed & market listing identities active at end; each model runs own actual deterministic AMM decisions.",
+  "oldModel": "crowd-2",
+  "oldFunded": 8640,
+  "oldActualFills": 32768,
+  "oldActualDistinctNPCs": 5269,
+  "oldBuys": 16890,
+  "oldSells": 15878,
+  "newModel": "crowd-3",
+  "newFunded": 40320,
+  "newActualFills": 97762,
+  "newActualDistinctNPCs": 25114,
+  "ratioFills": 2.98345947265625
+}

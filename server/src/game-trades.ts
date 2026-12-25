@@ -23,7 +23,7 @@ export function checkedProgress(value: unknown): Progress {
 }
 
 export async function executePaperOrder(tx: Prisma.TransactionClient, playerId: string, p: Progress,
-  order: TradeOrder, world: World): Promise<void> {
+  order: TradeOrder, world: World): Promise<boolean> {
   const intent = JSON.stringify({ coinId: order.coinId, side: order.side, amount: order.amount,
     revision: order.revision, limitPrice: order.limitPrice ?? null });
   // Parent holds the account row lock. This small, non-expiring per-account key index
@@ -33,7 +33,7 @@ export async function executePaperOrder(tx: Prisma.TransactionClient, playerId: 
     WHERE "playerId"=${playerId}::uuid AND "orderId"=${order.id}`;
   if (prior.length) {
     if (!prior[0].matches) throw new Problem(409, "DUPLICATE_CONFLICT");
-    return;
+    return false;
   }
   const {market,time,active} = world.personalQuote(order.coinId,p.trading.marketFlow??[],p.studio);
   const held = p.trading.positions.some((pos) => pos.coinId === order.coinId && pos.quantity > 0);
@@ -50,4 +50,34 @@ export async function executePaperOrder(tx: Prisma.TransactionClient, playerId: 
   }
   await tx.$executeRaw`INSERT INTO "GameTradeReceipt" ("playerId","orderId",intent)
     VALUES (${playerId}::uuid,${order.id},${intent}::jsonb)`;
+  return true;
+}
+
+/** Preserve native PostgreSQL JSONB values of already-sealed immutable fills
+ * and retained non-anchor flows. Recomputing a new settlement necessarily
+ * changes the live ledger and may compact anchors, but must not round-trip
+ * prior receipt numbers or unrelated private Studio state. The caller holds
+ * the same player row lock throughout settlement and persistence. */
+export async function savePaperLedger(tx:Prisma.TransactionClient,playerId:string,p:Progress) {
+  const encoded=JSON.stringify(p.trading);
+  await tx.$executeRaw`
+    WITH next AS (SELECT ${encoded}::jsonb AS ledger)
+    UPDATE "PlayerState" AS ps
+    SET data = jsonb_set(ps.data,'{trading}',
+      jsonb_set(
+        jsonb_set(next.ledger,'{history}',COALESCE((
+          SELECT jsonb_agg(COALESCE(prior.val,fresh.val) ORDER BY fresh.n)
+          FROM jsonb_array_elements(next.ledger->'history') WITH ORDINALITY AS fresh(val,n)
+          LEFT JOIN jsonb_array_elements(ps.data->'trading'->'history') AS prior(val)
+          ON prior.val->>'id'=fresh.val->>'id'
+        ),'[]'::jsonb)),
+        '{marketFlow}', COALESCE((
+          SELECT jsonb_agg(COALESCE(prior.val,fresh.val) ORDER BY fresh.n)
+          FROM jsonb_array_elements(COALESCE(next.ledger->'marketFlow','[]'::jsonb)) WITH ORDINALITY AS fresh(val,n)
+          LEFT JOIN jsonb_array_elements(COALESCE(ps.data->'trading'->'marketFlow','[]'::jsonb)) AS prior(val)
+          ON prior.val->>'id'=fresh.val->>'id' AND NOT (fresh.val ? 'anchor') AND NOT (prior.val ? 'anchor')
+        ),'[]'::jsonb))
+    )
+    FROM next WHERE ps."playerId"=${playerId}::uuid
+  `;
 }

@@ -16,6 +16,7 @@ export interface Settings {
   lowPower: boolean;
   layout: Layout;
 }
+export type ReplayModel = "crowd-2" | "crowd-3";
 export interface Progress {
   studio: StudioState;
   trading: TradeAccount;
@@ -30,7 +31,7 @@ export interface Progress {
     xp: number;
     at: string;
   }[];
-  replays: { id: string; label: string; seed: string; tick: number }[];
+  replays: { id: string; label: string; seed: string; tick: number; model?:ReplayModel }[];
   settings: Settings;
   xp: number;
   level: number;
@@ -45,7 +46,7 @@ export type Mutation =
   | { action: "note"; coinId: string; text: string }
   | { action: "study"; coinId: string }
   | { action: "investigate"; caseId: string; optionIndex: number }
-  | { action: "saveReplay"; label: string; seed: string; tick: number }
+  | { action: "saveReplay"; label: string; seed: string; tick: number; model?:ReplayModel }
   | { action: "deleteReplay"; id: string }
   | ({ action: "settings" } & Settings)
   | { action: "tutorial"; complete: true };

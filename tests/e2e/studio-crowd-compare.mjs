@@ -8,7 +8,7 @@ import {createMarket,EPOCH} from '../../engine/src/index.ts';
 const previous=await import(pathToFileURL(resolve(process.env.PULSE_PREVIOUS_ENGINE)).href);
 const seed='pulsex-lab-01',count=120,fromTick=35,toTick=65;
 const results=[],coinIds=[],math=[];
-for(const [version,create] of [['1.3',previous.createMarket],['1.4',createMarket]]){
+for(const [version,create] of [['1.3',previous.createMarket],['1.4',(s,o)=>createMarket(s,{...o,model:'crowd-2'})]]){
  const market=create(seed,{count}).seek(toTick),snapshot=market.snapshot(),begin=performance.now();
  const ids=snapshot.coins.map(c=>c.id);coinIds.push(ids);
  const rows=ids.map(id=>{const tape=market.fills(id,EPOCH+fromTick,EPOCH+toTick+1,50000);const roster=market.detail(id).participants;const actors=new Set(tape.map(f=>f.npcId));assert(roster.every(p=>p.initialCash>0&&p.cash>=0&&p.tokens>=0));return {id,fills:tape.length,actors:actors.size,roles:new Set(roster.map(n=>n.role)).size,roster:roster.length,funded:roster.filter(n=>n.initialCash>0).length,buy:tape.filter(x=>x.side==='buy').length,sell:tape.filter(x=>x.side==='sell').length}});

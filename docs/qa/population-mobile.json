@@ -1,0 +1,29 @@
+{
+  "sha": "bd64d4cde4023c62eece4ed0852883c8ee3537af0121946cb4f2c6473c90b699",
+  "previousSHA256": "598db7fe8c5711210a18c739c081983b533ab9cbddd94727adfcb16bb38a50a1",
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "158.0.8127.0",
+  "measuredOldToNewPopulationReadyMs": 18318,
+  "measuredUpgradeReloadToPopulationReadyMs": 11780,
+  "measuredChartReadyMs": 3113,
+  "fundedPopulation": 40656,
+  "active10Seconds": 7112,
+  "active60Seconds": 19067,
+  "rosterPerPool": 336,
+  "renderedRowsAtMost24": true,
+  "highActorProfile": 335,
+  "goalVisible": true,
+  "persistentPriorPumpInbox": true,
+  "actualLiveTapeUpdated": true,
+  "legacyAndModernReplaySelector": true,
+  "checkedTapeRows": 100,
+  "oldWalletBonusAndReceiptsMigrated": true,
+  "newTradeModel": "crowd-3",
+  "priorNewsAndAttentionIdentical": true,
+  "reloadedWalletCash": 1476.05,
+  "consoleErrors": 0,
+  "externalRequests": 0
+}

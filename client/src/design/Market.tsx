@@ -44,6 +44,7 @@ import TopicTag from '../TopicTag';
 import { translateEngineText } from '../../../engine/src/content';
 import { CoinAvatar, Sparkline } from './Visuals';
 import FeaturedLaunch from '../FeaturedLaunch';
+import PopulationSummary from '../PopulationSummary';
 type Lang = 'ru' | 'en';
 type Props = {
   page: string;
@@ -244,6 +245,7 @@ const Card = memo(function Card({
             <b>
               {c.ticker}
               {c.topic&&c.topic!=='cn'&&<TopicTag topic={c.topic} lang={l}/>}
+              {c.failure&&<span className="st-context-tag" data-market-failure={c.failure.phase}>{ru?(c.failure.phase==='resolved'?'Сбой SIM':'Риск SIM'):(c.failure.phase==='resolved'?'SIM failure':'SIM risk')}</span>}
               {c.theme==='cn' && <i className="market-theme-cn" title={ru?'Вымышленная монета с китайскоязычной темой':'Fictional Chinese-language themed token'}>中文</i>}
               <ArrowUpRight size={11} />
             </b>
@@ -635,6 +637,7 @@ export default function Market({
         </span>
         <span className="asset-volume">{compact(c.volume)}</span>
         <span className="asset-risk">
+          {c.failure&&<span className="st-context-tag" data-market-failure={c.failure.phase}>{ru?(c.failure.phase==='resolved'?'Сбой SIM':'Риск SIM'):(c.failure.phase==='resolved'?'SIM failure':'SIM risk')}</span>}
           <i
             className={
               'risk-chip ' +
@@ -755,6 +758,7 @@ export default function Market({
         </div>
       </div>
       {["pulse","discover","trending"].includes(page)&&<FeaturedLaunch snapshot={liveSnapshot} lang={lang} open={open} eligible={counts||q?new Set(filtered.map(c=>c.id)):undefined}/>}
+      {['pulse','discover','trending'].includes(page)&&<PopulationSummary snapshot={liveSnapshot} lang={lang}/>}
       <div className="market-summary">
         <MiniIndex coins={liveSnapshot.coins} lang={lang} />
         <div className="summary-cell">

@@ -28,6 +28,12 @@ Stop with `docker compose down` (the named database volume is retained). Never s
 
 For a self-contained guest-only HTML file, use `npm ci && npm run build:offline`, then open `dist-offline/PulseX-Offline.html` in a JavaScript-capable browser. No HTTP, WebSocket, registration or account sync is available or attempted in this edition. The full-stack edition above provides account functionality. File-URL storage policies vary between browsers.
 
+## Expanded population · v1.6
+
+The new default market contains **40,320 independent funded simulated NPC accounts**, 336 in each of 120 canonical active pools, with another group for each active personal listing. Individual characters retain their own synthetic cash, inventory, temperament, goals and actual simulated execution records. A bounded decision scheduler rotates opportunities over time; an available character can hold, decline, or place a funded simulated swap rather than all characters trading simultaneously. Inspect real participant activity and profiles. Fictional adverse events, including rug-pull risk narratives, are presented as safety-learning scenarios, never real-world trading tactics.
+
+The upgraded mark process changes the valuation of open positions. Previous wallet cash, units, cost basis, receipts, one-time credit, custom listings and news are retained. The archive distinguishes previous-model execution history from the new live tape. No real assets, outside signals, financial interfaces or guaranteed gains are involved.
+
 ## Attention waves and NPC context · v1.5
 
 The Studio's **Pump (simulation)** action sends a bounded, private attention event about a selected active SIM token. It is not a price setter, a guaranteed gain, a real-world trading tactic or a payment. All active synthetic participants receive the event. Their individual decisions may include buying with existing SIM cash, selling owned tokens, or ignoring it. The reaction window is 90 simulated seconds, with a 120-second cooldown and up to 16 recorded waves per Studio. The interface displays actual delivery and timing.

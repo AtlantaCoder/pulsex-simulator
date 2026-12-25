@@ -1,11 +1,12 @@
-import {useState} from 'react';
-import { Activity, ArrowRight, Clock3, Mail, Users, Wallet } from 'lucide-react';
+import {useMemo,useState} from 'react';
+import { Activity, ArrowRight, Clock3, Goal, Mail, Search, Users, Wallet } from 'lucide-react';
 import { translateEngineText, type Coin, type MarketPrint, type NPC, type News } from '@engine';
 import { BotAvatar } from './BotAvatar';
 import { compact, moment, number, time, type Lang } from './shared';
 import {kindLabel,themeLabel} from './studio-labels';
 import TopicTag from './TopicTag';
 import './studio.css';
+import './population.css';
 import { priceText } from './chart-series';
 
 const tr=(lang:Lang,ru:string,en:string)=>lang==='ru'?ru:en;
@@ -18,11 +19,11 @@ const ageLabel=(age:number,lang:Lang)=> age<60?`${age}${tr(lang,'с','s')}`:age<
 export function LiveMarketFlow({coin,at,live,lang,count,onBots}:{coin:Coin;at:number;live:boolean;lang:Lang;count:number;onBots:()=>void}){
   const b=coin.buys10s,s=coin.sells10s,total=b+s,ratio=total?b/total*100:0;
   const since=coin.lastTradeTime>=coin.listedAt?ageLabel(Math.max(0,at-coin.lastTradeTime),lang):'—';
-  return <section className="cp-crowd-flow" data-testid="market-activity" data-swaps={total} data-buys={b} data-sells={s} data-volume={coin.volume10s} aria-label={tr(lang,'Свопы рынка за 10 секунд','Market swaps in 10 seconds')}>
+  return <section className="cp-crowd-flow" data-testid="market-activity" data-swaps={total} data-buys={b} data-sells={s} data-volume={coin.volume10s} data-npc-count={coin.npcCount??count} data-npc-active={coin.npcActive10s} data-npc-active60={coin.npcActive60s} aria-label={tr(lang,'Свопы рынка за 10 секунд','Market swaps in 10 seconds')}>
     <div className="cp-flow-main"><div className="cp-flow-kicker"><Activity size={13}/>{live?tr(lang,'ЖИВОЙ ПОТОК SIM','LIVE SIM FLOW'):tr(lang,'СНИМОК АРХИВА','ARCHIVE SNAPSHOT')}</div><div className="cp-flow-number"><strong>{total}</strong><span>{tr(lang,'свопов / 10с','swaps / 10s')}</span></div></div>
     <div className="cp-flow-balance"><div><span className="positive">{tr(lang,'Покупки','Buys')} <b>{b}</b></span><span className="negative"><b>{s}</b> {tr(lang,'Продажи','Sells')}</span></div><i className={total?'has-swaps':'none'}><i style={{width:ratio+'%'}}/></i></div>
     <div className="cp-flow-volume"><small>{tr(lang,'Объём / 10с','Volume / 10s')}</small><strong>{compact(coin.volume10s,lang)} <em>SIM</em></strong><small><Clock3 size={10}/> {tr(lang,'Последний','Last')} · {since}</small></div>
-    <button type="button" className="cp-flow-bots" data-testid="open-bot-roster" onClick={onBots}><Users size={15}/><span><b>{count}</b> {tr(lang,'NPC-трейдера','NPC traders')}</span><ArrowRight size={13}/></button>
+    <button type="button" className="cp-flow-bots" data-testid="open-bot-roster" onClick={onBots}><Users size={15}/><span><b>{coin.npcCount??count}</b> {tr(lang,'NPC','NPCs')}{coin.npcActive10s!==undefined&&<small className="pop-active-pill">{coin.npcActive10s} {tr(lang,'торговали / 10с','traded / 10s')}</small>}</span><ArrowRight size={13}/></button>
   </section>;
 }
 export function BotIdentity({actor,lang,size=28}:{actor:NPC;lang:Lang;size?:number}){
@@ -32,7 +33,7 @@ export function BotProfile({actor,lang,fills,at,close,newsById,openNews}:{actor:
   const inbox=(actor.awareNews??[]).slice().sort((a,b)=>b.time-a.time||a.id.localeCompare(b.id));
   const [expanded,setExpanded]=useState(false);
   const recent=fills.filter(f=>f.source==='npc'&&f.npcId===actor.id).slice(0,5);
-  return <section className="cp-bot-profile" data-testid="bot-profile" data-bot-id={actor.id} data-bot-language={actor.theme==='cn'?'zh':undefined} data-bot-state={actor.state} data-token-holdings={actor.tokens} data-cash={actor.cash} data-cost-basis={actor.costBasis} data-buys={actor.buys} data-sells={actor.sells}>
+  return <section className="cp-bot-profile" data-testid="bot-profile" data-bot-id={actor.id} data-bot-language={actor.theme==='cn'?'zh':undefined} data-bot-state={actor.state} data-goal={actor.profile?.goal} data-style={actor.profile?.style} data-risk={actor.profile?.risk} data-token-holdings={actor.tokens} data-cash={actor.cash} data-cost-basis={actor.costBasis} data-buys={actor.buys} data-sells={actor.sells}>
     <header><BotIdentity actor={actor} lang={lang} size={46}/><div className="cp-bot-header-tags"><span className="cp-npc-badge">NPC · SIM</span>{actor.theme==='cn'&&<span className="cp-npc-badge cp-bot-language" aria-label={tr(lang,'Китайскоязычный вымышленный NPC','Fictional Chinese-speaking NPC')} lang="zh-Hans">中文</span>}<StateLabel state={actor.state} lang={lang}/></div><button type="button" className="cp-bot-close" onClick={close} aria-label={tr(lang,'Все участники','All participants')}>×</button></header>
     <div className="cp-bot-base-label">{tr(lang,'БАЗОВЫЙ СЧЁТ NPC · ОБЩАЯ МОДЕЛЬ','BASE NPC ACCOUNT · SHARED MODEL')}</div>
     <div className="cp-bot-stats">
@@ -41,6 +42,13 @@ export function BotProfile({actor,lang,fills,at,close,newsById,openNews}:{actor:
       <div><small>{tr(lang,'Сделки','Lifetime swaps')}</small><strong><span className="positive">{actor.buys} B</span><span className="negative">{actor.sells} S</span></strong></div>
       <div><small>{tr(lang,'Доля предложения','Supply share')}</small><strong>{number(actor.sharePct,lang,4)}%</strong></div>
     </div>
+    {actor.profile&&<section className="cp-bot-objectives" data-testid="bot-objectives" data-goal={actor.profile.goal} data-style={actor.profile.style} data-risk={actor.profile.risk}><header><Goal size={14}/>{tr(lang,'ИНДИВИДУАЛЬНАЯ МОДЕЛЬ NPC','INDIVIDUAL NPC MODEL')}</header>
+      <div><small>{tr(lang,'Цель','Objective')}</small><strong>{translateEngineText(actor.profile.goal,lang)}</strong></div>
+      <div><small>{tr(lang,'Стиль','Style')}</small><strong>{translateEngineText(actor.profile.style,lang)}</strong></div>
+      <div><small>{tr(lang,'Отношение к риску','Risk appetite')}</small><strong>{number(actor.profile.risk,lang,0)} / 100</strong></div>
+      {actor.memory&&<><div><small>{tr(lang,'Сделок в памяти','Observed fills')}</small><strong>{number(actor.memory.trades,lang,0)}</strong></div><div><small>{tr(lang,'Последнее действие','Last action')}</small><strong>{actor.memory.lastSide==='buy'?tr(lang,'Покупка','Buy'):actor.memory.lastSide==='sell'?tr(lang,'Продажа','Sell'):'—'}</strong></div><div><small>{tr(lang,'Последняя цена SIM','Last SIM mark')}</small><strong>{actor.memory.lastMark===null?'—':priceText(actor.memory.lastMark)}</strong></div></>}
+      <p>{tr(lang,'Цель и риск относятся только к поведению этого виртуального NPC. Это не торговая рекомендация.','The objective and risk describe this virtual actor only. Not a trading recommendation.')}</p>
+    </section>}
     <div className="cp-bot-profile-caption"><Clock3 size={12}/>{tr(lang,'Последняя сделка NPC','Last NPC swap')} · {actor.lastTradeTime===null?'—':moment(actor.lastTradeTime,lang)}{actor.lastTradeTime===null?'':` (${ageLabel(Math.max(0,at-actor.lastTradeTime),lang)})`}</div>
     {recent.length>0&&<div className="cp-bot-recent"><span>{tr(lang,'Последние сделки · ваша ветка','Recent swaps · your market branch')}</span>{recent.map(f=><div key={f.id}><time>{time(f.time)}</time><b className={f.side==='buy'?'positive':'negative'}>{f.side==='buy'?tr(lang,'Покупка','Buy'):tr(lang,'Продажа','Sell')}</b><span>{priceText(f.notional)} SIM</span><span title={tr(lang,'Кол-во токенов','Token quantity')}>{compact(f.quantity,lang)}</span></div>)}</div>}
     {actor.interests&&actor.interests.length>0&&<div className="st-interest-list" data-testid="bot-interests"><header><Activity size={13}/>{tr(lang,'Интересы вымышленного NPC','Fictional NPC interests')}</header>{actor.interests.map(interest=><span className="st-context-tag" data-interest={interest} key={interest}>{themeLabel(interest,lang)}</span>)}<p>{tr(lang,'Темы влияют на внимание участника в модели. Совпадение интереса не гарантирует сделку.','Topics affect the participant’s simulated attention. A matching interest does not guarantee a trade.')}</p></div>}
@@ -55,13 +63,21 @@ export function BotProfile({actor,lang,fills,at,close,newsById,openNews}:{actor:
   </section>;
 }
 export function BotRoster({actors,holding,lang,select}:{actors:readonly NPC[];holding:boolean;lang:Lang;select:(n:NPC)=>void}){
-  const list=[...actors].sort((a,b)=>holding?b.tokens-a.tokens:(b.buys+b.sells)-(a.buys+a.sells)||b.tokens-a.tokens);
-  const [offset,setOffset]=useState(0),limit=24, pages=Math.max(1,Math.ceil(list.length/limit)),page=Math.min(offset,pages-1);
-  return <div className="cp-bot-roster" data-testid="bot-roster" data-total={list.length}>
-    <div className="cp-bot-roster-head"><span><Users size={14}/>{tr(lang,'ВЫМЫШЛЕННЫЕ ТРЕЙДЕРЫ','FICTIONAL TRADERS')} · {list.length}</span><small>{holding?tr(lang,'Базовые позиции','Base holdings'):tr(lang,'Базовые сделки','Base swaps')}</small></div>
-    {list.slice(page*limit,(page+1)*limit).map(n=><button type="button" key={n.id} data-bot-id={n.id} data-aware-count={n.awareNews?.length??0} data-bot-language={n.theme==='cn'?'zh':undefined} data-bot-state={n.state} className="cp-bot-row" onClick={()=>select(n)}>
-      <BotIdentity actor={n} lang={lang}/><StateLabel state={n.state} lang={lang}/><span className="cp-bot-row-balance"><strong>{holding?`${number(n.sharePct,lang,4)}%`:n.buys+n.sells}</strong><small>{holding?`${compact(n.tokens,lang)} ${tr(lang,'токенов','tokens')}`:tr(lang,'свопов','swaps')}</small></span><ArrowRight size={13}/>
+  const [offset,setOffset]=useState(0),[q,setQ]=useState(''),[goal,setGoal]=useState('all'),limit=24;
+  const goals=useMemo(()=>[...new Set(actors.flatMap(a=>a.profile?[a.profile.goal]:[]))].sort(),[actors]);
+  const list=useMemo(()=>{
+    const text=q.trim().toLocaleLowerCase();
+    return actors.filter(a=>(goal==='all'||a.profile?.goal===goal)&&(!text||[a.name,a.id,a.role,a.profile?.goal??'',a.profile?.style??'',translateEngineText(a.role,lang),translateEngineText(a.profile?.goal??'',lang),translateEngineText(a.profile?.style??'',lang)].some(v=>v.toLocaleLowerCase().includes(text))))
+       .sort((a,b)=>(holding?b.tokens-a.tokens:(b.buys+b.sells)-(a.buys+a.sells)||b.tokens-a.tokens)||a.id.localeCompare(b.id));
+  },[actors,holding,lang,q,goal]);
+  const pages=Math.max(1,Math.ceil(list.length/limit)),page=Math.min(offset,pages-1);
+  return <div className="cp-bot-roster" data-testid="bot-roster" data-total={actors.length} data-filtered={list.length} data-page={page+1} data-pages={pages}>
+    <div className="cp-bot-roster-head"><span><Users size={14}/>{tr(lang,'ВЫМЫШЛЕННЫЕ ТРЕЙДЕРЫ','FICTIONAL TRADERS')} · {actors.length}</span><small>{holding?tr(lang,'Базовые позиции','Base holdings'):tr(lang,'Базовые сделки','Base swaps')}</small></div>
+    <div className="cp-bot-search"><label><Search size={13}/><input data-testid="bot-roster-search" aria-label={tr(lang,'Поиск NPC','Search NPCs')} placeholder={tr(lang,'Имя, роль, цель…','Name, role, goal…')} value={q} maxLength={100} onChange={e=>{setQ(e.target.value);setOffset(0);}}/></label>{goals.length>0&&<label><Goal size={13}/><select data-testid="bot-roster-goal" aria-label={tr(lang,'Цель NPC','NPC objective')} value={goal} onChange={e=>{setGoal(e.target.value);setOffset(0);}}><option value="all">{tr(lang,'Все цели','All objectives')}</option>{goals.map(v=><option key={v} value={v}>{translateEngineText(v,lang)}</option>)}</select></label>}</div>
+    {list.slice(page*limit,(page+1)*limit).map(n=><button type="button" key={n.id} data-bot-id={n.id} data-aware-count={n.awareNews?.length??0} data-bot-language={n.theme==='cn'?'zh':undefined} data-bot-state={n.state} data-goal={n.profile?.goal} className="cp-bot-row" onClick={()=>select(n)}>
+      <div style={{minWidth:0}}><BotIdentity actor={n} lang={lang}/>{n.profile&&<span className="cp-bot-row-goal">{translateEngineText(n.profile.goal,lang)}</span>}</div><StateLabel state={n.state} lang={lang}/><span className="cp-bot-row-balance"><strong>{holding?`${number(n.sharePct,lang,4)}%`:n.buys+n.sells}</strong><small>{holding?`${compact(n.tokens,lang)} ${tr(lang,'токенов','tokens')}`:tr(lang,'свопов','swaps')}</small></span><ArrowRight size={13}/>
     </button>)}
-    {pages>1&&<div className="st-roster-pages"><button type="button" disabled={page===0} onClick={()=>setOffset(page-1)}>{tr(lang,'Назад','Previous')}</button><span>{page+1} / {pages}</span><button type="button" disabled={page===pages-1} onClick={()=>setOffset(page+1)}>{tr(lang,'Далее','Next')}</button></div>}
+    {list.length===0&&<p className="empty-state">{tr(lang,'Нет NPC по выбранному фильтру.','No NPCs match this filter.')}</p>}
+    <div className="st-roster-pages"><button type="button" data-testid="bot-roster-prev" disabled={page===0} onClick={()=>setOffset(page-1)}>{tr(lang,'Назад','Previous')}</button><span>{page+1} / {pages} · {list.length}</span><button type="button" data-testid="bot-roster-next" disabled={page===pages-1} onClick={()=>setOffset(page+1)}>{tr(lang,'Далее','Next')}</button></div>
   </div>;
 }
