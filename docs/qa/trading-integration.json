@@ -1,0 +1,34 @@
+{
+  "release": "1.1.0",
+  "model_execution": "GPT-6.2 Astra, ultra",
+  "postgres": "16.2",
+  "node": "24.24.0",
+  "vitest": {
+    "files": 13,
+    "passed": 84,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 42.66
+  },
+  "playwright": {
+    "productionServer": "Fastify + PostgreSQL",
+    "passed": 18,
+    "failed": 0,
+    "retries": 0,
+    "workers": 2,
+    "viewportCombinations": 84,
+    "browser": "Chromium 158.0.8127.0",
+    "includesSignedInTrading": true
+  },
+  "pagesSHA256": "23c7bf76c85f2f45597f8fcf94d09a5382c7328ecabdf7f90d3786b069b7652b",
+  "pagesBytes": 1177833,
+  "additionalPagesEvidence": "trading-pages.json",
+  "packageAuditKnownAdvisories": 0,
+  "fullStackTypecheck": true,
+  "eslint": true,
+  "releaseLimits": [
+    "Static Pages play stores its ledger on this browser, not in an online account.",
+    "Simulated market impact affects execution, not the global price path.",
+    "Viewport sizes were emulated; physical devices were not benchmarked."
+  ]
+}

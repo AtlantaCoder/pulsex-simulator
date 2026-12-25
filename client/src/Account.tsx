@@ -169,8 +169,8 @@ export default function Account({
               <h2>{t('Данные игры', 'Data boundary')}</h2>
               <p>
                 {t(
-                  'Условные единицы SU не имеют денежной стоимости. Нет депозита, торговли, кошелька или подключения биржи.',
-                  'Simulation units (SU) have no monetary value. No deposits, trading, wallets or exchange connections.',
+                  'Стартовые $500 SIM — только игровые единицы. Вымышленные токены можно покупать и продавать внутри симуляции. Пополнений, вывода и подключения бирж нет.',
+                  'Your $500 SIM starting balance has no monetary value. Buy or sell fictional tokens inside the simulation only. No deposits, withdrawals or exchange connections.',
                 )}
               </p>
             </div>

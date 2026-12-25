@@ -1,0 +1,146 @@
+import type {TradeOrder,TradeMarket,TradeAccount,TradeFill,TradeErrorCode,TradePosition} from './trade-types';
+export * from './trade-types';
+export const START_CASH=500, FEE_BPS=20, LOT_SCALE=1e6, MAX_HISTORY=100;
+export class TradeError extends Error {constructor(public readonly code:TradeErrorCode){super(code);this.name='TradeError'}}
+export function initialTradeAccount():TradeAccount {return {version:1,revision:0,cash:START_CASH,realized:0,fees:0,positions:[],history:[]}}
+
+// Quantize at the accounting boundaries; all multiplication and division for
+// settlement is on integer minor units with BigInt, never binary-float products.
+const PRICE_SCALE=100_000_000, CENT=100, MAX_CENTS=1_000_000_000_000, MAX_LOTS=1_000_000_000_000_000;
+const VALUE_DENOM=1_000_000_000_000n; // 1e8 price scale × 1e6 token scale / 100 cents
+const MAX_POSITIONS=256;
+const record=(o:unknown):o is Record<string,unknown>=>typeof o==='object'&&o!==null&&!Array.isArray(o);
+const idOK=(id:unknown):id is string=>typeof id==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(id);
+const tickerOK=(s:unknown):s is string=>typeof s==='string'&&/^[A-Za-z0-9._-]{1,32}$/.test(s);
+function whole(v:unknown,lo:number,hi:number):v is number{return typeof v==='number'&&Number.isSafeInteger(v)&&v>=lo&&v<=hi}
+function units(v:unknown,scale:number,max:number,signed=false):number|null{
+  if(typeof v!=='number'||!Number.isFinite(v)||(!signed&&v<0))return null;
+  const n=Math.round(v*scale);
+  return Number.isSafeInteger(n)&&Math.abs(n)<=max&&n/scale===v?n:null;
+}
+function numeric(v:unknown,lo:number,hi:number):v is number{return typeof v==='number'&&Number.isFinite(v)&&v>=lo&&v<=hi}
+function fail(c:TradeErrorCode):never{throw new TradeError(c)}
+const up=(n:bigint,d:bigint)=>(n+d-1n)/d;
+const cents=(v:number)=>Math.round(v*CENT), lots=(v:number)=>Math.round(v*LOT_SCALE);
+const cash=(v:number)=>v/CENT;
+function validOrder(o:unknown):o is TradeOrder{
+  if(!record(o)||!idOK(o.id)||!idOK(o.coinId)||!whole(o.revision,0,Number.MAX_SAFE_INTEGER-1)||(o.side!=='buy'&&o.side!=='sell'))return false;
+  const a=units(o.amount,o.side==='buy'?CENT:LOT_SCALE,o.side==='buy'?MAX_CENTS:MAX_LOTS);
+  return a!==null&&a>0&&(o.limitPrice===undefined||numeric(o.limitPrice,1e-12,1e7));
+}
+function validFill(f:unknown):f is TradeFill{
+  if(!validOrder(f)||!record(f)||!whole(f.revision,1,Number.MAX_SAFE_INTEGER)||!tickerOK(f.ticker)||!whole(f.time,0,Number.MAX_SAFE_INTEGER))return false;
+  for(const key of ['price','referencePrice'] as const)if(!numeric(f[key],1e-8,1e7))return false;
+  const qty=units(f.quantity,LOT_SCALE,MAX_LOTS),gross=units(f.gross,CENT,MAX_CENTS),fee=units(f.fee,CENT,MAX_CENTS),delta=units(f.cashDelta,CENT,MAX_CENTS,true),realized=units(f.realized,CENT,MAX_CENTS,true);
+  if(qty===null||qty<=0||gross===null||gross<=0||fee===null||fee<=0||delta===null||realized===null||!whole(f.impactBps,1,500))return false;
+  const execution=BigInt(Math.round((f.price as number)*PRICE_SCALE)),value=execution*BigInt(qty);
+  const grossFromLots=f.side==='buy'?up(value,VALUE_DENOM):value/VALUE_DENOM;
+  if(grossFromLots!==BigInt(gross)||up(BigInt(gross)*BigInt(FEE_BPS),10_000n)!==BigInt(fee))return false;
+  return f.side==='buy'?delta===-gross-fee&&realized===0&&-delta<=cents(f.amount):delta===gross-fee&&delta>0&&qty===lots(f.amount);
+}
+/** For imported/Persisted data. Missing legacy ledger and corrupt state must be
+ * distinguished by the caller; logical validity is not anti-tamper for local games. */
+export function isTradeAccount(x:unknown):x is TradeAccount{
+  if(!record(x)||x.version!==1||!whole(x.revision,0,Number.MAX_SAFE_INTEGER-1)||!Array.isArray(x.positions)||x.positions.length>MAX_POSITIONS||!Array.isArray(x.history)||x.history.length!==Math.min(MAX_HISTORY,x.revision))return false;
+  const b=units(x.cash,CENT,MAX_CENTS),r=units(x.realized,CENT,MAX_CENTS,true),fees=units(x.fees,CENT,MAX_CENTS);
+  if(b===null||r===null||fees===null)return false;
+  let cost=0, recentFees=0,recentDeltas=0,recentRealized=0;
+  const keys=new Set<string>(),ids=new Set<string>();
+  for(const p of x.positions){
+    if(!record(p)||!idOK(p.coinId)||!tickerOK(p.ticker)||keys.has(p.coinId))return false;
+    const q=units(p.quantity,LOT_SCALE,MAX_LOTS),c=units(p.cost,CENT,MAX_CENTS);
+    if(q===null||q<=0||c===null||c<=0)return false;
+    keys.add(p.coinId);cost+=c;if(!Number.isSafeInteger(cost))return false;
+  }
+  for(const [idx,f] of x.history.entries()){
+    if(!validFill(f)||ids.has(f.id)||f.revision!==x.revision-idx)return false;
+    ids.add(f.id);recentFees+=cents(f.fee);recentDeltas+=cents(f.cashDelta);recentRealized+=cents(f.realized);
+  }
+  if(b+cost!==START_CASH*CENT+r||fees<recentFees)return false;
+  if(x.revision>MAX_HISTORY)return true; // Older receipts deliberately rotate out.
+  if(fees!==recentFees||b!==START_CASH*CENT+recentDeltas||r!==recentRealized)return false;
+  const rebuilt=new Map<string,{qty:number;cost:number;ticker:string}>();let balance=START_CASH*CENT;
+  for(let i=x.history.length-1;i>=0;i--){
+    const f=x.history[i] as TradeFill, held=rebuilt.get(f.coinId)??{qty:0,cost:0,ticker:f.ticker};
+    const q=lots(f.quantity),d=cents(f.cashDelta);
+    if(f.side==='buy'){held.qty+=q;held.cost-=d}
+    else{
+      if(q>held.qty)return false;
+      const removed=Number(BigInt(held.cost)*BigInt(q)/BigInt(held.qty));
+      if(cents(f.realized)!==d-removed)return false;
+      held.qty-=q;held.cost-=removed;
+    }
+    balance+=d;if(balance<0||held.qty>MAX_LOTS||held.cost>MAX_CENTS)return false;
+    if(held.qty)rebuilt.set(f.coinId,held);else rebuilt.delete(f.coinId);
+  }
+  return rebuilt.size===x.positions.length&&x.positions.every(p=>{const held=rebuilt.get(p.coinId);return held?.qty===lots(p.quantity)&&held.cost===cents(p.cost)&&held.ticker===p.ticker});
+}
+function duplicate(a:TradeAccount,o:TradeOrder):TradeFill|undefined {
+  const prior=a.history.find(f=>f.id===o.id);
+  if(prior&&(prior.side!==o.side||prior.amount!==o.amount||prior.coinId!==o.coinId||prior.revision!==o.revision+1||prior.limitPrice!==o.limitPrice))fail('DUPLICATE_CONFLICT');
+  return prior;
+}
+/** Returns the exact fill preview for this virtual market snapshot. Time is simulation Unix seconds.
+ * Market quotes must be resolved from the live world by the caller, not from user input. */
+export function quoteTrade(a:TradeAccount,o:TradeOrder,m:TradeMarket,time:number):TradeFill{
+  if(!isTradeAccount(a))fail('BAD_STATE');
+  if(!validOrder(o))fail('INVALID_ORDER');
+  const prior=duplicate(a,o);if(prior)return prior;
+  if(o.revision!==a.revision)fail('STALE_ORDER');
+  if(!m||m.id!==o.coinId||!tickerOK(m.ticker)||!numeric(m.price,1e-8,1e6)||!numeric(m.liquidity,.01,1e13)||!numeric(m.volume,0,1e15)||!whole(time,0,Number.MAX_SAFE_INTEGER))fail('INVALID_MARKET');
+  const p=a.positions.find(p=>p.coinId===o.coinId),positionLots=p?lots(p.quantity):0;
+  if(o.side==='buy'&&cents(o.amount)>cents(a.cash))fail('INSUFFICIENT_CASH');
+  if(o.side==='sell'&&lots(o.amount)>positionLots)fail('INSUFFICIENT_TOKENS');
+  if(o.side==='buy'&&!p&&a.positions.length>=MAX_POSITIONS)fail('LIMIT');
+  const notional=o.side==='buy'?o.amount:o.amount*m.price;
+  if(!Number.isFinite(notional)||notional>m.liquidity*.25)fail('LIMIT');
+  // Half-spread widens when activity dries up; price impact rises with order
+  // size versus available simulated depth. This only affects the fill, not NPCs.
+  const halfSpread=4+Math.floor(12/(1+m.volume/m.liquidity));
+  const impactBps=Math.min(500,halfSpread+Math.ceil(10_000*notional/(2*m.liquidity+notional)));
+  const ref=BigInt(Math.round(m.price*PRICE_SCALE));
+  const exec=o.side==='buy'?up(ref*BigInt(10_000+impactBps),10_000n):ref*BigInt(10_000-impactBps)/10_000n;
+  if(exec<1n)fail('TOO_SMALL');
+  const price=Number(exec)/PRICE_SCALE;
+  if(o.limitPrice!==undefined&&(o.side==='buy'?price>o.limitPrice:price<o.limitPrice))fail('PRICE_LIMIT');
+  let qty:bigint,gross:bigint,fee:bigint,delta:bigint,realized=0n;
+  if(o.side==='buy'){
+    const budget=BigInt(cents(o.amount));
+    const maxGross=budget*10_000n/BigInt(10_000+FEE_BPS);
+    qty=maxGross*VALUE_DENOM/exec;
+    if(qty<=0n)fail('TOO_SMALL');
+    if(qty+BigInt(positionLots)>BigInt(MAX_LOTS))fail('LIMIT');
+    gross=up(qty*exec,VALUE_DENOM);fee=up(gross*BigInt(FEE_BPS),10_000n);delta=-(gross+fee);
+    if(-delta>budget||-delta+BigInt(p?cents(p.cost):0)>BigInt(MAX_CENTS))fail('LIMIT');
+  }else{
+    qty=BigInt(lots(o.amount));
+    gross=qty*exec/VALUE_DENOM;fee=up(gross*BigInt(FEE_BPS),10_000n);delta=gross-fee;
+    if(delta<=0n)fail('TOO_SMALL');
+    // Pro-rata average basis in cents; on full close this consumes every last cent.
+    const basis=BigInt(cents(p!.cost))*qty/BigInt(positionLots);
+    realized=delta-basis;
+  }
+  for(const v of [gross,fee,delta,realized,BigInt(cents(a.cash))+delta,BigInt(cents(a.realized))+realized,BigInt(cents(a.fees))+fee])if(v>BigInt(MAX_CENTS)||v < -BigInt(MAX_CENTS))fail('LIMIT');
+  return {id:o.id,coinId:o.coinId,side:o.side,amount:o.amount,...(o.limitPrice===undefined?{}:{limitPrice:o.limitPrice}),revision:a.revision+1,ticker:m.ticker,time,referencePrice:m.price,price,quantity:Number(qty)/LOT_SCALE,gross:cash(Number(gross)),fee:cash(Number(fee)),impactBps,cashDelta:cash(Number(delta)),realized:cash(Number(realized))};
+}
+/** Atomic pure commit. Recent exact retries return the same account; older orders
+ * cannot be applied against a later revision, even after the history window rotates. */
+export function applyTrade(a:TradeAccount,o:TradeOrder,m:TradeMarket,time:number):TradeAccount{
+  const f=quoteTrade(a,o,m,time);
+  if(f.revision<=a.revision)return a;
+  const current=a.positions.find(p=>p.coinId===o.coinId);
+  const oldLots=current?lots(current.quantity):0,oldCost=current?cents(current.cost):0;
+  const nextLots=oldLots+(o.side==='buy'?1:-1)*lots(f.quantity);
+  const nextCost=oldCost+(o.side==='buy'?-cents(f.cashDelta):cents(f.realized)-cents(f.cashDelta));
+  if(nextLots<0||nextCost<0)fail('BAD_STATE');
+  const positions=a.positions.filter(p=>p.coinId!==o.coinId);
+  if(nextLots>0)positions.push({coinId:o.coinId,ticker:f.ticker,quantity:nextLots/LOT_SCALE,cost:cash(nextCost)});
+  return {version:1,revision:f.revision,cash:cash(cents(a.cash)+cents(f.cashDelta)),realized:cash(cents(a.realized)+cents(f.realized)),fees:cash(cents(a.fees)+cents(f.fee)),positions,history:[f,...a.history].slice(0,MAX_HISTORY)};
+}
+/** Current value and unrealized P&L, at mark not estimated liquidation proceeds. */
+export function markPosition(p:TradePosition,mark:number){
+  if(!Number.isFinite(mark)||mark<0)fail('INVALID_MARKET');
+  const value=cash(Math.round(p.quantity*mark*CENT));
+  if(!Number.isFinite(value)||!Number.isSafeInteger(cents(value)))fail('LIMIT');
+  return {value,unrealized:cash(cents(value)-cents(p.cost)),averageCost:p.cost/p.quantity};
+}

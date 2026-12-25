@@ -1,0 +1,31 @@
+-- Run against an explicitly disposable empty PostgreSQL database:
+-- scripts/with-test-postgres.sh sh -c 'psql "$PULSE_TEST_DATABASE_URL" -f server/trading-migration.psql'
+-- Uses its own schema to avoid writing to normal application tables.
+\set ON_ERROR_STOP on
+CREATE SCHEMA pulsex_v1_to_v2_migration_test;
+SET search_path TO pulsex_v1_to_v2_migration_test;
+\ir prisma/migrations/20261224000000_init/migration.sql
+INSERT INTO "Player"(id,username,"passwordHash") VALUES
+('00000000-0000-4000-8000-000000000001','legacy_fixture','not-a-login'),
+('00000000-0000-4000-8000-000000000002','existing_fixture','not-a-login'),
+('00000000-0000-4000-8000-000000000003','damaged_fixture','not-a-login');
+INSERT INTO "PlayerState"("playerId",data) VALUES
+('00000000-0000-4000-8000-000000000001','{"watchlist":["fictional-id"],"xp":25,"notes":{"fictional-id":"v1"},"tutorial":true}'),
+('00000000-0000-4000-8000-000000000002','{"xp":5,"trading":{"cash":321.23,"history":[{"id":"fixture"}]}}'),
+('00000000-0000-4000-8000-000000000003','{"xp":8,"trading":null}');
+\ir prisma/migrations/20261225000000_virtual_trading/migration.sql
+DO $body$
+DECLARE legacy jsonb; present jsonb; damaged jsonb;
+BEGIN
+ SELECT data INTO STRICT legacy FROM "PlayerState" WHERE "playerId"='00000000-0000-4000-8000-000000000001';
+ SELECT data INTO STRICT present FROM "PlayerState" WHERE "playerId"='00000000-0000-4000-8000-000000000002';
+ SELECT data INTO STRICT damaged FROM "PlayerState" WHERE "playerId"='00000000-0000-4000-8000-000000000003';
+ IF (legacy->'trading') IS DISTINCT FROM '{"version":1,"revision":0,"cash":500,"realized":0,"fees":0,"positions":[],"history":[]}'::jsonb
+  OR legacy-'trading' IS DISTINCT FROM '{"watchlist":["fictional-id"],"xp":25,"notes":{"fictional-id":"v1"},"tutorial":true}'::jsonb
+  OR present IS DISTINCT FROM '{"xp":5,"trading":{"cash":321.23,"history":[{"id":"fixture"}]}}'::jsonb
+  OR damaged IS DISTINCT FROM '{"xp":8,"trading":null}'::jsonb THEN
+  RAISE EXCEPTION 'Pre-v2 migration failed to preserve or grant exactly as specified';
+ END IF;
+END
+$body$;
+\echo 'PASS: v1 progress preserved; exactly one initial balance; existing and damaged ledgers were not replaced.'

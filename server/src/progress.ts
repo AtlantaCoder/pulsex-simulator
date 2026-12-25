@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { Prisma, type PrismaClient } from "@prisma/client";
-import type { Mutation, Progress } from "./contract.js";
+import { checkedProgress, executePaperOrder } from "./game-trades.js";
+import type { Mutation } from "./contract.js";
 import { Problem } from "./validation.js";
 import type { World } from "./world.js";
 
@@ -9,7 +10,7 @@ export async function readProgress(db: PrismaClient, id: string) {
     where: { playerId: id },
     select: { data: true },
   });
-  return rec.data as unknown as Progress;
+  return checkedProgress(rec.data);
 }
 const capacity = (count: number, limit: number) => {
   if (count >= limit) throw new Problem(409, "Collection limit reached");
@@ -27,8 +28,10 @@ export async function changeProgress(
         { data: unknown }[]
       >`SELECT data FROM "PlayerState" WHERE "playerId"=${id}::uuid FOR UPDATE`;
       if (!row[0]) throw new Problem(401, "Session no longer available");
-      const p = row[0].data as Progress;
-      if ("coinId" in m) {
+      const p = checkedProgress(row[0].data);
+      if (m.action === "trade") {
+        await executePaperOrder(tx, id, p, m, world);
+      } else if ("coinId" in m) {
         const coin = world.coin(m.coinId);
         if (
           !coin &&

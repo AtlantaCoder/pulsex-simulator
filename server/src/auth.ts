@@ -1,7 +1,8 @@
 import { randomBytes, scrypt, timingSafeEqual, createHash } from "node:crypto";
 import type { FastifyRequest, FastifyReply } from "fastify";
 import { Prisma, PrismaClient } from "@prisma/client";
-import { emptyProgress, type Progress } from "./contract.js";
+import { checkedProgress } from "./game-trades.js";
+import { emptyProgress } from "./contract.js";
 import { Problem } from "./validation.js";
 
 const TTL_SECONDS = 7 * 24 * 60 * 60,
@@ -163,7 +164,7 @@ export async function loginOrRegister(
     });
     return {
       user: { id, username },
-      progress: state.data as unknown as Progress,
+      progress: checkedProgress(state.data),
     };
   });
   cookie(reply, token, TTL_SECONDS, secure);

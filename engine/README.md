@@ -40,3 +40,13 @@ Coin detail and saved-frame replays regenerate as needed. Only capped recent spe
 - `node --expose-gc --import tsx engine/benchmark.mjs`
 
 See [benchmark-results.json](benchmark-results.json) for the measured environment, 120/1,000-coin p50/p95/maximum, a sampled week of virtual time, and six post-GC memory observations. These are non-isolated Node timings and **not** mobile FPS, network latency, field metrics, or proof of leak freedom.
+
+## The SIM dealing desk
+
+The optional game ledger starts with exactly **500.00 nonredeemable SIM credits**. It is not a wallet or connection to a real market. Orders only deal with invented coins. A buy specifies a maximum SIM budget **including the fee**, while a sale specifies token units. There are no deposits, withdrawals, transfers, leverage or shorts.
+
+For each authoritative live snapshot, the model widens its half-spread in a quiet market (4–16 basis points), then adds size-dependent impact relative to simulated liquidity (aggregate cap 500 basis points). One request may not exceed 25% of current simulated depth. This models execution friction, not a central order book: player fills do not rewrite the common NPC price path. The historical portfolio is costed using weighted average basis, including buy fees. Open P&L uses the current reference mark, excluding hypothetical closing fees; realized P&L includes actual simulated fees.
+
+Prices are rounded to 8 decimals, sizes down to 6 decimals, fee up at 20 bp to a whole cent. A sub-cent net sale is not possible. Quotes and fills use integer settlement arithmetic. A revision and action ID prevent accidental replay, unchanged receipts can be retried, and the most recent 100 fills stay in the local journal. A snapshot lacking a legacy ledger can be initialized once. Invalid stored ledgers are not automatically refilled. Local browser state is not tamper-proof and credits have no transferable value.
+
+Run `npm test -- engine/trading.test.ts` for arithmetic, replay, insufficient balances, slippage limits and history eviction coverage.

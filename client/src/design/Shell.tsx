@@ -25,6 +25,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { BrandMark } from './Visuals';
+import { BalanceBadge } from '../Trade';
 type Item = [string, string, string, LucideIcon];
 const groups: { en: string; ru: string; items: Item[] }[] = [
   {
@@ -265,6 +266,9 @@ export default function Shell({
             <strong>{ru ? current[2] : current[1]}</strong>
           </div>
           <div className="topline-right">
+            <button type="button" className="sim-cash-link" onClick={() => go('portfolio')} title={ru ? 'Игровой счёт и открытые позиции' : 'Paper balance and positions'}>
+              <BalanceBadge />
+            </button>
             <button
               type="button"
               className="search-launch"

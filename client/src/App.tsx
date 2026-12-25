@@ -10,6 +10,7 @@ import {
 import { ArrowRight, Search, X } from 'lucide-react';
 import Shell from './design/Shell';
 import Market from './design/Market';
+import { TradePortfolio } from './Trade';
 import { CoinAvatar } from './design/Visuals';
 import { clearNotice, connectWorld, market, mutate, useWorld } from './data';
 import { tr } from './shared';
@@ -169,26 +170,29 @@ export default function App() {
               'watchlist',
               'portfolio',
             ].includes(r.page) ? (
-            <Market
-              key={r.page}
-              page={r.page}
-              snapshot={collection}
-              liveSnapshot={s}
-              lang={lang}
-              watch={p.watchlist}
-              portfolio={p.portfolio.map((c) => c.coinId)}
-              open={openCoin}
-              toggleWatch={watch}
-              togglePortfolio={portfolio}
-              layout={
-                p.settings.layout === 'compact' ? 'compact' : 'comfortable'
-              }
-              wide={p.settings.layout === 'wide'}
-              low={low}
-              basis={Object.fromEntries(
-                p.portfolio.map((x) => [x.coinId, x.initialPrice]),
-              )}
-            />
+            <>
+              {r.page === 'portfolio' && <TradePortfolio openCoin={openCoin} />}
+              <Market
+                key={r.page}
+                page={r.page}
+                snapshot={collection}
+                liveSnapshot={s}
+                lang={lang}
+                watch={p.watchlist}
+                portfolio={p.portfolio.map((c) => c.coinId)}
+                open={openCoin}
+                toggleWatch={watch}
+                togglePortfolio={portfolio}
+                layout={
+                  p.settings.layout === 'compact' ? 'compact' : 'comfortable'
+                }
+                wide={p.settings.layout === 'wide'}
+                low={low}
+                basis={Object.fromEntries(
+                  p.portfolio.map((x) => [x.coinId, x.initialPrice]),
+                )}
+              />
+            </>
           ) : r.page === 'charts' ? (
             r.id && !market().detail(r.id) ? (
               <section className="px-page">

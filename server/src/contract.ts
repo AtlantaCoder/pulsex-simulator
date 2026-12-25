@@ -1,3 +1,4 @@
+import { initialTradeAccount, type TradeAccount, type TradeOrder } from "../../engine/src/trading.js";
 export interface User {
   id: string;
   username: string;
@@ -15,6 +16,7 @@ export interface Settings {
   layout: Layout;
 }
 export interface Progress {
+  trading: TradeAccount;
   watchlist: string[];
   portfolio: { coinId: string; initialPrice: number; addedTick: number }[];
   notes: Record<string, string>;
@@ -33,6 +35,7 @@ export interface Progress {
   tutorial: boolean;
 }
 export type Mutation =
+  | ({ action: "trade" } & TradeOrder)
   | { action: "watch" | "portfolio"; coinId: string; enabled: boolean }
   | { action: "note"; coinId: string; text: string }
   | { action: "study"; coinId: string }
@@ -43,6 +46,7 @@ export type Mutation =
   | { action: "tutorial"; complete: true };
 export function emptyProgress(): Progress {
   return {
+    trading: initialTradeAccount(),
     watchlist: [],
     portfolio: [],
     notes: {},

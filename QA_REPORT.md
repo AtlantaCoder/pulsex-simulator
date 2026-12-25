@@ -1,5 +1,7 @@
 # PulseX · independent verification
 
+**Current release v1.1:** 84/84 Vitest checks on real PostgreSQL 16.2; 18/18 Playwright production journeys across seven viewport sizes. The exact static edition also passed two separate upgrade-and-trade journeys and a concurrent two-tab spend test. [Trading evidence](docs/qa/trading-pages.json) · [integration summary](docs/qa/trading-integration.json) · [desktop ticket](docs/screenshots/trade-ticket-1366.png) · [mobile portfolio](docs/screenshots/trade-portfolio-390.png). Earlier first-edition evidence is retained below; its observation-only limits describe version 1.0, not this release.
+
 **Scope:** educational, fictional browser market. The production client was built with Vite and served by the actual Fastify application against a freshly migrated PostgreSQL 16.2 database. The browser received real WebSocket updates; no network, authentication, or data mocks were used on normal journeys. Offline/drop tests intentionally intercept one API or transport. No external market or payment services were used.
 
 ## Reproduce
@@ -80,3 +82,15 @@ Rendered desktop/mobile **viewports**, not physical iOS/Android devices, were te
 ### Principal release integration
 
 The final integrated rerun passed **59/59 Vitest checks** with a disposable PostgreSQL instance; evidence is in [integration-lead.json](docs/qa/integration-lead.json). A post-hardening three-journey browser subset also passed with a real server/database (overlaps the independent 17 scenarios; do not sum them).
+
+## Virtual trading update (v1.1) — independent browser verification
+
+The Pages edition was built from source, served by a static HTTP server at the project subpath, and driven in Chromium 158.0.8127.0 at **390×844** and **1366×768**. The first page in each scenario was the previously released v1 HTML. A watchlist entry, observation portfolio entry and note created in v1 remained available after the same origin served the v1.1 build. The market was not mocked.
+
+- **PASS:** New guest sees $500 SIM. A $100 buy preview did not mutate cash; confirmation produced a receipt and $400 cash. Values, fees and adverse-direction fill prices were checked against the ledger. Zero, negative and unaffordable inputs could not execute.
+- **PASS:** Sell 50%, then all remaining tokens; 3 fills total, 0 remaining positions, cash reconciled to all cash deltas, realized P&L reconciled to ending cash. Closing and reloading the document did not re-grant the initial balance. RU/EN controls worked.
+- **PASS:** Same-origin tabs each requested $400 from one fresh $500 account. Only one fill was recorded; both tabs showed $100 after reload.
+- **PASS:** All 12 routes loaded at both sizes without horizontal overflow or nonfinite numeric labels. Four real screenshots were inspected. No page/console errors, additional HTTP requests or sockets in the standalone flow; the served HTML is the only requested resource.
+- **PASS:** A second test against a real Fastify server, an immutable Vite build and disposable PostgreSQL 16.2 (both migrations applied) registered an account, spent $50 SIM, persisted $450 plus its holding after reload/sign-out/sign-in, and showed the separate $500 guest account while signed out. No browser errors. No real financial operations.
+
+Machine-readable Pages results: [trading-pages.json](docs/qa/trading-pages.json). Reproduce with `npm run build:offline && node tests/e2e/trading-pages.mjs` (optionally provide `PULSE_LEGACY_HTML` for the real upgrade check and `CHROMIUM_PATH` for a preinstalled browser). The signed-in case is `tests/e2e/trading-account.spec.ts`. This is a local Chromium check, not physical Android/iOS or multi-browser certification. Local game storage is not tamper-proof and clearing it starts a new guest profile. Market prices vary with tick; sample P&L values are not fixed returns.

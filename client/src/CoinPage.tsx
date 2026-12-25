@@ -19,6 +19,7 @@ import {
 } from '@engine';
 import { market, mutate, tell, useWorld } from './data';
 import MarketChart from './market-chart';
+import { TradeTicket } from './Trade';
 import { CoinAvatar } from './design/Visuals';
 import { compact, moment, number, pct } from './shared';
 import './coin-page.css';
@@ -219,6 +220,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
           </div>
         ))}
       </div>
+      <button type="button" className="sim-shortcut" onClick={()=>{const node=document.getElementById('sim-trade-ticket');node?.focus({preventScroll:true});node?.scrollIntoView({block:'start'});}}>{t('К торговле SIM','Open SIM ticket')} <ArrowRight size={13}/></button>
       <div className="cp-body">
         <div className="cp-main">
           <MarketChart
@@ -443,13 +445,14 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
           </div>
         </div>
         <aside className="cp-side">
+          <TradeTicket key={storageKey} coin={c}/>
           <div className="cp-lab">
             <span className="eyebrow">RESEARCH DESK</span>
             <h2>{t('Наблюдение', 'Observation')}</h2>
             <p>
               {t(
-                'Сохраните проект и сравните, что изменится. Портфель не совершает сделок.',
-                'Keep the project and compare later changes. The portfolio never places trades.',
+                'Сохраните проект и сравните, что изменится. Наблюдение не покупает токены.',
+                'Keep the project and compare later changes. Adding an observation does not buy tokens.',
               )}
             </p>
             <button

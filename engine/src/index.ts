@@ -243,3 +243,6 @@ export class MarketEngine {
 }
 function concentratedRisk(pct:number){return Math.max(0,pct-38)*.7}
 export function createMarket(seed=DEFAULT_SEED,options:MarketOptions={}){return new MarketEngine(seed,options)}
+
+// Shared game-only virtual trading model.
+export * from './trading';

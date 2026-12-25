@@ -58,6 +58,18 @@ export function readCredentials(v: unknown) {
 export function readMutation(v: unknown): Mutation {
   const o = record(v);
   switch (o.action) {
+    case "trade": {
+      const limited = Object.hasOwn(o, "limitPrice");
+      keys(o, ["action", "id", "revision", "coinId", "side", "amount", ...(limited ? ["limitPrice"] : [])]);
+      if (typeof o.id !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$/.test(o.id) || !isId(o.coinId)
+        || (o.side !== "buy" && o.side !== "sell") || typeof o.amount !== "number"
+        || !Number.isFinite(o.amount) || o.amount <= 0 || o.amount > Number.MAX_SAFE_INTEGER
+        || typeof o.revision !== "number" || !Number.isSafeInteger(o.revision) || o.revision < 0
+        || (limited && (typeof o.limitPrice !== "number" || !Number.isFinite(o.limitPrice) || o.limitPrice <= 0)))
+        return reject("INVALID_ORDER");
+      return { action: "trade", id: o.id, revision: o.revision, coinId: o.coinId, side: o.side,
+        amount: o.amount, ...(limited ? { limitPrice: o.limitPrice as number } : {}) };
+    }
     case "watch":
     case "portfolio":
       keys(o, ["action", "coinId", "enabled"]);

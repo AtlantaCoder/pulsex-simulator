@@ -2022,3 +2022,8 @@ p {
   font-size: 11px;
   line-height: 1.55;
 }
+
+/* The guest cash badge remains a compact, keyboard-accessible link to positions. */
+.sim-cash-link{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:30px;padding:3px 8px;white-space:nowrap;line-height:1;border:1px solid #2d413d;background:#11201c;color:#a8e7d4;border-radius:4px;font:550 11px/1.2 'JetBrains Mono Variable',monospace;font-variant-numeric:tabular-nums;cursor:pointer}
+.sim-cash-link:hover{border-color:#508477;background:#192b25}
+@media(max-width:540px){.topline .net-status{display:flex;font-size:0;gap:0;min-width:5px}.sim-cash-link{font-size:10px;padding:3px 6px}.topline .breadcrumb{min-width:0}.topline .breadcrumb strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}

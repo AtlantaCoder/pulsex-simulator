@@ -35,3 +35,7 @@ Signed-in account state is checked against the world on the server. Progress pay
 ## Operational limits
 
 This repository is a deployable single-node service, not an already hosted multi-tenant financial product. Use a TLS reverse proxy and a persistent PostgreSQL volume outside development. In-memory transport limits are per process; scaling horizontally requires an explicit proxy and distributed rate-limit design. No payment custody, blockchain, external account connection, real-time external news, order book or real-money mechanism is implemented. No generated game shape is a trading signal.
+
+## Paper-trading boundary
+
+A deterministic, network-free ledger models market orders only in the fictional world, using a local or authoritative server quote. The ledger’s cash is initialized once at $500 SIM; positions are separate from the observation portfolio. A fill records the simulated price, quantity, fee, cash delta and realized result. Prices reflect the game engine, not a real market. A signed-in player cannot substitute a client-provided price or balance; the static Pages edition is a local solo sandbox, not tamper-proof multi-user scoring.

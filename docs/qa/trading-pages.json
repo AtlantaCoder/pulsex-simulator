@@ -1,0 +1,44 @@
+{
+  "browser": "158.0.8127.0",
+  "artifactSHA256": "23c7bf76c85f2f45597f8fcf94d09a5382c7328ecabdf7f90d3786b069b7652b",
+  "legacyUpgrade": true,
+  "viewports": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "freshCash": 500,
+      "cashAfterBuying100": 400,
+      "finalCash": 498.31,
+      "trades": 3,
+      "finalPositionCount": 0,
+      "feeTotal": 0.4,
+      "finalRealized": -1.69,
+      "additionalHTTPorWebSocket": 0,
+      "consoleOrPageErrors": 0,
+      "routes": 12
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "freshCash": 500,
+      "cashAfterBuying100": 400,
+      "finalCash": 498.32,
+      "trades": 3,
+      "finalPositionCount": 0,
+      "feeTotal": 0.4,
+      "finalRealized": -1.68,
+      "additionalHTTPorWebSocket": 0,
+      "consoleOrPageErrors": 0,
+      "routes": 12
+    }
+  ],
+  "twoTabConflict": {
+    "simultaneousIntents": 2,
+    "acceptedFills": 1,
+    "remainingCash": 100
+  }
+}

@@ -2,7 +2,7 @@
 
 **[Play PulseX in the browser](https://atlantacoder.github.io/pulsex-simulator/)** · Guest edition hosted on GitHub Pages. Progress stays on this device. The server-backed version with accounts and synchronized progress is included in this repository.
 
-**A browser game about how a story spreads, not a trading platform.** Follow a fictional headline, compare the projects it inspires, and investigate whether observed activity supports the claim. Save a frame to replay the same sequence later.
+**A fictional market game with a $500 SIM paper account.** Follow a fictional headline, compare the projects it inspires, and investigate whether observed activity supports the claim. Save a frame to replay the same sequence later.
 
 [Русский](README_RU.md) · [Architecture](docs/ARCHITECTURE.md) · [API](server/API.md) · [Deployment](docs/DEPLOYMENT.md) · [QA](QA_REPORT.md) · [Security report](SECURITY_REPORT.md)
 
@@ -28,6 +28,12 @@ Stop with `docker compose down` (the named database volume is retained). Never s
 
 For a self-contained guest-only HTML file, use `npm ci && npm run build:offline`, then open `dist-offline/PulseX-Offline.html` in a JavaScript-capable browser. No HTTP, WebSocket, registration or account sync is available or attempted in this edition. The full-stack edition above provides account functionality. File-URL storage policies vary between browsers.
 
+## Your first simulated order
+
+Open any coin from **Pulse**, enter a SIM budget in the ticket and review the estimated quantity, fee and market impact. Buy to open a position. Use **Sell** to reduce it by token quantity or close it. Open the cash badge or **Portfolio** to inspect cash, open positions, realized/unrealized results and filled orders. The observation list remains separate; saving a coin there never places an order.
+
+Each new paper ledger starts with $500 SIM once, not every time the page loads. Guest books belong to this browser and disappear if site data is cleared. Account and guest books do not merge. No real money can be deposited, transferred, won or withdrawn.
+
 ## Your first investigation
 
 1. Open **Pulse**. Look across New Pairs, Final Stretch and Migrated. Compare activity, holder distribution and the warning signals rather than relying on one percentage.
@@ -46,7 +52,7 @@ For a self-contained guest-only HTML file, use `npm ci && npm run build:offline`
 | Investigations · Achievements | Evidence-based cases, explanations, study milestones and accuracy. |
 | Profile · Settings | Guest/account identity, persistent progress, language, reading density and lower-power preferences. |
 
-The default shared world has **120 active projects**. The engine allows up to 1,000 per instance. It models attention, community, market sentiment, liquidity, concentration, news cycles and nine NPC roles. All projects, providers of news, events, avatars and balances shown are fictional. There are **no wallets, orders, deposits, cash-outs, prizes, external price feeds or exchange integrations**. No real money is involved.
+The default shared world has **120 active projects**. The engine allows up to 1,000 per instance. It models attention, community, market sentiment, liquidity, concentration, news cycles and nine NPC roles. All projects, providers of news, events, avatars and balances shown are fictional. There are **no real wallets, real orders, deposits, cash-outs, prizes, external price feeds or exchange integrations**. No real money is involved.
 
 ## Develop
 

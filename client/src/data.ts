@@ -1,11 +1,14 @@
 import { create } from 'zustand';
 import { offlineEdition } from './edition';
+import { displayedGuestAccount, executeGuest, GUEST_TRADE_KEY } from './guest-trading';
+import type { TradeOrder, TradeFill } from '../../engine/src/trade-types';
 import { createMarket, type MarketSnapshot } from '@engine';
 import { safeGet, safeSet, type Lang } from './shared';
 import type { Progress, User, Mutation } from '../../server/src/contract';
 
 const PKEY = 'guestProgress';
 const defaults = (): Progress => ({
+  trading: displayedGuestAccount(),
   watchlist: [],
   portfolio: [],
   notes: {},
@@ -21,7 +24,7 @@ function guestProgress(): Progress {
   try {
     const p: unknown = JSON.parse(safeGet(PKEY) || 'null');
     if (!p || typeof p !== 'object') return defaults();
-    const m = { ...defaults(), ...p } as Progress;
+    const m = { ...defaults(), ...p, trading: displayedGuestAccount() } as Progress;
     if (
       ![m.watchlist, m.portfolio, m.studied, m.investigations, m.replays].every(
         Array.isArray,
@@ -136,7 +139,11 @@ async function syncIdentity(active: () => boolean = () => true) {
     );
     if (captured === authEpoch && active()) {
       if (get().user?.id !== x.user?.id) authEpoch++;
-      set({ user: x.user, progress: x.progress || guestProgress() });
+      const previous=get();
+      const p=x.progress || guestProgress();
+      // A slower /me issued before a fill must not roll a newer wallet back.
+      if(x.user&&previous.user?.id===x.user.id&&previous.progress.trading?.revision>p.trading?.revision) p.trading=previous.progress.trading;
+      set({ user: x.user, progress: p });
       return true;
     }
   } catch {
@@ -163,6 +170,12 @@ function sync(c: Clock) {
 }
 let revision = 0;
 export function connectWorld() {
+  const guestStorage = (event:StorageEvent) => {
+    if((event.key===GUEST_TRADE_KEY || event.key===null) && !get().user) {
+      set({progress:{...get().progress,trading:displayedGuestAccount()}});
+    }
+  };
+  window.addEventListener('storage',guestStorage);
   if (offlineEdition) {
     set({
       status: 'offline',
@@ -189,6 +202,7 @@ export function connectWorld() {
     return () => {
       window.clearInterval(timer);
       window.removeEventListener('pagehide', persistFrame);
+      window.removeEventListener('storage',guestStorage);
       persistFrame();
     };
   }
@@ -313,6 +327,7 @@ export function connectWorld() {
     clearInterval(local);
     window.removeEventListener('online', wake);
     window.removeEventListener('focus', focus);
+    window.removeEventListener('storage',guestStorage);
     ws?.close();
   };
 }
@@ -440,6 +455,7 @@ function localMutation(p: Progress, m: Mutation): Progress {
 }
 let queue: Promise<unknown> = Promise.resolve();
 export function mutate(m: Mutation): Promise<boolean> {
+  if(m.action==='trade') return submitTrade(m,get().user?.id||'guest').then(r=>Boolean(r.fill));
   const expected = get().user?.id || 'guest';
   const run = async () => {
     if ((get().user?.id || 'guest') !== expected) return false;
@@ -451,7 +467,7 @@ export function mutate(m: Mutation): Promise<boolean> {
         ? await request<Progress>('/api/progress', m, expected)
         : localMutation(old.progress, m);
       if ((get().user?.id || 'guest') !== expected) return false;
-      if (!old.user) safeSet(PKEY, JSON.stringify(p));
+      if (!old.user) { p.trading=displayedGuestAccount(); safeSet(PKEY, JSON.stringify({...p,trading:undefined})); }
       set({ progress: p });
       return true;
     } catch (e) {
@@ -484,4 +500,42 @@ export function mutate(m: Mutation): Promise<boolean> {
 export function changeLanguage(lang: Lang) {
   const s = get().progress.settings;
   return mutate({ action: 'settings', ...s, language: lang });
+}
+
+type TradeResult = {fill?:TradeFill;error?:string};
+export function submitTrade(order:TradeOrder, expected:string):Promise<TradeResult> {
+  const epoch=authEpoch;
+  const same=()=> (get().user?.id||'guest')===expected && epoch===authEpoch;
+  const run=async():Promise<TradeResult>=>{
+    if(!same()) return {error:'IDENTITY_CHANGED'};
+    set({busy:true});
+    try {
+      const current=get(); let next:Progress;
+      if(current.user) {
+        if(current.status!=='live') return {error:'OFFLINE'};
+        next=await request<Progress>('/api/progress',{...order,action:'trade'},expected);
+      } else {
+        const trading=await executeGuest(order,()=>{
+          if(!same()) throw Error('IDENTITY_CHANGED');
+          const snap=get().snapshot, active=snap.coins.find(c=>c.id===order.coinId);
+          const coin=active || (order.side==='sell' ? eng.detail(order.coinId)?.coin : undefined);
+          if(!coin) throw Error('INVALID_MARKET');
+          return {market:coin,time:snap.time};
+        });
+        next={...get().progress,trading};
+      }
+      if(!same()) return {error:'IDENTITY_CHANGED'};
+      set({progress:next});
+      const fill=next.trading.history.find(f=>f.id===order.id);
+      if(!fill) return {error:'NO_RECEIPT'};
+      return {fill};
+    } catch (e) {
+      if((e as {status?:number}).status===401 || (e as {status?:number}).status===409) {
+        await syncIdentity(); if(!same()) return {error:'IDENTITY_CHANGED'};
+      }
+      if(!get().user) set({progress:{...get().progress,trading:displayedGuestAccount()}});
+      return {error:(e as {code?:string})?.code || (e as Error)?.message || 'UNKNOWN'};
+    } finally {set({busy:false});}
+  };
+  const result=queue.then(run,run); queue=result; return result;
 }

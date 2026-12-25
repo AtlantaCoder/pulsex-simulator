@@ -12,6 +12,7 @@ model Player {
   createdAt    DateTime @default(now())
   state        PlayerState?
   sessions     Session[]
+  tradeReceipts GameTradeReceipt[]
 }
 model PlayerState {
   playerId String @id @db.Uuid
@@ -31,4 +32,14 @@ model World {
   id         String @id @db.VarChar(32)
   seed       String @db.VarChar(64)
   startedAt  DateTime @default(now())
+}
+
+
+// Retains a small fingerprint of every accepted paper order, never real money.
+model GameTradeReceipt {
+  playerId   String @db.Uuid
+  orderId    String @db.VarChar(96)
+  intent     Json   @db.JsonB
+  player     Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  @@id([playerId, orderId])
 }
