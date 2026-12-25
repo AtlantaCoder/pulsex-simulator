@@ -13,7 +13,7 @@ const out=process.env.PULSE_QA_ARTIFACTS||'test-results/launch';await mkdir(out,
 try{
  const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ru-RU'});p.setDefaultTimeout(45000);
  const errors=[],network=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});p.on('request',r=>{if(r.url().startsWith('http')&&(r.url()!==origin||r.resourceType()!=='document'))network.push(r.url())});
- const nav=route=>p.evaluate(r=>{location.hash=r},route),id=key=>p.getByTestId(key),K='pulsex:v1.8:guestStudio';
+ const nav=route=>p.evaluate(r=>{location.hash=r},route),id=key=>p.getByTestId(key),K='pulsex:v1.8.1:guestStudio';
  await p.goto(origin+'#studio');await expect(id('studio-token-name')).toBeVisible();console.log('studio loaded');
  const baseIds=await id('studio-news-coin').locator('option[value^="px-"]').evaluateAll(x=>x.map(e=>e.value));assert.equal(baseIds.length,120);
  await id('studio-token-name').fill('Лунный маяк');await id('studio-token-ticker').fill('BEACONQA');await id('studio-token-description').fill('Вымышленный персонаж игрового рынка.');await id('studio-token-theme').selectOption('space');await id('studio-token-create').click();

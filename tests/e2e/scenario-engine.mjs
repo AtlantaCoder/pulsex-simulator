@@ -14,7 +14,7 @@ assert.equal(appendStudioAttention(state,{coinId:key},{...w,createdTick:at+10}),
 assert.throws(()=>appendStudioAttention(state,{coinId:second},meta('sw',100,at+119)),{code:'COOLDOWN'});
 const next=appendStudioAttention(state,{coinId:second},meta('sw',100,at+120));assert.equal(next.attention.length,2);
 assert.throws(()=>appendStudioAttention(before,{coinId:id('sc',200)},w),{code:'NOT_FOUND'});
-let max=state;for(let i=1;i<STUDIO_MAX_ATTENTION;i++)max=appendStudioAttention(max,{coinId:key},meta('sw',200+i,at+i*120));assert(isStudioState(max));assert.throws(()=>appendStudioAttention(max,{coinId:key},meta('sw',230,at+STUDIO_MAX_ATTENTION*120)),{code:'LIMIT'});
+let max=state;for(let i=1;i<STUDIO_MAX_ATTENTION;i++)max=appendStudioAttention(max,{coinId:key},meta('sw',200+i,at+i*120));assert(isStudioState(max));assert.throws(()=>appendStudioAttention(max,{coinId:key},meta('sw',200+STUDIO_MAX_ATTENTION+1,at+STUDIO_MAX_ATTENTION*120)),{code:'LIMIT'});
 const build=s=>createMarket(seed,{count,model:'crowd-2'}).setStudio(s),eng=build(state).seek(at-1),control=build(before).seek(at-1);
 const facts=e=>e.snapshot().coins.map(c=>[c.id,c.price,c.volume,c.baseReserve,c.quoteReserve]);assert.deepEqual(facts(eng),facts(control));assert(!eng.newsById(w.id));assert(!eng.coin(key).interestWave);assert.equal(eng.coin(key).topic,'politics');assert.equal(eng.coin(second).topic,'ai');
 const beforeNPC=eng.detail(key).participants;assert(beforeNPC.length===72&&beforeNPC.every(n=>n.initialCash>0&&n.cash>=0&&n.tokens>=0&&!n.awareNews?.some(x=>x.id===w.id)));

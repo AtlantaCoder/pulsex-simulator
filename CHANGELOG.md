@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.1 · Private exercise history capacity hotfix
+
+- Raise the preserved per-save scenario history cap from 16 to 512. The 17th recorded exercise can be launched immediately when the applicable existing cooldown expires; old valid events are never silently dropped or changed.
+- Clearly separate history capacity, the actual cooldown, and other launch eligibility in the scenario desk. Paginate older receipts; retain account and private guest state, full owned SIM sales, historical model frames, and the independent public-news feed.
+- Retain the full OHLCV regression assertions with an explicit bounded time budget for the long sweep; previous-version wallet migration checks require actual current-model receipts while keeping historic receipts byte-for-byte unchanged.
+
 ## 1.8.0 · Configurable fictional market exercises and dated real-world context
 - Add three strength choices and five duration choices to private Pump/Dump simulation events, with bounded shared cooldown/quotas and immutable receipts.
 - Extend deterministic seeded NPC psychology, risk and funded action models; maintain 40,320 independent participants and explicit older-model archives. No target-price setters, guaranteed moves, real trading or externally transmitted private events.

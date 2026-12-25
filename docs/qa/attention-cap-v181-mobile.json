@@ -1,0 +1,41 @@
+{
+  "sha": "a61e67fb10234fe1130f9ea71e28f422647d23487b9d9f69ac3be67af0bc72f5",
+  "oldSHA256": "25926fa0215aa2dfee2c2d53422d6463c4a91b844f98cd76580781c76d635fb2",
+  "browser": "158.0.8127.0",
+  "viewport": [
+    390,
+    844
+  ],
+  "prior16Authentic": true,
+  "sameSeed": true,
+  "supportedPoolCount": 12,
+  "preservedTicks": 1990,
+  "oldBlockedCooldown0": true,
+  "newCap": 512,
+  "actual17th": true,
+  "readyMs": 3100,
+  "oldReadyMs": 3125,
+  "retainedAllHistoryAndOldWalletBonus": true,
+  "actualPagedHistory": true,
+  "configuration": {
+    "kind": "dump",
+    "strength": "strong",
+    "duration": 30
+  },
+  "actualRecipients": 4368,
+  "initialCooldown": 119,
+  "newCooldown": 118,
+  "actualReceiptTrades": {
+    "buys": 6,
+    "sells": 31
+  },
+  "actualTaggedRows": 60,
+  "realReadOnlyCards": 24,
+  "rawDigest": "993ae5e1217a6fe57fd0e2667b7ab3ce1dad226427a710bb07a50381efcadf7e",
+  "interceptedFixedPublicGETs": 1,
+  "unexpectedRequests": 0,
+  "consoleErrors": 0,
+  "reloaded17": true,
+  "oldSavedReplayMetadataPreserved": true,
+  "notes": "Fixture is synthetic, built from original b1ea201 reducer and its actual prior wallet plus genuine crowd-5 trade. 12-pool supported clock for rapid aging test. Exact Pages origin and raw feed replayed with local browser interception, no actual public requests."
+}

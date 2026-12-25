@@ -2,7 +2,9 @@
 import {canPublishAt} from './world-identity';
 export const STUDIO_LIFETIME_TICKS=7*86400;
 export const STUDIO_MAX_COINS=12, STUDIO_MAX_POSTS=40, STUDIO_NEWS_DURATION=90;
-export const STUDIO_MAX_ATTENTION=16, STUDIO_ATTENTION_COOLDOWN=120;
+// Keep the full immutable timeline used for causal replay and receipts.
+// A bounded larger history replaces the first release's 16-event limit.
+export const STUDIO_MAX_ATTENTION=512, STUDIO_ATTENTION_COOLDOWN=120;
 export const STUDIO_STRENGTHS=['normal','strong','extreme'] as const;
 export type StudioStrength=typeof STUDIO_STRENGTHS[number];
 export const STUDIO_WAVE_DURATIONS=[30,60,90,180,300] as const;

@@ -86,7 +86,7 @@ describe('independent fictional negative-risk scenario and live-ledger migration
   expect(()=>appendStudioAttention(s,draft,{...stamp('sw',13,at+120),requestId:s.attention![0].requestId})).toThrow();
   let many=s;for(let i=1;i<=14;i++)many=appendStudioAttention(many,i%2?{coinId:target}:draft,stamp('sw',i+20,at+i*120));
   expect(many.attention).toHaveLength(16);expect(isStudioState(many)).toBe(true);
-  expect(()=>appendStudioAttention(many,draft,stamp('sw',99,at+15*120))).toThrow();
+  expect(appendStudioAttention(many,draft,stamp('sw',99,at+15*120)).attention).toHaveLength(17);
  });
  it('country and political-looking text remain neutral local fictional topic labels with differing simulated NPC assessments',()=>{
   const world=classifyStudioContext('Россия Russia');

@@ -1,0 +1,427 @@
+{
+  "commit": "b1ea201",
+  "source": "exact previous v1.8 studio reducer; older wallet and first receipts from v171-v18-qa fixture",
+  "seed": "qa-v171-sale",
+  "count": 2,
+  "tick": 2660,
+  "studio": {
+    "version": 1,
+    "coins": [
+      {
+        "name": "Fictional robot lab",
+        "ticker": "OLDLAB",
+        "description": "A wholly imaginary AI simulation",
+        "theme": "ai",
+        "id": "sc-00000000-0000-4000-8000-000000000001",
+        "seed": "qa-v171-sale",
+        "createdTick": 10,
+        "requestId": "old-v17-sc-1",
+        "broadcastLaunch": true,
+        "contextual": true
+      }
+    ],
+    "posts": [
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "title": "Imaginary lab dispatch",
+        "body": "Entirely fictional private dispatch.",
+        "kind": "fake",
+        "id": "sn-00000000-0000-4000-8000-000000000002",
+        "seed": "qa-v171-sale",
+        "createdTick": 30,
+        "requestId": "old-v17-sn-2",
+        "broadcast": true,
+        "contextual": true
+      }
+    ],
+    "attention": [
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "id": "sw-00000000-0000-4000-8000-000000000003",
+        "seed": "qa-v171-sale",
+        "createdTick": 70,
+        "requestId": "old-v17-sw-3"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "kind": "dump",
+        "id": "sw-00000000-0000-4000-8000-000000000004",
+        "seed": "qa-v171-sale",
+        "createdTick": 190,
+        "requestId": "old-v17-sw-4"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "strength": "normal",
+        "duration": 60,
+        "id": "sw-e1800000-0000-4000-8000-000000000002",
+        "seed": "qa-v171-sale",
+        "createdTick": 350,
+        "requestId": "v180-full-history-2"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "kind": "dump",
+        "strength": "extreme",
+        "duration": 180,
+        "id": "sw-e1800000-0000-4000-8000-000000000003",
+        "seed": "qa-v171-sale",
+        "createdTick": 470,
+        "requestId": "v180-full-history-3"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "strength": "strong",
+        "duration": 60,
+        "id": "sw-e1800000-0000-4000-8000-000000000004",
+        "seed": "qa-v171-sale",
+        "createdTick": 680,
+        "requestId": "v180-full-history-4"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "kind": "dump",
+        "strength": "normal",
+        "duration": 180,
+        "id": "sw-e1800000-0000-4000-8000-000000000005",
+        "seed": "qa-v171-sale",
+        "createdTick": 800,
+        "requestId": "v180-full-history-5"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "strength": "extreme",
+        "duration": 60,
+        "id": "sw-e1800000-0000-4000-8000-000000000006",
+        "seed": "qa-v171-sale",
+        "createdTick": 1010,
+        "requestId": "v180-full-history-6"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "kind": "dump",
+        "strength": "strong",
+        "duration": 180,
+        "id": "sw-e1800000-0000-4000-8000-000000000007",
+        "seed": "qa-v171-sale",
+        "createdTick": 1130,
+        "requestId": "v180-full-history-7"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "strength": "normal",
+        "duration": 60,
+        "id": "sw-e1800000-0000-4000-8000-000000000008",
+        "seed": "qa-v171-sale",
+        "createdTick": 1340,
+        "requestId": "v180-full-history-8"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "kind": "dump",
+        "strength": "extreme",
+        "duration": 180,
+        "id": "sw-e1800000-0000-4000-8000-000000000009",
+        "seed": "qa-v171-sale",
+        "createdTick": 1460,
+        "requestId": "v180-full-history-9"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "strength": "strong",
+        "duration": 60,
+        "id": "sw-e1800000-0000-4000-8000-000000000010",
+        "seed": "qa-v171-sale",
+        "createdTick": 1670,
+        "requestId": "v180-full-history-10"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "kind": "dump",
+        "strength": "normal",
+        "duration": 180,
+        "id": "sw-e1800000-0000-4000-8000-000000000011",
+        "seed": "qa-v171-sale",
+        "createdTick": 1790,
+        "requestId": "v180-full-history-11"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "strength": "extreme",
+        "duration": 60,
+        "id": "sw-e1800000-0000-4000-8000-000000000012",
+        "seed": "qa-v171-sale",
+        "createdTick": 2000,
+        "requestId": "v180-full-history-12"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "kind": "dump",
+        "strength": "strong",
+        "duration": 180,
+        "id": "sw-e1800000-0000-4000-8000-000000000013",
+        "seed": "qa-v171-sale",
+        "createdTick": 2120,
+        "requestId": "v180-full-history-13"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "strength": "normal",
+        "duration": 60,
+        "id": "sw-e1800000-0000-4000-8000-000000000014",
+        "seed": "qa-v171-sale",
+        "createdTick": 2330,
+        "requestId": "v180-full-history-14"
+      },
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "kind": "dump",
+        "strength": "extreme",
+        "duration": 180,
+        "id": "sw-e1800000-0000-4000-8000-000000000015",
+        "seed": "qa-v171-sale",
+        "createdTick": 2450,
+        "requestId": "v180-full-history-15"
+      }
+    ]
+  },
+  "account": {
+    "version": 1,
+    "guestGrant": {
+      "id": "studio-owner-1000",
+      "cents": 100000,
+      "afterRevision": 0
+    },
+    "revision": 5,
+    "cash": 1484.68,
+    "realized": -0.32,
+    "fees": 0.34,
+    "positions": [
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "ticker": "OLDLAB",
+        "quantity": 249.670399,
+        "cost": 15
+      }
+    ],
+    "history": [
+      {
+        "id": "prior-v171-full-sale",
+        "coinId": "px-1ovz6ub-t-1",
+        "side": "sell",
+        "amount": 15.429092,
+        "revision": 5,
+        "ticker": "ALMAU",
+        "time": 1773849885,
+        "referencePrice": 13.036717608745954,
+        "price": 4.761135118435027,
+        "quantity": 15.429092,
+        "gross": 73.45,
+        "fee": 0.15,
+        "impactBps": 6348,
+        "cashDelta": 73.3,
+        "realized": -0.32,
+        "amm": {
+          "baseReserve": 8.87671554875709,
+          "quoteReserve": 115.72323390231055,
+          "flow": {
+            "id": "prior-v171-full-sale",
+            "coinId": "px-1ovz6ub-t-1",
+            "time": 1773849885,
+            "side": "sell",
+            "factor": 0.3652096533287581,
+            "quantity": 15.429092,
+            "notional": 73.45999176676493,
+            "price": 4.761135118435027,
+            "model": "crowd-4"
+          }
+        }
+      },
+      {
+        "id": "old-v17-owned-buy-2",
+        "coinId": "px-1ovz6ub-t-1",
+        "side": "buy",
+        "amount": 33.08,
+        "revision": 4,
+        "ticker": "ALMAU",
+        "time": 1773849885,
+        "referencePrice": 6.660045431073998,
+        "price": 9.31800040493294,
+        "quantity": 3.542605,
+        "gross": 33.01,
+        "fee": 0.07,
+        "impactBps": 3991,
+        "cashDelta": -33.08,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 12.41932054875709,
+          "quoteReserve": 82.71323907779308,
+          "flow": {
+            "id": "old-v17-owned-buy-2",
+            "coinId": "px-1ovz6ub-t-1",
+            "time": 1773849885,
+            "side": "buy",
+            "factor": 1.399089616034394,
+            "quantity": 3.542605,
+            "notional": 33.009994824517456,
+            "price": 9.31800040493294,
+            "model": "crowd-4"
+          }
+        }
+      },
+      {
+        "id": "old-v17-owned-buy-1",
+        "coinId": "px-1ovz6ub-t-1",
+        "side": "buy",
+        "amount": 23.64,
+        "revision": 3,
+        "ticker": "ALMAU",
+        "time": 1773849885,
+        "referencePrice": 3.4028562827163724,
+        "price": 4.760585829318344,
+        "quantity": 4.955272,
+        "gross": 23.59,
+        "fee": 0.05,
+        "impactBps": 3990,
+        "cashDelta": -23.64,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 17.37459254875709,
+          "quoteReserve": 59.12324141417512,
+          "flow": {
+            "id": "old-v17-owned-buy-1",
+            "coinId": "px-1ovz6ub-t-1",
+            "time": 1773849885,
+            "side": "buy",
+            "factor": 1.3989970289071825,
+            "quantity": 4.955272,
+            "notional": 23.589997663617968,
+            "price": 4.760585829318344,
+            "model": "crowd-4"
+          }
+        }
+      },
+      {
+        "id": "old-v17-owned-buy-0",
+        "coinId": "px-1ovz6ub-t-1",
+        "side": "buy",
+        "amount": 16.9,
+        "revision": 2,
+        "ticker": "ALMAU",
+        "time": 1773849885,
+        "referencePrice": 1.7388125060550323,
+        "price": 2.432473856117505,
+        "quantity": 6.931215,
+        "gross": 16.86,
+        "fee": 0.04,
+        "impactBps": 3989,
+        "cashDelta": -16.9,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 24.305807548757087,
+          "quoteReserve": 42.26324213554563,
+          "flow": {
+            "id": "old-v17-owned-buy-0",
+            "coinId": "px-1ovz6ub-t-1",
+            "time": 1773849885,
+            "side": "buy",
+            "factor": 1.3989282039592825,
+            "quantity": 6.931215,
+            "notional": 16.859999278629495,
+            "price": 2.432473856117505,
+            "model": "crowd-4"
+          }
+        }
+      },
+      {
+        "id": "old-v17-custom-buy",
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "side": "buy",
+        "amount": 15,
+        "revision": 1,
+        "ticker": "OLDLAB",
+        "time": 1773849885,
+        "referencePrice": 0.059867732210874165,
+        "price": 0.05995905015421284,
+        "quantity": 249.670399,
+        "gross": 14.97,
+        "fee": 0.03,
+        "impactBps": 15,
+        "cashDelta": -15,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 163932.73247671447,
+          "quoteReserve": 9814.280928512817,
+          "flow": {
+            "id": "old-v17-custom-buy",
+            "coinId": "sc-00000000-0000-4000-8000-000000000001",
+            "time": 1773849885,
+            "side": "buy",
+            "factor": 1.0015253282522383,
+            "quantity": 249.670399,
+            "notional": 14.969999975663331,
+            "price": 0.05995905015421284,
+            "model": "crowd-4"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "old-v17-custom-buy",
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "time": 1773849885,
+        "side": "buy",
+        "factor": 1.0015253282522383,
+        "quantity": 249.670399,
+        "notional": 14.969999975663331,
+        "price": 0.05995905015421284,
+        "model": "crowd-4"
+      },
+      {
+        "id": "old-v17-owned-buy-0",
+        "coinId": "px-1ovz6ub-t-1",
+        "time": 1773849885,
+        "side": "buy",
+        "factor": 1.3989282039592825,
+        "quantity": 6.931215,
+        "notional": 16.859999278629495,
+        "price": 2.432473856117505,
+        "model": "crowd-4"
+      },
+      {
+        "id": "old-v17-owned-buy-1",
+        "coinId": "px-1ovz6ub-t-1",
+        "time": 1773849885,
+        "side": "buy",
+        "factor": 1.3989970289071825,
+        "quantity": 4.955272,
+        "notional": 23.589997663617968,
+        "price": 4.760585829318344,
+        "model": "crowd-4"
+      },
+      {
+        "id": "old-v17-owned-buy-2",
+        "coinId": "px-1ovz6ub-t-1",
+        "time": 1773849885,
+        "side": "buy",
+        "factor": 1.399089616034394,
+        "quantity": 3.542605,
+        "notional": 33.009994824517456,
+        "price": 9.31800040493294,
+        "model": "crowd-4"
+      },
+      {
+        "id": "prior-v171-full-sale",
+        "coinId": "px-1ovz6ub-t-1",
+        "time": 1773849885,
+        "side": "sell",
+        "factor": 0.3652096533287581,
+        "quantity": 15.429092,
+        "notional": 73.45999176676493,
+        "price": 4.761135118435027,
+        "model": "crowd-4"
+      }
+    ]
+  }
+}

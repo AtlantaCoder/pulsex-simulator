@@ -107,14 +107,60 @@ describe("PostgreSQL bounded private fictional attention scenarios",()=>{
     now+=(STUDIO_ATTENTION_COOLDOWN-(c.tick-firstAt))*1000;
     const variants=[pump(coinId),pump(coinId)];const responses=await Promise.all(variants.map(x=>post(a,x)));
     expect(responses.map(r=>r.statusCode).sort()).toEqual([200,429]);
-    for(let i=2;i<STUDIO_MAX_ATTENTION;i++){
+    // First exercise the old lifetime boundary with genuine authenticated API
+    // writes. The existing v1.8 receipts, wallet and trade IDs must survive.
+    for(let i=2;i<16;i++){
       now+=STUDIO_ATTENTION_COOLDOWN*1000;
       const r=await post(a,pump(coinId));expect(r.statusCode,r.body).toBe(200);
     }
+    const prior16=await read(a),otherBefore=await stored(actors[1]);
+    const receipts=await db.gameTradeReceipt.findMany({where:{playerId:a.id},orderBy:{orderId:"asc"}});
+    expect(prior16.studio.attention).toHaveLength(16);expect(prior16.trading.cash).toBe(495);
+    const [oldNative]=await db.$queryRaw<{attention:string}[]>`
+      SELECT (data->'studio'->'attention')::text AS attention FROM "PlayerState" WHERE "playerId"=${a.id}::uuid
+    `;
+    const seventeenth=pump(coinId),during16=await post(a,seventeenth);
+    expect(during16.statusCode,during16.body).toBe(429);expect(during16.json().error).toBe("STUDIO_COOLDOWN");
+    now+=STUDIO_ATTENTION_COOLDOWN*1000;
+    const [first17,repeat17]=await Promise.all([post(a,seventeenth),post(a,seventeenth)]);
+    expect(first17.statusCode,first17.body).toBe(200);expect(repeat17.statusCode,repeat17.body).toBe(200);
+    const accepted=first17.json<Progress>();expect(repeat17.json()).toEqual(accepted);
+    expect(accepted.studio.attention).toHaveLength(17);
+    expect(accepted.studio.attention!.slice(0,16)).toEqual(prior16.studio.attention);
+    expect(accepted.studio.attention![16]).toMatchObject({requestId:seventeenth.requestId,coinId});
+    const [native]=await db.$queryRaw<{attention:string}[]>`
+      SELECT ((data->'studio'->'attention')-16)::text AS attention FROM "PlayerState" WHERE "playerId"=${a.id}::uuid
+    `;
+    expect(native).toEqual(oldNative);expect(await gameStored(a)).toBe(before);
+    expect(await stored(actors[1])).toBe(otherBefore);
+    expect((await app.inject({method:"GET",url:"/api/market"})).body).not.toContain(accepted.studio.attention![16].id);
+    const blocked=await post(a,pump(coinId));expect(blocked.statusCode).toBe(429);expect(blocked.json().error).toBe("STUDIO_COOLDOWN");
+    // Populate the remainder of the bounded history with valid immutable rows
+    // at the exact same cooldown interval. Avoid hundreds of sequential HTTP
+    // requests that would test transport rate limits rather than the stored
+    // quota. The full database round-trip is still verified by the API.
+    expect(STUDIO_MAX_ATTENTION).toBe(512);
+    const attention=[...accepted.studio.attention!],last=attention.at(-1)!;
+    for(let i=17;i<STUDIO_MAX_ATTENTION;i++)attention.push({...last,
+      id:"sw-"+randomUUID(),requestId:randomUUID(),createdTick:last.createdTick+(i-16)*STUDIO_ATTENTION_COOLDOWN});
+    now+=(STUDIO_MAX_ATTENTION-17)*STUDIO_ATTENTION_COOLDOWN*1000;
+    const capped={...accepted,studio:{...accepted.studio,attention}};
+    await db.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,'{studio}',${JSON.stringify(capped.studio)}::jsonb) WHERE "playerId"=${a.id}::uuid`;
     expect((await read(a)).studio.attention).toHaveLength(STUDIO_MAX_ATTENTION);
     now+=STUDIO_ATTENTION_COOLDOWN*1000;
-    const excess=await post(a,pump(coinId));expect(excess.statusCode,excess.body).toBe(409);
-    expect(excess.json().error).toBe("STUDIO_LIMIT");
+    const exactCap=await stored(a),excess=await post(a,pump(coinId));
+    expect(excess.statusCode,excess.body).toBe(409);expect(excess.json().error).toBe("STUDIO_LIMIT");
+    expect((await post(a,seventeenth)).statusCode).toBe(200);expect(await stored(a)).toBe(exactCap);
+    // Neither supplied history nor a forged >512 persistent state can bypass
+    // the bound. A corrupt row fails closed, without touching cash or receipts.
+    const forgedRequest=await post(a,{...pump(coinId),attention:[]});expect(forgedRequest.statusCode).toBe(400);
+    const overCap={...capped,studio:{...capped.studio,attention:[...attention,{...last,id:"sw-"+randomUUID(),requestId:randomUUID(),createdTick:attention.at(-1)!.createdTick+STUDIO_ATTENTION_COOLDOWN}]}};
+    await db.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,'{studio}',${JSON.stringify(overCap.studio)}::jsonb) WHERE "playerId"=${a.id}::uuid`;
+    const corruptRaw=await stored(a),corrupt=await post(a,pump(coinId));
+    expect(corrupt.statusCode,corrupt.body).toBe(503);expect(await stored(a)).toBe(corruptRaw);
+    expect(await gameStored(a)).toBe(before);expect(await stored(actors[1])).toBe(otherBefore);
+    expect(await db.gameTradeReceipt.findMany({where:{playerId:a.id},orderBy:{orderId:"asc"}})).toEqual(receipts);
+    await db.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,'{studio}',${JSON.stringify(capped.studio)}::jsonb) WHERE "playerId"=${a.id}::uuid`;
     now+=8*86400*1000; // Original listing no longer active; exact retry still works.
     const original=await stored(a);
     expect((await post(a,firstIntent)).statusCode).toBe(200);

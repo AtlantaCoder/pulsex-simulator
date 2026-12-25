@@ -81,6 +81,6 @@ describe('independent configured SIM stress-wave integrity',()=>{
   const old=state().attention![0];expect(appendStudioAttention(s,{coinId:target,strength:'normal',duration:90},{...old,createdTick:at+500})).toBe(s);
   let many=normal;for(let i=1;i<=12;i++)many=appendStudioAttention(many,{coinId:target},stamp('sw',i+20,at+330+i*120));
   expect(many.attention).toHaveLength(16);expect(isStudioState(many)).toBe(true);
-  expect(()=>appendStudioAttention(many,draft,stamp('sw',99,at+330+13*120))).toThrow();
+  expect(appendStudioAttention(many,draft,stamp('sw',99,at+330+13*120)).attention).toHaveLength(17);
  });
 });

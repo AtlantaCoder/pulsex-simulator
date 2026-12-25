@@ -80,7 +80,7 @@ describe('independent private fictional interest-wave audit',()=>{
   expect(()=>appendStudioAttention(s,draft,stamp('sw',2,at+119))).toThrow();
   let many=s;for(let i=1;i<16;i++)many=appendStudioAttention(many,draft,stamp('sw',i+2,at+i*120));
   expect(many.attention).toHaveLength(16);expect(many.posts).toEqual(s.posts);expect(isStudioState(many)).toBe(true);
-  expect(()=>appendStudioAttention(many,draft,stamp('sw',50,at+16*120))).toThrow();
+  expect(appendStudioAttention(many,draft,stamp('sw',50,at+16*120)).attention).toHaveLength(17);
   expect(()=>appendStudioAttention(s,draft,{...meta,requestId:s.coins[0].requestId})).toThrow();
  });
  it('new contextual text is fictional label metadata and rejects author-supplied scope; preserves old unmarked semantics',()=>{

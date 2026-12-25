@@ -28,6 +28,10 @@ Stop with `docker compose down` (the named database volume is retained). Never s
 
 For a self-contained guest-only HTML file, use `npm ci && npm run build:offline`, then open `dist-offline/PulseX-Offline.html` in a JavaScript-capable browser. No HTTP, WebSocket, registration or account sync is available or attempted in this edition. The full-stack edition above provides account functionality. File-URL storage policies vary between browsers.
 
+## Scenario capacity hotfix · v1.8.1
+
+Private exercise history now supports up to 512 retained events per private save, including the original 16. Once the actual cooldown is over, another exercise is eligible without resetting the existing wallet, history or historical replay. The desk explains whether it is ready, waiting, or at the capacity limit. Historical receipts are paginated, never silently pruned.
+
 ## Configurable fictional market exercises and public context · v1.8
 
 Studio supports three levels (**Normal, Strong, Extreme**) for both fictional attention (Pump) and confidence-risk (Dump) waves, with configurable 30, 60, 90, 180 or 300 simulated seconds. Confirm a private event for an active fictional listing. The same 336 genuinely funded virtual characters per pool make their own decisions; their modeled attention, experience, risk, goals and emotions affect real SIM swaps rather than setting a price. Higher levels can produce larger or longer moves, but no particular price direction, percentage or return is guaranteed. Both wave directions share one bounded event quota and cooldown, which prevents overlapping private exercises. Event records contain their real publication tick, strength, duration, actual recipients and executed swap counts. The crowd-5 engine preserves explicit crowd-4, crowd-3 and crowd-2 historical replay choices. No real assets, market orders, wallet connections or external actions exist.

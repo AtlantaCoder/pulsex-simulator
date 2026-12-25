@@ -19,7 +19,7 @@ let document=actual;const srv=createServer((req,res)=>{if(req.url!=='/pulsex-sim
 await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));const origin='http://127.0.0.1:'+srv.address().port+'/pulsex-simulator/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--disable-dev-shm-usage']});
 const report={browser:browser.version(),artifactSHA256:hash(actual),confirmationFixtureSHA256:hash(fixture),fixtureMode:'Only a fresh ephemeral test credential digest replaces the deployment digest; no override exists in production.'},ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),page=await ctx.newPage();
-const localWallet=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1.8:guestTrading')||'null'));
+const localWallet=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1.8.1:guestTrading')||'null'));
 const errors=[],requests=[];ctx.on('page',p=>watch(p));
 function watch(p){p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});p.on('request',r=>{if(r.url().startsWith('http')&&(r.url()!==origin||r.resourceType()!=='document'))requests.push(r.url())})}
 watch(page);

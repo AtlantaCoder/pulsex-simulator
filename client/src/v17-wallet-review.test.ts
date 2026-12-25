@@ -3,7 +3,7 @@ import {beforeEach,afterEach,describe,it,expect} from 'vitest';
 import fixture from '../../engine/fixtures/v16-retained-risk-review.json';
 import {displayedGuestAccount,executeGuest,GUEST_TRADE_KEY,V16_GUEST_TRADE_KEY,migrateGuestAccount} from './guest-trading';
 import {GUEST_STUDIO_KEY,V16_GUEST_STUDIO_KEY,migrateGuestStudio,readGuestStudio} from './guest-studio';
-import {applyGuestStudioGrant,createMarket,EPOCH,isTradeAccount,type StudioState,type TradeAccount} from '@engine';
+import {applyGuestStudioGrant,createMarket,CURRENT_TRADE_MODEL,EPOCH,isTradeAccount,type StudioState,type TradeAccount} from '@engine';
 
 let queue:Promise<unknown>=Promise.resolve(),locks:string[]=[];
 beforeEach(()=>{
@@ -27,7 +27,7 @@ describe('independent migration of a real populated v1.6 guest wallet and studio
   const order={id:'review-new-v17-wallet-purchase',coinId:c.id,side:'buy' as const,revision:a.revision,amount:10};
   const [first,retry]=await Promise.all([executeGuest(order,quote),executeGuest(order,quote)]);
   expect(retry).toEqual(first);expect(isTradeAccount(first)).toBe(true);
-  expect(first.revision).toBe(a.revision+1);expect(first.history.slice(1)).toEqual(a.history);expect(first.history[0].amm?.flow.model).toBe('crowd-4');
+  expect(first.revision).toBe(a.revision+1);expect(first.history.slice(1)).toEqual(a.history);expect(first.history[0].amm?.flow.model).toBe(CURRENT_TRADE_MODEL);
   expect(first.cash).toBeCloseTo(a.cash+first.history[0].cashDelta,2);expect(first.guestGrant).toEqual(a.guestGrant);
   const persisted=localStorage.getItem(GUEST_TRADE_KEY);
   localStorage.setItem(V16_GUEST_TRADE_KEY,'null');localStorage.setItem(V16_GUEST_STUDIO_KEY,'null');

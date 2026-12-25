@@ -45,7 +45,9 @@ describe('independent causal fictional market audit',()=>{
       near(bars.at(-1)!.close,coin.price);
     }
     expect(nonempty).toBeGreaterThan(0);expect(nonempty+empty).toBeGreaterThanOrEqual(TIMEFRAMES.length);
-  });
+  // The full current 120-pool, 1234-tick OHLCV sweep exceeded the default
+  // 30s harness budget under concurrent verification (36s); all assertions are retained.
+  },120000);
   it('keeps current reserve ratios, supply, capitalization, trailing flow totals and detail tape coherent',()=>{
     const e=createMarket(SEED,{count:120}).seek(312);const snap=e.snapshot();const ranked=[...snap.coins].sort((a,b)=>b.buys5m+b.sells5m-a.buys5m-a.sells5m);
     for(const coin of [ranked[0],ranked[24],ranked.at(-1)!]){

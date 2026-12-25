@@ -117,10 +117,19 @@ describe("PostgreSQL private negative-risk scenario and prior pump continuity",(
     const winner=variants[rs.findIndex(r=>r.statusCode===200)];
     const won=(await read(b)).studio.attention!.at(-1)!;
     expect(won.requestId).toBe(winner.requestId);expect(won.kind).toBe(winner.action==="dump"?"dump":undefined);
-    for(let i=3;i<STUDIO_MAX_ATTENTION;i++){
+    // Old v1.8 cap is no longer a blocker; exercise both directions through
+    // normal writes, then test the enlarged finite bound on valid persisted
+    // history rather than exceeding the unrelated HTTP rate limiter.
+    for(let i=3;i<17;i++){
       now+=STUDIO_ATTENTION_COOLDOWN*1000;
       const r=await post(b,scenario(coinId,i%2?"pump":"dump"));expect(r.statusCode,r.body).toBe(200);
     }
+    const expanded=await read(b),attention=[...expanded.studio.attention!],last=attention.at(-1)!;
+    expect(attention).toHaveLength(17);expect(STUDIO_MAX_ATTENTION).toBe(512);
+    for(let i=17;i<STUDIO_MAX_ATTENTION;i++)attention.push({coinId,seed:last.seed,id:"sw-"+randomUUID(),requestId:randomUUID(),
+      createdTick:last.createdTick+(i-16)*STUDIO_ATTENTION_COOLDOWN,...(i%2?{kind:"dump" as const}:{})});
+    now+=(STUDIO_MAX_ATTENTION-17)*STUDIO_ATTENTION_COOLDOWN*1000;
+    await db.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,'{studio}',${JSON.stringify({...expanded.studio,attention})}::jsonb) WHERE "playerId"=${b.id}::uuid`;
     expect((await read(b)).studio.attention).toHaveLength(STUDIO_MAX_ATTENTION);
     now+=STUDIO_ATTENTION_COOLDOWN*1000;
     for(const action of ["pump","dump"] as const){

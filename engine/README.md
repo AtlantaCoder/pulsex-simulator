@@ -63,6 +63,10 @@ Private player market impact remains a scaled hypothetical reserve branch layere
 
 Old v1.2 wallet receipts, basis and quantities are preserved. Their untagged historical impact records are retained for audit/ledger compatibility, but not projected into a different generated reserve path. New model-tagged `crowd-1` player events are applied to this scoped private branch; open positions are marked against the upgraded simulation. Guest wallets migrate once to a versioned key with a tombstone guard, preserving the prior value and rejecting subsequent writes from obsolete game tabs.
 
+## v1.8.1: retained private scenario cap
+
+The schema admits 512 complete recorded scenarios per private save without pruning; old 16-event saves remain exact. Current model cadence, account arithmetic, historical replay and shared cooldown are unchanged.
+
 ## v1.8: bounded private fictional stress scenarios
 
 The current crowd-5 model changes synthetic trade opportunities and independent actor decision states. Strength and duration are bounded immutable event metadata (Normal/Strong/Extreme; 30/60/90/180/300 simulated seconds); events are not price targets or player fund transfers. Actors use their own seeded initial budgets, held units, temperament and actual trade history. Every generated execution must debit available fictional cash or owned units and enter the same constant-product reserve tape before prices and candles move. Opposing decisions and abstention remain possible; requested stress corridors are illustrative design targets, not guaranteed final or peak outcomes. The ordinary baseline and the explicitly requested stress exercises are distinct. Explicit crowd-2/3/4 replay modes retain original logic, IDs and data; already persisted crowd-4 deep owned-position liquidation flows retain their original meaning. Real-source metadata is kept outside this module and never feeds pricing, NPC state or wallet changes.

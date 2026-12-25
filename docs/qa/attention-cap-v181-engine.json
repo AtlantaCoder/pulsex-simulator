@@ -1,0 +1,19 @@
+{
+  "authenticPriorSource": "b1ea201",
+  "oldCap": 16,
+  "newCap": 512,
+  "oldEvents": 16,
+  "newEvents": 17,
+  "preEventCoinExact": true,
+  "preEventTapeRows": 1413,
+  "preEventTapeSHA256": "d67ad9d952319c4311154acf0265f1b0f9d5152db40d191af027f852eacce5f4",
+  "preEventCandlesSHA256": "d7797a8e63b54da02edf8fa2afa0414392dfe6786f25008487198ad47ad20ba2",
+  "preEventAndSameTickNoPriceOrReserveChange": true,
+  "actualLaterTaggedFills": 411,
+  "actualBuys": 148,
+  "actualSells": 263,
+  "actualRecipients": 4368,
+  "exactOldStatePreserved": true,
+  "sharedCooldownAndRetry": true,
+  "oldLedgerReceipts": 6
+}

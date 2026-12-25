@@ -1,7 +1,7 @@
 // Independent proof of fictional risk vs attention scenarios and neutral
 // contextual analysis. All trades, actors, geopolitical references and
 // values in this fixture are synthetic in-game data.
-import {createMarket,EPOCH,initialStudioState,appendStudioCoin,appendStudioPost,appendStudioAttention,classifyStudioContext,isStudioState,isTradeAccount,applyTrade,NPC_ROSTER_SIZE} from '../../engine/src/index.ts';
+import {createMarket,EPOCH,initialStudioState,appendStudioCoin,appendStudioPost,appendStudioAttention,classifyStudioContext,isStudioState,isTradeAccount,applyTrade,STUDIO_MAX_ATTENTION,NPC_ROSTER_SIZE} from '../../engine/src/index.ts';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {performance} from 'node:perf_hooks';
 const seed='qa-v17-fictional-risk',count=18,start=12,at=200,id=(kind,n)=>kind+'-00000000-0000-4000-8000-'+n.toString(16).padStart(12,'0'),meta=(kind,n,t)=>({seed,createdTick:t,id:id(kind,n),requestId:'v17-fiction-proof-'+kind+'-'+n});
 const countryExamples=['Россия','Japan','USA','China','Germany','India','United States','United Kingdom','Fictional election in Japan','Вымышленная политика и выборы в России'];
@@ -19,7 +19,7 @@ assert.throws(()=>appendStudioAttention(dump,{coinId:other},meta('sw',100,at+119
 assert.throws(()=>appendStudioAttention(pump,{coinId:other,kind:'dump'},meta('sw',100,at+119)),{code:'COOLDOWN'});
 assert.equal(appendStudioAttention(dump,{coinId:other},meta('sw',100,at+120)).attention.length,2);
 assert.throws(()=>appendStudioAttention(base,{coinId:id('sc',900),kind:'dump'},w),{code:'NOT_FOUND'});
-let capped=dump;for(let i=1;i<16;i++)capped=appendStudioAttention(capped,{coinId:coin,...(i%2?{kind:'dump'}:{})},meta('sw',100+i,at+i*120));assert(isStudioState(capped));assert.throws(()=>appendStudioAttention(capped,{coinId:coin},meta('sw',999,at+16*120)),{code:'LIMIT'});
+let capped=dump;for(let i=1;i<STUDIO_MAX_ATTENTION;i++)capped=appendStudioAttention(capped,{coinId:coin,...(i%2?{kind:'dump'}:{})},meta('sw',100+i,at+i*120));assert(isStudioState(capped));assert.throws(()=>appendStudioAttention(capped,{coinId:coin},meta('sw',100+STUDIO_MAX_ATTENTION+1,at+STUDIO_MAX_ATTENTION*120)),{code:'LIMIT'});
 const build=s=>createMarket(seed,{count}).setStudio(s),eng=build(dump).seek(at-1),up=build(pump).seek(at-1),ref=build(base).seek(at-1),facts=m=>m.snapshot().coins.map(c=>[c.id,c.price,c.volume,c.baseReserve,c.quoteReserve]);
 assert.deepEqual(facts(eng),facts(ref));assert.deepEqual(facts(up),facts(ref));assert(!eng.newsById(w.id)&&!eng.coin(coin).interestWave);assert(eng.coin(coin).context?.labels.length);
 const themedNews=eng.newsById(base.posts[0].id);assert(themedNews.fictional&&themedNews.context?.labels.length);

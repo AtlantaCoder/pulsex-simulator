@@ -1,6 +1,6 @@
 // Independent stress-control/market audit. All quotes, news prompts and positions
 // are fictional SIM. Target bands are reported as observed hits, never forced.
-import {createMarket,EPOCH,initialStudioState,appendStudioCoin,appendStudioAttention,STUDIO_STRENGTHS,STUDIO_WAVE_DURATIONS,STUDIO_STRESS_TARGETS,NPC_ROSTER_SIZE,isStudioState,isTradeAccount,applyTrade} from '../../engine/src/index.ts';
+import {createMarket,EPOCH,initialStudioState,appendStudioCoin,appendStudioAttention,STUDIO_STRENGTHS,STUDIO_WAVE_DURATIONS,STUDIO_STRESS_TARGETS,STUDIO_MAX_ATTENTION,NPC_ROSTER_SIZE,isStudioState,isTradeAccount,applyTrade} from '../../engine/src/index.ts';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {performance} from 'node:perf_hooks';
 const strengths=['normal','strong','extreme'],durations=[30,60,90,180,300],targets={pump:{normal:[100,500],strong:[500,2000],extreme:[2000,50000]},dump:{normal:[30,60],strong:[70,95],extreme:[95,99.9]}};
 assert.deepEqual([...STUDIO_STRENGTHS],strengths);assert.deepEqual([...STUDIO_WAVE_DURATIONS],durations);assert(STUDIO_STRESS_TARGETS);
@@ -13,7 +13,7 @@ assert.throws(()=>appendStudioAttention(long,{coinId:coin,kind:'dump',strength:'
 assert.throws(()=>appendStudioAttention(long,{coinId:coin},meta(seed,'sw',100,at+329)),{code:'COOLDOWN'});
 assert.equal(appendStudioAttention(long,{coinId:coin},meta(seed,'sw',100,at+330)).attention.length,2);
 assert.throws(()=>appendStudioAttention(base,{coinId:coin,strength:'impossible'},baseMeta),{code:'INVALID'});assert.throws(()=>appendStudioAttention(base,{coinId:coin,duration:999},baseMeta),{code:'INVALID'});assert.throws(()=>appendStudioAttention(base,{coinId:id('sc',900),duration:30},baseMeta),{code:'NOT_FOUND'});
-let capped=base;for(let i=0;i<16;i++)capped=appendStudioAttention(capped,{coinId:coin,...(i%2?{kind:'dump'}:{}),strength:'normal',duration:30},meta(seed,'sw',200+i,at+i*120));assert(isStudioState(capped));assert.throws(()=>appendStudioAttention(capped,{coinId:coin},meta(seed,'sw',900,at+16*120)),{code:'LIMIT'});
+let capped=base;for(let i=0;i<STUDIO_MAX_ATTENTION;i++)capped=appendStudioAttention(capped,{coinId:coin,...(i%2?{kind:'dump'}:{}),strength:'normal',duration:30},meta(seed,'sw',200+i,at+i*120));assert(isStudioState(capped));assert.throws(()=>appendStudioAttention(capped,{coinId:coin},meta(seed,'sw',200+STUDIO_MAX_ATTENTION+1,at+STUDIO_MAX_ATTENTION*120)),{code:'LIMIT'});
 const mk=(s,state)=>createMarket(s,{count}).setStudio(state),hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex'),project=f=>[f.time,f.npcId,f.side,f.quantity,f.notional,f.markPrice],close=(x,y)=>Math.abs(x-y)<Math.max(.00001,Math.abs(y)*1e-6);
 const configChecks=[];for(const duration of durations){
  const state=appendStudioAttention(base,{coinId:coin,kind:'dump',strength:'strong',duration},baseMeta),e=mk(seed,state).seek(at-1),control=mk(seed,base).seek(at-1);assert(!e.newsById(baseMeta.id));assert(!e.coin(coin).interestWave);assert.equal(e.coin(coin).price,control.coin(coin).price);
