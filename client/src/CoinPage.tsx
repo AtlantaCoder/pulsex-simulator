@@ -28,6 +28,8 @@ import { BotIdentity, BotProfile, BotRoster, LiveMarketFlow, StateLabel } from '
 import { mergeFills, personalPrints } from './market-history';
 import { compact, moment, number, pct, time } from './shared';
 import { priceText } from './chart-series';
+import {kindLabel} from './studio-labels';
+import './studio.css';
 import './coin-page.css';
 type Props = {
   coinId: string;
@@ -217,6 +219,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
             <h1>
               <span lang={c.theme==='cn'?'zh-Hans':undefined}>{c.name}</span> <em>{c.ticker}</em>
             </h1>
+            {c.creator==='player'&&<div><span className="st-prv-tag">{t('Монета из моей студии','My studio token')} · SIM</span><p className="st-coin-bio">{c.description}</p></div>}
             {c.theme==='cn'&&<span className="cp-theme-label" data-testid="coin-theme-cn"><b lang="zh-Hans" className="cp-theme-cn">{c.themeName||'中文'}</b>{t('Вымышленная китайскоязычная тема','Fictional Chinese-language theme')}</span>}
           </div>
         </div>
@@ -333,10 +336,11 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
                       </tr></thead>
                       <tbody>{tape.map(f => {
                         const actor=actorById.get(f.npcId);
-                        return <tr key={f.id} className={!pausedTape&&!progress.settings.lowPower&&liveCoin&&f.time>=snapshot.time-1?'cp-fresh-fill':''} data-marked-fill={f.id === markedFill} data-trade-side={f.side} data-trade-source={f.source} data-actor-id={f.npcId} data-bot-language={f.theme==='cn'?'zh':undefined} data-wave={f.wave===true} data-fill-id={f.id} data-time={f.time} data-price={f.price} data-mark-price={f.markPrice} data-notional={f.notional} data-quantity={f.quantity}>
+                        return <tr key={f.id} className={!pausedTape&&!progress.settings.lowPower&&liveCoin&&f.time>=snapshot.time-1?'cp-fresh-fill':''} data-marked-fill={f.id === markedFill} data-trade-side={f.side} data-trade-source={f.source} data-actor-id={f.npcId} data-bot-language={f.theme==='cn'?'zh':undefined} data-news-id={f.studioNewsId} data-wave={f.wave===true} data-fill-id={f.id} data-time={f.time} data-price={f.price} data-mark-price={f.markPrice} data-notional={f.notional} data-quantity={f.quantity}>
                           <td><time dateTime={new Date(f.time * 1000).toISOString()} title={moment(f.time, lang)}>{time(f.time)}</time></td>
                           <td>
                             <strong className={f.side === 'buy' ? 'positive' : 'negative'}>{f.side === 'buy' ? t('Покупка', 'Buy') : t('Продажа', 'Sell')}{f.source === 'player' && <em> SIM</em>}{f.wave&&<em className="cp-wave-print" title={t('Фактический своп во время вымышленного всплеска спроса','Actual swap during the fictional demand wave')}> W</em>}</strong>
+                            {f.studioNewsId&&<button type="button" className="st-tape-news" title={t('Открыть связанную новость студии','Open linked studio dispatch')} onClick={()=>openNews(f.studioNewsId!)}>{t('Новость','News')} ↗</button>}
                             {actor&&f.source==='npc'?<button className="cp-tape-actor" type="button" data-bot-id={actor.id} onClick={()=>role(actor)} aria-label={t('Профиль '+actor.name,'Profile '+actor.name)}><BotAvatar seed={actor.avatarSeed} size={21}/><span><b lang={actor.theme==='cn'?'zh-Hans':undefined}>{actor.name}</b><small>{actor.theme==='cn'&&<span className="cp-bot-language" lang="zh-Hans">中文 · </span>}{translateEngineText(actor.role,lang)}</small></span></button>:<small>{f.source==='player'?t('Вы · SIM','You · SIM'):translateEngineText(f.role,lang)}</small>}
                           </td>
                           <td title={priceText(f.quantity)}>{compact(f.quantity, lang)}</td>
@@ -382,7 +386,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
                       onClick={() => openNews(n.id)}
                     >
                       <small>
-                        {moment(n.time, lang)} · {n.author}
+                        {moment(n.time, lang)} · {n.studioKind?kindLabel(n.studioKind,lang)+' · SIM':n.author}
                       </small>
                       <strong>{translateEngineText(n.title, lang)}</strong>
                       <ArrowRight size={15} />

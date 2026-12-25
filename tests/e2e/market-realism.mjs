@@ -21,7 +21,7 @@ const origin='http://127.0.0.1:'+server.address().port+'/pulsex-simulator/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--disable-dev-shm-usage']});
 const report={browser:browser.version(),artifactSHA256:createHash('sha256').update(current).digest('hex'),legacySHA256:legacy&&createHash('sha256').update(legacy).digest('hex'),viewports:[]};
 const id=(page,name)=>page.getByTestId(name);
-const ledger=(page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1.3:guestTrading')||localStorage.getItem('pulsex:v1:guestTrading')||'null'));
+const ledger=(page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1.4:guestTrading')||localStorage.getItem('pulsex:v1:guestTrading')||'null'));
 const legacyLedger=(page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1:guestTrading')||'null'));
 const progress=(page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1:guestProgress')||'null'));
 async function route(page,name){await page.evaluate(hash=>location.hash=hash,name);await expect(page).toHaveTitle(new RegExp(name.split('/')[0],'i'));await expect(page.locator('#px-content h1')).toBeVisible()}
@@ -72,7 +72,7 @@ try{
   if(legacy){old=await order(page,'buy','50',legacyLedger);assert.equal(old.cash,450);assert.equal(old.revision,1);if(w===390){staleTab=await context.newPage();await staleTab.goto(origin+'#charts');await expect(staleTab.getByTestId('trade-balance').first()).toContainText('450');}}
   document=current;await page.reload();await expect(page.locator('#coin-note')).toHaveValue('Prior release upgrade QA, keep my observations');
   await expect(id(page,'trade-balance').first()).toContainText(legacy?/450/:/500/);
-  const restored=await ledger(page);assert(await page.evaluate(()=>localStorage.getItem('pulsex:v1.3:guestTrading')!==null),'current wallet must be migrated to new version key');
+  const restored=await ledger(page);assert(await page.evaluate(()=>localStorage.getItem('pulsex:v1.4:guestTrading')!==null),'current wallet must be migrated to new version key');
   if(old){assert.equal(restored.cash,old.cash);assert.equal(restored.revision,old.revision);assert.deepEqual(restored.positions,old.positions);assert.deepEqual(restored.history,old.history)}
   const pg=await progress(page);assert.deepEqual(pg.notes,note.notes);assert.deepEqual(pg.portfolio,note.portfolio);assert.deepEqual(pg.watchlist,note.watchlist);
   // Pick a current listing by the existing discovery journey, not by inserting fabricated order state.

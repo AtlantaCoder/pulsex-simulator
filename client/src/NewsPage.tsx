@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   CheckCheck,
@@ -7,10 +7,13 @@ import {
   GitBranch,
   MessageCircle,
   Radio,
+  PenLine,
   Repeat2,
   Search,
 } from 'lucide-react';
 import { translateEngineText, type News } from '@engine';
+import { kindLabel } from './studio-labels';
+import './studio.css';
 import { market, useWorld } from './data';
 import { compact, moment, tr } from './shared';
 import { CoinAvatar } from './design/Visuals';
@@ -38,12 +41,18 @@ export default function NewsPage({
   const [cached, setCached] = useState<News | null>(null);
   const pick = s.news.find((n) => n.id === id) || undefined;
   useEffect(() => {
-    if (pick) setCached(pick);
+    if (pick?.creator!=='player' && pick) setCached(pick);
   }, [pick]);
   const detail =
     pick ||
-    (cached?.id === id ? cached : undefined) ||
+    (cached?.id === id && cached?.creator!=='player' ? cached : undefined) ||
     (id ? market().newsById(id) : null);
+  const tx=useMemo(()=>{
+    if(!detail?.id.startsWith('sn-')||detail.creator!=='player'||!detail.coinIds[0])return null;
+    const fills=market().fills(detail.coinIds[0],detail.time,Math.min(detail.time+90,s.time+1),50000)
+      .filter(f=>f.studioNewsId===detail.id);
+    return {buys:fills.filter(f=>f.side==='buy').length,sells:fills.filter(f=>f.side==='sell').length};
+  },[detail?.id,detail?.creator,detail?.coinIds[0],detail?.time,s.time]);
   const labels = {
     unverified: t('Не подтверждено', 'Unverified'),
     corroborated: t('Есть подтверждение', 'Corroborated'),
@@ -51,7 +60,7 @@ export default function NewsPage({
   };
   const visible = s.news.filter(
     (n) =>
-      (filter === 'all' || filter === n.credibility) &&
+      (filter === 'all' || filter === n.credibility || (filter==='studio'&&n.creator==='player')) &&
       (T(n.title) + ' ' + n.author + ' ' + T(n.body))
         .toLowerCase()
         .includes(q.toLowerCase()),
@@ -81,6 +90,7 @@ export default function NewsPage({
             )}
           </p>
         </div>
+        <button className="st-studio-link" onClick={()=>{location.hash='studio/news';}}><PenLine size={14}/>{t('Написать новость','Write dispatch')}</button>
         <span className="px-tag">
           {t('ВЫМЫСЕЛ · НЕ НОВОСТИ', 'FICTION · NOT REAL NEWS')}
         </span>
@@ -103,6 +113,7 @@ export default function NewsPage({
               onChange={(e) => setFilter(e.target.value)}
             >
               <option value="all">{t('Все источники', 'All sources')}</option>
+              <option value="studio">{t('Моя студия','My studio')}</option>
               {Object.entries(labels).map(([v, n]) => (
                 <option key={v} value={v}>
                   {n}
@@ -117,7 +128,7 @@ export default function NewsPage({
             >
               <div className="px-byline">
                 <CoinAvatar id={String(n.avatarSeed)} size={27} />
-                <strong>{n.author}</strong>
+                <strong>{n.creator==='player'?t('Моя студия','My studio'):n.author}</strong>
                 <small>{moment(n.time, l)} UTC</small>
               </div>
               <button className="px-postlink" onClick={() => openNews(n.id)}>
@@ -125,6 +136,7 @@ export default function NewsPage({
               </button>
               <p>{T(n.body)}</p>
               <div className="px-flex">
+                {n.studioKind&&<span className={'st-prv-tag '+n.studioKind}>{kindLabel(n.studioKind,l)} · SIM</span>}
                 <span className={'px-badge ' + n.credibility}>
                   {labels[n.credibility]}
                 </span>
@@ -170,6 +182,8 @@ export default function NewsPage({
             <>
               <h2>{T(detail.title)}</h2>
               <span className="px-badge">{labels[detail.credibility]}</span>
+              {detail.studioKind&&<span className={'st-prv-tag '+detail.studioKind}>{kindLabel(detail.studioKind,l)} · SIM</span>}
+              {tx&&<div className="st-evidence" data-testid="studio-news-effect"><strong>{t('Реакция виртуальных NPC','Virtual NPC response')}</strong><br/>{t('Свопы, связанные с этой публикацией: ','Swaps linked to this dispatch: ')}{t('покупки','buys')} {tx.buys} · {t('продажи','sells')} {tx.sells}. {t('Окно наблюдения: 90 игровых секунд.','Observation window: 90 simulation seconds.')}</div>}
               <h3>
                 <Clock3 size={15} />
                 {t('Хронология', 'Timeline')}
@@ -186,6 +200,7 @@ export default function NewsPage({
                 <MessageCircle size={15} />
                 {t('Обсуждение NPC', 'NPC discussion')}
               </h3>
+              {detail.replies.length===0&&<p>{t('Реплик NPC пока нет.','No NPC replies yet.')}</p>}
               {detail.replies.map((v, i) => (
                 <div className="px-reply" key={i}>
                   <strong>{v.author}</strong>

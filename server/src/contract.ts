@@ -1,3 +1,4 @@
+import { initialStudioState, type StudioState, type StudioCoinDraft, type StudioPostDraft } from "../../engine/src/studio.js";
 import { initialTradeAccount, type TradeAccount, type TradeOrder } from "../../engine/src/trading.js";
 export interface User {
   id: string;
@@ -16,6 +17,7 @@ export interface Settings {
   layout: Layout;
 }
 export interface Progress {
+  studio: StudioState;
   trading: TradeAccount;
   watchlist: string[];
   portfolio: { coinId: string; initialPrice: number; addedTick: number }[];
@@ -35,6 +37,8 @@ export interface Progress {
   tutorial: boolean;
 }
 export type Mutation =
+  | ({ action: "createToken"; requestId: string } & StudioCoinDraft)
+  | ({ action: "publishNews"; requestId: string } & StudioPostDraft)
   | ({ action: "trade" } & TradeOrder)
   | { action: "watch" | "portfolio"; coinId: string; enabled: boolean }
   | { action: "note"; coinId: string; text: string }
@@ -46,6 +50,7 @@ export type Mutation =
   | { action: "tutorial"; complete: true };
 export function emptyProgress(): Progress {
   return {
+    studio: initialStudioState(),
     trading: initialTradeAccount(),
     watchlist: [],
     portfolio: [],

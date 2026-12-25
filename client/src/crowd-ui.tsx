@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import { Activity, ArrowRight, Clock3, Users, Wallet } from 'lucide-react';
 import { translateEngineText, type Coin, type MarketPrint, type NPC } from '@engine';
 import { BotAvatar } from './BotAvatar';
@@ -42,10 +43,12 @@ export function BotProfile({actor,lang,fills,at,close}:{actor:NPC;lang:Lang;fill
 }
 export function BotRoster({actors,holding,lang,select}:{actors:readonly NPC[];holding:boolean;lang:Lang;select:(n:NPC)=>void}){
   const list=[...actors].sort((a,b)=>holding?b.tokens-a.tokens:(b.buys+b.sells)-(a.buys+a.sells)||b.tokens-a.tokens);
-  return <div className="cp-bot-roster" data-testid="bot-roster">
+  const [offset,setOffset]=useState(0),limit=24, pages=Math.max(1,Math.ceil(list.length/limit)),page=Math.min(offset,pages-1);
+  return <div className="cp-bot-roster" data-testid="bot-roster" data-total={list.length}>
     <div className="cp-bot-roster-head"><span><Users size={14}/>{tr(lang,'ВЫМЫШЛЕННЫЕ ТРЕЙДЕРЫ','FICTIONAL TRADERS')} · {list.length}</span><small>{holding?tr(lang,'Базовые позиции','Base holdings'):tr(lang,'Базовые сделки','Base swaps')}</small></div>
-    {list.map(n=><button type="button" key={n.id} data-bot-id={n.id} data-bot-language={n.theme==='cn'?'zh':undefined} data-bot-state={n.state} className="cp-bot-row" onClick={()=>select(n)}>
+    {list.slice(page*limit,(page+1)*limit).map(n=><button type="button" key={n.id} data-bot-id={n.id} data-bot-language={n.theme==='cn'?'zh':undefined} data-bot-state={n.state} className="cp-bot-row" onClick={()=>select(n)}>
       <BotIdentity actor={n} lang={lang}/><StateLabel state={n.state} lang={lang}/><span className="cp-bot-row-balance"><strong>{holding?`${number(n.sharePct,lang,4)}%`:n.buys+n.sells}</strong><small>{holding?`${compact(n.tokens,lang)} ${tr(lang,'токенов','tokens')}`:tr(lang,'свопов','swaps')}</small></span><ArrowRight size={13}/>
     </button>)}
+    {pages>1&&<div className="st-roster-pages"><button type="button" disabled={page===0} onClick={()=>setOffset(page-1)}>{tr(lang,'Назад','Previous')}</button><span>{page+1} / {pages}</span><button type="button" disabled={page===pages-1} onClick={()=>setOffset(page+1)}>{tr(lang,'Далее','Next')}</button></div>}
   </div>;
 }

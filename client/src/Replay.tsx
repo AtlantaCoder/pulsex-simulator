@@ -60,9 +60,9 @@ export default function Replay() {
     });
     // Personal orders affect the matching saved live seed only. Unrelated seeded
     // scenarios remain canonical independently reproducible worlds.
-    if (seed === s.seed) market.setPlayerFlow(p.trading.marketFlow ?? []);
+    if(seed===s.seed){market.setStudio(p.studio);market.setPlayerFlow(p.trading.marketFlow??[]);}
     return market;
-  }, [seed, s.seed, p.trading.marketFlow, identity]);
+  }, [seed, s.seed, p.trading.marketFlow, p.studio, identity]);
   const memo = useRef({ engine, tick: -1, ss: engine.snapshot() });
   if (memo.current.engine !== engine || memo.current.tick !== tick) {
     if (engine.tick !== tick) {

@@ -2,6 +2,34 @@
 
 **Scope:** the owned PulseX source-release candidate; Fastify HTTP/WebSocket server, Prisma/PostgreSQL persistence, browser client, dependency lock, CI and container configuration. Tests used local synthetic accounts and a disposable PostgreSQL 16.2 cluster. No third-party service was tested. This is a source review and targeted regression suite, not a penetration test or certification. No verified Critical or High finding remains in the reviewed application. Read the limitations below.
 
+## 1.4 Studio, NPC wallets and optional guest credit (2026-12-25)
+
+**Scope:** independent review of the new private game-authoring path, virtual-market changes, migrated wallet and offline gift. No external market or third-party site was security-tested. The public Pages frontend is a guest game; account isolation tests exercised the separate full-stack build on disposable PostgreSQL 16.2. None of the assets, balances or news are real or redeemable.
+
+| Result | Boundary and evidence |
+|---|---|
+| PASS | User-created listings and dispatches are private to the account or browser wallet and world seed. Public clock/WS output has no player-authored text. Separate-account GET, target lookup, purchase and posting were checked with synthetic identities. Origin, session, actor and allowed request fields are checked; clients cannot choose authoritative cash, supply, quantities or the publication clock. Creation itself grants no holdings, cash or XP. |
+| PASS | Same-account changes acquire a PostgreSQL row lock. Same normalized request and request ID have one result; conflicting reuse fails. Private history is bounded at 12 listings and 40 dispatches. Account API accepts at most 8 new authoring actions per 60 simulated seconds, in addition to its IP rate limit; valid retries do not consume new slots. Offline has the item limits, not the server rate limiter. |
+| **FIXED** | A prior local UI cache could retain a private headline when the viewer changed on the same route. Private dispatches are no longer cached in News and the routed tree is keyed by viewer **and** seed. This also discards paused Pulse snapshots and unsent form state on an identity change. Independent React regression confirms the first viewer’s headline disappears. |
+| **FIXED** | The first saved-state validator accepted extra fields on otherwise valid records. Exact root and entry schemas now reject unexpected fields. Corrupt server state fails closed instead of being replaced; the real migration is additive and idempotent. A populated v1.3 wallet from commit `6b2d576` retains cash, quantities, P&L, and receipt identities. PostgreSQL migration compares the pre/post stored JSONB itself, not JavaScript source serialization. |
+| PASS | Drafts are bounded plain text. Control/format characters, angle brackets, account mentions and explicit HTTP(S) links are rejected. Site content uses React text nodes: it does not interpret player strings as HTML, media URLs or links. Stories (including fake dispatches) carry explicit game labels. Both simulated exchanges and news reactions work only inside the private branch. |
+| PASS | A future listing, headline or reaction does not leak into an earlier replay. Private fills, candles and participant states before publication match a clean comparison engine. Discarding private state restores the public model. The expanded roster has 72 synthetic NPCs, with finite budget and inventory; prior 36-person accounts are not masqueraded as a matching new tape. The treasury and pool checks traversed 4,000 sequential ticks, including stress scenarios. In-game headlines add bounded, budget-constrained trading opportunities, not a balance transfer or direct price assignment. |
+| PASS | The optional guest gift adds exactly 100,000 cents (= 1,000 SIM dollars) on top of current cash; a receipt inside the same wallet makes repeat claims a no-op. No buy/sell receipt, position, order revision or realized P&L is replaced. A later order can use the added funds. Unknown amounts, invalid receipts and impossible credit chronology fail accounting checks. The account API has no claim mutation and refuses a guest-grant receipt in stored server state. |
+| PASS | The gift credential stays in a URL fragment, not a query string. The dialog removes it from the visible URL, requires confirmation, and does not send it to a server. Client source contains a verification digest, not a credential. Invalid inputs and the non-guest build leave the old wallet untouched. Eligible guest writes go through the same cross-tab wallet lock and migration as orders. |
+| PASS | Current `npm audit --json`: 0 known advisories across 508 logical dependencies. Targeted forbidden-pattern/credential scan of client, server, engine and production assets passed; this is not a guarantee of zero defects. |
+
+**Residual risks/limits:** The gift is a **bearer** link, not proof of identity. Anyone it is shared with could use it once in their own local wallet. Browser storage can be edited or cleared by its owner; this is not an entitlement system, nor a cross-device account credit. No real money is present. For hosted accounts, spending or granting by originating an extra HTTP field is not supported. Old-model order receipts remain available for accounting but are not replayed as if executed against the new curve. Bounded stress and regression checks are not a formal correctness proof or physical-device performance certification.
+
+**Verified result:** 23/23 targeted tests across the six files below passed, zero failures or skips, in 28.51 seconds on disposable PostgreSQL 16.2. These include four independent API checks, five independent engine/ledger checks, two independent React/guest checks and the companion account, treasury, and dialog regressions. The static scan checked 41 application files and 18 production text assets for five risky code patterns and six credential-indicator families.
+
+**Reproduce targeted checks after installing dependencies and generating Prisma:**
+
+```sh
+scripts/with-test-postgres.sh sh -ec 'npm run db:migrate && npx --no-install vitest run server/studio-boundaries-review.test.ts server/studio.integration.test.ts engine/crowd-reserve-review.test.ts engine/studio-isolation-review.test.ts client/src/studio-privacy-review.test.tsx client/src/studio-bonus-ui.test.tsx'
+npm audit
+npm run build && node scripts/check-security-static.mjs
+```
+
 ## Evidence & reproduction
 
 - **Follow-up availability / encoded-path review: 16/16 passed** across two files in 24.60 s (6 newly authored quota/alias checks + 10 previously authored DB security checks rerun; not 16 additional unique tests). See follow-up section.

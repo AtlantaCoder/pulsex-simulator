@@ -1,0 +1,111 @@
+{
+  "baseCommit": "6b2d576",
+  "seed": "studio-v14-prior-wallet",
+  "count": 120,
+  "tick": 76,
+  "account": {
+    "version": 1,
+    "revision": 2,
+    "cash": 438.27,
+    "realized": 0.71,
+    "fees": 0.22,
+    "positions": [
+      {
+        "coinId": "px-1q8xqzm-2-1",
+        "ticker": "MOTH",
+        "quantity": 46.873796,
+        "cost": 62.44
+      }
+    ],
+    "history": [
+      {
+        "id": "review-v13-partial-sale",
+        "coinId": "px-1q8xqzm-2-1",
+        "side": "sell",
+        "amount": 15.624598,
+        "revision": 2,
+        "ticker": "MOTH",
+        "time": 1773849676,
+        "referencePrice": 1.4024902806971586,
+        "price": 1.3811290051603808,
+        "quantity": 15.624598,
+        "gross": 21.57,
+        "fee": 0.05,
+        "impactBps": 152,
+        "cashDelta": 21.52,
+        "realized": 0.71,
+        "amm": {
+          "baseReserve": 1010.21989321832,
+          "quoteReserve": 1416.8235816056151,
+          "flow": {
+            "id": "review-v13-partial-sale",
+            "coinId": "px-1q8xqzm-2-1",
+            "time": 1773849676,
+            "side": "sell",
+            "factor": 0.9847690384519745,
+            "quantity": 15.624598,
+            "notional": 21.579585491770878,
+            "price": 1.3811290051603808,
+            "model": "crowd-1"
+          }
+        }
+      },
+      {
+        "id": "review-v13-first-purchase",
+        "coinId": "px-1q8xqzm-2-1",
+        "side": "buy",
+        "amount": 83.25,
+        "revision": 1,
+        "ticker": "MOTH",
+        "time": 1773849667,
+        "referencePrice": 1.254498679536105,
+        "price": 1.3293141504674117,
+        "quantity": 62.498394,
+        "gross": 83.08,
+        "fee": 0.17,
+        "impactBps": 596,
+        "cashDelta": -83.25,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 1110.465502542502,
+          "quoteReserve": 1393.077506609966,
+          "flow": {
+            "id": "review-v13-first-purchase",
+            "coinId": "px-1q8xqzm-2-1",
+            "time": 1773849667,
+            "side": "buy",
+            "factor": 1.0596377438667153,
+            "quantity": 62.498394,
+            "notional": 83.07999952568758,
+            "price": 1.3293141504674117,
+            "model": "crowd-1"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "review-v13-first-purchase",
+        "coinId": "px-1q8xqzm-2-1",
+        "time": 1773849667,
+        "side": "buy",
+        "factor": 1.0596377438667153,
+        "quantity": 62.498394,
+        "notional": 83.07999952568758,
+        "price": 1.3293141504674117,
+        "model": "crowd-1"
+      },
+      {
+        "id": "review-v13-partial-sale",
+        "coinId": "px-1q8xqzm-2-1",
+        "time": 1773849676,
+        "side": "sell",
+        "factor": 0.9847690384519745,
+        "quantity": 15.624598,
+        "notional": 21.579585491770878,
+        "price": 1.3811290051603808,
+        "model": "crowd-1"
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@ import type {TradeOrder,TradeMarket,TradeAccount,TradeFill,TradeErrorCode,TradeP
 import type {PlayerMarketFlow} from './types';
 export * from './trade-types';
 export const START_CASH=500, FEE_BPS=20, LOT_SCALE=1e6, MAX_HISTORY=100;
-export const CURRENT_TRADE_MODEL='crowd-1' as const;
+export const CURRENT_TRADE_MODEL='crowd-2' as const;
 export class TradeError extends Error {constructor(public readonly code:TradeErrorCode){super(code);this.name='TradeError'}}
 export function initialTradeAccount():TradeAccount {return {version:1,revision:0,cash:START_CASH,realized:0,fees:0,positions:[],history:[]}}
 
@@ -47,7 +47,7 @@ function settledGross(side:'buy'|'sell',notional:number){
   return side==='buy'?Math.ceil(exact):Math.floor(exact);
 }
 function validMarketFlow(f:unknown):f is PlayerMarketFlow{
-  if(!record(f)||(f.model!==undefined&&f.model!==CURRENT_TRADE_MODEL)||!idOK(f.id)||!idOK(f.coinId)||!whole(f.time,0,Number.MAX_SAFE_INTEGER)||!numeric(f.factor,1e-9,1e9)||(f.side!=='buy'&&f.side!=='sell'))return false;
+  if(!record(f)||(f.model!==undefined&&f.model!=='crowd-1'&&f.model!==CURRENT_TRADE_MODEL)||!idOK(f.id)||!idOK(f.coinId)||!whole(f.time,0,Number.MAX_SAFE_INTEGER)||!numeric(f.factor,1e-9,1e9)||(f.side!=='buy'&&f.side!=='sell'))return false;
   if(f.anchor===true)return f.quantity===0&&f.notional===0&&f.price===0;
   if(f.anchor!==undefined||units(f.quantity,LOT_SCALE,MAX_LOTS)===null||!numeric(f.quantity,1e-6,1e9)||!numeric(f.notional,1e-9,1e13)||!numeric(f.price,1e-12,1e7)||!numeric(f.factor,2/3-1e-8,1.5+1e-8))return false;
   return close(f.notional,f.price*f.quantity)&&(f.side==='buy'?f.factor>1:f.factor<1);
@@ -83,11 +83,11 @@ function validFlowHistory(flow:unknown,history:TradeFill[],revision:number):bool
   if(flow===undefined)return !history.some(f=>f.amm!==undefined);
   if(!Array.isArray(flow)||flow.length>MAX_PERSONAL_FLOWS+MAX_PERSONAL_ANCHORS)return false;
   const ids=new Map<string,PlayerMarketFlow>(), anchors=new Set<string>(), times=new Map<string,number>(), products=new Map<string,number>();
-  let recent=0, enteredCurrentModel=false;
+  let recent=0, enteredModel=0;
   for(const f of flow){
     if(!validMarketFlow(f)||ids.has(f.id)||(times.get(f.coinId)??0)>f.time)return false;
     if(f.anchor===true){const k=flowKey(f);if(recent||anchors.has(k)||f.id!==anchorId(f))return false;anchors.add(k);}
-    else { if(f.id.startsWith('anchor:')||(enteredCurrentModel&&!f.model))return false; if(f.model)enteredCurrentModel=true; recent++; }
+    else { const generation=f.model===CURRENT_TRADE_MODEL?2:f.model==='crowd-1'?1:0; if(f.id.startsWith('anchor:')||generation<enteredModel)return false; enteredModel=generation;recent++; }
     if(anchors.size>MAX_PERSONAL_ANCHORS||recent>MAX_PERSONAL_FLOWS||recent>revision)return false;
     const k=flowKey(f), product=(products.get(k)??1)*f.factor;
     if(!numeric(product,1e-9,1e9))return false;
@@ -109,6 +109,9 @@ function validFlowHistory(flow:unknown,history:TradeFill[],revision:number):bool
  * distinguished by the caller; logical validity is not anti-tamper for local games. */
 export function isTradeAccount(x:unknown):x is TradeAccount{
   if(!record(x)||x.version!==1||!whole(x.revision,0,Number.MAX_SAFE_INTEGER-1)||!Array.isArray(x.positions)||x.positions.length>MAX_POSITIONS||!Array.isArray(x.history)||x.history.length!==Math.min(MAX_HISTORY,x.revision))return false;
+  const grant=x.guestGrant;
+  if(grant!==undefined&&(!record(grant)||Object.keys(grant).length!==3||!Object.hasOwn(grant,'id')||!Object.hasOwn(grant,'cents')||!Object.hasOwn(grant,'afterRevision')||grant.id!=='studio-owner-1000'||grant.cents!==100000||!whole(grant.afterRevision,0,x.revision)))return false;
+  const bonus=grant?100000:0,grantRev=record(grant)?grant.afterRevision:undefined;
   const b=units(x.cash,CENT,MAX_CENTS),r=units(x.realized,CENT,MAX_CENTS,true),fees=units(x.fees,CENT,MAX_CENTS);
   if(b===null||r===null||fees===null)return false;
   let cost=0, recentFees=0,recentDeltas=0,recentRealized=0;
@@ -123,9 +126,9 @@ export function isTradeAccount(x:unknown):x is TradeAccount{
     if(!validFill(f)||ids.has(f.id)||f.revision!==x.revision-idx)return false;
     ids.add(f.id);recentFees+=cents(f.fee);recentDeltas+=cents(f.cashDelta);recentRealized+=cents(f.realized);
   }
-  if(b+cost!==START_CASH*CENT+r||fees<recentFees||!validFlowHistory(x.marketFlow,x.history,x.revision))return false;
+  if(b+cost!==START_CASH*CENT+bonus+r||fees<recentFees||!validFlowHistory(x.marketFlow,x.history,x.revision))return false;
   if(x.revision>MAX_HISTORY)return true; // Older receipts deliberately rotate out.
-  if(fees!==recentFees||b!==START_CASH*CENT+recentDeltas||r!==recentRealized)return false;
+  if(fees!==recentFees||b!==START_CASH*CENT+bonus+recentDeltas||r!==recentRealized)return false;
   const rebuilt=new Map<string,{qty:number;cost:number;ticker:string}>();let balance=START_CASH*CENT;
   for(let i=x.history.length-1;i>=0;i--){
     const f=x.history[i] as TradeFill, held=rebuilt.get(f.coinId)??{qty:0,cost:0,ticker:f.ticker};
@@ -137,11 +140,19 @@ export function isTradeAccount(x:unknown):x is TradeAccount{
       if(cents(f.realized)!==d-removed)return false;
       held.qty-=q;held.cost-=removed;
     }
-    balance+=d;if(balance<0||held.qty>MAX_LOTS||held.cost>MAX_CENTS)return false;
+    if(f.revision===Number(grantRev)+1)balance+=bonus;balance+=d;if(balance<0||held.qty>MAX_LOTS||held.cost>MAX_CENTS)return false;
     if(held.qty)rebuilt.set(f.coinId,held);else rebuilt.delete(f.coinId);
   }
   return rebuilt.size===x.positions.length&&x.positions.every(p=>{const held=rebuilt.get(p.coinId);return held?.qty===lots(p.quantity)&&held.cost===cents(p.cost)&&held.ticker===p.ticker});
 }
+/** Called exclusively after an authorized guest link has passed the client digest check.
+ * No server APIs accept guest wallet state. The local simulation is not anti-tamper. */
+export function applyGuestStudioGrant(a:TradeAccount):TradeAccount{
+ if(!isTradeAccount(a))fail('BAD_STATE');if(a.guestGrant)return a;
+ const next=cents(a.cash)+100000;if(next>MAX_CENTS)fail('LIMIT');
+ return {...a,cash:cash(next),guestGrant:{id:'studio-owner-1000',cents:100000,afterRevision:a.revision}};
+}
+export const grantStudioBonus=applyGuestStudioGrant;
 function duplicate(a:TradeAccount,o:TradeOrder):TradeFill|undefined {
   const prior=a.history.find(f=>f.id===o.id);
   if(prior&&(prior.side!==o.side||prior.amount!==o.amount||prior.coinId!==o.coinId||prior.revision!==o.revision+1||prior.limitPrice!==o.limitPrice))fail('DUPLICATE_CONFLICT');
@@ -254,7 +265,7 @@ export function applyTrade(a:TradeAccount,o:TradeOrder,m:TradeMarket,time:number
   if(nextLots<0||nextCost<0)fail('BAD_STATE');
   const positions=a.positions.filter(p=>p.coinId!==o.coinId);
   if(nextLots>0)positions.push({coinId:o.coinId,ticker:f.ticker,quantity:nextLots/LOT_SCALE,cost:cash(nextCost)});
-  return {version:1,revision:f.revision,cash:cash(cents(a.cash)+cents(f.cashDelta)),realized:cash(cents(a.realized)+cents(f.realized)),fees:cash(cents(a.fees)+cents(f.fee)),positions,history:[f,...a.history].slice(0,MAX_HISTORY),...(f.amm?{marketFlow:appendFlow(a,f.amm.flow,positions)}:a.marketFlow?{marketFlow:a.marketFlow}:{})};
+  return {version:1,...(a.guestGrant?{guestGrant:a.guestGrant}:{}),revision:f.revision,cash:cash(cents(a.cash)+cents(f.cashDelta)),realized:cash(cents(a.realized)+cents(f.realized)),fees:cash(cents(a.fees)+cents(f.fee)),positions,history:[f,...a.history].slice(0,MAX_HISTORY),...(f.amm?{marketFlow:appendFlow(a,f.amm.flow,positions)}:a.marketFlow?{marketFlow:a.marketFlow}:{})};
 }
 /** Current value and unrealized P&L, at mark not estimated liquidation proceeds. */
 export function markPosition(p:TradePosition,mark:number){

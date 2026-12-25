@@ -11,6 +11,7 @@ import {
   Compass,
   FlaskConical,
   FolderClosed,
+  Shapes,
   History,
   Menu,
   Newspaper,
@@ -36,6 +37,7 @@ const groups: { en: string; ru: string; items: Item[] }[] = [
       ['pulse', 'Pulse', 'Пульс', Activity],
       ['trending', 'Trending', 'В тренде', ChartNoAxesCombined],
       ['charts', 'Charts', 'Графики', CandlestickChart],
+      ['studio', 'Market studio', 'Студия рынка', Shapes],
     ],
   },
   {

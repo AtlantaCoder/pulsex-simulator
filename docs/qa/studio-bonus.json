@@ -1,0 +1,17 @@
+{
+  "browser": "158.0.8127.0",
+  "artifactSHA256": "029274804a036777ade750c4095562f3a8df0bf871b8b69e4a51465d76c1c180",
+  "confirmationFixtureSHA256": "186fb566f1d6b71c162165cb27e6eb121c670b7ee5745f71353b2236ca341dcf",
+  "fixtureMode": "Only a fresh ephemeral test credential digest replaces the deployment digest; no override exists in production.",
+  "invalidCodeOnUntouchedBuild": true,
+  "cashBefore": 493,
+  "cashAfter": 1493,
+  "opens": 3,
+  "sameOriginTabs": 2,
+  "entitlements": 1,
+  "previousReceipts": 1,
+  "previousPositions": 1,
+  "rawCredentialInStorage": false,
+  "extraRequests": 0,
+  "errors": 0
+}

@@ -1,6 +1,8 @@
 import { create } from 'zustand';
+import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, readGuestStudio } from './guest-studio';
+import { initialStudioState, appendStudioCoin, appendStudioPost, validateCoinDraft, validatePostDraft, type StudioState } from '@engine';
 import { offlineEdition } from './edition';
-import { displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
+import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
 import type { TradeOrder, TradeFill, TradeAccount } from '../../engine/src/trade-types';
 import { createMarket, EPOCH, MAX_TICK, type MarketSnapshot } from '@engine';
 import { safeGet, safeSet, type Lang } from './shared';
@@ -9,6 +11,7 @@ import type { Progress, User, Mutation } from '../../server/src/contract';
 const PKEY = 'guestProgress';
 const defaults = (): Progress => ({
   trading: displayedGuestAccount(),
+  studio:displayedStudio(),
   watchlist: [],
   portfolio: [],
   notes: {},
@@ -24,7 +27,7 @@ function guestProgress(): Progress {
   try {
     const p: unknown = JSON.parse(safeGet(PKEY) || 'null');
     if (!p || typeof p !== 'object') return defaults();
-    const m = { ...defaults(), ...p, trading: displayedGuestAccount() } as Progress;
+    const m = { ...defaults(), ...p, studio:displayedStudio(), trading: displayedGuestAccount() } as Progress;
     if (
       ![m.watchlist, m.portfolio, m.studied, m.investigations, m.replays].every(
         Array.isArray,
@@ -74,12 +77,13 @@ let eng: Engine = createMarket(cachedClock?.seed || initialSeed, {
 });
 // A durable receipt time is a known observed tick, even if a throttled tab
 // or crashing browser's clock checkpoint lags. Never jump across seed identities.
-function catchUpToOwnFills(account:TradeAccount){
-  const flow=account.marketFlow??[];if(!flow.length)return;
-  const tag=eng.snapshot().coins[0]?.id.split('-').slice(0,2).join('-');
-  if(!tag)return;
+function catchUpToOwnFills(account:TradeAccount, studio:StudioState){
+  const flow=account.marketFlow??[];
+  const tag=eng.snapshot().coins.find(c=>c.id.startsWith('coin-')||!c.id.startsWith('sc-'))?.id.split('-').slice(0,2).join('-');
+  const own=studio.coins.filter(c=>c.seed===eng.seed);
   let tick=eng.tick;
-  for(const f of flow)if(f.coinId.startsWith(tag+'-')){
+  for(const x of [...own,...studio.posts.filter(x=>x.seed===eng.seed)])tick=Math.max(tick,x.createdTick);
+  for(const f of flow)if((tag && f.coinId.startsWith(tag+'-'))||own.some(c=>c.id===f.coinId)){
     const at=f.time-EPOCH;
     if(Number.isSafeInteger(at)&&at>=0&&at<=MAX_TICK)tick=Math.max(tick,at);
   }
@@ -87,7 +91,9 @@ function catchUpToOwnFills(account:TradeAccount){
 }
 const loadedGuest=displayedGuestAccount();
 if(cachedClock)eng.seek(cachedClock.tick);
-catchUpToOwnFills(loadedGuest);
+const initialStudio=displayedStudio();
+eng.setStudio(initialStudio);
+catchUpToOwnFills(loadedGuest, initialStudio);
 eng.setPlayerFlow(loadedGuest.marketFlow??[]);
 export const market = () => eng;
 type Conn = 'connecting' | 'live' | 'offline';
@@ -114,12 +120,15 @@ const set = useWorld.setState,
 // All account transitions replace the personal projection together with the
 // wallet, rather than letting an old identity's price influence survive login.
 let personalSignature=JSON.stringify(loadedGuest.marketFlow??[]);
-const projected = (a:TradeAccount) => {
+let studioSignature=JSON.stringify(initialStudio);
+const projected = (a:TradeAccount, studio:StudioState=initialStudioState()) => {
+  const next=JSON.stringify(studio), changed=next!==studioSignature;
+  if(changed){eng.setStudio(studio);studioSignature=next;}
   const flow=a.marketFlow??[], signature=JSON.stringify(flow);
-  if(signature!==personalSignature){catchUpToOwnFills(a);eng.setPlayerFlow(flow);personalSignature=signature;}
+  if(changed||signature!==personalSignature){catchUpToOwnFills(a,studio);eng.setPlayerFlow(flow);personalSignature=signature;}
   return eng.snapshot();
 };
-function accountState(p:Progress){return {progress:p,snapshot:projected(p.trading)};}
+function accountState(p:Progress){return {progress:p,snapshot:projected(p.trading,p.studio)};}
 function rememberClock(){safeSet('clock',JSON.stringify({seed:eng.seed,tick:eng.tick,count:eng.count,revision:1}));}
 export function tell(ru: string, en: string) {
   set({ notice: get().progress.settings.language === 'ru' ? ru : en });
@@ -169,6 +178,10 @@ async function syncIdentity(active: () => boolean = () => true) {
       const p=x.progress || guestProgress();
       // A slower /me issued before a fill must not roll a newer wallet back.
       if(x.user&&previous.user?.id===x.user.id&&previous.progress.trading?.revision>p.trading?.revision) p.trading=previous.progress.trading;
+      if(x.user&&previous.user?.id===x.user.id&&p.studio&&previous.progress.studio){
+        const prev=previous.progress.studio;
+        if(prev.coins.length+prev.posts.length>p.studio.coins.length+p.studio.posts.length)p.studio=prev;
+      }
       set({ user: x.user, ...accountState(p) });
       return true;
     }
@@ -184,6 +197,7 @@ function sync(c: Clock) {
   if (c.seed !== previous.seed || c.count !== activeCount) {
     eng = createMarket(c.seed, { count: c.count });
     const flow=get().progress.trading.marketFlow??[];
+    const studio=get().progress.studio??initialStudioState();eng.setStudio(studio);studioSignature=JSON.stringify(studio);
     eng.setPlayerFlow(flow);personalSignature=JSON.stringify(flow);
     activeCount = c.count;
   }
@@ -199,14 +213,14 @@ function sync(c: Clock) {
 let revision = 0;
 export function connectWorld() {
   let guestActive=true;
-  const syncGuest=()=>{if(guestActive&&!get().user)set(accountState({...get().progress,trading:displayedGuestAccount()}));};
+  const syncGuest=()=>{if(guestActive&&!get().user)set(accountState({...get().progress,studio:displayedStudio(),trading:displayedGuestAccount()}));};
   // Copy on the same legacy mutex before current writes. Read back the latest
   // authoritative wallet, not a stale migration result racing another tab.
   const migrate=()=>{void migrateGuestAccount().then(syncGuest,syncGuest);};
   const guestStorage = (event:StorageEvent) => {
     if(!get().user){
-      if(event.key===LEGACY_GUEST_TRADE_KEY)migrate();
-      else if(event.key===GUEST_TRADE_KEY||event.key===null)syncGuest();
+      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY)migrate();
+      else if(event.key===GUEST_TRADE_KEY||event.key===GUEST_STUDIO_KEY||event.key===null)syncGuest();
     }
   };
   window.addEventListener('storage',guestStorage);
@@ -491,6 +505,7 @@ function localMutation(p: Progress, m: Mutation): Progress {
 }
 let queue: Promise<unknown> = Promise.resolve();
 export function mutate(m: Mutation): Promise<boolean> {
+  if(m.action==='createToken'||m.action==='publishNews')return submitStudio(m,get().user?.id||'guest').then(r=>Boolean(r.id));
   if(m.action==='trade') return submitTrade(m,get().user?.id||'guest').then(r=>Boolean(r.fill));
   const expected = get().user?.id || 'guest';
   const run = async () => {
@@ -503,7 +518,7 @@ export function mutate(m: Mutation): Promise<boolean> {
         ? await request<Progress>('/api/progress', m, expected)
         : localMutation(old.progress, m);
       if ((get().user?.id || 'guest') !== expected) return false;
-      if (!old.user) { p.trading=displayedGuestAccount(); safeSet(PKEY, JSON.stringify({...p,trading:undefined})); }
+      if (!old.user) { p.trading=displayedGuestAccount(); p.studio=displayedStudio();safeSet(PKEY, JSON.stringify({...p,trading:undefined,studio:undefined})); }
       set(accountState(p));
       return true;
     } catch (e) {
@@ -553,12 +568,12 @@ export function submitTrade(order:TradeOrder, expected:string):Promise<TradeResu
       } else {
         const trading=await executeGuest(order,(account)=>{
           if(!same()) throw Error('IDENTITY_CHANGED');
-          const snap=projected(account), active=snap.coins.find(c=>c.id===order.coinId);
+          const snap=projected(account,readGuestStudio()), active=snap.coins.find(c=>c.id===order.coinId);
           const coin=active || (order.side==='sell' ? eng.detail(order.coinId)?.coin : undefined);
           if(!coin) throw Error('INVALID_MARKET');
           return {market:{...coin,impactTime:snap.time},time:snap.time};
         });
-        next={...get().progress,trading};
+        next={...get().progress,studio:displayedStudio(),trading};
       }
       if(!same()) return {error:'IDENTITY_CHANGED'};
       if(!current.user) rememberClock();
@@ -570,9 +585,56 @@ export function submitTrade(order:TradeOrder, expected:string):Promise<TradeResu
       if((e as {status?:number}).status===401 || (e as {status?:number}).status===409) {
         await syncIdentity(); if(!same()) return {error:'IDENTITY_CHANGED'};
       }
-      if(!get().user) set(accountState({...get().progress,trading:displayedGuestAccount()}));
+      if(!get().user) set(accountState({...get().progress,studio:displayedStudio(),trading:displayedGuestAccount()}));
       return {error:(e as {code?:string})?.code || (e as Error)?.message || 'UNKNOWN'};
     } finally {set({busy:false});}
   };
   const result=queue.then(run,run); queue=result; return result;
+}
+
+type StudioMutation=Extract<Mutation,{action:'createToken'|'publishNews'}>;
+export function submitStudio(m:StudioMutation, expected:string):Promise<{id?:string;error?:string}> {
+  const epoch=authEpoch, same=()=>epoch===authEpoch&&(get().user?.id||'guest')===expected;
+  const run=async()=>{
+    if(!same())return {error:'IDENTITY_CHANGED'};
+    set({busy:true});
+    try{
+      const current=get();let next:Progress;
+      if(current.user){
+        if(current.status!=='live')return {error:'OFFLINE'};
+        next=await request<Progress>('/api/progress',m,expected);
+      }else{
+        const studio=await editGuestStudio(state=>{
+          if(!same())throw Error('IDENTITY_CHANGED');
+          const snap=projected(displayedGuestAccount(),state);
+          const meta={id:(m.action==='createToken'?'sc-':'sn-')+crypto.randomUUID(),requestId:m.requestId,seed:eng.seed,createdTick:eng.tick};
+          if(m.action==='createToken'){
+            const {name,ticker,description,theme}=validateCoinDraft(m);
+            if(!state.coins.some(c=>c.requestId===m.requestId)&&snap.coins.some(c=>c.ticker.toUpperCase()===ticker.trim().toUpperCase()))throw Error('CONFLICT');
+            return appendStudioCoin(state,{name,ticker,description,theme},meta);
+          }
+          if(!state.posts.some(p=>p.requestId===m.requestId)&&!snap.coins.some(c=>c.id===m.coinId))throw Error('NOT_FOUND');
+          const {title,body,coinId,kind}=validatePostDraft(m);
+          return appendStudioPost(state,{coinId,title,body,kind},meta);
+        });
+        next={...get().progress,studio,trading:displayedGuestAccount()};rememberClock();
+      }
+      if(!same())return {error:'IDENTITY_CHANGED'};
+      set(accountState(next));
+      const created=(m.action==='createToken'?next.studio.coins:next.studio.posts).find(x=>x.requestId===m.requestId);
+      return created?{id:created.id}:{error:'NO_RECEIPT'};
+    }catch(error){
+      const e=error as Error&{status?:number;code?:string};
+      if(e.status===401||e.status===409){await syncIdentity();if(!same())return {error:'IDENTITY_CHANGED'};}
+      return {error:e.code||e.message||'UNKNOWN'};
+    }finally{set({busy:false});}
+  };
+  const result=queue.then(run,run);queue=result;return result;
+}
+
+export async function redeemGuestStudioBonus(code:string):Promise<'claimed'|'already'|'invalid'|'unavailable'>{
+  const epoch=authEpoch,allowed=()=>offlineEdition&&!get().user&&epoch===authEpoch;
+  const result=await redeemLocalStudioBonus(code,allowed);
+  if(allowed()&&(result==='claimed'||result==='already'))set(accountState({...get().progress,trading:displayedGuestAccount(),studio:displayedStudio()}));
+  return result;
 }

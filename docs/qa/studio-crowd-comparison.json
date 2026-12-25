@@ -1,0 +1,65 @@
+{
+  "results": [
+    {
+      "version": "1.3",
+      "seed": "pulsex-lab-01",
+      "count": 120,
+      "fromTick": 35,
+      "toTick": 65,
+      "windowSeconds": 31,
+      "distinctListedAtEnd": 120,
+      "fills": {
+        "total": 5111,
+        "min": 0,
+        "median": 13,
+        "max": 241
+      },
+      "actorsWithFillsPerListing": {
+        "total": 1916,
+        "min": 0,
+        "median": 13,
+        "max": 36
+      },
+      "fundedNPC": {
+        "total": 4320,
+        "min": 36,
+        "median": 36,
+        "max": 36
+      },
+      "buys": 2816,
+      "sells": 2295,
+      "analysisWallMs": 109
+    },
+    {
+      "version": "1.4",
+      "seed": "pulsex-lab-01",
+      "count": 120,
+      "fromTick": 35,
+      "toTick": 65,
+      "windowSeconds": 31,
+      "distinctListedAtEnd": 120,
+      "fills": {
+        "total": 7145,
+        "min": 0,
+        "median": 21,
+        "max": 380
+      },
+      "actorsWithFillsPerListing": {
+        "total": 3207,
+        "min": 0,
+        "median": 18,
+        "max": 72
+      },
+      "fundedNPC": {
+        "total": 8640,
+        "min": 72,
+        "median": 72,
+        "max": 72
+      },
+      "buys": 3937,
+      "sells": 3208,
+      "analysisWallMs": 199
+    }
+  ],
+  "method": "A fixed 31-second window for the 120 canonical listings that exist at the end of the window in both builds. A single reproducible game sample, not a population-wide guarantee."
+}

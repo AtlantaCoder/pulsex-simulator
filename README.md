@@ -28,6 +28,14 @@ Stop with `docker compose down` (the named database volume is retained). Never s
 
 For a self-contained guest-only HTML file, use `npm ci && npm run build:offline`, then open `dist-offline/PulseX-Offline.html` in a JavaScript-capable browser. No HTTP, WebSocket, registration or account sync is available or attempted in this edition. The full-stack edition above provides account functionality. File-URL storage policies vary between browsers.
 
+## Creator Studio · v1.4
+
+Open **Studio** to design a fictional coin and publish a dispatch to your **own simulation**. Choose a name and ticker, then open its chart. The launch creates a seeded NPC market, not an allocation to your portfolio. To own the coin, place a simulated buy from the normal trade ticket. The starting $500 SIM is not awarded again for creating a coin or updating the game.
+
+News is a role-playing mechanic: choose a project and label the dispatch as a report, rumor, intentional fictional fake or debunk. See the dispatch and its linked chart inside the game. NPC reactions can vary: the game does not promise a favorable move or set a price on publication. Use invented characters and events, not claims about real people. Other players cannot see your Studio. On GitHub Pages this device's browser stores the guest world; a server-backed account has its own separate world. The studio supports up to 12 coins and 40 dispatches per player.
+
+A private Studio bonus link, if supplied separately, is optional: open it in the same browser and confirm the fixed +1,000 SIM credit. Its receipt survives reloads. It is not a trade, a public/account grant or cash, and a standard new wallet still starts with $500 SIM. The guest edition cannot prove who owns a browser; anyone given the link can claim it for their own local wallet.
+
 ## Your first simulated order
 
 Open any coin from **Pulse**, enter a SIM budget in the ticket and review the estimated quantity, fee and market impact. Buy to open a position. Use **Sell** to reduce it by token quantity or close it. Open the cash badge or **Portfolio** to inspect cash, open positions, realized/unrealized results and filled orders. The observation list remains separate; saving a coin there never places an order.

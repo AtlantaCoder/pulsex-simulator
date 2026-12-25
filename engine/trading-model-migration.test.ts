@@ -41,7 +41,7 @@ describe('migration between incompatible virtual market generations',()=>{
   let crowdMarket=base;
   for(let i=0;i<MAX_PERSONAL_FLOWS+1;i++){a=buy(a,crowdMarket,1000+i);crowdMarket=advance(crowdMarket,a);}
   const flows=a.marketFlow!, anchors=flows.filter(f=>f.anchor);
-  expect(anchors.length).toBe(2);expect(anchors[0].id).toBe('anchor:coin-model');expect(anchors[1].id).toBe('anchor:crowd-1:coin-model');
+  expect(anchors.length).toBe(2);expect(anchors[0].id).toBe('anchor:coin-model');expect(anchors[1].id).toBe('anchor:'+CURRENT_TRADE_MODEL+':coin-model');
   expect(anchors[0].model).toBeUndefined();expect(anchors[1].model).toBe(CURRENT_TRADE_MODEL);
   const legacy=flows.filter(f=>!f.model).reduce((r,f)=>r*f.factor,1),crowd=flows.filter(f=>f.model===CURRENT_TRADE_MODEL).reduce((r,f)=>r*f.factor,1);
   expect(legacy**2).toBeCloseTo(oldMarket.price,9);expect(crowd**2).toBeCloseTo(crowdMarket.price,9);

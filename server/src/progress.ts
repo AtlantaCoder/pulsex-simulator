@@ -1,3 +1,4 @@
+import { applyStudioMutation } from "./studio.js";
 import { randomUUID } from "node:crypto";
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { checkedProgress, executePaperOrder } from "./game-trades.js";
@@ -29,10 +30,21 @@ export async function changeProgress(
       >`SELECT data FROM "PlayerState" WHERE "playerId"=${id}::uuid FOR UPDATE`;
       if (!row[0]) throw new Problem(401, "Session no longer available");
       const p = checkedProgress(row[0].data);
-      if (m.action === "trade") {
+      if (m.action === "createToken" || m.action === "publishNews") {
+        const nextStudio = applyStudioMutation(p, m, world);
+        if (nextStudio !== p.studio) {
+          // A creative action must not reserialize existing fills, flows, or
+          // holdings. Patch exactly one JSONB key using a bound parameter.
+          const encoded=JSON.stringify(nextStudio);
+          await tx.$executeRaw`UPDATE "PlayerState" SET data=jsonb_set(data,'{studio}',${encoded}::jsonb)
+            WHERE "playerId"=${id}::uuid`;
+        }
+        const saved=await tx.playerState.findUniqueOrThrow({where:{playerId:id},select:{data:true}});
+        return checkedProgress(saved.data);
+      } else if (m.action === "trade") {
         await executePaperOrder(tx, id, p, m, world);
       } else if ("coinId" in m) {
-        const coin = m.action === "portfolio" ? world.personalQuote(m.coinId,p.trading.marketFlow??[]).market : world.coin(m.coinId);
+        const coin = world.personalQuote(m.coinId,p.trading.marketFlow??[],p.studio).market;
         if (
           !coin &&
           !((m.action === "watch" || m.action === "portfolio") && !m.enabled) &&

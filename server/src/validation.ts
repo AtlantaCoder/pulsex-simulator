@@ -1,3 +1,4 @@
+import { validateCoinDraft, validatePostDraft, StudioError } from "../../engine/src/studio.js";
 import type { Mutation } from "./contract.js";
 export class Problem extends Error {
   constructor(
@@ -17,6 +18,9 @@ export function isId(v: unknown): v is string {
     id.test(v) &&
     !["__proto__", "constructor", "prototype"].includes(v)
   );
+}
+function studioRequestId(v: unknown): v is string {
+  return typeof v === "string" && /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$/.test(v);
 }
 function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value))
@@ -58,6 +62,18 @@ export function readCredentials(v: unknown) {
 export function readMutation(v: unknown): Mutation {
   const o = record(v);
   switch (o.action) {
+    case "createToken": {
+      keys(o, ["action","requestId","name","ticker","description","theme"]);
+      if (!studioRequestId(o.requestId)) return reject("INVALID_STUDIO_DRAFT");
+      try { return {action:o.action,requestId:o.requestId,...validateCoinDraft(o)}; }
+      catch (e) { if (e instanceof StudioError) return reject("INVALID_STUDIO_DRAFT"); throw e; }
+    }
+    case "publishNews": {
+      keys(o, ["action","requestId","coinId","title","body","kind"]);
+      if (!studioRequestId(o.requestId)) return reject("INVALID_STUDIO_DRAFT");
+      try { return {action:o.action,requestId:o.requestId,...validatePostDraft(o)}; }
+      catch (e) { if (e instanceof StudioError) return reject("INVALID_STUDIO_DRAFT"); throw e; }
+    }
     case "trade": {
       const limited = Object.hasOwn(o, "limitPrice");
       keys(o, ["action", "id", "revision", "coinId", "side", "amount", ...(limited ? ["limitPrice"] : [])]);

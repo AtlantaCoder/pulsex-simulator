@@ -1,4 +1,5 @@
 import { createMarket, type PlayerMarketFlow } from "../../engine/src/index.js";
+import type { StudioState } from "../../engine/src/studio.js";
 import type { Clock } from "./contract.js";
 export const LIVE_COUNT = 120;
 export function activeWorld(
@@ -32,14 +33,15 @@ export function activeWorld(
     }
     return snapshot;
   }
-  function personalQuote(id: string, flow: readonly PlayerMarketFlow[]) {
-    const snap=sample(), active=snap.coins.some(c=>c.id===id);
+  function personalQuote(id: string, flow: readonly PlayerMarketFlow[], studio?: StudioState, snap=sample()) {
+    const inPublicBoard=snap.coins.some(c=>c.id===id);
     // Do not interleave asynchronous work while this scratch view is assigned.
-    personal.setPlayerFlow(flow).seek(snap.tick);
     try {
+      personal.setStudio(studio).setPlayerFlow(flow).seek(snap.tick);
       const coin=personal.coin(id);
+      const active=inPublicBoard || !!(coin && studio?.coins.some(c=>c.id===id && c.seed===seed && c.createdTick<=snap.tick) && coin.listedAt<=snap.time && coin.listedUntil>=snap.time);
       return { market:coin?{...coin,impactTime:snap.time}:null, time:snap.time, active };
-    } finally { personal.setPlayerFlow([]); }
+    } finally { personal.setStudio().setPlayerFlow([]); }
   }
   return {
     clock,

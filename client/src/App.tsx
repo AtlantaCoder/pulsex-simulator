@@ -9,12 +9,14 @@ import {
 } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import Shell from './design/Shell';
+import StudioBonus from './StudioBonus';
 import Market from './design/Market';
 import { TradePortfolio } from './Trade';
 import { CoinAvatar } from './design/Visuals';
 import { clearNotice, connectWorld, market, mutate, useWorld } from './data';
 import { tr } from './shared';
 import { defaultChart } from './default-chart';
+const Studio=lazy(()=>import('./Studio'));
 const CoinPage = lazy(() => import('./CoinPage'));
 const NewsPage = lazy(() => import('./NewsPage'));
 const Replay = lazy(() => import('./Replay'));
@@ -28,6 +30,7 @@ const pages = [
   'watchlist',
   'portfolio',
   'news',
+  'studio',
   'replay',
   'investigations',
   'achievements',
@@ -62,6 +65,7 @@ export default function App() {
   const [r, setRoute] = useState(route);
   const [search, setSearch] = useState(false),
     [query, setQuery] = useState('');
+  const identity=useWorld(x=>x.user?.id||'guest');
   const s = useWorld((x) => x.snapshot),
     p = useWorld((x) => x.progress),
     status = useWorld((x) => x.status),
@@ -171,7 +175,7 @@ export default function App() {
         low={low}
         openSearch={showSearch}
       >
-        <Suspense fallback={<Loader />}>
+        <Suspense key={identity+'|'+s.seed} fallback={<Loader />}>
           {!ready && status === 'connecting' ? (
             <Loader />
           ) : [
@@ -225,8 +229,10 @@ export default function App() {
                 openNews={openNews}
               />
             )
+          ) : r.page==='studio' ? (
+            <Studio key={identity+'|'+s.seed} openCoin={openCoin} openNews={openNews} initialSection={r.id}/>
           ) : r.page === 'news' ? (
-            <NewsPage id={r.id} openCoin={openCoin} openNews={openNews} />
+            <NewsPage key={identity+'|'+s.seed} id={r.id} openCoin={openCoin} openNews={openNews} />
           ) : r.page === 'replay' ? (
             <Replay />
           ) : r.page === 'achievements' || r.page === 'investigations' ? (
@@ -236,6 +242,7 @@ export default function App() {
           )}
         </Suspense>
       </Shell>
+      <StudioBonus/>
       <dialog
         ref={dlg}
         onCancel={() => setSearch(false)}

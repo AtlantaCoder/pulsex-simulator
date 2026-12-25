@@ -1,3 +1,4 @@
+import {STUDIO_NEWS_DURATION,type StudioPost} from './studio';
 import type {MarketPrint,PlayerMarketFlow,Scenario,NPC} from './types';
 import {actorNames,cnActorNames,roles} from './content';
 
@@ -7,18 +8,19 @@ function mix(n:number){n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),
 const u=(v:number)=>mix(v)/4294967296;
 export const markPrice=(raw:number)=>raw;
 function upper<T>(a:readonly T[],x:number,key:(v:T)=>number){let l=0,r=a.length;while(l<r){const m=(l+r)>>>1;if(key(a[m])<=x)l=m+1;else r=m}return l}
-export interface TapeSpec {id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number;theme?:'cn';demandWave?:boolean;waveStart?:number;waveEnd?:number}
-const ROSTER=36, MAX_ATTEMPTS=192, STRIDE=6;
+export interface TapeSpec {id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number;theme?:'cn';demandWave?:boolean;waveStart?:number;waveEnd?:number;studioQuote?:number;studioPosts?:readonly StudioPost[]}
+export const NPC_ROSTER_SIZE=72;
+const ROSTER=NPC_ROSTER_SIZE, MAX_ATTEMPTS=224, STRIDE=5;
 const EPS=1e-12;
 type Agent={role:number;cash:number;tokens:number;cost:number;buys:number;sells:number;last:number;next:number;temper:number;patience:number;commitment:number;capital:number;initialCash:number;initialTokens:number;initialCost:number;mark:number};
 type Range={high:number;low:number;first?:number;last?:number};
-type Window={start:number;end:number;y:number;k:number;wave:boolean;openMark:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number;times:Float64Array;owners:Int16Array;values:Float64Array;buyPrefix:Uint16Array;holderPrefix:Uint8Array;shares:Float32Array;range?:Range};
+type Window={start:number;end:number;y:number;k:number;wave:boolean;openMark:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number;times:Uint32Array;cooldown:Uint8Array;owners:Int8Array;values:Float64Array;buyPrefix:Uint16Array;holderPrefix:Uint8Array;shares:Float32Array;range?:Range};
 export type TapeState={time:number;x:number;y:number;price:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number};
 type RawPrint=MarketPrint&{raw:number};
 const emptyRange=():Range=>({high:0,low:Infinity});
 function include(r:Range,n:number){if(r.first===undefined)r.first=n;r.last=n;r.high=Math.max(r.high,n);r.low=Math.min(r.low,n)}
 function combine(r:Range,v:Range,f=1){if(v.first===undefined||v.last===undefined)return;if(r.first===undefined)r.first=v.first*f;r.last=v.last*f;r.high=Math.max(r.high,v.high*f);r.low=Math.min(r.low,v.low*f)}
-function indexAt(times:Float64Array,t:number,inclusive=true){let lo=0,hi=times.length;while(lo<hi){const m=(lo+hi)>>>1;if(inclusive?times[m]<=t:times[m]<t)lo=m+1;else hi=m}return lo}
+function indexAt(times:Uint32Array,t:number,inclusive=true){let lo=0,hi=times.length;while(lo<hi){const m=(lo+hi)>>>1;if(inclusive?times[m]<=t:times[m]<t)lo=m+1;else hi=m}return lo}
 function scenarioBias(s:TapeSpec,age:number){const x=age/s.period;switch(s.scenario){
  case 'growth':return .18;case 'viral':return x<.43?.52:x<.73?-.26:.03;
  case 'fade':return x<.20?.24:-.32;case 'panic':return x<.39?.09:x<.66?-.72:.12;
@@ -62,13 +64,15 @@ function activityRate(q:number){
  * and cumulative inventory/reserve counters for deterministic direct seek. */
 export class CausalTape {
  readonly born:number;readonly end:number;readonly initialX:number;readonly initialY:number;
- private readonly windows:Window[]=[];private readonly bounds:number[];private readonly agents:Agent[];private readonly ordered:number[];
+ private readonly windows:Window[]=[];
+ private storyAt(t:number){const posts=this.spec.studioPosts;if(!posts?.length)return undefined;const i=upper(posts,t-1,p=>p.createdTick)-1;return i>=0&&t<=posts[i].createdTick+STUDIO_NEWS_DURATION?posts[i]:undefined}
+ private readonly bounds:number[];private readonly agents:Agent[];private readonly ordered:number[];
  private y:number;private k:number;private lpX:number;private lpY:number;private turnover=0;private buys=0;private sells=0;private last:number;private lastPrice:number;
  private counts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly initialCounts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly rank:number;private readonly extreme:boolean;private readonly size:number;
  constructor(readonly spec:TapeSpec,readonly epoch:number,private readonly marketPhase:number){
   const s=spec;this.born=s.born;this.end=s.born+s.period-1;
   const q=clamp((s.liq-.15)/.8,0,1),poolFraction=.04+.415*q**2.6;
-  this.initialX=s.supply*poolFraction;this.initialY=this.initialX*s.base;
+  this.initialX=s.studioQuote!==undefined?s.studioQuote/s.base:s.supply*poolFraction;this.initialY=s.studioQuote??this.initialX*s.base;
   this.y=this.initialY;this.k=this.initialX*this.y;this.last=s.born-1;this.lastPrice=s.base;
   this.rank=u(s.h+136820);this.extreme=u(s.h+933)>.86;this.size=18.05*Math.exp((u(s.h+723)-.5)*3.18);
   this.agents=roster(s,this.initialX,this.initialY,this.extreme);
@@ -104,25 +108,37 @@ export class CausalTape {
    scale=Math.max(scale,Math.min(1,.005/oldY));
    const x=oldX*scale,y=oldY*scale;this.lpX=Math.max(0,this.lpX+oldX-x);this.lpY=Math.max(0,this.lpY+oldY-y);this.y=y;this.k=x*y;
   }
-  const w:Window={start,end,y:this.y,k:this.k,wave:themedWave,openMark:this.lastPrice,volume:this.turnover,buys:this.buys,sells:this.sells,last:this.last,...this.counts,times:new Float64Array(0),owners:new Int16Array(0),values:new Float64Array(0),buyPrefix:new Uint16Array(0),holderPrefix:new Uint8Array(0),shares:new Float32Array(0)};
+  const w:Window={start,end,y:this.y,k:this.k,wave:themedWave,openMark:this.lastPrice,volume:this.turnover,buys:this.buys,sells:this.sells,last:this.last,...this.counts,times:new Uint32Array(0),cooldown:new Uint8Array(0),owners:new Int8Array(0),values:new Float64Array(0),buyPrefix:new Uint16Array(0),holderPrefix:new Uint8Array(0),shares:new Float32Array(0)};
   const ageing=age<240?1.42:age<1800?1:clamp(Math.sqrt(1800/age),.045,.92);
   const theme=(s.scenario==='viral'&&life<.45)||(s.scenario==='comeback'&&life>.45)?1.52:1;
   const fade=life>.55&&(s.scenario==='abandoned'||s.scenario==='fraud')?.20:life>.85?.58:1;
   const quiet=u(seed+4)<.07&&this.rank<.72,burst=quiet?0:.55+1.25*u(seed+6);
-  let rate=Math.min(18,activityRate(this.rank)*ageing*theme*fade*burst*(.85+.30*s.community));
+  let rate=Math.min(18,activityRate(this.rank)*1.32*ageing*theme*fade*burst*(.85+.30*s.community));
   if(pump||panic||shock)rate=Math.max(rate,4.0);if(themedWave)rate=Math.max(rate,9);
   let n=Math.min(MAX_ATTEMPTS,Math.floor(rate*duration+u(seed+7)));if(!i)n=Math.max(1,n);if(shock)n=Math.max(n,Math.min(30,duration*3));
-  const times=new Float64Array(n),owners=new Int16Array(n),values=new Float64Array(n*STRIDE),buyPrefix=new Uint16Array(n),holders=new Uint8Array(n),shares=new Float32Array(n*3);
+  // Stories add private, budget-constrained *opportunities*, never price deltas. Use
+  // a fixed three-second grid so overlapping headlines cannot multiply effort.
+  const extraTimes=new Set<number>();for(const post of s.studioPosts??[]){
+   const left=Math.max(start,post.createdTick+1),right=Math.min(end-1,post.createdTick+STUDIO_NEWS_DURATION);
+   for(let t=Math.ceil(left/3)*3;t<=right;t+=3)extraTimes.add(t);
+  }
+  const extras=extraTimes.size?[...extraTimes].sort((a,b)=>a-b):undefined;
+  const capacity=n+extraTimes.size,times=new Uint32Array(capacity),cooldowns=new Uint8Array(capacity),owners=new Int8Array(capacity),values=new Float64Array(capacity*STRIDE),buyPrefix=new Uint16Array(capacity),holders=new Uint8Array(capacity),shares=new Float32Array(capacity*3);
   const cluster=.04+.65*u(seed+17),width=.10+(1-cluster-.1)*(.18+.45*u(seed+19)),share=.30+.52*u(seed+21),bg=1-share,lo=bg*cluster,hi=lo+share+bg*width;
   let used=0,localBuys=0,localVolume=0;
   // Persistent temperament and financial state decide actual participation.
   // These are fictional character responses, not suggestions for real trading.
-  for(let j=0;j<n;j++){
-   const key=mix(seed+Math.imul(j+1,0x3c6ef35f)),q=(j+u(key+1))/n;
+  let ordinary=0,extra=0;
+  for(let attempt=0;attempt<capacity;attempt++){
+   const j=ordinary;let key=mix(seed+Math.imul(j+1,0x3c6ef35f));const q=(j+u(key+1))/Math.max(1,n);
    const frac=q<lo?q/bg:q>=hi?cluster+width+(q-hi)/bg:cluster+width*(q-lo)/(hi-lo);
-   const at=!i&&!j?start:start+Math.min(duration-1,Math.floor(clamp(frac,0,.999999999)*duration));
-   let actor=!i&&!j?6:themedWave&&j%3===0?2+roles.length*Math.floor(u(key+7)*(ROSTER/roles.length)):Math.floor(u(key+7)*ROSTER),a=this.agents[actor];
-   if(j||i){for(let choice=0;choice<4&&at<a.next;choice++){actor=(actor+1+Math.floor(u(key+31+choice)*ROSTER))%ROSTER;a=this.agents[actor]}if(at<a.next)continue}
+   let at=j===n?Infinity:!i&&!j?start:start+Math.min(duration-1,Math.floor(clamp(frac,0,.999999999)*duration));
+   const added=extras!==undefined&&extra<extras.length&&extras[extra]<at;
+   if(added){at=extras![extra++];key=mix(s.h+Math.imul(at+1,0x243f6a89))}else ordinary++;
+   const story=this.storyAt(at);
+   const opening=!added&&!i&&!j;
+   let actor=opening?6:themedWave&&j%3===0?2+roles.length*Math.floor(u(key+7)*(ROSTER/roles.length)):Math.floor(u(key+7)*ROSTER),a=this.agents[actor];
+   if(!opening){for(let choice=0;choice<4&&at<a.next;choice++){actor=(actor+1+Math.floor(u(key+31+choice)*ROSTER))%ROSTER;a=this.agents[actor]}if(at<a.next)continue}
    const oldTokens=a.tokens,role=a.role,baseX=this.k/this.y,mark=this.y/baseX,held=a.tokens>EPS,wealth=a.cash+a.tokens*mark;
    const exposure=wealth>EPS?a.tokens*mark/wealth:0,avg=held?a.cost/a.tokens:mark,change=held&&avg>EPS?clamp(Math.log(mark/avg),-3,3):0;
    const recent=clamp(Math.log(mark/a.mark),-.5,.5),attention=s.attention*(.75+.25*Math.sin((at-s.born)/Math.max(5,s.period)*6)),fear=panic||shock?-.82:bias*.48;
@@ -145,7 +161,14 @@ export class CausalTape {
    if(themedWave){if(role===2){buy=liquid?Math.max(.92,buy):0;sell*=.035}else{buy*=1.25;sell*=.72}}
    if(cooling&&held&&change>0){sell*=1.38;buy*=.78}
    if(panic||shock){sell=held?Math.max(this.extreme?.80:.55,sell):0;buy*=.05}
-   if(!i&&!j&&liquid){buy=1;sell=0}
+   if(story){
+    const decay=1-(at-story.createdTick-1)/STUDIO_NEWS_DURATION;
+    const reaction=decay*(.08+.28*a.temper)*(role===1||role===4?1:.75);
+    if(story.kind==='debunk'){sell*=1+reaction;buy*=1-reaction*.30}
+    else if(story.kind==='fake'||story.kind==='rumor'){buy*=1+reaction*(1-a.patience);sell*=1+reaction*a.patience}
+    else {buy*=1+reaction*.60;sell*=1+reaction*.40}
+   }
+   if(opening&&liquid){buy=1;sell=0}
    const sum=buy+sell;
    if(sum<=0||i&&u(key+9)>Math.min(.94,sum))continue;
    const isBuy=buy>0&&(sell<=0||u(key+11)*sum<buy);
@@ -177,17 +200,17 @@ export class CausalTape {
    const devPct=clamp(this.counts.devPct+(role===3?deltaPct:0),0,100),botPct=clamp(this.counts.botPct+(role===5||role===6||role===8?deltaPct:0),0,100);
    let top=0;for(let r=0;r<5;r++)top+=this.agents[this.ordered[r]].tokens;
    this.counts={holders:this.counts.holders+Number(a.tokens>EPS)-Number(oldTokens>EPS),devPct,botPct,topPct:clamp(Math.max(devPct,100*top/s.supply),0,100)};
-   localVolume+=notional;times[used]=at;owners[used]=(actor+1)*(isBuy?1:-1);
-   const k=used*STRIDE;values[k]=quantity;values[k+1]=notional;values[k+2]=newY;values[k+3]=localVolume;values[k+4]=this.lastPrice;values[k+5]=a.next;
+   localVolume+=notional;times[used]=at-start;owners[used]=(actor+1)*(isBuy?1:-1);
+   const k=used*STRIDE;values[k]=quantity;values[k+1]=notional;values[k+2]=newY;values[k+3]=localVolume;values[k+4]=this.lastPrice;cooldowns[used]=a.next-at;
    buyPrefix[used]=localBuys;holders[used]=this.counts.holders;shares[used*3]=this.counts.devPct;shares[used*3+1]=this.counts.topPct;shares[used*3+2]=this.counts.botPct;used++;
   }
-  w.times=times.slice(0,used);w.owners=owners.slice(0,used);w.values=values.slice(0,used*STRIDE);w.buyPrefix=buyPrefix.slice(0,used);w.holderPrefix=holders.slice(0,used);w.shares=shares.slice(0,used*3);this.windows.push(w);
+  w.times=times.slice(0,used);w.cooldown=cooldowns.slice(0,used);w.owners=owners.slice(0,used);w.values=values.slice(0,used*STRIDE);w.buyPrefix=buyPrefix.slice(0,used);w.holderPrefix=holders.slice(0,used);w.shares=shares.slice(0,used*3);this.windows.push(w);
  }
  private windowAt(t:number){const idx=clamp(upper(this.bounds,t,n=>n)-1,0,this.bounds.length-2);this.ensure(idx);return this.windows[idx]}
  state(at:number):TapeState{
   const t=Math.floor(Math.min(this.end,at));if(t<this.born)return {time:t,x:this.initialX,y:this.initialY,price:this.initialY/this.initialX,volume:0,buys:0,sells:0,last:this.born-1,...this.initialCounts};
-  const w=this.windowAt(t),n=indexAt(w.times,t),i=n-1,j=i*STRIDE,y=n?w.values[j+2]:w.y,buy=n?w.buyPrefix[i]:0;
-  return {time:t,x:w.k/y,y,price:n?w.values[j+4]:w.openMark,volume:w.volume+(n?w.values[j+3]:0),buys:w.buys+buy,sells:w.sells+n-buy,last:n?w.times[i]:w.last,
+  const w=this.windowAt(t),n=indexAt(w.times,t-w.start),i=n-1,j=i*STRIDE,y=n?w.values[j+2]:w.y,buy=n?w.buyPrefix[i]:0;
+  return {time:t,x:w.k/y,y,price:n?w.values[j+4]:w.openMark,volume:w.volume+(n?w.values[j+3]:0),buys:w.buys+buy,sells:w.sells+n-buy,last:n?w.start+w.times[i]:w.last,
    holders:n?w.holderPrefix[i]:w.holders,devPct:n?w.shares[i*3]:w.devPct,topPct:n?w.shares[i*3+1]:w.topPct,botPct:n?w.shares[i*3+2]:w.botPct};
  }
  private prepareRange(from:number,to:number){if(to<=this.born||from>this.end)return;this.windowAt(Math.min(this.end,to-1))}
@@ -198,7 +221,7 @@ export class CausalTape {
    const w=this.windows[i];if(w.start>=to)break;if(w.end<=from)continue;
    const full=from<=w.start&&to>=w.end;
    if(full&&w.range){combine(r,w.range);continue}
-   const v=emptyRange(),lo=indexAt(w.times,from,false),hi=indexAt(w.times,to,false);
+   const v=emptyRange(),lo=indexAt(w.times,from-w.start,false),hi=indexAt(w.times,to-w.start,false);
    for(let j=lo;j<hi;j++)include(v,w.values[j*STRIDE+4]);if(full)w.range=v;combine(r,v);
   }return r;
  }
@@ -207,10 +230,10 @@ export class CausalTape {
   const first=Math.max(0,upper(this.bounds,from,n=>n)-1);
   for(let i=first;i<this.windows.length;i++){
    const w=this.windows[i];if(w.start>=to||out.length>=limit)break;if(w.end<=from)continue;
-   const lo=indexAt(w.times,from,false),hi=indexAt(w.times,to,false);
+   const lo=indexAt(w.times,from-w.start,false),hi=indexAt(w.times,to-w.start,false);
    for(let j=lo;j<hi&&out.length<limit;j++){
     const seq=w.buys+w.sells+j+1,k=j*STRIDE,quantity=w.values[k],notional=w.values[k+1],raw=w.values[k+4],signed=w.owners[j],actor=Math.abs(signed)-1;
-    out.push({id:`${this.spec.id}:fill:${seq}`,time:this.epoch+w.times[j],seq,side:signed>0?'buy':'sell',quantity,notional,price:notional/quantity,markPrice:raw,npcId:`${this.spec.id}:npc:${actor}`,role:roles[this.agents[actor].role],source:'npc',...(this.spec.theme?{theme:this.spec.theme,...(w.wave&&signed>0&&this.agents[actor].role===2?{wave:true}:{})}:{}),raw});
+    out.push({id:`${this.spec.id}:fill:${seq}`,time:this.epoch+w.start+w.times[j],seq,side:signed>0?'buy':'sell',quantity,notional,price:notional/quantity,markPrice:raw,npcId:`${this.spec.id}:npc:${actor}`,role:roles[this.agents[actor].role],source:'npc',...(this.storyAt(w.start+w.times[j])?{studioNewsId:this.storyAt(w.start+w.times[j])!.id}:{}),...(this.spec.theme?{theme:this.spec.theme,...(w.wave&&signed>0&&this.agents[actor].role===2?{wave:true}:{})}:{}),raw});
    }
   }return out;
  }
@@ -219,10 +242,10 @@ export class CausalTape {
  participants(at:number):NPC[]{
   const t=Math.floor(Math.min(this.end,at));if(t>=this.born)this.windowAt(t);
   const a=this.agents.map(p=>({cash:p.initialCash,tokens:p.initialTokens,cost:p.initialCost,buys:0,sells:0,last:null as number|null,next:this.born}));
-  for(const w of this.windows){if(w.start>t)break;const n=indexAt(w.times,t);for(let i=0;i<n;i++){
+  for(const w of this.windows){if(w.start>t)break;const n=indexAt(w.times,t-w.start);for(let i=0;i<n;i++){
    const id=Math.abs(w.owners[i])-1,b=a[id],quantity=w.values[i*STRIDE],notional=w.values[i*STRIDE+1];
    if(w.owners[i]>0){b.cash=Math.max(0,b.cash-notional);b.tokens+=quantity;b.cost+=notional;b.buys++}
-   else{b.cost=Math.max(0,b.cost*(1-quantity/b.tokens));b.tokens=Math.max(0,b.tokens-quantity);b.cash+=notional;b.sells++}b.last=w.times[i];b.next=w.values[i*STRIDE+5];
+   else{b.cost=Math.max(0,b.cost*(1-quantity/b.tokens));b.tokens=Math.max(0,b.tokens-quantity);b.cash+=notional;b.sells++}b.last=w.start+w.times[i];b.next=b.last+w.cooldown[i];
   }}
   return a.map((b,i)=>{const p=this.agents[i],last=b.last,role=p.role;
    return {id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
@@ -246,7 +269,8 @@ export class TapeView {
  }
  visibleEnd(at:number){const r=this.records[upper(this.records,at,x=>x.when)-1];return Math.min(at,Math.max(this.tape.end,r?.when??this.tape.end))}
  state(at:number):TapeState{
-  const b=this.tape.state(at),r=this.records[upper(this.records,Math.floor(at),x=>x.when)-1];if(!r)return {...b,time:Math.floor(at)};
+  const b=this.tape.state(at);b.time=Math.floor(at);if(!this.records.length)return b;
+  const r=this.records[upper(this.records,Math.floor(at),x=>x.when)-1];if(!r)return b;
   const x=b.x/r.factor,y=b.y*r.factor;return {...b,time:Math.floor(at),x,y,price:markPrice(b.price*r.factor*r.factor),volume:r.volume+(b.volume-r.baseVolume)*r.factor,buys:b.buys+r.buys,sells:b.sells+r.sells,last:r.buys+r.sells?Math.max(b.last,this.lastReal(r)):b.last};
  }
  private lastReal(r:FlowRecord){for(let i=this.records.indexOf(r);i>=0;i--)if(!this.records[i].flow.anchor)return this.records[i].when;return this.tape.born-1}

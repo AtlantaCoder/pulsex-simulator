@@ -4,6 +4,8 @@ import { build } from 'vite';
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
+const {version} = JSON.parse(await readFile('package.json', 'utf8'));
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Expected stable release version.');
 const result = await build({
   configFile: resolve('vite.config.ts'),
   define: { __PULSEX_LOCAL_EDITION__: 'true' },
@@ -55,7 +57,7 @@ const credits =
   escapeHtml(notices.join('\n')) +
   '</pre></details>';
 const html =
-  '<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090c"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'sha256-' +
+  '<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="pulsex-release" content="' + version + '"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090c"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'sha256-' +
   hash +
   "'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'\"><meta name=\"description\" content=\"" +
   footer +

@@ -1,0 +1,105 @@
+{
+  "seed": "qa-game-studio-v14",
+  "node": "v24.24.0",
+  "events": [
+    {
+      "kind": "report",
+      "npc": 72,
+      "baselineFills": 139,
+      "affectedPeriodFills": 162,
+      "directlyTaggedWithin90s": 160,
+      "actors": 67,
+      "baselineSha256": "8e4d12f08aabd05ea50ae1a3fe2fb808121af29f9dfe23af130f1859699dd708",
+      "withDispatchSha256": "55be6b33ee2bd02272de87b0d7faa29a224c250dffec2bc5abb1afdbeb4f2090",
+      "checked1sBars": 118
+    },
+    {
+      "kind": "rumor",
+      "npc": 72,
+      "baselineFills": 139,
+      "affectedPeriodFills": 163,
+      "directlyTaggedWithin90s": 161,
+      "actors": 67,
+      "baselineSha256": "8e4d12f08aabd05ea50ae1a3fe2fb808121af29f9dfe23af130f1859699dd708",
+      "withDispatchSha256": "ebabefe14184da34620ce666ba4ef31dc91247dcc74099e4a07a44056b6f7a56",
+      "checked1sBars": 118
+    },
+    {
+      "kind": "fake",
+      "npc": 72,
+      "baselineFills": 139,
+      "affectedPeriodFills": 163,
+      "directlyTaggedWithin90s": 161,
+      "actors": 67,
+      "baselineSha256": "8e4d12f08aabd05ea50ae1a3fe2fb808121af29f9dfe23af130f1859699dd708",
+      "withDispatchSha256": "7fea600a1195a8a742320c94a39ca56a37aa4caef03e80cf0b73cf80e7e9ee08",
+      "checked1sBars": 118
+    },
+    {
+      "kind": "debunk",
+      "npc": 72,
+      "baselineFills": 139,
+      "affectedPeriodFills": 160,
+      "directlyTaggedWithin90s": 158,
+      "actors": 67,
+      "baselineSha256": "8e4d12f08aabd05ea50ae1a3fe2fb808121af29f9dfe23af130f1859699dd708",
+      "withDispatchSha256": "b666e58481ca4552343d13645a54c82b2284a8c9bcb281ef56d785560922acff",
+      "checked1sBars": 118
+    }
+  ],
+  "stats": {
+    "120": {
+      "virtualSeconds": 3600,
+      "samplingEverySeconds": 60,
+      "snapshots": 61,
+      "coinRows": 8040,
+      "rosterRows": 4320,
+      "recentFillsInspected": 7200,
+      "wallMs": 7717,
+      "snapshotMs": {
+        "p50": 71.28,
+        "p95": 183.88,
+        "max": 1808.98
+      },
+      "postGcHeapMiB": [
+        22.29,
+        28.69,
+        29.1,
+        29.16,
+        29.54,
+        29.35,
+        29.1,
+        29.71,
+        28.65,
+        30.08,
+        28.72,
+        29,
+        29.62
+      ]
+    },
+    "1000": {
+      "virtualSeconds": 3600,
+      "samplingEverySeconds": 360,
+      "snapshots": 11,
+      "coinRows": 11120,
+      "rosterRows": 720,
+      "recentFillsInspected": 1200,
+      "wallMs": 23806,
+      "snapshotMs": {
+        "p50": 1747.21,
+        "p95": 5817.67,
+        "max": 5817.67
+      },
+      "postGcHeapMiB": [
+        97.85,
+        108.79,
+        107.67
+      ]
+    }
+  },
+  "limits": {
+    "coins": 12,
+    "posts": 40
+  },
+  "method": "Accelerated virtual time; repeated observations are not unique fills. Not a real phone measurement."
+}

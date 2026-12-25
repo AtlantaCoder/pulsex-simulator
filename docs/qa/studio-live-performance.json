@@ -1,0 +1,31 @@
+{
+  "seed": "pulsex-lab-01",
+  "node": "v24.24.0",
+  "metrics": [
+    {
+      "baseCount": 120,
+      "customCount": 12,
+      "sampleTicks": 90,
+      "virtualSecondsPerStep": 1,
+      "coldSnapshotMs": 1072.49,
+      "warmCombinedSnapshotAndCandlesMs": {
+        "p50": 5.9,
+        "p95": 64.8,
+        "max": 725.73
+      }
+    },
+    {
+      "baseCount": 1000,
+      "customCount": 12,
+      "sampleTicks": 90,
+      "virtualSecondsPerStep": 1,
+      "coldSnapshotMs": 5095.4,
+      "warmCombinedSnapshotAndCandlesMs": {
+        "p50": 37.54,
+        "p95": 159.28,
+        "max": 311.92
+      }
+    }
+  ],
+  "method": "Node process; accelerated consecutive one-second market ticks. Not measured physical phone FPS, network latency or maximum simultaneous users."
+}

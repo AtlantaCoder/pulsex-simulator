@@ -1,5 +1,13 @@
 # Architecture and ownership
 
+## 1.4 · Creator Studio projection
+
+A private Studio document (version 1) contains at most 12 fictional listings and 40 linked dispatches. It is not a public order book or social network. The browser’s guest ledger and Studio use separate versioned keys under a common cross-tab lock. The server persists Studio in the same private player record, locks that row for a mutation, allocates a listing/dispatch ID, and validates the chosen live seed and target. The room clock, public market snapshots and other players’ branches never acquire that content. Changing identity or seed swaps the visible projection.
+
+The Studio does not credit the player's wallet. Each authored listing starts with a virtual pool of 200,000 tokens and 10,000 SIM quote, against 1,000,000 simulated supply; 0.05 SIM is the **initial marginal mark**, not a promised first execution price. A listing is active for one simulated week, then its history remains researchable. Each pool models 72 persistent synthetic participants in nine behavior classes. A dispatch can briefly alter NPC attention/decisions after its publication tick (up to 90 simulated seconds); resulting trades, rather than a post writing a quote, update prices, OHLCV and the tape. News issued at a future tick does not appear when replaying the past. Private content is plain text, never an externally loaded image, token address or actual social-media post.
+
+The wallet format preserves old cash, positions, average basis, realized results and receipt history. The `crowd-2` NPC model reprices open positions; legacy receipts are **not** reclassified as new-tape executions. For the equivalent local and server journeys, see [QA](../QA_REPORT.md). GitHub Pages serves the self-contained guest build only, not the Node/PostgreSQL API.
+
 PulseX is a research game with two trust domains: a public deterministic world and a private record of what a player has studied. Both use a shared time-indexed engine. It does not import any real market or payment information.
 
 ```text

@@ -213,12 +213,12 @@ export default function MarketChart({
       const grouped = new Map<number, MarketEvent>();
       for (const e of [...events].sort((a,b) => a.time-b.time)) {
         const t = bucket(e.time, timeframe);
-        if (stamps.has(t)) grouped.set(t,e);
+        if (stamps.has(t)&&(!grouped.get(t)?.newsId?.startsWith('sn-')||e.newsId?.startsWith('sn-'))) grouped.set(t,e);
       }
       for (const [t,e] of grouped) {
         const id = 'event:' + e.id;
         targets.set(id, { type: 'event', event: e });
-        symbols.push({ id, time: epoch(t), position: 'aboveBar', color: e.kind === 'signal' || e.kind === 'resolution' ? '#f5b879' : ink, shape: 'circle', size: .65 });
+        symbols.push({ id, time: epoch(t), position: 'aboveBar', color: e.kind === 'signal' || e.kind === 'resolution' ? '#f5b879' : ink, shape: 'circle', size: .65, ...(e.newsId?.startsWith('sn-')?{text:'S',color:'#b0bdff'}:{}) });
       }
     }
     if (showTrades) {
@@ -248,6 +248,7 @@ export default function MarketChart({
     markerTargets.current = targets;
     const chartNode = outer.current;
     if (chartNode) {
+      chartNode.dataset.studioMarkers=String([...targets.values()].filter(x=>x.type==='event'&&x.event.newsId?.startsWith('sn-')).length);
       chartNode.dataset.tradeMarkers = String([...targets.values()].filter(x => x.type === 'trade').length);
       chartNode.dataset.playerMarkers = String([...targets.values()].filter(x => x.type === 'trade' && x.fill.source === 'player').length);
     }

@@ -1,16 +1,24 @@
+import { isStudioState } from "../../engine/src/studio.js";
 import type { Prisma } from "@prisma/client";
 import { applyTrade, isTradeAccount, TradeError, type TradeOrder } from "../../engine/src/trading.js";
 import type { Progress } from "./contract.js";
 import type { World } from "./world.js";
 import { Problem } from "./validation.js";
 
+// Only these persisted wallet fields belong to an authenticated account.
+// In particular an offline-only guest grant is NEVER an authorized ledger entry.
+const accountWalletFields = new Set(["version","revision","cash","realized","fees","positions","history","marketFlow"]);
 export function checkedProgress(value: unknown): Progress {
   const p = value as Progress | null;
   // The additive v2 migration initializes only pre-v2 records. Never mint again if an
   // initialized ledger becomes unreadable, even on an unrelated progress mutation.
-  if (!p || typeof p !== "object" || !isTradeAccount(p.trading)) {
+  if (!p || typeof p !== "object" || !isTradeAccount(p.trading) ||
+      Object.keys(p.trading).some(k => !accountWalletFields.has(k))) {
     throw new Problem(503, "Paper account unavailable");
   }
+  // The SQL migration initializes absent v1.3 studios only. Never erase a
+  // damaged authoritative branch or silently create a replacement ledger.
+  if (!isStudioState(p.studio)) throw new Problem(503, "Studio unavailable");
   return p;
 }
 
@@ -27,7 +35,7 @@ export async function executePaperOrder(tx: Prisma.TransactionClient, playerId: 
     if (!prior[0].matches) throw new Problem(409, "DUPLICATE_CONFLICT");
     return;
   }
-  const {market,time,active} = world.personalQuote(order.coinId,p.trading.marketFlow??[]);
+  const {market,time,active} = world.personalQuote(order.coinId,p.trading.marketFlow??[],p.studio);
   const held = p.trading.positions.some((pos) => pos.coinId === order.coinId && pos.quantity > 0);
   // Archive lookup is only reachable when closing an OWNED position. No purchases
   // against future IDs, reheated replay quotes or inactive projects.

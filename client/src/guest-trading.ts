@@ -1,10 +1,17 @@
-import { applyTrade, initialTradeAccount, isTradeAccount } from '../../engine/src/trading';
+import { applyGuestStudioGrant, applyTrade, initialTradeAccount, isTradeAccount } from '../../engine/src/trading';
 import type { TradeAccount, TradeOrder, TradeMarket } from '../../engine/src/trade-types';
-/** v1.3 owns a distinct wallet key. An already-loaded v1.2 tab cannot
+/** Current versions own a distinct wallet key. A previous-version tab cannot
  * overwrite a crowd-ledger with an incompatible, untagged execution. */
 export const LEGACY_GUEST_TRADE_KEY = 'pulsex:v1:guestTrading';
-export const GUEST_TRADE_KEY = 'pulsex:v1.3:guestTrading';
-export const GUEST_MIGRATION_KEY='pulsex:v1.3:walletMigrated';
+export const PRIOR_GUEST_TRADE_KEY='pulsex:v1.3:guestTrading';
+const PRIOR_MIGRATION_KEY='pulsex:v1.3:walletMigrated';
+export const GUEST_TRADE_KEY='pulsex:v1.4:guestTrading';
+export const GUEST_MIGRATION_KEY='pulsex:v1.4:walletMigrated';
+function previousRaw(){
+ const prev=rawFor(PRIOR_GUEST_TRADE_KEY);if(prev!==null)return prev;
+ if(rawFor(PRIOR_MIGRATION_KEY)!==null)throw Error('BAD_STATE');
+ return rawFor(LEGACY_GUEST_TRADE_KEY);
+}
 function rawFor(key:string):string|null {
   try {return localStorage.getItem(key);} catch{throw Error('NO_STORAGE');}
 }
@@ -18,14 +25,14 @@ function readStrict(): TradeAccount {
   const current=rawFor(GUEST_TRADE_KEY);if(current!==null)return decode(current);
   // Partial deletion of a migrated wallet is not a request for a second grant.
   if(rawFor(GUEST_MIGRATION_KEY)!==null)throw Error('BAD_STATE');
-  return decode(rawFor(LEGACY_GUEST_TRADE_KEY));
+  return decode(previousRaw());
 }
 function rememberMigration(){try{if(rawFor(GUEST_MIGRATION_KEY)===null)localStorage.setItem(GUEST_MIGRATION_KEY,'1');}catch{/* The authoritative wallet itself is already durable. */}}
 function migrateLocked():TradeAccount {
   const current=rawFor(GUEST_TRADE_KEY);
   if(current!==null){const a=decode(current);rememberMigration();return a;}
   if(rawFor(GUEST_MIGRATION_KEY)!==null)throw Error('BAD_STATE');
-  const original=rawFor(LEGACY_GUEST_TRADE_KEY), a=decode(original);
+  const original=previousRaw(), a=decode(original);
   // Copy precisely once under the original lock. Keep old data as a backup,
   // leave a genuinely new preview unsaved, and never merge stale tab edits.
   if(original!==null)try{localStorage.setItem(GUEST_TRADE_KEY,original);rememberMigration();}catch{throw Error('NO_STORAGE');}
@@ -34,7 +41,7 @@ function migrateLocked():TradeAccount {
 export function displayedGuestAccount(): TradeAccount {
   try { return readStrict(); } catch { return {...initialTradeAccount(),cash:0}; }
 }
-async function serialized<T>(fn:()=>T): Promise<T> {
+export async function withGuestLock<T>(fn:()=>T): Promise<T> {
   if(typeof navigator !== 'undefined' && navigator.locks?.request)
     return navigator.locks.request(LEGACY_GUEST_TRADE_KEY, fn);
   // Where Web Locks are unavailable, a single IDB readwrite transaction for this
@@ -57,9 +64,9 @@ async function serialized<T>(fn:()=>T): Promise<T> {
     };
   });
 }
-export async function migrateGuestAccount():Promise<TradeAccount>{return serialized(migrateLocked);}
+export async function migrateGuestAccount():Promise<TradeAccount>{return withGuestLock(migrateLocked);}
 export async function executeGuest(order:TradeOrder, resolveQuote:(state:TradeAccount) => {market:TradeMarket;time:number}):Promise<TradeAccount> {
-  return serialized(()=>{
+  return withGuestLock(()=>{
     const state=migrateLocked();
     // Retry an already accepted exact intent even if its coin has since closed.
     // The ledger validates identical intent before needing a current quote.
@@ -69,4 +76,23 @@ export async function executeGuest(order:TradeOrder, resolveQuote:(state:TradeAc
     try { localStorage.setItem(GUEST_TRADE_KEY,JSON.stringify(updated));rememberMigration(); } catch { throw Error('NO_STORAGE'); }
     return updated;
   });
+}
+
+/** A bearer link is a convenience for a local simulation, not identity or money.
+ * Hash before taking the wallet mutex; the raw link never enters storage. */
+export async function redeemLocalStudioBonus(code:string, allowed:()=>boolean):Promise<'claimed'|'already'|'invalid'|'unavailable'>{
+  if(!allowed()||!globalThis.crypto?.subtle)return 'unavailable';
+  if(typeof code!=='string'||code.length===0||code.length>256)return 'invalid';
+  try {
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));
+    const hash=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+    if(hash!=='f91705a8f41213c4f306c8ade7ab71da7462d37a5e80ff503e93409a53119336')return 'invalid';
+    return await withGuestLock(()=>{
+      if(!allowed())return 'unavailable';
+      const before=migrateLocked();if(before.guestGrant)return 'already';
+      const next=applyGuestStudioGrant(before);
+      localStorage.setItem(GUEST_TRADE_KEY,JSON.stringify(next));rememberMigration();
+      return 'claimed';
+    });
+  }catch{return 'unavailable';}
 }

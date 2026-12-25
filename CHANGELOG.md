@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0 · Private creator studio
+- Launch original fictional coins into a personal market; use the normal trade ticket, chart, observations and research tools. Launching does not mint real assets, credit inventory or re-grant the opening SIM budget.
+- Author project-linked fictional messages, rumors, fakes and debunks. These are private simulation events, never public dispatches or real-world news.
+- Expanded the persistent synthetic trader roster. Private creations remain separate between guests and signed-in accounts; the shared market is not edited when a player publishes.
+
 ## 1.3.0 · Fictional persistent trader crowd
 - A seeded population of individual virtual participants has its own SIM cash, token inventory, cost basis, activity cadence and patience. Participants react to changing market conditions, prior positions and their own risk preference; actual executable orders produce the same reserve-backed tape, OHLCV and chart history.
 - Broader foreground market activity in newer and actively traded cohorts, with quiet mature listings retained. Board displays actual 10-second swap counts and last event, prioritizes activity in Pulse, and can sort by immediate trades. Default Charts pins an active adequately liquid project, and the coin detail exposes bot profiles and recent execution history.

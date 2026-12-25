@@ -14,6 +14,11 @@ export const colors=['#8c9aff','#62d5b5','#e3bc75','#ec959c','#89c3e3','#a0d39a'
 const lex=new Map<string,string>();
 function phrase(en:string,ru:string){lex.set(en,ru);return en}
 export const t=phrase;
+export const studioCaptions={
+ published:t('Private fictional publication','Личная игровая публикация'),
+ cooled:t('Initial attention window closed','Первоначальный всплеск внимания закончился'),
+ author:t('Studio · simulation','Студия · симуляция'),
+};
 export function translateEngineText(text:string,locale:string){return locale.toLowerCase().startsWith('ru')?lex.get(text)??text:text}
 export const roles=[
  t('Regular observer','Обычный участник'),t('Newcomer','Новичок'),t('Large holder','Крупный держатель'),t('Developer','Разработчик'),

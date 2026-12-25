@@ -1,5 +1,17 @@
 # PulseX v1 · Release notes
 
+## Version 1.4 · Creator Studio
+
+**Open:** [Studio](https://atlantacoder.github.io/pulsex-simulator/#studio), [news](https://atlantacoder.github.io/pulsex-simulator/#news), [portfolio](https://atlantacoder.github.io/pulsex-simulator/#portfolio). On Pages, all are private local guest routes. Download/open the same `pages/index.html` file for a single-file edition, or use the Docker/Node installation for authenticated private server accounts.
+
+1. In Studio enter a fictional name, a unique ticker, a short description and a theme. Open the new chart and use the paper order ticket; creating a listing alone grants neither cash nor inventory.
+2. In Studio's news form choose any active project, pick the dispatch type, and write its headline and copy. A rumor, intentional fictional fake and debunk remain identified as such. Follow the headline into News or the chart. NPCs respond for a bounded interval and may buy, sell or stay out; price changes come only from modelled swaps.
+3. Click the NPC roster to inspect individual traders; each listing has 72 NPCs across nine roles. Your own guest creations persist in this browser. Downloading an HTML file to a different origin, changing browsers or clearing site data does not move a guest wallet.
+
+**Migration:** old guest books and account records retain prior cash, units, basis and receipts. The new path uses the updated model when re-marking positions. Close or refresh tabs running an older edition before continuing play. The separate optional +1,000 SIM gift is a one-time addition to the current local wallet, not a balance reset, financial transfer or server administrator permission.
+
+**Evidence:** [release QA and limits](../QA_REPORT.md), [independent defensive review](../SECURITY_REPORT.md), [engine measurements](../engine/studio-benchmark-results.json). The rest of this document archives earlier releases.
+
 ## What you can do
 
 Compare a generated headline with the assets that appeared after it. Inspect the developer's share, concentrated ownership and automated NPC activity; jump from a chart mark to the story; save the project with a personal hypothesis. Mark the evidence in an investigation, review the explanation and reopen a saved frame at a slower speed. The live world advances when you change screens and does not change just because you click a button. These are comparison and observation mechanics, not virtual orders or bets.

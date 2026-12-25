@@ -105,12 +105,13 @@ export function TradePortfolio({openCoin}:{openCoin:(id:string)=>void}){
     return (a?.positions||[]).map(p=>{const c=active.get(p.coinId) || market().detail(p.coinId)?.coin;let value:number|null=null; if(c) try{value=markPosition(p,c.price).value;}catch{/* Unrepresentable mark is unavailable, not zero. */} return {p,price:c?.price,value,active:active.has(p.coinId)};});
   },[a,snap]);
   if(!a)return null;
-  const legacyAMM=(a.marketFlow??[]).some(f=>!f.model)||a.history.some(f=>!f.amm);
+  const legacyAMM=(a.marketFlow??[]).some(f=>f.model!=='crowd-2')||a.history.some(f=>f.amm?.flow.model!=='crowd-2');
   const marked=rows.every(r=>r.value!==null), assets=rows.reduce((v,r)=>v+Math.round((r.value||0)*100),0)/100,cost=rows.reduce((v,r)=>v+Math.round(r.p.cost*100),0)/100, pnl=Math.round((assets-cost)*100)/100;
   return <section className="sim-wallet" data-testid="trade-wallet">
     <div className="sim-kicker"><span className="sim-dot"/>{t('ИГРОВОЙ СЧЁТ','SIMULATED ACCOUNT')}<span>SIM</span></div>
     <h2>{t('Торговый портфель','Trading portfolio')}</h2><p>{t('Стартовый баланс $500 SIM выдаётся один раз. Оценка по текущей цене пула, не гарантированная сумма продажи.','Each game starts with $500 SIM once. Equity uses the pool mark, not guaranteed sale proceeds.')}</p>
-    {legacyAMM&&<p className="sim-explain">{t('Рынок 1.3: прежние сделки и баланс сохранены, позиции оценены по новой модели. Старые сделки 1.2 не повторяются в новом графике. Обновите старые вкладки: после переноса их новые заявки не меняют этот портфель.','Market 1.3: your prior receipts and cash are preserved; positions are re-marked on the new model. Old v1.2 swaps are not replayed in the new chart. Reload any old tabs: their later local trades do not change this wallet.')}</p>}
+    {a.guestGrant&&<p className="sim-explain" data-testid="studio-grant-receipt"><strong>{t('Бонус студии','Studio bonus')}: +1&nbsp;000 SIM $</strong> · {t('зачислен один раз на этот гостевой кошелёк; не входит в торговую прибыль.','credited once to this guest wallet; not trading P&L.')}</p>}
+    {legacyAMM&&<p className="sim-explain">{t('Рынок 1.4: прежние сделки и баланс сохранены. Позиции оценены по новой модели NPC. Старые сделки не рисуются поверх нового графика. Обновите старые вкладки: после переноса их новые заявки не меняют этот портфель.','Market 1.4: old receipts and cash are preserved; open positions are re-marked using the new NPC model. Legacy swaps are not replayed on the new chart. Reload any old tabs: their later local trades do not change this wallet.')}</p>}
     <div className="sim-metrics">
       <div><span>{t('Стоимость счёта','Account equity')}</span><b data-testid="trade-equity">{marked?money(a.cash+assets,lang):'—'}</b></div>
       <div><span>{t('Свободно · SIM','Available · SIM')}</span><b>{money(a.cash,lang)}</b></div>

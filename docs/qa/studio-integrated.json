@@ -1,0 +1,13 @@
+{
+  "runtime": "Node 24.24.0",
+  "database": "PostgreSQL 16.2 (disposable loopback cluster)",
+  "files": 37,
+  "tests": 180,
+  "passed": 180,
+  "failed": 0,
+  "skipped": 0,
+  "durationSeconds": 193.57,
+  "releaseVersion": "1.4.0",
+  "guestArtifactSha256": "029274804a036777ade750c4095562f3a8df0bf871b8b69e4a51465d76c1c180",
+  "scope": "Vitest: production model, client components, migrations, Fastify/PostgreSQL and protective regressions. Independent counts overlap."
+}

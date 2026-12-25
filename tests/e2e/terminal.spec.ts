@@ -1,7 +1,7 @@
 import {test as base,expect, type Page} from '@playwright/test';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {randomBytes} from 'node:crypto';
-const routes=['pulse','discover','trending','charts','watchlist','portfolio','news','replay','investigations','achievements','profile','settings'];
+const routes=['pulse','discover','trending','charts','studio','watchlist','portfolio','news','replay','investigations','achievements','profile','settings'];
 const test=base.extend<{guard:void}>({guard:[async({page},use,info)=>{
   const exceptions:string[]=[],consoleErrors:string[]=[];
   page.on('pageerror',err=>exceptions.push(err.message));
@@ -18,7 +18,7 @@ async function open(page:Page,route='pulse'){
 async function go(page:Page,route:string){await page.evaluate(r=>{location.hash=r},route);await expect(page).toHaveTitle(new RegExp(route,'i'));await page.locator('#px-content h1').waitFor();}
 async function noOverflow(page:Page){const b=await page.evaluate(()=>({vw:innerWidth,sw:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),bad:/\b(NaN|Infinity)\b/.test(document.body.innerText)}));expect(b.sw,'page horizontal overflow at '+b.vw).toBeLessThanOrEqual(b.vw+1);expect(b.bad,'No non-finite numeric labels').toBe(false)}
 const sizes=[[360,800],[390,844],[412,915],[768,1024],[1366,768],[1920,1080],[2560,1440]];
-for(const [w,h] of sizes)test('12 live routes and responsive viewport '+w+'×'+h,async({page})=>{
+for(const [w,h] of sizes)test('13 live routes and responsive viewport '+w+'×'+h,async({page})=>{
   await page.setViewportSize({width:w,height:h}); await open(page);
   await page.evaluate(()=>document.fonts.ready);mkdirSync('docs/screenshots',{recursive:true});
   for(const r of routes){await go(page,r);await noOverflow(page);await expect(page.locator('#px-content')).not.toBeEmpty();
@@ -30,7 +30,10 @@ for(const [w,h] of sizes)test('12 live routes and responsive viewport '+w+'×'+h
 });
 test('guest watchlist, portfolio, research notes, chart tabs and numeric timeframes',async({page})=>{
  await open(page);
- const c=page.locator('.pulse-card:visible').first();const name=await c.locator('.card-identity small').innerText();await c.locator('.card-star').click();await c.locator('.card-add').click();await c.locator('.card-identity').click();await expect(page.locator('.cp-project h1')).toContainText(name);
+ const first=page.locator('.pulse-card:visible').first();await first.hover();const chosen=await first.locator('.card-identity').evaluate(el=>({title:el.getAttribute('title')!,name:el.querySelector('small')!.textContent!,ticker:el.querySelector('b')!.firstChild!.textContent!.trim()}));
+ const c=page.locator('.pulse-card:visible').filter({has:page.getByTitle(chosen.title,{exact:true})}).filter({hasText:chosen.ticker}).first();const name=chosen.name;
+ await c.locator('.card-star').click();await c.locator('.card-add').click();await c.locator('.card-identity').click();await expect(page.locator('.cp-project h1')).toContainText(chosen.ticker);
+ const id=await page.evaluate(()=>location.hash.slice('#charts/'.length));expect(id).toMatch(/^px-/);await expect(page.locator('.cp-project')).toContainText(name);
  const chart=page.locator('.px-chart').first();for(const t of ['1S','5S','15S','1M','5M','15M','1H','4H','1D']){const k=chart.getByRole('button',{name:t,exact:true});await k.click();await expect(k).toHaveAttribute('aria-pressed','true')}
  for(const i of [1,2,3,4,0])await chart.locator('.px-chart-switches button').nth(i).click();
  await chart.locator('.px-chart-switches button').last().click();await expect(chart).toHaveClass(/full/);await chart.locator('.px-chart-switches button').last().click();
@@ -85,8 +88,8 @@ test('production navigation and render measurements',async({page,browser})=>{
  mkdirSync('test-results',{recursive:true});writeFileSync('test-results/browser-metrics.json',JSON.stringify({browser:browser.version(),viewport:'1366x768',readyMs:ready,...phases,...perf},null,2));expect(phases.renderedCards).toBeGreaterThan(0);expect(phases.renderedCards).toBeLessThan(80)
 });
 test('desktop sidebar buttons, keyboard command and Escape focus restoration',async({page})=>{
- await open(page);const menu=page.locator('.desktop-rail .nav-item');expect(await menu.count()).toBe(12);
- for(const [index,r] of ['discover','pulse','trending','charts','watchlist','portfolio','news','replay','investigations','achievements','profile','settings'].entries()){
+ await open(page);const menu=page.locator('.desktop-rail .nav-item');expect(await menu.count()).toBe(13);
+ for(const [index,r] of ['discover','pulse','trending','charts','studio','watchlist','portfolio','news','replay','investigations','achievements','profile','settings'].entries()){
   await menu.nth(index).click();await expect(page).toHaveTitle(new RegExp(r,'i'));await expect(menu.nth(index)).toHaveAttribute('aria-current','page');await page.locator('#px-content h1').waitFor();
  }
  const launch=page.locator('.search-launch');await launch.focus();await page.keyboard.press('Control+k');await expect(page.locator('dialog[open] input')).toBeFocused();await page.keyboard.press('Escape');await expect(page.locator('dialog[open]')).toHaveCount(0);await expect(launch).toBeFocused();

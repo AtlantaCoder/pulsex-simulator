@@ -1,0 +1,61 @@
+{
+  "browser": "158.0.8127.0",
+  "artifactSHA256": "029274804a036777ade750c4095562f3a8df0bf871b8b69e4a51465d76c1c180",
+  "previousSHA256": "392f855fc5adc594228f0c155648a6d1fcb7807108d9c9f65a20e34f516ddf64",
+  "viewports": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mobileEmulation": true,
+      "migratedPriorReceipt": "crowd-1",
+      "oldCash": 490,
+      "afterCustomBuy": 485,
+      "afterPartialSell": 487.47,
+      "historyLength": 3,
+      "privateToken": "MOONQA",
+      "newsKinds": [
+        "report",
+        "rumor",
+        "fake",
+        "debunk"
+      ],
+      "staleOldTabWriteIsolated": true,
+      "invalidMarkupRejected": true,
+      "duplicateTickerRejected": true,
+      "rosterDOM": 24,
+      "rosterTotal": 72,
+      "paginatedIdentities": 70,
+      "additionalNetwork": 0,
+      "consoleErrors": 0
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "mobileEmulation": false,
+      "migratedPriorReceipt": "crowd-1",
+      "oldCash": 490,
+      "afterCustomBuy": 485,
+      "afterPartialSell": 487.5,
+      "historyLength": 3,
+      "privateToken": "MOONQA",
+      "newsKinds": [
+        "report",
+        "rumor",
+        "fake",
+        "debunk"
+      ],
+      "staleOldTabWriteIsolated": true,
+      "invalidMarkupRejected": true,
+      "duplicateTickerRejected": true,
+      "rosterDOM": 24,
+      "rosterTotal": 72,
+      "paginatedIdentities": 70,
+      "additionalNetwork": 0,
+      "consoleErrors": 0
+    }
+  ]
+}

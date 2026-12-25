@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import fixture from './fixtures/v12-retained-paper-account.json';
-import {applyTrade,createMarket,EPOCH,isTradeAccount,type TradeAccount} from './src';
+import {CURRENT_TRADE_MODEL,applyTrade,createMarket,EPOCH,isTradeAccount,type TradeAccount} from './src';
 
 // This exact ledger was generated with release 1.2.0 at commit c27b6e0;
 // preserving a user's balances is separate from changing the fictional market model.
@@ -30,7 +30,7 @@ describe('independent migration from a populated v1.2 AMM wallet',()=>{
   const player=e.fills(c.id,EPOCH+e.tick,EPOCH+e.tick+1).filter(p=>p.source==='player');
   expect(player).toHaveLength(1);
   expect(player[0].orderId).toBe(newOrder.id);
-  expect(b.history[0].amm!.flow.model).toBe('crowd-1');
+  expect(b.history[0].amm!.flow.model).toBe(CURRENT_TRADE_MODEL);
   expect(player[0].quantity).toBe(b.history[0].quantity);
   expect(player[0].notional).toBeCloseTo(b.history[0].amm!.flow.notional,5);
   expect(player[0].markPrice).toBeCloseTo(c.price*b.history[0].amm!.flow.factor**2,8);

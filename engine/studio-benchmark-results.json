@@ -1,0 +1,55 @@
+{
+  "node": "v24.24.0",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "platform": "linux",
+  "arch": "x64",
+  "seed": "pulsex-lab-01",
+  "frames": 90,
+  "results": [
+    {
+      "count": 120,
+      "firstMs": 2161.9181230000004,
+      "p50Ms": 3.726534999999785,
+      "p95Ms": 11.226022000000285,
+      "maxMs": 18.74555700000019,
+      "changedSameId": 0.47557697655019,
+      "activeSecondsFraction": 0.4762962962962963,
+      "newFinalActiveSecondsFraction": 0.6439640329060646,
+      "medianRolling5m": 146,
+      "p75Rolling5m": 729,
+      "heapMiB": 23.00853729248047,
+      "arrayBuffersMiB": 16.571789741516113,
+      "active": {
+        "id": "px-m6hq1n-12-1",
+        "ticker": "NIOT13",
+        "selectedUsingOnlyPastActivity": true,
+        "first30": 275,
+        "second30": 281,
+        "sixty": 556,
+        "distinctActors": 72
+      }
+    },
+    {
+      "count": 1000,
+      "firstMs": 9213.925676,
+      "p50Ms": 63.83301399999982,
+      "p95Ms": 214.72887699999956,
+      "maxMs": 326.9940090000018,
+      "changedSameId": 0.45998309458136843,
+      "activeSecondsFraction": 0.46118888888888887,
+      "newFinalActiveSecondsFraction": 0.6094609932115553,
+      "medianRolling5m": 177,
+      "p75Rolling5m": 734,
+      "heapMiB": 110.3401107788086,
+      "arrayBuffersMiB": 132.10890579223633,
+      "active": null
+    }
+  ],
+  "farSeek": {
+    "tick": 2147483647,
+    "count": 1000,
+    "ms": 11376.535812000002,
+    "allFinite": true
+  },
+  "limitations": "Synthetic only; concurrent Node.js measurements are not mobile frame rate. The default example is selected only from past simulated counts and a live lifecycle, not future performance. Heap and typed-array buffer memory reported separately."
+}
