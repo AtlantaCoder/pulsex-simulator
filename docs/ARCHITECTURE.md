@@ -1,5 +1,12 @@
 # Architecture and ownership
 
+## 1.4.1 · Private NPC broadcast channel
+
+New authored dispatches receive an additive `broadcast: true` marker internally when the shared reducer accepts them. The marker is not a user-selectable HTTP field. A duplicate request returns the same saved dispatch, including an older post without a marker. A private room uses a bounded shared news log with its own seed and current viewer's Studio context. Active roster counts at the dispatch tick determine the displayed delivery receipt; later arrivals can read retained news starting at their listing birth. No copy of each full dispatch is persisted for every actor. No real messaging, remote feed, wallet movement or other-player audience is involved.
+
+News is model input, not a quote. NPCs can take different actions or no action according to their fictional characteristics, inventory and decision cadence. Existing 1.4.0 posts keep targeted historical treatment. Rewinding before a publication cannot expose it or create fills from it. Existing wallet transactions remain on the same ledger basis; the guest wallet/studio storage migration uses the prior cross-tab lock and new versioned keys so a previous-version tab cannot overwrite the migrated state.
+
+
 ## 1.4 · Creator Studio projection
 
 A private Studio document (version 1) contains at most 12 fictional listings and 40 linked dispatches. It is not a public order book or social network. The browser’s guest ledger and Studio use separate versioned keys under a common cross-tab lock. The server persists Studio in the same private player record, locks that row for a mutation, allocates a listing/dispatch ID, and validates the chosen live seed and target. The room clock, public market snapshots and other players’ branches never acquire that content. Changing identity or seed swaps the visible projection.

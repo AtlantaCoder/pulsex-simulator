@@ -10,6 +10,9 @@ const draft={name:'Мята и луна',ticker:'MINT2',description:'Вымыш�
 const post={coinId:coinMeta.id,title:'Проверяем слух о мяте',body:'Вымышленный репортаж про урожай мятных звёзд.',kind:'fake' as const};
 const privateCoins=()=>appendStudioCoin(initialStudioState(),draft,coinMeta);
 const privateNews=()=>appendStudioPost(privateCoins(),post,postMeta);
+// v1.4 only had target-specific posts. This regression explicitly retains that
+// on-disk schema (a separate captured fixture tests old fill hashes).
+const privateLegacy=()=>{const s=privateNews();const post={...s.posts[0]};delete post.broadcast;return {...s,posts:[post]}};
 
 describe('independent private studio boundaries and v1.3 paper-account continuity',()=>{
  it('does not expose future listing, future dispatch or forged activity on backward seeks',()=>{
@@ -31,14 +34,20 @@ describe('independent private studio boundaries and v1.3 paper-account continuit
   const e=createMarket(seed,{count}).seek(130);
   const old=e.snapshot(), publicId=old.coins[0].id;
   const vanillaTape=e.fills(publicId,EPOCH,EPOCH+131), vanillaBars=e.candles(publicId,'5S',20);
-  e.setStudio(privateNews());
+  e.setStudio(privateLegacy());
   expect(e.snapshot().coins.some(c=>c.id===coinMeta.id)).toBe(true);
-  expect(e.fills(publicId,EPOCH,EPOCH+131)).toEqual(vanillaTape);
-  expect(e.candles(publicId,'5S',20)).toEqual(vanillaBars);
+  // Broadcast now changes same-viewer active markets, never the canonical
+  // branch. Its arrival cannot rewrite already visible pre-publication fills.
+  expect(e.fills(publicId,EPOCH,EPOCH+postMeta.createdTick+1)).toEqual(vanillaTape.filter(p=>p.time<=EPOCH+postMeta.createdTick));
+  const untouched=createMarket(seed,{count}).seek(130);
+  expect(untouched.fills(publicId,EPOCH,EPOCH+131)).toEqual(vanillaTape);
+  expect(untouched.candles(publicId,'5S',20)).toEqual(vanillaBars);
   e.setStudio(initialStudioState());
   expect(e.coin(coinMeta.id)).toBeNull();expect(e.detail(coinMeta.id)).toBeNull();
   expect(e.newsById(postMeta.id)).toBeNull();expect(e.fills(coinMeta.id,EPOCH,EPOCH+131)).toEqual([]);
   expect(e.snapshot()).toEqual(old);
+  expect(e.fills(publicId,EPOCH,EPOCH+131)).toEqual(vanillaTape);
+  expect(e.candles(publicId,'5S',20)).toEqual(vanillaBars);
   const anotherWorld=createMarket('independent-other-seed',{count}).seek(300).setStudio(privateNews());
   expect(anotherWorld.coin(coinMeta.id)).toBeNull();expect(anotherWorld.newsById(postMeta.id)).toBeNull();
  });

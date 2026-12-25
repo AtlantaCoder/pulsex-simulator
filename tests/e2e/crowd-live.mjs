@@ -20,7 +20,7 @@ const origin='http://127.0.0.1:'+server.address().port+'/pulsex-simulator/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--disable-dev-shm-usage']});
 const report={browser:browser.version(),artifactSHA256:createHash('sha256').update(artifact).digest('hex'),viewports:[]};
 const id=(p,k)=>p.getByTestId(k);
-const readLedger=(p)=>p.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1.4:guestTrading')||'null'));
+const readLedger=(p)=>p.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1.4.1:guestTrading')||'null'));
 async function trade(p,side,amount){
  const initial=await readLedger(p),rev=initial?.revision??0;
  for(let retry=0;retry<6;retry++){

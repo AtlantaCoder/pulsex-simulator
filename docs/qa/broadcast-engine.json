@@ -1,0 +1,38 @@
+{
+  "node": "v24.24.0",
+  "seed": "qa-bulletin-dec25",
+  "publishTick": 40,
+  "immediateRecipientChecks": 8784,
+  "prePublicationRosterChecks": 122,
+  "lateEntrantRecipientChecks": 72,
+  "events": [
+    {
+      "kind": "fake",
+      "publishPools": 122,
+      "immediateRecipients": 8784,
+      "stablePoolsChecked": 16,
+      "actualAlteredPools": 12,
+      "actualTaggedFills": 1036,
+      "actualTaggedBuys": 575,
+      "actualTaggedSells": 461,
+      "checkedOHLCBars": 1440,
+      "controlSHA256": "a476f4a098269f2bd19cc8d2314a542caa0338a986e049793b22859e1e5c02ed",
+      "broadcastSHA256": "309d37f58ad50930a308b1022b2e4def9323b7970456518fe2677096b59d20da"
+    }
+  ],
+  "legacyFocusedPostRetained": true,
+  "performance": [
+    {
+      "baseN": 120,
+      "publishRecipientCount": 8784,
+      "deliveryQueryMs": 0.10079599999880884,
+      "coldSnapshotMs": 7076.295112000007,
+      "checkedCoinRows": 1836,
+      "sampleTicks": 15,
+      "p50WarmTickMs": 100.05790299999353,
+      "p95WarmTickMs": 382.4989590000041,
+      "maxWarmTickMs": 382.4989590000041
+    }
+  ],
+  "method": "Real engine, deterministic synthetic market and actual swaps only; no external sources; no physical-device FPS claims."
+}

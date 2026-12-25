@@ -1,22 +1,36 @@
 import { initialStudioState, isStudioState, type StudioState } from '@engine';
 import { withGuestLock } from './guest-trading';
-/** No previous edition had a studio. Keep it separate from guestProgress: a
- * v1.3 tab may still update that shared key, but must never erase a new listing. */
-export const GUEST_STUDIO_KEY = 'pulsex:v1.4:guestStudio';
-export function readGuestStudio():StudioState {
-  let raw:string|null;
-  try { raw=localStorage.getItem(GUEST_STUDIO_KEY); } catch {throw Error('NO_STORAGE');}
+/** A v1.4 tab rejects broadcast metadata; migrate under the same guest mutex,
+ * then isolate the new branch from old tabs. Historical posts stay untouched. */
+export const LEGACY_GUEST_STUDIO_KEY = 'pulsex:v1.4:guestStudio';
+export const GUEST_STUDIO_KEY = 'pulsex:v1.4.1:guestStudio';
+const MIGRATION='pulsex:v1.4.1:studioMigrated';
+function rawFor(key:string):string|null{
+  try{return localStorage.getItem(key);}catch{throw Error('NO_STORAGE');}
+}
+function rawState(){
+  const raw=rawFor(GUEST_STUDIO_KEY);if(raw!==null)return raw;
+  if(rawFor(MIGRATION)!==null)throw Error('BAD_STATE');
+  return rawFor(LEGACY_GUEST_STUDIO_KEY);
+}
+function decode(raw:string|null):StudioState{
   if(raw===null)return initialStudioState();
-  try {const value:unknown=JSON.parse(raw);if(isStudioState(value))return value;}catch{/* fail closed */}
+  try{const value:unknown=JSON.parse(raw);if(isStudioState(value))return value;}catch{/* fail closed */}
   throw Error('BAD_STATE');
 }
+export function readGuestStudio():StudioState{return decode(rawState());}
 export function displayedStudio():StudioState {
   try{return readGuestStudio();}catch{return initialStudioState();}
+}
+function write(raw:string){
+  try{localStorage.setItem(GUEST_STUDIO_KEY,raw);try{localStorage.setItem(MIGRATION,'1');}catch{/* authoritative copy already durable */}}catch{throw Error('NO_STORAGE');}
+}
+export function migrateGuestStudio():Promise<StudioState>{
+  return withGuestLock(()=>{const raw=rawState(),state=decode(raw);if(raw!==null&&rawFor(GUEST_STUDIO_KEY)===null)write(raw);return state;});
 }
 export function editGuestStudio(edit:(s:StudioState)=>StudioState):Promise<StudioState>{
   return withGuestLock(()=>{
     const next=edit(readGuestStudio());
-    try{localStorage.setItem(GUEST_STUDIO_KEY,JSON.stringify(next));}catch{throw Error('NO_STORAGE');}
-    return next;
+    write(JSON.stringify(next));return next;
   });
 }

@@ -1,5 +1,6 @@
-import { createMarket, type PlayerMarketFlow } from "../../engine/src/index.js";
-import type { StudioState } from "../../engine/src/studio.js";
+import { createMarket, EPOCH, type PlayerMarketFlow } from "../../engine/src/index.js";
+import { canPublishAt } from "../../engine/src/world-identity.js";
+import { STUDIO_LIFETIME_TICKS, type StudioState } from "../../engine/src/studio.js";
 import type { Clock } from "./contract.js";
 export const LIVE_COUNT = 120;
 export function activeWorld(
@@ -33,32 +34,34 @@ export function activeWorld(
     }
     return snapshot;
   }
-  function personalQuote(id: string, flow: readonly PlayerMarketFlow[], studio?: StudioState, snap=sample()) {
-    const inPublicBoard=snap.coins.some(c=>c.id===id);
+  function hasPublicListing(id:string, at=clock()) {
+    return canPublishAt(seed,id,at.tick) && parseInt(id.split("-")[2],36)<LIVE_COUNT;
+  }
+  function hasActiveListing(id:string,studio:StudioState,at=clock()) {
+    return hasPublicListing(id,at) || studio.coins.some(c=>c.id===id&&c.seed===seed&&c.createdTick<=at.tick&&at.tick<c.createdTick+STUDIO_LIFETIME_TICKS);
+  }
+  function personalQuote(id: string, flow: readonly PlayerMarketFlow[], studio?: StudioState, at=clock()) {
+    // A single order needs one private pool, not all 120 public tapes. Active
+    // canonical listing membership is derivable exactly from seed and clock.
+    const time=EPOCH+at.tick;
+    const inPublicBoard=hasPublicListing(id,at);
     // Do not interleave asynchronous work while this scratch view is assigned.
     try {
-      personal.setStudio(studio).setPlayerFlow(flow).seek(snap.tick);
+      personal.setStudio(studio).setPlayerFlow(flow).seek(at.tick);
       const coin=personal.coin(id);
-      const active=inPublicBoard || !!(coin && studio?.coins.some(c=>c.id===id && c.seed===seed && c.createdTick<=snap.tick) && coin.listedAt<=snap.time && coin.listedUntil>=snap.time);
-      return { market:coin?{...coin,impactTime:snap.time}:null, time:snap.time, active };
+      const active=inPublicBoard || !!(coin && studio?.coins.some(c=>c.id===id && c.seed===seed && c.createdTick<=at.tick) && coin.listedAt<=time && coin.listedUntil>=time);
+      return { market:coin?{...coin,impactTime:time}:null, time, active };
     } finally { personal.setStudio().setPlayerFlow([]); }
   }
   return {
     clock,
     personalQuote,
+    hasActiveListing,
+    hasPublicTicker: (ticker:string,at=clock())=>engine.seek(at.tick).hasLiveTicker(ticker),
     sample,
-    coin: (id: string) => {
-      sample();
-      return engine.detail(id)?.coin ?? null;
-    },
-    kind: (id: string) => {
-      sample();
-      return engine.investigationKind(id);
-    },
-    grade: (id: string, optionIndex: number) => {
-      sample();
-      return engine.grade(id, optionIndex);
-    },
+    coin: (id: string) => engine.seek(clock().tick).coin(id),
+    kind: (id: string) => engine.seek(clock().tick).investigationKind(id),
+    grade: (id: string, optionIndex: number) => engine.seek(clock().tick).grade(id, optionIndex),
   };
 }
 export type World = ReturnType<typeof activeWorld>;

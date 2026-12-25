@@ -1,8 +1,8 @@
 import { create } from 'zustand';
-import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, readGuestStudio } from './guest-studio';
+import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, LEGACY_GUEST_STUDIO_KEY, migrateGuestStudio, readGuestStudio } from './guest-studio';
 import { initialStudioState, appendStudioCoin, appendStudioPost, validateCoinDraft, validatePostDraft, type StudioState } from '@engine';
 import { offlineEdition } from './edition';
-import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
+import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, V14_GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
 import type { TradeOrder, TradeFill, TradeAccount } from '../../engine/src/trade-types';
 import { createMarket, EPOCH, MAX_TICK, type MarketSnapshot } from '@engine';
 import { safeGet, safeSet, type Lang } from './shared';
@@ -216,10 +216,10 @@ export function connectWorld() {
   const syncGuest=()=>{if(guestActive&&!get().user)set(accountState({...get().progress,studio:displayedStudio(),trading:displayedGuestAccount()}));};
   // Copy on the same legacy mutex before current writes. Read back the latest
   // authoritative wallet, not a stale migration result racing another tab.
-  const migrate=()=>{void migrateGuestAccount().then(syncGuest,syncGuest);};
+  const migrate=()=>{void Promise.allSettled([migrateGuestAccount(),migrateGuestStudio()]).then(syncGuest);};
   const guestStorage = (event:StorageEvent) => {
     if(!get().user){
-      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY)migrate();
+      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY||event.key===V14_GUEST_TRADE_KEY||event.key===LEGACY_GUEST_STUDIO_KEY)migrate();
       else if(event.key===GUEST_TRADE_KEY||event.key===GUEST_STUDIO_KEY||event.key===null)syncGuest();
     }
   };

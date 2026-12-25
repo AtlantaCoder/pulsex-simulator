@@ -5,9 +5,13 @@ import type { TradeAccount, TradeOrder, TradeMarket } from '../../engine/src/tra
 export const LEGACY_GUEST_TRADE_KEY = 'pulsex:v1:guestTrading';
 export const PRIOR_GUEST_TRADE_KEY='pulsex:v1.3:guestTrading';
 const PRIOR_MIGRATION_KEY='pulsex:v1.3:walletMigrated';
-export const GUEST_TRADE_KEY='pulsex:v1.4:guestTrading';
-export const GUEST_MIGRATION_KEY='pulsex:v1.4:walletMigrated';
+export const V14_GUEST_TRADE_KEY='pulsex:v1.4:guestTrading';
+const V14_MIGRATION_KEY='pulsex:v1.4:walletMigrated';
+export const GUEST_TRADE_KEY='pulsex:v1.4.1:guestTrading';
+export const GUEST_MIGRATION_KEY='pulsex:v1.4.1:walletMigrated';
 function previousRaw(){
+ const v14=rawFor(V14_GUEST_TRADE_KEY);if(v14!==null)return v14;
+ if(rawFor(V14_MIGRATION_KEY)!==null)throw Error('BAD_STATE');
  const prev=rawFor(PRIOR_GUEST_TRADE_KEY);if(prev!==null)return prev;
  if(rawFor(PRIOR_MIGRATION_KEY)!==null)throw Error('BAD_STATE');
  return rawFor(LEGACY_GUEST_TRADE_KEY);

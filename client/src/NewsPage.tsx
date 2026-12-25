@@ -12,6 +12,7 @@ import {
   Search,
 } from 'lucide-react';
 import { translateEngineText, type News } from '@engine';
+import {DeliveryBadge} from './studio-delivery';
 import { kindLabel } from './studio-labels';
 import './studio.css';
 import { market, useWorld } from './data';
@@ -142,6 +143,7 @@ export default function NewsPage({
                 </span>
                 {coinLinks(n.coinIds)}
               </div>
+              <DeliveryBadge news={n} lang={l}/>
               <button
                 className="px-post-meta"
                 onClick={() => openNews(n.id)}
@@ -182,8 +184,9 @@ export default function NewsPage({
             <>
               <h2>{T(detail.title)}</h2>
               <span className="px-badge">{labels[detail.credibility]}</span>
+              <DeliveryBadge news={detail} lang={l} detail/>
               {detail.studioKind&&<span className={'st-prv-tag '+detail.studioKind}>{kindLabel(detail.studioKind,l)} · SIM</span>}
-              {tx&&<div className="st-evidence" data-testid="studio-news-effect"><strong>{t('Реакция виртуальных NPC','Virtual NPC response')}</strong><br/>{t('Свопы, связанные с этой публикацией: ','Swaps linked to this dispatch: ')}{t('покупки','buys')} {tx.buys} · {t('продажи','sells')} {tx.sells}. {t('Окно наблюдения: 90 игровых секунд.','Observation window: 90 simulation seconds.')}</div>}
+              {tx&&<div className="st-evidence" data-testid="studio-news-effect"><strong>{t('Реакция виртуальных NPC','Virtual NPC response')}</strong><br/>{t('Свопы целевой монеты, связанные с этой публикацией: ','Linked swaps on the target coin: ')}{t('покупки','buys')} {tx.buys} · {t('продажи','sells')} {tx.sells}. {t('Окно наблюдения: 90 игровых секунд.','Observation window: 90 simulation seconds.')}</div>}
               <h3>
                 <Clock3 size={15} />
                 {t('Хронология', 'Timeline')}

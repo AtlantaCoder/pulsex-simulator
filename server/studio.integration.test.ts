@@ -6,6 +6,7 @@ import { Prisma, PrismaClient } from "@prisma/client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createMarket } from "../engine/src/index.js";
 import { isTradeAccount } from "../engine/src/trading.js";
+import { hash, publicLane } from "../engine/src/world-identity.js";
 import type { StudioState } from "../engine/src/studio.js";
 import { makeApp } from "./src/app.js";
 import type { Progress } from "./src/contract.js";
@@ -25,6 +26,11 @@ const trade=(coinId:string,revision:number)=>({action:"trade",id:randomUUID(),co
 const post=(a:Actor,body:object,extra:Record<string,string>={})=>app.inject({method:"POST",url:"/api/progress",headers:{origin,cookie:a.cookie,"x-pulsex-actor":a.id,...extra},payload:body});
 const read=(a:Actor)=>app.inject({method:"GET",url:"/api/progress",headers:{cookie:a.cookie}});
 const clock=async()=> (await app.inject({method:"GET",url:"/api/market"})).json<{seed:string,tick:number,count:number}>();
+const firstMarketCoin=(c:Awaited<ReturnType<typeof clock>>)=>{
+  const key=hash(c.seed),{period,phase,delay}=publicLane(key,0),gen=Math.floor((c.tick+phase-delay)/period);
+  const id="px-"+key.toString(36)+"-0-"+(gen+1).toString(36);
+  return createMarket(c.seed,{count:c.count}).seek(c.tick).coin(id)!;
+};
 describe("personal creator studio: authoritative clock, private authorship and paper settlement",()=>{
   beforeAll(async()=>{
     app=await makeApp({db,origins:[origin],secureCookie:true,now:()=>now});
@@ -48,7 +54,7 @@ describe("personal creator studio: authoritative clock, private authorship and p
     expect((await read(b)).json().studio.coins).toEqual([]);
     expect((await post(a,{...launch,description:"Different intent."})).statusCode).toBe(409);
     expect((await post(a,draft(launch.ticker))).statusCode).toBe(409);
-    expect((await post(a,draft(createMarket(c.seed,{count:c.count}).seek(c.tick).snapshot().coins[0].ticker))).statusCode).not.toBe(200);
+    expect((await post(a,draft(firstMarketCoin(c).ticker))).statusCode).not.toBe(200);
     expect((await post(b,trade(coin.id,0))).statusCode).toBe(404);
     expect((await post(b,news(coin.id))).statusCode).toBe(404);
     const watch=await post(a,{action:"watch",coinId:coin.id,enabled:true});
@@ -61,7 +67,7 @@ describe("personal creator studio: authoritative clock, private authorship and p
     const p=first.json<Progress>(); expect(p.trading.cash).toBe(490); expect(p.trading.positions[0].coinId).toBe(coin.id);
     expect(p.trading.history[0].id).toBeTruthy(); const text=news(coin.id);beforePost=p.studio;
     const [one,two]=await Promise.all([post(a,text),post(a,text)]);expect(one.statusCode).toBe(200);expect(two.json()).toEqual(one.json());
-    const q=one.json<Progress>();expect(q.studio.posts).toHaveLength(1);expect(q.studio.posts[0]).toMatchObject({kind:"fake",title:text.title,coinId:coin.id,createdTick:(await clock()).tick});
+    const q=one.json<Progress>();expect(q.studio.posts).toHaveLength(1);expect(q.studio.posts[0]).toMatchObject({kind:"fake",title:text.title,coinId:coin.id,createdTick:(await clock()).tick,broadcast:true});
     expect(q.studio.posts[0].id).toMatch(/^sn-[a-f0-9-]{36}$/);expect(q.trading).toEqual(p.trading);
     expect((await read(b)).json().studio.posts).toEqual([]);
     expect((await post(a,{...text,body:"Not the original story."})).statusCode).toBe(409);
@@ -104,7 +110,7 @@ describe("personal creator studio: authoritative clock, private authorship and p
   });
   it("bounds personal write bursts but lets a legitimate retry succeed at quota",async()=>{
     const a=actors[1];
-    const c=await clock();const publicCoin=createMarket(c.seed,{count:c.count}).seek(c.tick).snapshot().coins[0];
+    const c=await clock();const publicCoin=firstMarketCoin(c);
     const first=draft("OASFB");expect((await post(a,first)).statusCode).toBe(200);
     for(let i=0;i<7;i++)expect((await post(a,{...news(publicCoin.id),title:"Game bulletin "+i})).statusCode).toBe(200);
     expect((await post(a,draft("OASFC"))).statusCode).toBe(429);

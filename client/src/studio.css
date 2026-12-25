@@ -28,3 +28,23 @@
 @media(max-width:390px){.st-fields.news{grid-template-columns:minmax(0,1fr)}.st-private{font-size:9px}.st-summary>div{font-size:9px}.st-library header>div[role]{flex-wrap:wrap}}
 .st-coin-bio{font-size:12px;line-height:1.45;color:#a6afbd;margin:5px 0;overflow-wrap:anywhere;max-width:560px}.st-tape-news{font:inherit;font-size:10px;color:#c1cafe;background:#282c3a;border:0;border-radius:4px;padding:2px 4px;cursor:pointer}
 .st-roster-pages{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px;font-size:12px;color:#a8b4c7}.st-roster-pages button{padding:5px 9px;border:1px solid #343c48;background:#1a2028;color:#ccd5e2;font:inherit;border-radius:4px;cursor:pointer}.st-roster-pages button:disabled{opacity:.4}
+
+.st-delivery{min-width:0;color:#a8d7c8;margin:7px 0;font-size:11px;line-height:1.45}
+.st-delivery-line{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.st-delivery-line strong{font-family:var(--mono,"JetBrains Mono",monospace);color:#c1f0dc}
+.st-delivery-check{margin-left:auto;color:#83d9b8}
+.st-delivery-detail{padding:10px 11px;background:#1a2a27;border:1px solid #3b5b51;border-radius:4px}
+.st-delivery-detail p{font-size:11px!important;color:#b8c5c1!important;margin:6px 0 0!important;line-height:1.5}
+.st-delivery-scope,.st-delivery-legacy{color:#9eafba;font-size:10px;display:inline-block;margin-top:3px}
+.st-npc-inbox{border-top:1px solid #364344;margin-top:13px;padding-top:10px;min-width:0}
+.st-npc-inbox header{display:flex;justify-content:initial!important;align-items:center!important;color:#c0e0d4;gap:6px;font-size:11px!important;margin-bottom:6px}
+.st-npc-inbox header b{margin-left:auto;font-family:var(--mono,"JetBrains Mono",monospace)}
+.st-npc-inbox>button{display:flex;align-items:center;gap:8px;width:100%;padding:6px;background:#151e22;border:0;border-bottom:1px solid #29363a;color:#cddde3;text-align:left;cursor:pointer;font:inherit;font-size:11px;min-width:0}
+.st-npc-inbox>button:disabled{opacity:.7;cursor:default}
+.st-npc-inbox>button:hover:not(:disabled){background:#26363d}
+.st-npc-inbox>button>div{flex:1;min-width:0;word-break:break-word}
+.st-npc-inbox strong,.st-npc-inbox small,.st-npc-inbox time{display:block;color:inherit;line-height:1.45}
+.st-npc-inbox small,.st-npc-inbox time{font-size:9px;color:#99b2b9}
+.st-npc-inbox>button>span{text-align:right;font-size:10px;color:#98d7c0;white-space:nowrap;flex-shrink:0}
+.st-npc-inbox p{margin:8px 0 0;font-size:10px;color:#95aab4!important}
+.st-inbox-more{justify-content:center}

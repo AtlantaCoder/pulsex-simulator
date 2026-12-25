@@ -1,0 +1,157 @@
+{
+  "commit": "dbf2eee",
+  "seed": "v141-independent",
+  "count": 18,
+  "tick": 171,
+  "studio": {
+    "version": 1,
+    "coins": [
+      {
+        "name": "Fen Stone",
+        "ticker": "FEN4",
+        "description": "Original fictional study listing",
+        "theme": "nature",
+        "id": "sc-184785ce-535a-4520-8c31-000000000001",
+        "seed": "v141-independent",
+        "createdTick": 21,
+        "requestId": "review-v141-sc-1"
+      }
+    ],
+    "posts": [
+      {
+        "coinId": "sc-184785ce-535a-4520-8c31-000000000001",
+        "title": "A fictional report",
+        "body": "The virtual stone is reported to glow.",
+        "kind": "rumor",
+        "id": "sn-184785ce-535a-4520-8c31-000000000002",
+        "seed": "v141-independent",
+        "createdTick": 80,
+        "requestId": "review-v141-sn-2"
+      }
+    ]
+  },
+  "account": {
+    "version": 1,
+    "guestGrant": {
+      "id": "studio-owner-1000",
+      "cents": 100000,
+      "afterRevision": 0
+    },
+    "revision": 2,
+    "cash": 824.78,
+    "realized": 9.97,
+    "fees": 1.54,
+    "positions": [
+      {
+        "coinId": "sc-184785ce-535a-4520-8c31-000000000001",
+        "ticker": "FEN4",
+        "quantity": 9361.748662,
+        "cost": 685.19
+      }
+    ],
+    "history": [
+      {
+        "id": "v14-bonus-rebalance",
+        "coinId": "sc-184785ce-535a-4520-8c31-000000000001",
+        "side": "sell",
+        "amount": 492.723613,
+        "revision": 2,
+        "ticker": "FEN4",
+        "time": 1773849771,
+        "referencePrice": 0.093968801584905,
+        "price": 0.09364145925768005,
+        "quantity": 492.723613,
+        "gross": 46.13,
+        "fee": 0.1,
+        "impactBps": 35,
+        "cashDelta": 46.03,
+        "realized": 9.97,
+        "amm": {
+          "baseReserve": 140951.3964270364,
+          "quoteReserve": 13245.033803967475,
+          "flow": {
+            "id": "v14-bonus-rebalance",
+            "coinId": "sc-184785ce-535a-4520-8c31-000000000001",
+            "time": 1773849771,
+            "side": "sell",
+            "factor": 0.9965164786428695,
+            "quantity": 492.723613,
+            "notional": 46.13935813203641,
+            "price": 0.09364145925768005,
+            "model": "crowd-2"
+          }
+        }
+      },
+      {
+        "id": "v14-bonus-buy",
+        "coinId": "sc-184785ce-535a-4520-8c31-000000000001",
+        "side": "buy",
+        "amount": 721.25,
+        "revision": 1,
+        "ticker": "FEN4",
+        "time": 1773849720,
+        "referencePrice": 0.06860068695495894,
+        "price": 0.07304399260138492,
+        "quantity": 9854.472275,
+        "gross": 719.81,
+        "fee": 1.44,
+        "impactBps": 648,
+        "cashDelta": -721.25,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 161998.75885752792,
+          "quoteReserve": 11113.226143477155,
+          "flow": {
+            "id": "v14-bonus-buy",
+            "coinId": "sc-184785ce-535a-4520-8c31-000000000001",
+            "time": 1773849720,
+            "side": "buy",
+            "factor": 1.0647705707282975,
+            "quantity": 9854.472275,
+            "notional": 719.8099999456527,
+            "price": 0.07304399260138492,
+            "model": "crowd-2"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "v14-bonus-buy",
+        "coinId": "sc-184785ce-535a-4520-8c31-000000000001",
+        "time": 1773849720,
+        "side": "buy",
+        "factor": 1.0647705707282975,
+        "quantity": 9854.472275,
+        "notional": 719.8099999456527,
+        "price": 0.07304399260138492,
+        "model": "crowd-2"
+      },
+      {
+        "id": "v14-bonus-rebalance",
+        "coinId": "sc-184785ce-535a-4520-8c31-000000000001",
+        "time": 1773849771,
+        "side": "sell",
+        "factor": 0.9965164786428695,
+        "quantity": 492.723613,
+        "notional": 46.13935813203641,
+        "price": 0.09364145925768005,
+        "model": "crowd-2"
+      }
+    ]
+  },
+  "history": [
+    {
+      "id": "sc-184785ce-535a-4520-8c31-000000000001",
+      "fills": "9f94291278b166529449aff2ac5f2a2ab21d69bc86af3c80341d207e7ab10158",
+      "candles": "d947aa4681c673f4efdc143d8c33a83d98abe42e244e20f56a0d3d02b68aa014",
+      "end": 0.09331525723444305
+    },
+    {
+      "id": "px-1hec911-3-1",
+      "fills": "3fdf2d5dfbc46ffab9791e2b9820e408b3297d95cd54733375dfd21b9fda0a79",
+      "candles": "f40789d0673cbd33e3ad9b43677033f643024a8c10011864409bf5670ea22231",
+      "end": 2.0275569700103957
+    }
+  ]
+}

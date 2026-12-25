@@ -13,12 +13,14 @@ export interface Coin {
  supply:number;baseReserve:number;quoteReserve:number;buys5m:number;sells5m:number;volume5m:number;buys10s:number;sells10s:number;volume10s:number;marketTime:number;lastTradeTime:number;
  devPct:number; topPct:number; botPct:number; risk:number; signals:string[]; sparkline:number[]; newsIds:string[];
 }
+export type NewsDelivery={scope:'sandbox';at:number;pools:number;recipients:number};
 export interface News {
+ delivery?:NewsDelivery;
  creator?:'player';studioKind?:StudioKind;
  id:string; time:number; title:string; body:string; author:string; avatarSeed:number; views:number; comments:number; reposts:number;
  theme?:'cn';credibility:'unverified'|'corroborated'|'corrected'; coinIds:string[]; trail:{time:number;label:string}[]; replies:{author:string;text:string}[]; fictional:true;
 }
-export interface NPC {id:string;name:string;role:string;theme?:'cn';avatarSeed:number;sharePct:number;cash:number;tokens:number;costBasis:number;buys:number;sells:number;lastTradeTime:number|null;state:'watching'|'holding'|'cooldown';initialCash:number;initialTokens:number}
+export interface NPC {awareNews?:{id:string;time:number}[];id:string;name:string;role:string;theme?:'cn';avatarSeed:number;sharePct:number;cash:number;tokens:number;costBasis:number;buys:number;sells:number;lastTradeTime:number|null;state:'watching'|'holding'|'cooldown';initialCash:number;initialTokens:number}
 /** Actual simulated AMM execution; markPrice is the post-swap marginal spot. */
 export interface MarketPrint {id:string;time:number;seq:number;side:'buy'|'sell';quantity:number;notional:number;price:number;markPrice:number;npcId:string;role:string;source:'npc'|'player';orderId?:string;studioNewsId?:string;theme?:'cn';wave?:boolean}
 /** Personal flow affects only that player's deterministic market branch. Ancient compacted flows use anchors, not fabricated prints. */

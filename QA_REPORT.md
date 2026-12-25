@@ -1,5 +1,14 @@
 # PulseX · independent verification
 
+## 1.4.1 · Private global NPC news delivery
+
+The new dispatch path is a simulation-only, per-player newswire. All active NPCs receive new posts at the publication tick; future entrants see the retained dispatch at their listing birth. No receipt is counted for an archived trader that had already left at publication. Receipt does not imply a purchase, sale, or belief in the news. Old targeted posts keep their historical market effect and are available as archive content, without fabricated historical global deliveries.
+
+- Independent engine evidence: one fake dispatch in a seeded world containing 120 canonical and two custom active listings reached **8,784 of 8,784 actual NPCs** instantly (122 × 72). Checked no early exposure, later-entry awareness, and immutable old target-only history. Fifteen unrelated and one related stable pools were sampled; 12 displayed changed post-publication histories vs the control. 1,036 tagged NPC fills (575 buys / 461 sells), 1,440 OHLC bars checked. These are actual simulated model executions, not a claim that every person reacts. Publication receipt computation in this sampled engine took 0.10 ms; warm combined snapshot ticks p50/p95 100/382 ms under concurrent shared-host load. Not a real phone measurement, not an FPS guarantee. [Measured engine evidence](docs/qa/broadcast-engine.json).
+- Focused engine suite **17/17**, including same-tick receipts, seed/branch separation, warm checkpoint vs clean seeded replay, prior version's actual fill/candle hashes, previous wallet/grant lineage, and funded unrelated market reactions.
+- Clean pinned dependency installation and Prisma generation; npm audit reported zero known advisories. Static source and production-byte pattern/credential checks passed. Earlier browser matrix and release reports below describe v1.4.0, not this new feature.
+
+
 ## 1.4 · Private Studio and expanded trader population
 
 **Static guest artifact:** `pages/index.html`, 1,333,209 bytes, SHA-256 `029274804a036777ade750c4095562f3a8df0bf871b8b69e4a51465d76c1c180`. Independently rebuilt with a single executable script whose exact bytes match its CSP hash. The static release cannot make external connections. The host serves this artifact, not the Node/PostgreSQL server.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 · Private NPC newswire
+- Deliver each new fictional Studio dispatch at its publication tick to all active NPC traders in the owner's sandbox. Linked projects retain distinct relevance for the simulated trading response.
+- Show actual roster-based delivery counts and individual NPC read receipts, separate from executed swaps.
+- Preserve the historical behavior of previously saved targeted posts, old game wallets, positions, receipt lineage and grants. No real network broadcasts or cross-player delivery.
+
 ## 1.4.0 · Private creator studio
 - Launch original fictional coins into a personal market; use the normal trade ticket, chart, observations and research tools. Launching does not mint real assets, credit inventory or re-grant the opening SIM budget.
 - Author project-linked fictional messages, rumors, fakes and debunks. These are private simulation events, never public dispatches or real-world news.

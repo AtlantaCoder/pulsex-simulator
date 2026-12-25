@@ -28,6 +28,12 @@ Stop with `docker compose down` (the named database volume is retained). Never s
 
 For a self-contained guest-only HTML file, use `npm ci && npm run build:offline`, then open `dist-offline/PulseX-Offline.html` in a JavaScript-capable browser. No HTTP, WebSocket, registration or account sync is available or attempted in this edition. The full-stack edition above provides account functionality. File-URL storage policies vary between browsers.
 
+## NPC newswire · v1.4.1
+
+New Studio dispatches are delivered immediately to the active NPC trader population throughout your private game, not only to traders of the linked coin. Open News to see the actual recipient and receiving-pool counts, and inspect an individual fictional trader to see what they know. Receipt of news is not a swap. The link still establishes the directly relevant coin, and each simulated trader may react differently, including doing nothing. NPC awareness does not leave your simulation. No external publication, real order or social-media integration exists.
+
+Dispatches saved by v1.4.0 retain their original targeted historical behavior; the upgrade does not fabricate earlier broadcast-related trades. Old guest holdings, receipts and the optional SIM-credit receipt migrate to the current edition without awarding funds again.
+
 ## Creator Studio · v1.4
 
 Open **Studio** to design a fictional coin and publish a dispatch to your **own simulation**. Choose a name and ticker, then open its chart. The launch creates a seeded NPC market, not an allocation to your portfolio. To own the coin, place a simulated buy from the normal trade ticket. The starting $500 SIM is not awarded again for creating a coin or updating the game.

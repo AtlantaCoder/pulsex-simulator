@@ -1,3 +1,4 @@
+import type {NewsBus} from './news-bus';
 import {STUDIO_NEWS_DURATION,type StudioPost} from './studio';
 import type {MarketPrint,PlayerMarketFlow,Scenario,NPC} from './types';
 import {actorNames,cnActorNames,roles} from './content';
@@ -8,13 +9,13 @@ function mix(n:number){n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),
 const u=(v:number)=>mix(v)/4294967296;
 export const markPrice=(raw:number)=>raw;
 function upper<T>(a:readonly T[],x:number,key:(v:T)=>number){let l=0,r=a.length;while(l<r){const m=(l+r)>>>1;if(key(a[m])<=x)l=m+1;else r=m}return l}
-export interface TapeSpec {id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number;theme?:'cn';demandWave?:boolean;waveStart?:number;waveEnd?:number;studioQuote?:number;studioPosts?:readonly StudioPost[]}
+export interface TapeSpec {id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number;theme?:'cn';demandWave?:boolean;waveStart?:number;waveEnd?:number;studioQuote?:number;studioPosts?:readonly StudioPost[];newsBus?:NewsBus}
 export const NPC_ROSTER_SIZE=72;
 const ROSTER=NPC_ROSTER_SIZE, MAX_ATTEMPTS=224, STRIDE=5;
 const EPS=1e-12;
 type Agent={role:number;cash:number;tokens:number;cost:number;buys:number;sells:number;last:number;next:number;temper:number;patience:number;commitment:number;capital:number;initialCash:number;initialTokens:number;initialCost:number;mark:number};
 type Range={high:number;low:number;first?:number;last?:number};
-type Window={start:number;end:number;y:number;k:number;wave:boolean;openMark:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number;times:Uint32Array;cooldown:Uint8Array;owners:Int8Array;values:Float64Array;buyPrefix:Uint16Array;holderPrefix:Uint8Array;shares:Float32Array;range?:Range};
+type Window={start:number;end:number;y:number;k:number;wave:boolean;openMark:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number;times:Uint32Array;cooldown:Uint8Array;storyReacts:Uint8Array;owners:Int8Array;values:Float64Array;buyPrefix:Uint16Array;holderPrefix:Uint8Array;shares:Float32Array;range?:Range};
 export type TapeState={time:number;x:number;y:number;price:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number};
 type RawPrint=MarketPrint&{raw:number};
 const emptyRange=():Range=>({high:0,low:Infinity});
@@ -65,7 +66,29 @@ function activityRate(q:number){
 export class CausalTape {
  readonly born:number;readonly end:number;readonly initialX:number;readonly initialY:number;
  private readonly windows:Window[]=[];
- private storyAt(t:number){const posts=this.spec.studioPosts;if(!posts?.length)return undefined;const i=upper(posts,t-1,p=>p.createdTick)-1;return i>=0&&t<=posts[i].createdTick+STUDIO_NEWS_DURATION?posts[i]:undefined}
+ private storyAt(t:number){
+  const posts=this.spec.studioPosts;
+  if(posts?.length){const i=upper(posts,t-1,p=>p.createdTick)-1;if(i>=0&&t<=posts[i].createdTick+STUDIO_NEWS_DURATION)return posts[i]}
+  return this.spec.newsBus?.latestReaction(t);
+ }
+ // The most recent window is often only partly observable. Keep one compact
+ // pre-window checkpoint to regenerate its tail after a newly authored event.
+ private readonly tailAgents=new Float64Array(ROSTER*8);
+ private tailState?:[number,number,number,number,number,number,number,number,number,TapeState['holders'],number,number,number];
+ private captureTail(){
+  this.tailState=[this.y,this.k,this.lpX,this.lpY,this.turnover,this.buys,this.sells,this.last,this.lastPrice,this.counts.holders,this.counts.devPct,this.counts.topPct,this.counts.botPct];
+  for(let i=0;i<ROSTER;i++){const a=this.agents[i],j=i*8;this.tailAgents[j]=a.cash;this.tailAgents[j+1]=a.tokens;this.tailAgents[j+2]=a.cost;this.tailAgents[j+3]=a.buys;this.tailAgents[j+4]=a.sells;this.tailAgents[j+5]=a.last;this.tailAgents[j+6]=a.next;this.tailAgents[j+7]=a.mark}
+ }
+ /** Return false only for older-window retrospective updates (rebuild needed).
+  * Existing prepublication windows are immutable and can be reused. */
+ invalidateFrom(tick:number):boolean{
+  const w=this.windows.at(-1);if(!w||tick>=w.end||tick>this.end)return true;
+  if(tick<w.start||!this.tailState)return false;
+  const [y,k,lpX,lpY,turnover,buys,sells,last,lastPrice,holders,devPct,topPct,botPct]=this.tailState;
+  this.y=y;this.k=k;this.lpX=lpX;this.lpY=lpY;this.turnover=turnover;this.buys=buys;this.sells=sells;this.last=last;this.lastPrice=lastPrice;
+  this.counts={holders,devPct,topPct,botPct};for(let i=0;i<ROSTER;i++){const a=this.agents[i],j=i*8;a.cash=this.tailAgents[j];a.tokens=this.tailAgents[j+1];a.cost=this.tailAgents[j+2];a.buys=this.tailAgents[j+3];a.sells=this.tailAgents[j+4];a.last=this.tailAgents[j+5];a.next=this.tailAgents[j+6];a.mark=this.tailAgents[j+7]}
+  this.ordered.sort((a,b)=>this.agents[b].tokens-this.agents[a].tokens||a-b);this.windows.pop();return true;
+ }
  private readonly bounds:number[];private readonly agents:Agent[];private readonly ordered:number[];
  private y:number;private k:number;private lpX:number;private lpY:number;private turnover=0;private buys=0;private sells=0;private last:number;private lastPrice:number;
  private counts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly initialCounts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly rank:number;private readonly extreme:boolean;private readonly size:number;
@@ -92,6 +115,7 @@ export class CausalTape {
  }
  private ensure(index:number){while(this.windows.length<=index&&this.windows.length<this.bounds.length-1)this.generate(this.windows.length)}
  private generate(i:number){
+  this.captureTail();
   const s=this.spec,start=this.bounds[i],end=this.bounds[i+1],duration=end-start,age=(start+end)/2-s.born,life=age/s.period,seed=mix(s.h+Math.imul(i+7,0x27d4eb2d));
   const bias=scenarioBias(s,age),sentiment=.11*Math.sin((start+end)/2/773+this.marketPhase)+.06*Math.sin((start+end)/2/3769+this.marketPhase*1.6);
   const shock=start===s.correction&&(s.scenario==='fraud'||(s.anomaly&&s.category===0));
@@ -108,7 +132,7 @@ export class CausalTape {
    scale=Math.max(scale,Math.min(1,.005/oldY));
    const x=oldX*scale,y=oldY*scale;this.lpX=Math.max(0,this.lpX+oldX-x);this.lpY=Math.max(0,this.lpY+oldY-y);this.y=y;this.k=x*y;
   }
-  const w:Window={start,end,y:this.y,k:this.k,wave:themedWave,openMark:this.lastPrice,volume:this.turnover,buys:this.buys,sells:this.sells,last:this.last,...this.counts,times:new Uint32Array(0),cooldown:new Uint8Array(0),owners:new Int8Array(0),values:new Float64Array(0),buyPrefix:new Uint16Array(0),holderPrefix:new Uint8Array(0),shares:new Float32Array(0)};
+  const w:Window={start,end,y:this.y,k:this.k,wave:themedWave,openMark:this.lastPrice,volume:this.turnover,buys:this.buys,sells:this.sells,last:this.last,...this.counts,times:new Uint32Array(0),cooldown:new Uint8Array(0),storyReacts:new Uint8Array(0),owners:new Int8Array(0),values:new Float64Array(0),buyPrefix:new Uint16Array(0),holderPrefix:new Uint8Array(0),shares:new Float32Array(0)};
   const ageing=age<240?1.42:age<1800?1:clamp(Math.sqrt(1800/age),.045,.92);
   const theme=(s.scenario==='viral'&&life<.45)||(s.scenario==='comeback'&&life>.45)?1.52:1;
   const fade=life>.55&&(s.scenario==='abandoned'||s.scenario==='fraud')?.20:life>.85?.58:1;
@@ -123,7 +147,7 @@ export class CausalTape {
    for(let t=Math.ceil(left/3)*3;t<=right;t+=3)extraTimes.add(t);
   }
   const extras=extraTimes.size?[...extraTimes].sort((a,b)=>a-b):undefined;
-  const capacity=n+extraTimes.size,times=new Uint32Array(capacity),cooldowns=new Uint8Array(capacity),owners=new Int8Array(capacity),values=new Float64Array(capacity*STRIDE),buyPrefix=new Uint16Array(capacity),holders=new Uint8Array(capacity),shares=new Float32Array(capacity*3);
+  const capacity=n+extraTimes.size,times=new Uint32Array(capacity),cooldowns=new Uint8Array(capacity),storyReacts=new Uint8Array(capacity),owners=new Int8Array(capacity),values=new Float64Array(capacity*STRIDE),buyPrefix=new Uint16Array(capacity),holders=new Uint8Array(capacity),shares=new Float32Array(capacity*3);
   const cluster=.04+.65*u(seed+17),width=.10+(1-cluster-.1)*(.18+.45*u(seed+19)),share=.30+.52*u(seed+21),bg=1-share,lo=bg*cluster,hi=lo+share+bg*width;
   let used=0,localBuys=0,localVolume=0;
   // Persistent temperament and financial state decide actual participation.
@@ -161,9 +185,20 @@ export class CausalTape {
    if(themedWave){if(role===2){buy=liquid?Math.max(.92,buy):0;sell*=.035}else{buy*=1.25;sell*=.72}}
    if(cooling&&held&&change>0){sell*=1.38;buy*=.78}
    if(panic||shock){sell=held?Math.max(this.extreme?.80:.55,sell):0;buy*=.05}
+   let reacted=false;
    if(story){
+    const linked=story.coinId===s.id;
     const decay=1-(at-story.createdTick-1)/STUDIO_NEWS_DURATION;
-    const reaction=decay*(.08+.28*a.temper)*(role===1||role===4?1:.75);
+    let reaction=decay*(.08+.28*a.temper)*(role===1||role===4?1:.75);
+    // Awareness is universal, willingness to react is not. Legacy targeted
+    // events retain their original curve; new broad reactions stay weaker.
+    if(story.broadcast){
+     const interested=u(s.h+Math.imul(actor+1,0x243f6a89)+mix(story.createdTick+81));
+     const threshold=(role===1||role===4?.84:role===2||role===3?.48:.64)*(linked?1:.54);
+     if(interested>=threshold)reaction=0;
+     else reaction*= (linked?1:.16)*(story.kind==='fake'||story.kind==='rumor'?(.35+.65*a.temper):1);
+    }
+    reacted=reaction>0;
     if(story.kind==='debunk'){sell*=1+reaction;buy*=1-reaction*.30}
     else if(story.kind==='fake'||story.kind==='rumor'){buy*=1+reaction*(1-a.patience);sell*=1+reaction*a.patience}
     else {buy*=1+reaction*.60;sell*=1+reaction*.40}
@@ -201,10 +236,10 @@ export class CausalTape {
    let top=0;for(let r=0;r<5;r++)top+=this.agents[this.ordered[r]].tokens;
    this.counts={holders:this.counts.holders+Number(a.tokens>EPS)-Number(oldTokens>EPS),devPct,botPct,topPct:clamp(Math.max(devPct,100*top/s.supply),0,100)};
    localVolume+=notional;times[used]=at-start;owners[used]=(actor+1)*(isBuy?1:-1);
-   const k=used*STRIDE;values[k]=quantity;values[k+1]=notional;values[k+2]=newY;values[k+3]=localVolume;values[k+4]=this.lastPrice;cooldowns[used]=a.next-at;
+   const k=used*STRIDE;values[k]=quantity;values[k+1]=notional;values[k+2]=newY;values[k+3]=localVolume;values[k+4]=this.lastPrice;cooldowns[used]=a.next-at;storyReacts[used]=reacted?1:0;
    buyPrefix[used]=localBuys;holders[used]=this.counts.holders;shares[used*3]=this.counts.devPct;shares[used*3+1]=this.counts.topPct;shares[used*3+2]=this.counts.botPct;used++;
   }
-  w.times=times.slice(0,used);w.cooldown=cooldowns.slice(0,used);w.owners=owners.slice(0,used);w.values=values.slice(0,used*STRIDE);w.buyPrefix=buyPrefix.slice(0,used);w.holderPrefix=holders.slice(0,used);w.shares=shares.slice(0,used*3);this.windows.push(w);
+  w.times=times.slice(0,used);w.cooldown=cooldowns.slice(0,used);w.storyReacts=storyReacts.slice(0,used);w.owners=owners.slice(0,used);w.values=values.slice(0,used*STRIDE);w.buyPrefix=buyPrefix.slice(0,used);w.holderPrefix=holders.slice(0,used);w.shares=shares.slice(0,used*3);this.windows.push(w);
  }
  private windowAt(t:number){const idx=clamp(upper(this.bounds,t,n=>n)-1,0,this.bounds.length-2);this.ensure(idx);return this.windows[idx]}
  state(at:number):TapeState{
@@ -233,7 +268,7 @@ export class CausalTape {
    const lo=indexAt(w.times,from-w.start,false),hi=indexAt(w.times,to-w.start,false);
    for(let j=lo;j<hi&&out.length<limit;j++){
     const seq=w.buys+w.sells+j+1,k=j*STRIDE,quantity=w.values[k],notional=w.values[k+1],raw=w.values[k+4],signed=w.owners[j],actor=Math.abs(signed)-1;
-    out.push({id:`${this.spec.id}:fill:${seq}`,time:this.epoch+w.start+w.times[j],seq,side:signed>0?'buy':'sell',quantity,notional,price:notional/quantity,markPrice:raw,npcId:`${this.spec.id}:npc:${actor}`,role:roles[this.agents[actor].role],source:'npc',...(this.storyAt(w.start+w.times[j])?{studioNewsId:this.storyAt(w.start+w.times[j])!.id}:{}),...(this.spec.theme?{theme:this.spec.theme,...(w.wave&&signed>0&&this.agents[actor].role===2?{wave:true}:{})}:{}),raw});
+    out.push({id:`${this.spec.id}:fill:${seq}`,time:this.epoch+w.start+w.times[j],seq,side:signed>0?'buy':'sell',quantity,notional,price:notional/quantity,markPrice:raw,npcId:`${this.spec.id}:npc:${actor}`,role:roles[this.agents[actor].role],source:'npc',...(w.storyReacts[j]&&this.storyAt(w.start+w.times[j])?{studioNewsId:this.storyAt(w.start+w.times[j])!.id}:{}),...(this.spec.theme?{theme:this.spec.theme,...(w.wave&&signed>0&&this.agents[actor].role===2?{wave:true}:{})}:{}),raw});
    }
   }return out;
  }
@@ -247,8 +282,9 @@ export class CausalTape {
    if(w.owners[i]>0){b.cash=Math.max(0,b.cash-notional);b.tokens+=quantity;b.cost+=notional;b.buys++}
    else{b.cost=Math.max(0,b.cost*(1-quantity/b.tokens));b.tokens=Math.max(0,b.tokens-quantity);b.cash+=notional;b.sells++}b.last=w.start+w.times[i];b.next=b.last+w.cooldown[i];
   }}
+  const awareNews=this.spec.newsBus?.receivedThrough(this.born,this.end,t).map(p=>({id:p.id,time:this.epoch+Math.max(this.born,p.createdTick)}));
   return a.map((b,i)=>{const p=this.agents[i],last=b.last,role=p.role;
-   return {id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
+   return {...(awareNews?.length?{awareNews}:{}),id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
  }
 }
 

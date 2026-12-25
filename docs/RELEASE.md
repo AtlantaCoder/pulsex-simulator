@@ -1,5 +1,11 @@
 # PulseX v1 · Release notes
 
+## Version 1.4.1 · Private NPC newswire
+
+A new Studio post is immediately available to every currently active simulated trader in your own world. The delivery card reports the number of real modeled NPC recipients and active pools at the exact creation tick. An NPC profile has a personal inbox assembled from the same private event history; it is not an external account. For later entrants, awareness begins on their entry tick. Reading a post does not force any order; relevant participants may react in their normal modeled trading decisions.
+
+This additive release leaves old posts and trade receipts intact. Reload older tabs before resuming the game. Existing guest bonus receipts remain valid and do not award the credit a second time. No external publication, other-player sharing, real trades, or financial integrations have been added. See [QA](../QA_REPORT.md) and [security review](../SECURITY_REPORT.md) for measured evidence and limitations.
+
 ## Version 1.4 · Creator Studio
 
 **Open:** [Studio](https://atlantacoder.github.io/pulsex-simulator/#studio), [news](https://atlantacoder.github.io/pulsex-simulator/#news), [portfolio](https://atlantacoder.github.io/pulsex-simulator/#portfolio). On Pages, all are private local guest routes. Download/open the same `pages/index.html` file for a single-file edition, or use the Docker/Node installation for authenticated private server accounts.

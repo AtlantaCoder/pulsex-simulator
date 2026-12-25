@@ -316,7 +316,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
             >
               {tab === 'Activity' && (
                 <>
-                  {active && <BotProfile actor={active} lang={lang} fills={allFills} at={snapshot.time} close={()=>{setActorId('');setTapeFilter('all');}} />}
+                  {active && <BotProfile key={active.id} actor={active} newsById={id=>market().newsById(id)} openNews={openNews} lang={lang} fills={allFills} at={snapshot.time} close={()=>{setActorId('');setTapeFilter('all');}} />}
                   <div className="cp-tape-label">
                     <span><i className={pausedTape||!liveCoin?'is-paused':''}/>{pausedTape?t('ЛЕНТА НА ПАУЗЕ','TAPE PAUSED'):liveCoin?t('ЛЕНТА СВОПОВ SIM','SIM SWAP TAPE'):t('АРХИВ СВОПОВ SIM','SIM SWAP ARCHIVE')}</span>
                     <small>{t('Ваша ветка','Your market branch')} · {tape.length}</small>
