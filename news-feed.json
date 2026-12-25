@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-25T19:48:40.937Z",
+  "fetchedAt": "2026-12-25T21:44:04.413Z",
   "items": [
+    {
+      "id": "rss-ac2f6e3394b0c891e85a712868a",
+      "source": "BBC News",
+      "title": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo",
+      "publishedAt": "2026-12-25T21:14:34.000Z"
+    },
     {
       "id": "rss-33d9c6bc0d3720e800eeeedf952",
       "source": "The Block",
@@ -34,13 +41,6 @@
       "url": "https://www.coindesk.com/business/2026/12/25/inside-venice-bitcoin-pioneer-erik-voorhees-usd1-billion-private-ai-company",
       "publishedAt": "2026-12-25T17:00:00.000Z",
       "author": "Francisco Rodrigues"
-    },
-    {
-      "id": "rss-63aca8124531d582513ae6d36e0",
-      "source": "BBC News",
-      "title": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
-      "url": "https://www.bbc.co.uk/news/articles/crp331wp7gnlo",
-      "publishedAt": "2026-12-25T16:09:00.000Z"
     },
     {
       "id": "rss-c5c1eee947c065e5f9ff5e4d64c",
