@@ -1,5 +1,6 @@
+import {npcInterests} from './studio-context';
 import type {NewsBus} from './news-bus';
-import {STUDIO_NEWS_DURATION,type StudioPost} from './studio';
+import {STUDIO_NEWS_DURATION,type StudioEvent,type StudioTheme} from './studio';
 import type {MarketPrint,PlayerMarketFlow,Scenario,NPC} from './types';
 import {actorNames,cnActorNames,roles} from './content';
 
@@ -9,11 +10,11 @@ function mix(n:number){n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),
 const u=(v:number)=>mix(v)/4294967296;
 export const markPrice=(raw:number)=>raw;
 function upper<T>(a:readonly T[],x:number,key:(v:T)=>number){let l=0,r=a.length;while(l<r){const m=(l+r)>>>1;if(key(a[m])<=x)l=m+1;else r=m}return l}
-export interface TapeSpec {id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number;theme?:'cn';demandWave?:boolean;waveStart?:number;waveEnd?:number;studioQuote?:number;studioPosts?:readonly StudioPost[];newsBus?:NewsBus}
+export interface TapeSpec {id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number;theme?:'cn';demandWave?:boolean;waveStart?:number;waveEnd?:number;studioQuote?:number;studioPosts?:readonly StudioEvent[];topic?:StudioTheme;newsBus?:NewsBus}
 export const NPC_ROSTER_SIZE=72;
 const ROSTER=NPC_ROSTER_SIZE, MAX_ATTEMPTS=224, STRIDE=5;
 const EPS=1e-12;
-type Agent={role:number;cash:number;tokens:number;cost:number;buys:number;sells:number;last:number;next:number;temper:number;patience:number;commitment:number;capital:number;initialCash:number;initialTokens:number;initialCost:number;mark:number};
+type Agent={interests?:StudioTheme[];role:number;cash:number;tokens:number;cost:number;buys:number;sells:number;last:number;next:number;temper:number;patience:number;commitment:number;capital:number;initialCash:number;initialTokens:number;initialCost:number;mark:number};
 type Range={high:number;low:number;first?:number;last?:number};
 type Window={start:number;end:number;y:number;k:number;wave:boolean;openMark:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number;times:Uint32Array;cooldown:Uint8Array;storyReacts:Uint8Array;owners:Int8Array;values:Float64Array;buyPrefix:Uint16Array;holderPrefix:Uint8Array;shares:Float32Array;range?:Range};
 export type TapeState={time:number;x:number;y:number;price:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number};
@@ -194,12 +195,30 @@ export class CausalTape {
     // events retain their original curve; new broad reactions stay weaker.
     if(story.broadcast){
      const interested=u(s.h+Math.imul(actor+1,0x243f6a89)+mix(story.createdTick+81));
-     const threshold=(role===1||role===4?.84:role===2||role===3?.48:.64)*(linked?1:.54);
+     let threshold=(role===1||role===4?.84:role===2||role===3?.48:.64)*(linked?1:.54);
+     let contextWeight=1;
+     if(story.contextual){
+      const topic=story.topic??'classic',preferences=a.interests??(a.interests=npcInterests(s.h,actor));
+      const affinity=topic!=='classic'&&preferences.includes(topic),related=topic!=='classic'&&s.topic===topic;
+      const skeptical=story.kind==='fake'||story.kind==='rumor';
+      // Some characters care about the subject, some distrust its genre.
+      // An in-game topic label never supplies evidence that a claim is true.
+      threshold=clamp(threshold*(affinity?1.27:.68)*(related?1.13:1)*(skeptical?.66+.30*a.temper:1),.08,.94);
+      contextWeight=(affinity?1.30:.57)*(related?1.12:1)*(skeptical?.65+.35*(1-a.patience):1);
+     }
      if(interested>=threshold)reaction=0;
-     else reaction*= (linked?1:.16)*(story.kind==='fake'||story.kind==='rumor'?(.35+.65*a.temper):1);
+     else reaction*= (linked?1:.16)*(story.kind==='fake'||story.kind==='rumor'?(.35+.65*a.temper):1)*contextWeight;
     }
     reacted=reaction>0;
-    if(story.kind==='debunk'){sell*=1+reaction;buy*=1-reaction*.30}
+    if(story.scenarioKind==='interest-wave'){
+     // In-world attention exercise: the character may investigate,
+     // take profit, disagree, or wait. All subsequent swaps go through
+     // the same finite funds, inventory, and AMM accounting.
+     const curiosity=clamp(.24+.54*a.temper-.25*a.patience+(role===1?.10:role===2?-.08:0),.12,.85);
+     buy*=1+reaction*curiosity;
+     sell*=1+reaction*(1-curiosity+.12*exposure);
+    }
+    else if(story.kind==='debunk'){sell*=1+reaction;buy*=1-reaction*.30}
     else if(story.kind==='fake'||story.kind==='rumor'){buy*=1+reaction*(1-a.patience);sell*=1+reaction*a.patience}
     else {buy*=1+reaction*.60;sell*=1+reaction*.40}
    }
@@ -282,9 +301,11 @@ export class CausalTape {
    if(w.owners[i]>0){b.cash=Math.max(0,b.cash-notional);b.tokens+=quantity;b.cost+=notional;b.buys++}
    else{b.cost=Math.max(0,b.cost*(1-quantity/b.tokens));b.tokens=Math.max(0,b.tokens-quantity);b.cash+=notional;b.sells++}b.last=w.start+w.times[i];b.next=b.last+w.cooldown[i];
   }}
-  const awareNews=this.spec.newsBus?.receivedThrough(this.born,this.end,t).map(p=>({id:p.id,time:this.epoch+Math.max(this.born,p.createdTick)}));
+  const received=this.spec.newsBus?.receivedThrough(this.born,this.end,t);
+  const contextual=received?.some(p=>p.contextual);
+  const awareNews=received?.map(p=>({id:p.id,time:this.epoch+Math.max(this.born,p.createdTick)}));
   return a.map((b,i)=>{const p=this.agents[i],last=b.last,role=p.role;
-   return {...(awareNews?.length?{awareNews}:{}),id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
+   return {...(contextual?{interests:npcInterests(this.spec.h,i)}:{}),...(awareNews?.length?{awareNews}:{}),id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
  }
 }
 

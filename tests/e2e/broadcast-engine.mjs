@@ -9,7 +9,7 @@ const id=(kind,n)=>kind+'-00000000-0000-4000-8000-'+n.toString(16).padStart(12,'
 const meta=(kind,n,t)=>({seed,createdTick:t,id:id(kind,n),requestId:'bulletin-'+kind+'-'+n});
 const mint=(ticker)=>({name:'Orbital marmot '+ticker,ticker,description:'Synthetic virtual game character.',theme:'space'});
 const a=meta('sc',1,createdTick),b=meta('sc',2,createdTick),late=meta('sc',3,publishTick+10);
-let pre=appendStudioCoin(initialStudioState(),mint('ORBQA'),a);pre=appendStudioCoin(pre,mint('NESTQA'),b);pre=appendStudioCoin(pre,mint('LATEQA'),late);for(const coin of pre.coins)delete coin.broadcastLaunch;
+let pre=appendStudioCoin(initialStudioState(),mint('ORBQA'),a);pre=appendStudioCoin(pre,mint('NESTQA'),b);pre=appendStudioCoin(pre,mint('LATEQA'),late);for(const coin of pre.coins){delete coin.broadcastLaunch;delete coin.contextual;}
 const draft=(kind)=>({coinId:a.id,title:'Fictional studio signal '+kind,body:'A synthetic exercise about imagined orbital marmots.',kind});
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const build=state=>createMarket(seed,{count}).setStudio(state);

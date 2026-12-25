@@ -44,7 +44,7 @@ describe('instant awareness of a privately created token',()=>{
   expect(warm.snapshot()).toEqual(createMarket(seed,{count}).seek(tick+75).snapshot());
  });
  it('keeps saved previous-version tokens historical and protects persisted launch metadata',()=>{
-  const prev={...state.coins[0]};delete prev.broadcastLaunch;const legacy={...state,coins:[prev]};
+  const prev={...state.coins[0]};delete prev.broadcastLaunch;delete prev.contextual;const legacy={...state,coins:[prev]};
   expect(isStudioState(legacy)).toBe(true);
   expect(appendStudioCoin(legacy,draft,meta)).toBe(legacy);
   const old=createMarket(seed,{count}).setStudio(legacy).seek(tick+40),base=createMarket(seed,{count}).seek(tick+40);

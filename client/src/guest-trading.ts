@@ -9,9 +9,13 @@ export const V14_GUEST_TRADE_KEY='pulsex:v1.4:guestTrading';
 const V14_MIGRATION_KEY='pulsex:v1.4:walletMigrated';
 export const V141_GUEST_TRADE_KEY='pulsex:v1.4.1:guestTrading';
 const V141_MIGRATION_KEY='pulsex:v1.4.1:walletMigrated';
-export const GUEST_TRADE_KEY='pulsex:v1.4.2:guestTrading';
-export const GUEST_MIGRATION_KEY='pulsex:v1.4.2:walletMigrated';
+export const V142_GUEST_TRADE_KEY='pulsex:v1.4.2:guestTrading';
+const V142_MIGRATION_KEY='pulsex:v1.4.2:walletMigrated';
+export const GUEST_TRADE_KEY='pulsex:v1.5:guestTrading';
+export const GUEST_MIGRATION_KEY='pulsex:v1.5:walletMigrated';
 function previousRaw(){
+ const v142=rawFor(V142_GUEST_TRADE_KEY);if(v142!==null)return v142;
+ if(rawFor(V142_MIGRATION_KEY)!==null)throw Error('BAD_STATE');
  const v141=rawFor(V141_GUEST_TRADE_KEY);if(v141!==null)return v141;
  if(rawFor(V141_MIGRATION_KEY)!==null)throw Error('BAD_STATE');
  const v14=rawFor(V14_GUEST_TRADE_KEY);if(v14!==null)return v14;

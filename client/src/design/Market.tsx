@@ -38,6 +38,9 @@ import {
   X,
 } from 'lucide-react';
 import type { Coin, MarketSnapshot, Stage } from '../../../engine/src/types';
+import type {StudioTheme} from '@engine';
+import {studioThemes,themeLabel} from '../studio-labels';
+import TopicTag from '../TopicTag';
 import { translateEngineText } from '../../../engine/src/content';
 import { CoinAvatar, Sparkline } from './Visuals';
 import FeaturedLaunch from '../FeaturedLaunch';
@@ -240,6 +243,7 @@ const Card = memo(function Card({
           <span>
             <b>
               {c.ticker}
+              {c.topic&&c.topic!=='cn'&&<TopicTag topic={c.topic} lang={l}/>}
               {c.theme==='cn' && <i className="market-theme-cn" title={ru?'Вымышленная монета с китайскоязычной темой':'Fictional Chinese-language themed token'}>中文</i>}
               <ArrowUpRight size={11} />
             </b>
@@ -493,6 +497,7 @@ export default function Market({
     [minCap, setMinCap] = useState(''),
     [growth, setGrowth] = useState(false),
     [cnTheme,setCnTheme]=useState(false),
+    [topic,setTopic]=useState<StudioTheme|'all'>('all'),
     [filterOpen, setFilterOpen] = useState(false),
     [mobileStage, setMobileStage] = useState<Stage>('new'),
     [direction, setDirection] = useState<number>(() => {
@@ -557,10 +562,10 @@ export default function Market({
           (severity === 'all' ||
             (severity === 'high' ? risk(c) >= 60 : risk(c) < 35)) &&
           (!minCap || c.marketCap >= Number(minCap)) &&
-          (!growth || c.changePct > 0) && (!cnTheme || c.theme === 'cn'),
+          (!growth || c.changePct > 0) && (!cnTheme || c.theme === 'cn') && (topic==='all'||(c.topic??c.studioTheme??(c.theme==='cn'?'cn':'classic'))===topic),
       )
       .sort(sorter(sort));
-  }, [relevant, q, stage, severity, minCap, growth, cnTheme, sort]);
+  }, [relevant, q, stage, severity, minCap, growth, cnTheme, topic, sort]);
   const groups = useMemo(
     () => ({
       new: filtered.filter((c) => c.stage === 'new'),
@@ -576,7 +581,7 @@ export default function Market({
     Number(stage !== 'all') +
     Number(severity !== 'all') +
     Number(Boolean(minCap)) +
-    Number(growth) + Number(cnTheme);
+    Number(growth) + Number(cnTheme) + Number(topic!=='all');
   const reset = () => {
     setQ('');
     setStage('all');
@@ -584,6 +589,7 @@ export default function Market({
     setMinCap('');
     setGrowth(false);
     setCnTheme(false);
+    setTopic('all');
   };
   const rotate = () => {
     const v = (direction + 1) % 3;
@@ -614,7 +620,7 @@ export default function Market({
         <button className="asset-name" onClick={() => open(c.id)}>
           <CoinAvatar id={c.id} size={32} />
           <span>
-            <strong>{c.ticker}{c.theme==='cn'&&<i className="market-theme-cn" title={ru?'Вымышленная китайскоязычная тема':'Fictional Chinese-language theme'}>中文</i>}</strong>
+            <strong>{c.ticker}<TopicTag topic={c.topic} lang={lang}/>{c.theme==='cn'&&<i className="market-theme-cn" title={ru?'Вымышленная китайскоязычная тема':'Fictional Chinese-language theme'}>中文</i>}</strong>
             <small title={c.themeName?c.name:undefined}>{c.themeName||c.name}</small>
           </span>
         </button>
@@ -894,6 +900,7 @@ export default function Market({
                 />
                 {tr('Только положительная динамика', 'Positive change only')}
               </label>
+              <label>{tr('Контекст NPC','NPC topic')}<select data-testid="market-topic-filter" value={topic} onChange={e=>setTopic(e.target.value as StudioTheme|'all')}><option value="all">{tr('Все темы','All topics')}</option>{Object.keys(studioThemes).map(k=><option key={k} value={k}>{themeLabel(k as StudioTheme,lang)}</option>)}</select></label>
               <label className="filter-theme"><input type="checkbox" checked={cnTheme} onChange={e=>setCnTheme(e.target.checked)} />{tr('Китайскоязычные мем-темы', 'Chinese-language meme themes')}</label>
               <div className="filter-end">
                 <button className="small-action" onClick={reset}>

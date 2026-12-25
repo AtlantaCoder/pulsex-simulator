@@ -1,0 +1,196 @@
+{
+  "commit": "152bdce",
+  "seed": "v150-audit-retained",
+  "count": 6,
+  "tick": 141,
+  "studio": {
+    "version": 1,
+    "coins": [
+      {
+        "name": "Trump fictional park",
+        "ticker": "TPARK",
+        "description": "Entirely imaginary story for the game",
+        "theme": "classic",
+        "id": "sc-e714390c-2aa4-4365-ab92-000000000001",
+        "seed": "v150-audit-retained",
+        "createdTick": 21,
+        "requestId": "review-retained-sc-1",
+        "broadcastLaunch": true
+      }
+    ],
+    "posts": [
+      {
+        "coinId": "sc-e714390c-2aa4-4365-ab92-000000000001",
+        "title": "A fictional park story",
+        "body": "Only synthetic scenario events in the game",
+        "kind": "fake",
+        "id": "sn-e714390c-2aa4-4365-ab92-000000000002",
+        "seed": "v150-audit-retained",
+        "createdTick": 45,
+        "requestId": "review-retained-sn-2",
+        "broadcast": true
+      }
+    ]
+  },
+  "account": {
+    "version": 1,
+    "guestGrant": {
+      "id": "studio-owner-1000",
+      "cents": 100000,
+      "afterRevision": 0
+    },
+    "revision": 2,
+    "cash": 903.43,
+    "realized": 1.44,
+    "fees": 1.41,
+    "positions": [
+      {
+        "coinId": "sc-e714390c-2aa4-4365-ab92-000000000001",
+        "ticker": "TPARK",
+        "quantity": 10838.116109,
+        "cost": 598.01
+      }
+    ],
+    "history": [
+      {
+        "id": "release-v142-partial-sale",
+        "coinId": "sc-e714390c-2aa4-4365-ab92-000000000001",
+        "side": "sell",
+        "amount": 942.444879,
+        "revision": 2,
+        "ticker": "TPARK",
+        "time": 1773849741,
+        "referencePrice": 0.057093459392059315,
+        "price": 0.05681238793426714,
+        "quantity": 942.444879,
+        "gross": 53.54,
+        "fee": 0.11,
+        "impactBps": 49,
+        "cashDelta": 53.43,
+        "realized": 1.44,
+        "amm": {
+          "baseReserve": 190494.4190811526,
+          "quoteReserve": 10875.985380223714,
+          "flow": {
+            "id": "release-v142-partial-sale",
+            "coinId": "sc-e714390c-2aa4-4365-ab92-000000000001",
+            "time": 1773849741,
+            "side": "sell",
+            "factor": 0.9950769937435029,
+            "quantity": 942.444879,
+            "notional": 53.54254407241146,
+            "price": 0.05681238793426714,
+            "model": "crowd-2"
+          }
+        }
+      },
+      {
+        "id": "release-v142-funded-buy",
+        "coinId": "sc-e714390c-2aa4-4365-ab92-000000000001",
+        "side": "buy",
+        "amount": 650,
+        "revision": 1,
+        "ticker": "TPARK",
+        "time": 1773849672,
+        "referencePrice": 0.051574297490355116,
+        "price": 0.05506528938981052,
+        "quantity": 11780.560988,
+        "gross": 648.7,
+        "fee": 1.3,
+        "impactBps": 677,
+        "cashDelta": -650,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 185821.11292774073,
+          "quoteReserve": 9583.593358124173,
+          "flow": {
+            "id": "release-v142-funded-buy",
+            "coinId": "sc-e714390c-2aa4-4365-ab92-000000000001",
+            "time": 1773849672,
+            "side": "buy",
+            "factor": 1.0676885981841684,
+            "quantity": 11780.560988,
+            "notional": 648.6999999785321,
+            "price": 0.05506528938981052,
+            "model": "crowd-2"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "release-v142-funded-buy",
+        "coinId": "sc-e714390c-2aa4-4365-ab92-000000000001",
+        "time": 1773849672,
+        "side": "buy",
+        "factor": 1.0676885981841684,
+        "quantity": 11780.560988,
+        "notional": 648.6999999785321,
+        "price": 0.05506528938981052,
+        "model": "crowd-2"
+      },
+      {
+        "id": "release-v142-partial-sale",
+        "coinId": "sc-e714390c-2aa4-4365-ab92-000000000001",
+        "time": 1773849741,
+        "side": "sell",
+        "factor": 0.9950769937435029,
+        "quantity": 942.444879,
+        "notional": 53.54254407241146,
+        "price": 0.05681238793426714,
+        "model": "crowd-2"
+      }
+    ]
+  },
+  "history": [
+    {
+      "id": "px-3w6jos-0-2",
+      "fills": "642498a67bcad1fa565b314f31260a9db86364011eafce3b10ea25c321c9737b",
+      "candles": "9c9738b36a93c2ba8205cc5fbfa0f5bf7aea31f2b54cfe5cfc50eb7772e84dd0",
+      "price": 2.4969886100836116,
+      "aware": "7d9ab1ec7bb778102170c1b0675a06be9b02b9f48dceddd00e3d2218682980c0"
+    },
+    {
+      "id": "px-3w6jos-1-2",
+      "fills": "8e088b95b03753a8ce14a931f7b6b16f8ff27af0d66163d04bdd45dec9ba306b",
+      "candles": "1d5779e6233791b9682533e9cdf97c71d7695b9b6756aff4da1bfb961a30e5d7",
+      "price": 1.9426922812985048,
+      "aware": "f309666fd3ca7407d2d1f4a37af10c1f3096112b1b5d2d15d9df56c034f37550"
+    },
+    {
+      "id": "px-3w6jos-2-2",
+      "fills": "559537a59b9ffd36b96844a090de14c0057c8a2fa4fae0f73e81debb6c2b9f3e",
+      "candles": "ba02cfa9325dd6c171ea34ab9ef51c4b96ba1e6985bfb55ac42bfa354a3e6aa1",
+      "price": 5.532238449900226,
+      "aware": "639eb645e821c8d170a0230ea94c02b3f8621c0d22a6dd570bb41ef39d109ab4"
+    },
+    {
+      "id": "px-3w6jos-3-1",
+      "fills": "35a2762379922871a9a650c5561b23b81f2b679c407f2c5773f2c36396fea66c",
+      "candles": "e5429a155edde6725e8c432ab3e568f8e7bb608cbcaa895365b5f3ea4b774f8d",
+      "price": 0.7053644544282017,
+      "aware": "e5061649f1e6cd6d09ea761810c9a6b70a22ff1656621d79d5ccc8a07ec191fe"
+    },
+    {
+      "id": "px-3w6jos-4-1",
+      "fills": "e4f89edff8850da42308f13bf14ee280d540c01fa08123010bd12da2fba3a06f",
+      "candles": "af7c5e93b29c8e4bd2625b8870e6d08540e6dff58a60b530ba24b0bfd07568a9",
+      "price": 7.508873764441665,
+      "aware": "e5061649f1e6cd6d09ea761810c9a6b70a22ff1656621d79d5ccc8a07ec191fe"
+    },
+    {
+      "id": "px-3w6jos-5-1",
+      "fills": "b1a588261375591bd73287bbc24489fb3c3a8834bcd15fe82ce99304180ff1eb",
+      "candles": "82a0155485bf55f4125cc9852bfa7411b853bbabe218e750121ea043baf0bf3f",
+      "price": 1.8938545361621526,
+      "aware": "e5061649f1e6cd6d09ea761810c9a6b70a22ff1656621d79d5ccc8a07ec191fe"
+    },
+    {
+      "id": "sc-e714390c-2aa4-4365-ab92-000000000001",
+      "fills": "813244ece9b5560dfc0026c82c77e5d9adf1f420fbda09f6f0639fed0f69d8aa",
+      "candles": "3964d26209a30a1427375b88d6039d9e3f2373050e5c5f2591540fc23700b8f2",
+      "price": 0.056532700193020216,
+      "aware": "e5061649f1e6cd6d09ea761810c9a6b70a22ff1656621d79d5ccc8a07ec191fe"
+    }
+  ]
+}

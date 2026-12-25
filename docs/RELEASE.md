@@ -1,5 +1,9 @@
 # PulseX v1 · Release notes
 
+## Version 1.5 · Contextual NPCs and private simulated attention
+
+In Studio choose an active fictional project to trigger a bounded attention wave, shown as “Pump (simulation)”. This is a private game scenario with actual NPC delivery evidence, not guaranteed gain, a cash award or a real-world trading tactic. Repeated triggers are limited in simulation time and count; participants may buy, sell or ignore according to the engine. Fourteen theme labels and local text classification help NPCs interpret newly authored game-only headlines and coins by relevance and credibility. Names of real people in text are only recognized as category hints, not verified claims. The prior guest wallet, SIM grant, private Studio and historical execution records are maintained.
+
 ## Version 1.4.2 · Featured private launches
 
 New personal SIM coins get a separate featured placement for the first 90 simulated seconds in Pulse, Discover and Trending. The pin is a launch announcement, not a manipulated market-cap/volume sort result. It links to the real simulated coin and trading chart and then expires automatically. The launch's own news receipt counts the active NPC rosters at the creation tick; the shared private news history makes retained notices available to future entrants. Normal bounded NPC decisions drive all prices. No inventory or funds are granted to the author; there is no real mint, publication, order or external financial integration. Previously authored listings and their old prices/receipts are preserved, with separate versioned guest storage protecting migrated state from old tabs.

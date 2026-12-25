@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 · Contextual NPCs and private simulated attention
+- Add a time-limited, capped attention-wave command for active tokens, with actual private delivery receipts and cooldown indicator. Participant decisions remain funded, uncertain and constrained by the existing simulator; no direct price overwrite or asset grant.
+- Expand the theme taxonomy from four to fourteen, classify newly authored fictional coin/post text locally and use theme affinity for synthetic NPC decisions. No real market/news feed or real-person claim is generated.
+- Preserve all historical authored data, holdings, trade receipts, one-time guest credit and pre-publication execution history.
+
 ## 1.4.2 · Featured private launches
 - Pin newly launched personal SIM listings in a distinct, time-limited area on the main market views without changing the normal activity ranking.
 - Deliver a fictional launch notice immediately to the actual active NPC population, using the existing shared private newswire, without forcing any trades or allocating assets to the player.

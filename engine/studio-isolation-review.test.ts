@@ -12,7 +12,7 @@ const privateCoins=()=>appendStudioCoin(initialStudioState(),draft,coinMeta);
 const privateNews=()=>appendStudioPost(privateCoins(),post,postMeta);
 // v1.4 only had target-specific posts. This regression explicitly retains that
 // on-disk schema (a separate captured fixture tests old fill hashes).
-const privateLegacy=()=>{const s=privateNews();const post={...s.posts[0]},coin={...s.coins[0]};delete post.broadcast;delete coin.broadcastLaunch;return {...s,coins:[coin],posts:[post]}};
+const privateLegacy=()=>{const s=privateNews();const post={...s.posts[0]},coin={...s.coins[0]};delete post.broadcast;delete post.contextual;delete coin.broadcastLaunch;delete coin.contextual;return {...s,coins:[coin],posts:[post]}};
 
 describe('independent private studio boundaries and v1.3 paper-account continuity',()=>{
  it('does not expose future listing, future dispatch or forged activity on backward seeks',()=>{

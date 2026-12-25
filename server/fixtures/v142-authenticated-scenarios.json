@@ -1,0 +1,140 @@
+{
+  "commit": "152bdce",
+  "seed": "v142-server-scenario-prior",
+  "count": 120,
+  "tick": 90,
+  "studio": {
+    "version": 1,
+    "coins": [
+      {
+        "name": "Orchid Well One",
+        "ticker": "ORCW1",
+        "description": "Original virtual orchid.",
+        "theme": "nature",
+        "id": "sc-9915acbd-79f8-45be-9132-9fee89f74711",
+        "seed": "v142-server-scenario-prior",
+        "createdTick": 17,
+        "requestId": "v142-existing-coin-1",
+        "broadcastLaunch": true
+      }
+    ],
+    "posts": [
+      {
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74711",
+        "title": "Fictional Orchid report",
+        "body": "Only an imaginary experiment.",
+        "kind": "report",
+        "id": "sn-9915acbd-79f8-45be-9132-9fee89f74712",
+        "seed": "v142-server-scenario-prior",
+        "createdTick": 32,
+        "requestId": "v142-existing-post-1",
+        "broadcast": true
+      }
+    ]
+  },
+  "account": {
+    "version": 1,
+    "revision": 2,
+    "cash": 470.9,
+    "realized": 0.9,
+    "fees": 0.11,
+    "positions": [
+      {
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74711",
+        "ticker": "ORCW1",
+        "quantity": 490.970295,
+        "cost": 30
+      }
+    ],
+    "history": [
+      {
+        "id": "v142-server-partial",
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74711",
+        "side": "sell",
+        "amount": 163.656765,
+        "revision": 2,
+        "ticker": "ORCW1",
+        "time": 1773849690,
+        "referencePrice": 0.0668948069128694,
+        "price": 0.06683450706168559,
+        "quantity": 163.656765,
+        "gross": 10.93,
+        "fee": 0.03,
+        "impactBps": 9,
+        "cashDelta": 10.9,
+        "realized": 0.9,
+        "amm": {
+          "baseReserve": 181392.14278893117,
+          "quoteReserve": 12134.192367377189,
+          "flow": {
+            "id": "v142-server-partial",
+            "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74711",
+            "time": 1773849690,
+            "side": "sell",
+            "factor": 0.999098586961132,
+            "quantity": 163.656765,
+            "notional": 10.93791921608512,
+            "price": 0.06683450706168559,
+            "model": "crowd-2"
+          }
+        }
+      },
+      {
+        "id": "v142-server-first",
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74711",
+        "side": "buy",
+        "amount": 40,
+        "revision": 1,
+        "ticker": "ORCW1",
+        "time": 1773849645,
+        "referencePrice": 0.06076382555147476,
+        "price": 0.06098128603725787,
+        "quantity": 654.62706,
+        "gross": 39.92,
+        "fee": 0.08,
+        "impactBps": 36,
+        "cashDelta": -40,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 183573.5805051275,
+          "quoteReserve": 11154.633021673175,
+          "flow": {
+            "id": "v142-server-first",
+            "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74711",
+            "time": 1773849645,
+            "side": "buy",
+            "factor": 1.0035787820106699,
+            "quantity": 654.62706,
+            "notional": 39.91999999358917,
+            "price": 0.06098128603725787,
+            "model": "crowd-2"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "v142-server-first",
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74711",
+        "time": 1773849645,
+        "side": "buy",
+        "factor": 1.0035787820106699,
+        "quantity": 654.62706,
+        "notional": 39.91999999358917,
+        "price": 0.06098128603725787,
+        "model": "crowd-2"
+      },
+      {
+        "id": "v142-server-partial",
+        "coinId": "sc-9915acbd-79f8-45be-9132-9fee89f74711",
+        "time": 1773849690,
+        "side": "sell",
+        "factor": 0.999098586961132,
+        "quantity": 163.656765,
+        "notional": 10.93791921608512,
+        "price": 0.06683450706168559,
+        "model": "crowd-2"
+      }
+    ]
+  }
+}

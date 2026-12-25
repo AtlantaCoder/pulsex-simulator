@@ -30,7 +30,7 @@ export async function changeProgress(
       >`SELECT data FROM "PlayerState" WHERE "playerId"=${id}::uuid FOR UPDATE`;
       if (!row[0]) throw new Problem(401, "Session no longer available");
       const p = checkedProgress(row[0].data);
-      if (m.action === "createToken" || m.action === "publishNews") {
+      if (m.action === "createToken" || m.action === "publishNews" || m.action === "pump") {
         const nextStudio = applyStudioMutation(p, m, world);
         if (nextStudio !== p.studio) {
           // A creative action must not reserialize existing fills, flows, or

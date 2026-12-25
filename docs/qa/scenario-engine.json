@@ -1,0 +1,97 @@
+{
+  "seed": "qa-context-lab",
+  "count": 24,
+  "classification": [
+    {
+      "fictionalKeyword": "Трамп",
+      "category": "politics"
+    },
+    {
+      "fictionalKeyword": "Trump",
+      "category": "politics"
+    },
+    {
+      "fictionalKeyword": "AI neural model",
+      "category": "ai"
+    },
+    {
+      "fictionalKeyword": "Gaming arcade",
+      "category": "gaming"
+    },
+    {
+      "fictionalKeyword": "Football",
+      "category": "sports"
+    },
+    {
+      "fictionalKeyword": "Moon and galaxy",
+      "category": "space"
+    },
+    {
+      "fictionalKeyword": "Hardware",
+      "category": "tech"
+    },
+    {
+      "fictionalKeyword": "Кино",
+      "category": "culture"
+    },
+    {
+      "fictionalKeyword": "Panda",
+      "category": "animals"
+    },
+    {
+      "fictionalKeyword": "Музыка",
+      "category": "music"
+    },
+    {
+      "fictionalKeyword": "Pizza",
+      "category": "food"
+    },
+    {
+      "fictionalKeyword": "Physics",
+      "category": "science"
+    },
+    {
+      "fictionalKeyword": "Forest",
+      "category": "nature"
+    },
+    {
+      "fictionalKeyword": "China",
+      "category": "cn"
+    },
+    {
+      "fictionalKeyword": "Unclassified character",
+      "category": "classic"
+    }
+  ],
+  "totalSupportedThemes": 14,
+  "commandTick": 194,
+  "receipt": {
+    "pools": 26,
+    "recipients": 1872
+  },
+  "initialAndActualNPCs": 72,
+  "actualExecutionCount": 99,
+  "themeComparison": {
+    "sameCoinId": "sc-00000000-0000-4000-8000-000000000001",
+    "sameSeed": "qa-context-lab",
+    "politicalFills": 312,
+    "aiFills": 312,
+    "changedFundedExecutions": 80,
+    "matchedPoliticalNPCs": 11,
+    "matchedAINPCs": 13
+  },
+  "baselineExecutionCount": 84,
+  "actualTaggedFills": 70,
+  "actualTaggedBuys": 36,
+  "actualTaggedSells": 34,
+  "uniqueTaggedActors": 36,
+  "ohlcBarsChecked": 60,
+  "sameTickMarkAndFundsUnchanged": true,
+  "prePublicationTapeEqual": true,
+  "expiryAtTick": 284,
+  "cooldownTicks": 120,
+  "maxCommands": 16,
+  "privateIsolation": true,
+  "priorLedgerValid": true,
+  "allMoneyVirtual": true
+}

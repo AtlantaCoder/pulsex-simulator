@@ -1,5 +1,11 @@
 # Architecture and ownership
 
+## 1.5 · Context and fictional attention events
+
+The existing Studio schema gains a bounded optional attention-event collection rather than changing old records. A new accepted `pump` request contains only its target listing and request ID; the server or local guest reducer selects the immutable ID and current simulation tick. The private event becomes a retained in-game dispatch whose identity is derived from that record. Its 90-tick attention window, per-Studio 120-tick cooldown and sixteen-event cap are shared policy. No input supplies proposed price, increase, actor funds or token quantity. Idempotent retries return their original event. Creation changes no wallet or inventory.
+
+New authored coin and news records also receive contextual markers; earlier records lack these markers and keep their original price/tape interpretation. The expanded fourteen-topic taxonomy classifies local plain text into game topics, including political mentions as labels, not real claims. A synthetic NPC can respond to the linked coin, thematic affinity or credibility with ordinary funded behavior, including skepticism and inactivity. Prior to an event's creation tick history is independent of it. No external API, price feed, communication, real asset creation or public audience is added.
+
 ## 1.4.2 · Launch announcement and placement
 
 The shared reducer stamps new authored coins with the additive `broadcastLaunch: true` marker; saved coins from prior editions lack that marker. A launch notice uses the existing deterministic `launch:<coin-id>` News identity and derives directly from the immutable creation tick. It is not a second authored post, so it consumes no news quota. The private shared bus exposes delivery to all active NPCs and later entrants without changing previous tapes. NPC actions still obey simulated resource limits, cadence and relevance. `Coin.featuredLaunch` is true only during the first 90 simulation seconds of a marked live listing; the UI adds a clearly distinguished panel outside the normal ranking.

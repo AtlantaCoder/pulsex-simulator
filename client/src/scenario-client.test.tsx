@@ -1,0 +1,71 @@
+// @vitest-environment jsdom
+import {describe,it,expect,vi,beforeEach,afterEach} from 'vitest';
+import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import Studio from './Studio';
+import NewsPage from './NewsPage';
+import {BotProfile} from './crowd-ui';
+import {market,submitStudio,useWorld} from './data';
+import {GUEST_TRADE_KEY,V142_GUEST_TRADE_KEY,migrateGuestAccount,displayedGuestAccount} from './guest-trading';
+import {GUEST_STUDIO_KEY,V142_GUEST_STUDIO_KEY,migrateGuestStudio,readGuestStudio} from './guest-studio';
+import {appendStudioCoin,initialStudioState,EPOCH,STUDIO_ATTENTION_COOLDOWN,isTradeAccount} from '@engine';
+import {applyGuestStudioGrant} from '../../engine/src/trading';
+import {emptyProgress} from '../../server/src/contract';
+import fixture from '../../engine/fixtures/v13-retained-studio-account.json';
+
+beforeEach(()=>{
+ localStorage.clear();let lock:Promise<unknown>=Promise.resolve();
+ Object.defineProperty(navigator,'locks',{configurable:true,value:{request:(_key:string,fn:()=>unknown)=>{const next=lock.then(fn,fn);lock=next;return next;}}});
+ market().setStudio(initialStudioState()).setPlayerFlow([]).seek(12);
+ useWorld.setState({user:null,status:'offline',ready:true,notice:'',busy:false,snapshot:market().snapshot(),progress:emptyProgress()});
+});
+afterEach(()=>cleanup());
+const req=()=>crypto.randomUUID();
+const field=(key:string,value:string)=>fireEvent.change(screen.getByTestId(key),{target:{value}});
+describe('context and bounded scenario client',()=>{
+ it('classifies fictional text, creates real themed token, confirms scenario and reads model-derived receipt, trades and interests',async()=>{
+   const click=vi.fn(),view=render(<Studio openCoin={click} openNews={click}/>);
+   field('studio-token-name','Trump fictional meme');field('studio-token-ticker','SIMTCTX');field('studio-token-description','An invented election-themed mascot');
+   expect(screen.getByTestId('studio-theme-suggestion').getAttribute('data-theme')).toBe('politics');
+   expect((screen.getByTestId('studio-token-theme') as HTMLSelectElement).value).toBe('politics');
+   fireEvent.click(screen.getByTestId('studio-token-create'));
+   await waitFor(()=>expect(screen.getByTestId('studio-open-coin')).toBeTruthy(),{timeout:20_000});
+   const coin=readGuestStudio().coins[0];expect(market().coin(coin.id)?.topic).toBe('politics');
+   field('studio-pump-coin',coin.id);fireEvent.click(screen.getByTestId('studio-pump-start'));
+   expect(readGuestStudio().attention).toBeUndefined();fireEvent.click(screen.getByTestId('studio-pump-confirm'));
+   await waitFor(()=>expect(screen.getByTestId('studio-pump-receipt')).toBeTruthy(),{timeout:20_000});
+   const event=readGuestStudio().attention![0],receipt=screen.getByTestId('studio-pump-receipt'),article=market().newsById(event.id)!;
+   expect(receipt.getAttribute('data-scenario-id')).toBe(event.id);
+   expect(receipt.getAttribute('data-recipients')).toBe(String(article.delivery!.recipients));
+   expect(article.time).toBe(EPOCH+event.createdTick);expect(article.topic).toBe('politics');expect(article.scenarioKind).toBe('interest-wave');
+   expect(screen.getByTestId('studio-pump-cooldown').getAttribute('data-seconds')).toBe(String(STUDIO_ATTENTION_COOLDOWN));
+   expect(screen.getByTestId('studio-pump-start').hasAttribute('disabled')).toBe(true);
+   const other=market().snapshot().coins.find(c=>c.id!==coin.id)!;
+   expect((await submitStudio({action:'pump',coinId:other.id,requestId:req()},'guest')).error).toBe('COOLDOWN');
+   expect(displayedGuestAccount().cash).toBe(500);
+   act(()=>{market().step(5);useWorld.setState({snapshot:market().snapshot()});});
+   const now=market().snapshot(),actual=market().fills(coin.id,article.time,now.time+1,50_000).filter(f=>f.studioNewsId===event.id&&f.source==='npc');
+   expect(receipt.getAttribute('data-buys')).toBe(String(actual.filter(f=>f.side==='buy').length));
+   expect(receipt.getAttribute('data-sells')).toBe(String(actual.filter(f=>f.side==='sell').length));
+   expect(market().coin(coin.id)?.interestWave?.id).toBe(event.id);
+   view.unmount();
+   const actor=market().detail(other.id)!.participants.find(a=>a.awareNews?.some(r=>r.id===event.id))!;
+   const profile=render(<BotProfile actor={actor} lang="en" fills={[]} at={now.time} close={()=>{}} newsById={id=>market().newsById(id)} openNews={click}/>);
+   expect(screen.getByTestId('bot-interests').querySelectorAll('[data-interest]').length).toBe(actor.interests!.length);
+   const row=screen.getByTestId('bot-news-inbox').querySelector<HTMLElement>('[data-aware-news-id="'+event.id+'"]')!;
+   expect(row.getAttribute('data-seen-at')).toBe(String(article.time));fireEvent.click(row);expect(click).toHaveBeenCalledWith(event.id);
+   profile.unmount();const feed=render(<NewsPage id={event.id} openCoin={click} openNews={click}/>);
+   expect(feed.container.querySelector('[data-news-topic="politics"]')).toBeTruthy();
+   expect(screen.getAllByText(/SIM pump/).length).toBeGreaterThan(0);
+ },60_000);
+ it('preserves old private studio/wallet including the existing bonus without enabling contextual records retroactively',async()=>{
+   const state=appendStudioCoin(initialStudioState(),{name:'Quiet forest',ticker:'FOREST5',description:'Original token',theme:'nature'},{seed:market().seed,id:'sc-'+req(),createdTick:3,requestId:req()});
+   const old={...state,coins:state.coins.map(c=>{const x={...c};delete x.contextual;return x;})},raw=JSON.stringify(old);
+   const original:unknown=fixture.account;if(!isTradeAccount(original))throw Error('Archived fixture invalid');
+   const wallet=applyGuestStudioGrant(original),cash=JSON.stringify(wallet);
+   localStorage.setItem(V142_GUEST_STUDIO_KEY,raw);localStorage.setItem(V142_GUEST_TRADE_KEY,cash);
+   await Promise.all([migrateGuestStudio(),migrateGuestAccount()]);
+   expect(localStorage.getItem(GUEST_STUDIO_KEY)).toBe(raw);expect(localStorage.getItem(GUEST_TRADE_KEY)).toBe(cash);
+   localStorage.setItem(V142_GUEST_TRADE_KEY,'null');localStorage.setItem(V142_GUEST_STUDIO_KEY,'null');
+   expect(readGuestStudio()).toEqual(old);expect(await migrateGuestAccount()).toEqual(wallet);
+ });
+});

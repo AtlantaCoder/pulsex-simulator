@@ -1,4 +1,4 @@
-import { initialStudioState, type StudioState, type StudioCoinDraft, type StudioPostDraft } from "../../engine/src/studio.js";
+import { initialStudioState, type StudioState, type StudioCoinDraft, type StudioPostDraft, type StudioAttentionDraft } from "../../engine/src/studio.js";
 import { initialTradeAccount, type TradeAccount, type TradeOrder } from "../../engine/src/trading.js";
 export interface User {
   id: string;
@@ -39,6 +39,7 @@ export interface Progress {
 export type Mutation =
   | ({ action: "createToken"; requestId: string } & StudioCoinDraft)
   | ({ action: "publishNews"; requestId: string } & StudioPostDraft)
+  | ({ action: "pump"; requestId: string } & StudioAttentionDraft)
   | ({ action: "trade" } & TradeOrder)
   | { action: "watch" | "portfolio"; coinId: string; enabled: boolean }
   | { action: "note"; coinId: string; text: string }

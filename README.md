@@ -28,6 +28,12 @@ Stop with `docker compose down` (the named database volume is retained). Never s
 
 For a self-contained guest-only HTML file, use `npm ci && npm run build:offline`, then open `dist-offline/PulseX-Offline.html` in a JavaScript-capable browser. No HTTP, WebSocket, registration or account sync is available or attempted in this edition. The full-stack edition above provides account functionality. File-URL storage policies vary between browsers.
 
+## Attention waves and NPC context · v1.5
+
+The Studio's **Pump (simulation)** action sends a bounded, private attention event about a selected active SIM token. It is not a price setter, a guaranteed gain, a real-world trading tactic or a payment. All active synthetic participants receive the event. Their individual decisions may include buying with existing SIM cash, selling owned tokens, or ignoring it. The reaction window is 90 simulated seconds, with a 120-second cooldown and up to 16 recorded waves per Studio. The interface displays actual delivery and timing.
+
+Fourteen themes classify fictional token and post text. New contextual records may recognize political names, AI, gaming, technology, sports, music and other topics as labels only. The classification is a local fictional-world rule, not factual reporting about people or current markets. No external API or public publication is connected. Existing wallet and historical execution records are preserved.
+
 ## Featured launch · v1.4.2
 
 A newly authored coin appears in the clearly labeled Featured launch area above the regular Pulse, Discover and Trending lists for its first 90 simulation seconds. This is placement, not a claim about its genuine popularity or a guaranteed price move. Every active NPC roster in the owner's private simulation receives a launch notice at creation; the engine's actual trade decisions remain independent and funded. A launch grants no tokens, cash, or recurring wallet gift.

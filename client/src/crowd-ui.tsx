@@ -3,7 +3,8 @@ import { Activity, ArrowRight, Clock3, Mail, Users, Wallet } from 'lucide-react'
 import { translateEngineText, type Coin, type MarketPrint, type NPC, type News } from '@engine';
 import { BotAvatar } from './BotAvatar';
 import { compact, moment, number, time, type Lang } from './shared';
-import {kindLabel} from './studio-labels';
+import {kindLabel,themeLabel} from './studio-labels';
+import TopicTag from './TopicTag';
 import './studio.css';
 import { priceText } from './chart-series';
 
@@ -42,9 +43,10 @@ export function BotProfile({actor,lang,fills,at,close,newsById,openNews}:{actor:
     </div>
     <div className="cp-bot-profile-caption"><Clock3 size={12}/>{tr(lang,'Последняя сделка NPC','Last NPC swap')} · {actor.lastTradeTime===null?'—':moment(actor.lastTradeTime,lang)}{actor.lastTradeTime===null?'':` (${ageLabel(Math.max(0,at-actor.lastTradeTime),lang)})`}</div>
     {recent.length>0&&<div className="cp-bot-recent"><span>{tr(lang,'Последние сделки · ваша ветка','Recent swaps · your market branch')}</span>{recent.map(f=><div key={f.id}><time>{time(f.time)}</time><b className={f.side==='buy'?'positive':'negative'}>{f.side==='buy'?tr(lang,'Покупка','Buy'):tr(lang,'Продажа','Sell')}</b><span>{priceText(f.notional)} SIM</span><span title={tr(lang,'Кол-во токенов','Token quantity')}>{compact(f.quantity,lang)}</span></div>)}</div>}
+    {actor.interests&&actor.interests.length>0&&<div className="st-interest-list" data-testid="bot-interests"><header><Activity size={13}/>{tr(lang,'Интересы вымышленного NPC','Fictional NPC interests')}</header>{actor.interests.map(interest=><span className="st-context-tag" data-interest={interest} key={interest}>{themeLabel(interest,lang)}</span>)}<p>{tr(lang,'Темы влияют на внимание участника в модели. Совпадение интереса не гарантирует сделку.','Topics affect the participant’s simulated attention. A matching interest does not guarantee a trade.')}</p></div>}
     {inbox.length>0&&<section className="st-npc-inbox" data-testid="bot-news-inbox" data-count={inbox.length}><header><Mail size={14}/><strong>{tr(lang,'Лента полученных новостей','Received news')}</strong><b>{inbox.length}</b></header>
       {(expanded?inbox:inbox.slice(0,5)).map(receipt=>{
-        const item=newsById?.(receipt.id);return <button key={receipt.id} type="button" disabled={!item||!openNews} data-aware-news-id={receipt.id} data-seen-at={receipt.time} onClick={()=>openNews?.(receipt.id)}><div><strong>{item?.title??tr(lang,'Игровое сообщение','In-game dispatch')}</strong>{item?.studioKind&&<small>{kindLabel(item.studioKind,lang)} · SIM</small>}</div><span>{tr(lang,'Получено','Seen')}<time>{moment(receipt.time,lang)} UTC</time></span><ArrowRight size={13}/></button>;
+        const item=newsById?.(receipt.id);return <button key={receipt.id} type="button" disabled={!item||!openNews} data-aware-news-id={receipt.id} data-seen-at={receipt.time} onClick={()=>openNews?.(receipt.id)}><div><strong>{item?.title??tr(lang,'Игровое сообщение','In-game dispatch')}</strong>{item?.topic&&<TopicTag topic={item.topic} lang={lang} news/>}{item?.scenarioKind==='interest-wave'&&<small>{tr(lang,'Памп SIM','SIM pump')}</small>}{item?.studioKind&&<small>{kindLabel(item.studioKind,lang)} · SIM</small>}</div><span>{tr(lang,'Получено','Seen')}<time>{moment(receipt.time,lang)} UTC</time></span><ArrowRight size={13}/></button>;
       })}
       {inbox.length>5&&<button type="button" className="st-inbox-more" onClick={()=>setExpanded(v=>!v)}>{expanded?tr(lang,'Свернуть','Show less'):tr(lang,'Показать все','Show all')}</button>}
       <p>{tr(lang,'Получение новости не означает, что NPC совершил сделку или поверил сообщению.','Receiving a dispatch does not mean an NPC traded or believed it.')}</p>

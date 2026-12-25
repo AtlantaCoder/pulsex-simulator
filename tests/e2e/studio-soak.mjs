@@ -9,14 +9,14 @@ const seed='qa-game-studio-v14', meta=(kind,n,t)=>({seed,createdTick:t,id:kind+'
 const a=meta('sc',1,12),b=meta('sc',2,14);
 const draft=(ticker)=>({name:'Lunar Badger '+ticker,ticker,description:'A fictional character in a private game scenario.',theme:'space'});
 const story=(kind,coinId=a.id)=>({title:'Dispatch '+kind,body:'Fictional studio signal for a synthetic local market.',kind,coinId});
-let base=appendStudioCoin(initialStudioState(),draft('BADGER'),a);base=appendStudioCoin(base,draft('MOON'),b);for(const coin of base.coins)delete coin.broadcastLaunch;
+let base=appendStudioCoin(initialStudioState(),draft('BADGER'),a);base=appendStudioCoin(base,draft('MOON'),b);for(const coin of base.coins){delete coin.broadcastLaunch;delete coin.contextual;}
 const pair=x=>createMarket(seed,{count:3}).setStudio(x);
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const close=(a,b)=>Math.abs(a-b)<Math.max(1e-8,Math.abs(a)*1e-6);
 const events=[];
 for(const [i,kind] of ['report','rumor','fake','debunk'].entries()){
  const m=meta('sn',i+101,133),s=appendStudioPost(base,story(kind),m); // This focused historical test models v1.4 dispatches; v1.4.1 global broadcasts are checked independently.
- delete s.posts.at(-1).broadcast;const n=pair(s),baseline=pair(base),other=pair(s);
+ delete s.posts.at(-1).broadcast;delete s.posts.at(-1).contextual;const n=pair(s),baseline=pair(base),other=pair(s);
  assert(isStudioState(s));n.seek(11);assert.equal(n.coin(a.id),null);assert.equal(n.detail(a.id),null);assert.deepEqual(n.candles(a.id,'1S',500),[]);assert.equal(n.newsById(m.id),null);
  n.seek(132);baseline.seek(132);assert.equal(n.newsById(m.id),null);assert(!n.snapshot().news.some(v=>v.id===m.id));assert(!n.detail(a.id).events.some(v=>v.newsId===m.id));
  assert.deepEqual(n.fills(a.id,EPOCH+12,EPOCH+133,50000),baseline.fills(a.id,EPOCH+12,EPOCH+133,50000),'future post rewrote old fills');

@@ -33,7 +33,7 @@ describe('private simulation-wide news bus',()=>{
   warm.setStudio(branch);expect(warm.snapshot()).toEqual(cold.seek(tick+20).snapshot());
  });
  it('keeps old targeted receipts historical and leaves unrelated old curves unchanged',()=>{
-  const legacy:StudioState={...branch,posts:branch.posts.map(p=>{const v={...p};delete v.broadcast;return v})};
+  const legacy:StudioState={...branch,posts:branch.posts.map(p=>{const v={...p};delete v.broadcast;delete v.contextual;return v})};
   expect(isStudioState(legacy)).toBe(true);expect(appendStudioPost(legacy,post,meta('sn',2,tick))).toBe(legacy);
   const old=markets().setStudio(legacy).seek(tick+80),baseline=markets().seek(tick+80);
   expect(old.newsById(postId)?.delivery).toBeUndefined();

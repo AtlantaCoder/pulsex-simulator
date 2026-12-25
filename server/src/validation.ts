@@ -1,4 +1,4 @@
-import { validateCoinDraft, validatePostDraft, StudioError } from "../../engine/src/studio.js";
+import { validateCoinDraft, validatePostDraft, validateAttentionDraft, StudioError } from "../../engine/src/studio.js";
 import type { Mutation } from "./contract.js";
 export class Problem extends Error {
   constructor(
@@ -72,6 +72,12 @@ export function readMutation(v: unknown): Mutation {
       keys(o, ["action","requestId","coinId","title","body","kind"]);
       if (!studioRequestId(o.requestId)) return reject("INVALID_STUDIO_DRAFT");
       try { return {action:o.action,requestId:o.requestId,...validatePostDraft(o)}; }
+      catch (e) { if (e instanceof StudioError) return reject("INVALID_STUDIO_DRAFT"); throw e; }
+    }
+    case "pump": {
+      keys(o, ["action","requestId","coinId"]);
+      if (!studioRequestId(o.requestId)) return reject("INVALID_STUDIO_DRAFT");
+      try { return {action:o.action,requestId:o.requestId,...validateAttentionDraft(o)}; }
       catch (e) { if (e instanceof StudioError) return reject("INVALID_STUDIO_DRAFT"); throw e; }
     }
     case "trade": {

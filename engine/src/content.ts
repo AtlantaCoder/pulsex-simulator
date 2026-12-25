@@ -15,6 +15,8 @@ const lex=new Map<string,string>();
 function phrase(en:string,ru:string){lex.set(en,ru);return en}
 export const t=phrase;
 export const studioCaptions={
+ interestTitle:t('Fictional attention exercise','Игровая волна внимания'),
+ interestBody:t('The sandbox is exploring a synthetic attention event. NPCs may observe, buy, sell or ignore it. No price outcome is guaranteed.','В симуляции запущена игровая волна внимания. NPC могут наблюдать, покупать, продавать или игнорировать её. Изменение цены не гарантировано.'),
  published:t('Private fictional publication','Личная игровая публикация'),
  cooled:t('Initial attention window closed','Первоначальный всплеск внимания закончился'),
  author:t('Studio · simulation','Студия · симуляция'),

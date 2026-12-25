@@ -1,8 +1,8 @@
 import { create } from 'zustand';
-import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, V141_GUEST_STUDIO_KEY, LEGACY_GUEST_STUDIO_KEY, migrateGuestStudio, readGuestStudio } from './guest-studio';
-import { initialStudioState, appendStudioCoin, appendStudioPost, validateCoinDraft, validatePostDraft, type StudioState } from '@engine';
+import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, V142_GUEST_STUDIO_KEY, V141_GUEST_STUDIO_KEY, LEGACY_GUEST_STUDIO_KEY, migrateGuestStudio, readGuestStudio } from './guest-studio';
+import { initialStudioState, appendStudioCoin, appendStudioPost, appendStudioAttention, validateCoinDraft, validatePostDraft, type StudioState } from '@engine';
 import { offlineEdition } from './edition';
-import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, V141_GUEST_TRADE_KEY, V14_GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
+import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, V142_GUEST_TRADE_KEY, V141_GUEST_TRADE_KEY, V14_GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
 import type { TradeOrder, TradeFill, TradeAccount } from '../../engine/src/trade-types';
 import { createMarket, EPOCH, MAX_TICK, type MarketSnapshot } from '@engine';
 import { safeGet, safeSet, type Lang } from './shared';
@@ -82,7 +82,7 @@ function catchUpToOwnFills(account:TradeAccount, studio:StudioState){
   const tag=eng.snapshot().coins.find(c=>c.id.startsWith('coin-')||!c.id.startsWith('sc-'))?.id.split('-').slice(0,2).join('-');
   const own=studio.coins.filter(c=>c.seed===eng.seed);
   let tick=eng.tick;
-  for(const x of [...own,...studio.posts.filter(x=>x.seed===eng.seed)])tick=Math.max(tick,x.createdTick);
+  for(const x of [...own,...studio.posts.filter(x=>x.seed===eng.seed),...(studio.attention??[]).filter(x=>x.seed===eng.seed)])tick=Math.max(tick,x.createdTick);
   for(const f of flow)if((tag && f.coinId.startsWith(tag+'-'))||own.some(c=>c.id===f.coinId)){
     const at=f.time-EPOCH;
     if(Number.isSafeInteger(at)&&at>=0&&at<=MAX_TICK)tick=Math.max(tick,at);
@@ -180,7 +180,7 @@ async function syncIdentity(active: () => boolean = () => true) {
       if(x.user&&previous.user?.id===x.user.id&&previous.progress.trading?.revision>p.trading?.revision) p.trading=previous.progress.trading;
       if(x.user&&previous.user?.id===x.user.id&&p.studio&&previous.progress.studio){
         const prev=previous.progress.studio;
-        if(prev.coins.length+prev.posts.length>p.studio.coins.length+p.studio.posts.length)p.studio=prev;
+        if(prev.coins.length+prev.posts.length+(prev.attention?.length??0)>p.studio.coins.length+p.studio.posts.length+(p.studio.attention?.length??0))p.studio=prev;
       }
       set({ user: x.user, ...accountState(p) });
       return true;
@@ -219,7 +219,7 @@ export function connectWorld() {
   const migrate=()=>{void Promise.allSettled([migrateGuestAccount(),migrateGuestStudio()]).then(syncGuest);};
   const guestStorage = (event:StorageEvent) => {
     if(!get().user){
-      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY||event.key===V14_GUEST_TRADE_KEY||event.key===LEGACY_GUEST_STUDIO_KEY||event.key===V141_GUEST_TRADE_KEY||event.key===V141_GUEST_STUDIO_KEY)migrate();
+      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY||event.key===V14_GUEST_TRADE_KEY||event.key===LEGACY_GUEST_STUDIO_KEY||event.key===V141_GUEST_TRADE_KEY||event.key===V141_GUEST_STUDIO_KEY||event.key===V142_GUEST_STUDIO_KEY||event.key===V142_GUEST_TRADE_KEY)migrate();
       else if(event.key===GUEST_TRADE_KEY||event.key===GUEST_STUDIO_KEY||event.key===null)syncGuest();
     }
   };
@@ -505,7 +505,7 @@ function localMutation(p: Progress, m: Mutation): Progress {
 }
 let queue: Promise<unknown> = Promise.resolve();
 export function mutate(m: Mutation): Promise<boolean> {
-  if(m.action==='createToken'||m.action==='publishNews')return submitStudio(m,get().user?.id||'guest').then(r=>Boolean(r.id));
+  if(m.action==='createToken'||m.action==='publishNews'||m.action==='pump')return submitStudio(m,get().user?.id||'guest').then(r=>Boolean(r.id));
   if(m.action==='trade') return submitTrade(m,get().user?.id||'guest').then(r=>Boolean(r.fill));
   const expected = get().user?.id || 'guest';
   const run = async () => {
@@ -592,7 +592,7 @@ export function submitTrade(order:TradeOrder, expected:string):Promise<TradeResu
   const result=queue.then(run,run); queue=result; return result;
 }
 
-type StudioMutation=Extract<Mutation,{action:'createToken'|'publishNews'}>;
+type StudioMutation=Extract<Mutation,{action:'createToken'|'publishNews'|'pump'}>;
 export function submitStudio(m:StudioMutation, expected:string):Promise<{id?:string;error?:string}> {
   const epoch=authEpoch, same=()=>epoch===authEpoch&&(get().user?.id||'guest')===expected;
   const run=async()=>{
@@ -607,11 +607,15 @@ export function submitStudio(m:StudioMutation, expected:string):Promise<{id?:str
         const studio=await editGuestStudio(state=>{
           if(!same())throw Error('IDENTITY_CHANGED');
           const snap=projected(displayedGuestAccount(),state);
-          const meta={id:(m.action==='createToken'?'sc-':'sn-')+crypto.randomUUID(),requestId:m.requestId,seed:eng.seed,createdTick:eng.tick};
+          const meta={id:(m.action==='createToken'?'sc-':m.action==='publishNews'?'sn-':'sw-')+crypto.randomUUID(),requestId:m.requestId,seed:eng.seed,createdTick:eng.tick};
           if(m.action==='createToken'){
             const {name,ticker,description,theme}=validateCoinDraft(m);
             if(!state.coins.some(c=>c.requestId===m.requestId)&&snap.coins.some(c=>c.ticker.toUpperCase()===ticker.trim().toUpperCase()))throw Error('CONFLICT');
             return appendStudioCoin(state,{name,ticker,description,theme},meta);
+          }
+          if(m.action==='pump'){
+            if(!state.attention?.some(p=>p.requestId===m.requestId)&&!snap.coins.some(c=>c.id===m.coinId))throw Error('NOT_FOUND');
+            return appendStudioAttention(state,{coinId:m.coinId},meta);
           }
           if(!state.posts.some(p=>p.requestId===m.requestId)&&!snap.coins.some(c=>c.id===m.coinId))throw Error('NOT_FOUND');
           const {title,body,coinId,kind}=validatePostDraft(m);
@@ -621,7 +625,7 @@ export function submitStudio(m:StudioMutation, expected:string):Promise<{id?:str
       }
       if(!same())return {error:'IDENTITY_CHANGED'};
       set(accountState(next));
-      const created=(m.action==='createToken'?next.studio.coins:next.studio.posts).find(x=>x.requestId===m.requestId);
+      const created=(m.action==='createToken'?next.studio.coins:m.action==='publishNews'?next.studio.posts:next.studio.attention??[]).find(x=>x.requestId===m.requestId);
       return created?{id:created.id}:{error:'NO_RECEIPT'};
     }catch(error){
       const e=error as Error&{status?:number;code?:string};
