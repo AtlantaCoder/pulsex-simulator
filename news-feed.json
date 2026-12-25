@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-25T10:48:23.725Z",
+  "fetchedAt": "2026-12-25T11:47:59.852Z",
   "items": [
+    {
+      "id": "rss-0cdd1e2fa71a3930064cdc0028b",
+      "source": "CoinDesk",
+      "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target",
+      "url": "https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target",
+      "publishedAt": "2026-12-25T11:30:00.000Z",
+      "author": "Shaurya Malwa"
+    },
+    {
+      "id": "rss-a270680eafd1c631c1f989c8624",
+      "source": "Indian Express",
+      "title": "World’s Best Cakes 2026: Odisha’s Chhena Poda makes the cut; here are the top 10",
+      "url": "https://indianexpress.com/article/trending/top-10-listing/worlds-best-cakes-2026-odishas-chhena-poda-makes-the-cut-here-are-the-top-10-11020761/",
+      "publishedAt": "2026-12-25T10:53:37.000Z",
+      "author": "Aanya Mehta"
+    },
     {
       "id": "rss-818f643025d7c3f146fa1af5363",
       "source": "BBC News",
@@ -41,14 +57,6 @@
       "title": "Keralam headmistress goes viral for school-bus drop; safety debate erupts",
       "url": "https://indianexpress.com/article/trending/trending-in-india/keralam-headmistress-goes-viral-for-school-bus-drop-safety-debate-erupts-11020746/",
       "publishedAt": "2026-12-25T08:14:39.000Z"
-    },
-    {
-      "id": "rss-2ef06a7dabec2d89f6d717912d6",
-      "source": "CoinDesk",
-      "title": "China moves to ban building, selling and even storing bitcoin mining machines",
-      "url": "https://www.coindesk.com/tech/2026/12/25/china-moves-to-ban-building-selling-and-even-storing-bitcoin-mining-machines",
-      "publishedAt": "2026-12-25T06:45:19.000Z",
-      "author": "Shaurya Malwa"
     },
     {
       "id": "rss-fe4184cfb69ea3c974c8baccf37",
@@ -116,13 +124,6 @@
       "title": "Emily D. Baker on the power of live streaming and memberships",
       "url": "https://blog.youtube/creator-and-artist-stories/youtube-live-features-monetization-emily-d-baker/",
       "publishedAt": "2026-12-23T17:00:00.000Z"
-    },
-    {
-      "id": "rss-84fb49fc1bc563fcd17e43ae08c",
-      "source": "Indian Express",
-      "title": "Code SANTA: Duolingo’s CEO announces a two-week winter break, saying it’s ‘worth the cost’",
-      "url": "https://indianexpress.com/article/trending/trending-globally/code-santa-duolingos-ceo-announces-a-two-week-winter-break-saying-its-worth-the-cost-11017941/",
-      "publishedAt": "2026-12-23T12:01:47.000Z"
     },
     {
       "id": "rss-e8f3f0b0545f62b8906bf8e7090",
