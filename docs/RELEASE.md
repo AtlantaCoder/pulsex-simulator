@@ -1,5 +1,10 @@
 # PulseX v1 · Release notes
 
+## Version 1.9.0 · New virtual creator launches and SIM buys
+
+A deterministic NPC creator launch registry adds independent virtual listings and simulated trading rosters. Earlier canonical markets remain available. Purchase settlement no longer uses the old proportional liquidity cap or position-count gameplay limit; the actual finite virtual AMM and player balance determine the executed quantity, fee and slippage.
+
+
 ## Version 1.8.2 · No Pump/Dump cooldown or event-count quota
 
 Both controls are immediately repeatable on eligible fictional listings. Whichever command was accepted last on a listing supplies its active signal. Events on different listings are independent. Same-tick ordering is deterministic for replay; the underlying simulated trades, not the command button, determine the price. Historical events are retained, subject to finite save storage.

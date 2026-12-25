@@ -37,6 +37,7 @@ const ordinary = new Intl.NumberFormat('en-US', { maximumFractionDigits: 8 });
 const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
 export function priceText(value: number, metric: ChartMetric = 'price'): string {
   if (!Number.isFinite(value)) return '—';
+  if(Math.abs(value)>=1e15)return value.toExponential(3);
   if (metric === 'marketCap' && Math.abs(value) >= 1e4) return compact.format(value);
   if (Math.abs(value) >= 1e8) return compact.format(value);
   if (value !== 0 && Math.abs(value) < 1e-8) return value.toExponential(3);

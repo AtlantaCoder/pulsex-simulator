@@ -38,14 +38,14 @@ describe('full owned AMM exit, no liquidity-dependent sale cap',()=>{
   const prior=b.history[0],forged={...prior.amm!.flow,model:'crowd-3'};
   expect(isTradeAccount({...b,history:[{...prior,amm:{...prior.amm,flow:forged}},...b.history.slice(1)],marketFlow:[forged]})).toBe(false);
  });
- it('retains explicit precision, limit, ownership and buy safeguards',()=>{
+ it('retains explicit precision, price and ownership safeguards',()=>{
   const a=acquired(),o=order(a),raw=JSON.stringify(a);
   const thin:TradeMarket={id,ticker,price:.01,liquidity:.2,volume:0,baseReserve:10,quoteReserve:.1};
   const dust:TradeMarket={id,ticker,price:.0001,liquidity:.002,volume:0,baseReserve:10,quoteReserve:.001};
   expect(()=>applyTrade(a,o,dust,EPOCH+1)).toThrow('TOO_SMALL');
   expect(()=>applyTrade(a,{...o,amount:o.amount+1},thin,EPOCH+1)).toThrow('INSUFFICIENT_TOKENS');
   expect(()=>applyTrade(a,{...o,limitPrice:thin.price},thin,EPOCH+1)).toThrow('PRICE_LIMIT');
-  expect(()=>applyTrade(initialTradeAccount(),{id:'above-buy-cap',coinId:id,side:'buy',amount:10,revision:0},thin,EPOCH+1)).toThrow('LIMIT');
+  expect(applyTrade(initialTradeAccount(),{id:'above-buy-cap',coinId:id,side:'buy',amount:10,revision:0},thin,EPOCH+1).history[0].amm!.flow.factor).toBeGreaterThan(1.5);
   expect(JSON.stringify(a)).toBe(raw);
  });
 });

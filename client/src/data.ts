@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 import {durableTick} from './durable-tick';
-import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, V181_GUEST_STUDIO_KEY, V18_GUEST_STUDIO_KEY, V171_GUEST_STUDIO_KEY, V17_GUEST_STUDIO_KEY, V16_GUEST_STUDIO_KEY, V15_GUEST_STUDIO_KEY, V142_GUEST_STUDIO_KEY, V141_GUEST_STUDIO_KEY, LEGACY_GUEST_STUDIO_KEY, migrateGuestStudio, readGuestStudio } from './guest-studio';
+import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, V182_GUEST_STUDIO_KEY, V181_GUEST_STUDIO_KEY, V18_GUEST_STUDIO_KEY, V171_GUEST_STUDIO_KEY, V17_GUEST_STUDIO_KEY, V16_GUEST_STUDIO_KEY, V15_GUEST_STUDIO_KEY, V142_GUEST_STUDIO_KEY, V141_GUEST_STUDIO_KEY, LEGACY_GUEST_STUDIO_KEY, migrateGuestStudio, readGuestStudio } from './guest-studio';
 import { initialStudioState, appendStudioCoin, appendStudioPost, appendStudioAttention, validateCoinDraft, validatePostDraft, type StudioState } from '@engine';
 import { offlineEdition } from './edition';
-import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, V181_GUEST_TRADE_KEY, V18_GUEST_TRADE_KEY, V171_GUEST_TRADE_KEY, V17_GUEST_TRADE_KEY, V16_GUEST_TRADE_KEY, V15_GUEST_TRADE_KEY, V142_GUEST_TRADE_KEY, V141_GUEST_TRADE_KEY, V14_GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
+import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, V182_GUEST_TRADE_KEY, V181_GUEST_TRADE_KEY, V18_GUEST_TRADE_KEY, V171_GUEST_TRADE_KEY, V17_GUEST_TRADE_KEY, V16_GUEST_TRADE_KEY, V15_GUEST_TRADE_KEY, V142_GUEST_TRADE_KEY, V141_GUEST_TRADE_KEY, V14_GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
 import type { TradeOrder, TradeFill, TradeAccount } from '../../engine/src/trade-types';
 import { createMarket, EPOCH, type MarketSnapshot } from '@engine';
 import { safeGet, safeSet, type Lang } from './shared';
@@ -74,7 +74,7 @@ function storedClock(): Clock | null {
 const cachedClock = storedClock();
 type Engine = ReturnType<typeof createMarket>;
 let eng: Engine = createMarket(cachedClock?.seed || initialSeed, {
-  count: cachedClock?.count || 120,
+  count: cachedClock?.count || 120, npcLaunches:true,
 });
 // A durable receipt time is a known observed tick, even if a throttled tab
 // or crashing browser's clock checkpoint lags. Never jump across seed identities.
@@ -207,7 +207,7 @@ function sync(c: Clock) {
   if (!validClock(c)) return;
   const previous = get().snapshot;
   if (c.seed !== previous.seed || c.count !== activeCount) {
-    eng = createMarket(c.seed, { count: c.count });
+    eng = createMarket(c.seed, { count: c.count, npcLaunches:true });
     const flow=get().progress.trading.marketFlow??[];
     const studio=get().progress.studio??initialStudioState();eng.setStudio(studio);studioSignature=JSON.stringify(studio);
     eng.setPlayerFlow(flow);personalSignature=JSON.stringify(flow);
@@ -231,7 +231,7 @@ export function connectWorld() {
   const migrate=()=>{void Promise.allSettled([migrateGuestAccount(),migrateGuestStudio()]).then(syncGuest);};
   const guestStorage = (event:StorageEvent) => {
     if(!get().user){
-      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY||event.key===V14_GUEST_TRADE_KEY||event.key===LEGACY_GUEST_STUDIO_KEY||event.key===V141_GUEST_TRADE_KEY||event.key===V141_GUEST_STUDIO_KEY||event.key===V142_GUEST_STUDIO_KEY||event.key===V142_GUEST_TRADE_KEY||event.key===V15_GUEST_TRADE_KEY||event.key===V15_GUEST_STUDIO_KEY||event.key===V16_GUEST_STUDIO_KEY||event.key===V16_GUEST_TRADE_KEY||event.key===V17_GUEST_TRADE_KEY||event.key===V17_GUEST_STUDIO_KEY||event.key===V171_GUEST_STUDIO_KEY||event.key===V171_GUEST_TRADE_KEY||event.key===V18_GUEST_STUDIO_KEY||event.key===V18_GUEST_TRADE_KEY||event.key===V181_GUEST_STUDIO_KEY||event.key===V181_GUEST_TRADE_KEY)migrate();
+      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY||event.key===V14_GUEST_TRADE_KEY||event.key===LEGACY_GUEST_STUDIO_KEY||event.key===V141_GUEST_TRADE_KEY||event.key===V141_GUEST_STUDIO_KEY||event.key===V142_GUEST_STUDIO_KEY||event.key===V142_GUEST_TRADE_KEY||event.key===V15_GUEST_TRADE_KEY||event.key===V15_GUEST_STUDIO_KEY||event.key===V16_GUEST_STUDIO_KEY||event.key===V16_GUEST_TRADE_KEY||event.key===V17_GUEST_TRADE_KEY||event.key===V17_GUEST_STUDIO_KEY||event.key===V171_GUEST_STUDIO_KEY||event.key===V171_GUEST_TRADE_KEY||event.key===V18_GUEST_STUDIO_KEY||event.key===V18_GUEST_TRADE_KEY||event.key===V181_GUEST_STUDIO_KEY||event.key===V181_GUEST_TRADE_KEY||event.key===V182_GUEST_STUDIO_KEY||event.key===V182_GUEST_TRADE_KEY)migrate();
       else if(event.key===GUEST_TRADE_KEY||event.key===GUEST_STUDIO_KEY||event.key===null)syncGuest();
     }
   };
@@ -486,7 +486,7 @@ function localMutation(p: Progress, m: Mutation): Progress {
     case 'saveReplay':
       if (
         next.replays.some(
-          (r) => r.seed === m.seed && r.tick === m.tick && r.label === m.label && (r.model??'crowd-2')===(m.model??'crowd-2'),
+          (r) => r.seed === m.seed && r.tick === m.tick && r.label === m.label && (r.model??'crowd-2')===(m.model??'crowd-2')&&Boolean(r.npcLaunches)===Boolean(m.npcLaunches),
         )
       )
         break;
@@ -495,7 +495,7 @@ function localMutation(p: Progress, m: Mutation): Progress {
         id: crypto.randomUUID(),
         label: m.label.slice(0, 72),
         seed: m.seed,
-        tick: m.tick,...(m.model?{model:m.model}:{}),
+        tick: m.tick,...(m.model?{model:m.model}:{}),...(m.npcLaunches?{npcLaunches:true as const}:{}),
       });
       break;
     case 'deleteReplay':
@@ -581,7 +581,7 @@ export function submitTrade(order:TradeOrder, expected:string):Promise<TradeResu
         const trading=await executeGuest(order,(account)=>{
           if(!same()) throw Error('IDENTITY_CHANGED');
           const snap=projected(account,readGuestStudio()), active=snap.coins.find(c=>c.id===order.coinId);
-          const coin=active || (order.side==='sell' ? eng.detail(order.coinId)?.coin : undefined);
+          const coin=active || (order.side==='sell' ? eng.coin(order.coinId) : undefined);
           if(!coin) throw Error('INVALID_MARKET');
           return {market:{...coin,impactTime:snap.time},time:snap.time};
         });

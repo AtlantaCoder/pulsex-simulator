@@ -45,6 +45,8 @@ import { translateEngineText } from '../../../engine/src/content';
 import { CoinAvatar, Sparkline } from './Visuals';
 import FeaturedLaunch from '../FeaturedLaunch';
 import PopulationSummary from '../PopulationSummary';
+import {market} from '../data';
+import {registryViews,registryEligible,coinMatchScore,normalizeCoinText,type RegistryView} from '../market-registry';
 type Lang = 'ru' | 'en';
 type Props = {
   page: string;
@@ -100,7 +102,7 @@ const titles: Record<string, [string, string, string, string]> = {
   ],
 };
 const compact = (v: number) => {
-  const a = Math.abs(v);
+  if(!Number.isFinite(v))return '—';const a=Math.abs(v);if(a>=1e15)return v.toExponential(2);
   return a >= 1e9
     ? (v / 1e9).toFixed(2) + 'B'
     : a >= 1e6
@@ -109,7 +111,7 @@ const compact = (v: number) => {
         ? (v / 1e3).toFixed(1) + 'K'
         : Math.round(v).toLocaleString('en-US');
 };
-const signed = (v: number) => (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
+const signed = (v:number)=>!Number.isFinite(v)?'—':(v>=0?'+':'')+(Math.abs(v)>=1e8?v.toExponential(2):v.toFixed(1))+'%';
 const age = (v: number, l: Lang) => {
   const t = Math.max(0, v);
   return t < 60
@@ -120,7 +122,7 @@ const age = (v: number, l: Lang) => {
         ? Math.floor(t / 3600) + (l === 'ru' ? 'ч' : 'h')
         : Math.floor(t / 86400) + (l === 'ru' ? 'д' : 'd');
 };
-const keyPrice = (n: number) => (n >= 1 ? n.toFixed(2) : n.toPrecision(3));
+const keyPrice = (n: number) => !Number.isFinite(n)?'—':Math.abs(n)>=1e8?n.toExponential(3):(n >= 1 ? n.toFixed(2) : n.toPrecision(3));
 const risk = (c: Coin) => Math.round(c.risk);
 const StageIcon = ({ stage, size = 14 }: { stage: Stage; size?: number }) =>
   stage === 'new' ? (
@@ -131,19 +133,21 @@ const StageIcon = ({ stage, size = 14 }: { stage: Stage; size?: number }) =>
     <FlagTriangleRight size={size} />
   );
 const share = (n: number) => Math.round(n) + '%';
-type Sort = 'fresh' | 'volume' | 'change' | 'cap' | 'holders' | 'swaps' | 'live';
+type Sort = 'fresh' | 'volume' | 'change' | 'loss' | 'cap' | 'holders' | 'swaps' | 'live';
 const sortOptions: [Sort, string, string][] = [
   ['fresh', 'Сначала новые', 'Newest first'],
   ['live', 'Живые сделки (10с)', 'Live trades (10s)'],
   ['swaps', 'По сделкам (5м)', 'By swaps (5m)'],
   ['volume', 'По объёму', 'By activity'],
-  ['change', 'По динамике', 'By change'],
+  ['change', 'По росту', 'By gains'],
+  ['loss', 'По падению', 'By losses'],
   ['cap', 'По капитализации', 'By market cap'],
   ['holders', 'По держателям', 'By holders'],
 ];
 const sorter = (sort: Sort) => (a: Coin, b: Coin) =>
   (sort === 'change'
     ? b.changePct - a.changePct
+    : sort==='loss'?a.changePct-b.changePct
     : sort === 'cap'
       ? b.marketCap - a.marketCap
       : sort === 'holders'
@@ -233,7 +237,7 @@ const Card = memo(function Card({
   const recent = c.buys10s + c.sells10s;
   const live = now - c.lastTradeTime <= 2 && recent > 0;
   return (
-    <article className="pulse-card">
+    <article className="pulse-card" data-coin-id={c.id} data-creator={c.creator} data-lifecycle={c.lifecycle}>
       <div className="card-top">
         <button
           className="card-identity"
@@ -244,6 +248,7 @@ const Card = memo(function Card({
           <span>
             <b>
               {c.ticker}
+              {c.creator==='npc'&&<span className="registry-npc-label">NPC</span>}
               {c.topic&&c.topic!=='cn'&&<TopicTag topic={c.topic} lang={l}/>}
               {c.failure&&<span className="st-context-tag" data-market-failure={c.failure.phase}>{ru?(c.failure.phase==='resolved'?'Сбой SIM':'Риск SIM'):(c.failure.phase==='resolved'?'SIM failure':'SIM risk')}</span>}
               {c.theme==='cn' && <i className="market-theme-cn" title={ru?'Вымышленная монета с китайскоязычной темой':'Fictional Chinese-language themed token'}>中文</i>}
@@ -493,7 +498,10 @@ export default function Market({
   const ru = lang === 'ru',
     tr = (a: string, b: string) => (ru ? a : b);
   const [q, setQ] = useState(''),
-    [sort, setSort] = useState<Sort>(page === 'trending' ? 'change' : page === 'pulse' ? 'swaps' : 'fresh'),
+    [view,setView]=useState<RegistryView>(page==='trending'?'trending':'all'),
+    [archiveOffset,setArchiveOffset]=useState(0),
+    [archiveSort,setArchiveSort]=useState<'newest'|'oldest'>('newest'),
+    [sort, setSort] = useState<Sort>(page === 'trending' ? 'live' : page === 'pulse' ? 'swaps' : 'fresh'),
     [stage, setStage] = useState<Stage | 'all'>('all'),
     [severity, setSeverity] = useState<'all' | 'low' | 'high'>('all'),
     [minCap, setMinCap] = useState(''),
@@ -532,6 +540,16 @@ export default function Market({
     };
   }, [filterOpen]);
   const model = held ?? snapshot;
+  const registryPage=['pulse','discover','trending'].includes(page);
+  const selectedView=registryPage?view:'all';
+  const board=page==='pulse'&&selectedView==='all';
+  const deadView=selectedView==='dead',archivePageSize=20;
+  const archiveOptions={retired:true as const,query:normalizeCoinText(q),sort:archiveSort};
+  const archiveTotal=useMemo(()=>deadView?market().npcRegistryCount(archiveOptions):0,[deadView,q,archiveSort,model.seed,model.npcLaunches?.retired]);
+  const archivePages=Math.max(1,Math.ceil(archiveTotal/archivePageSize)),archivePage=Math.min(archiveOffset,archivePages-1);
+  // Archived pools no longer change. Only hydrate the visible page.
+  const archive=useMemo(()=>deadView?market().npcRegistry(archivePageSize,archivePage*archivePageSize,archiveOptions):[],[deadView,archivePage,q,archiveSort,model.seed,model.npcLaunches?.retired]);
+  useEffect(()=>{setArchiveOffset(0);},[q,archiveSort,model.seed]);
   const [watchSet, portSet] = useMemo(
     () => [new Set(watch), new Set(portfolio)],
     [watch, portfolio],
@@ -545,29 +563,29 @@ export default function Market({
   );
   const relevant = useMemo(
     () =>
-      model.coins.filter((c) =>
+      (deadView?archive:model.coins).filter((c) =>
         page === 'watchlist'
           ? watchSet.has(c.id)
           : page === 'portfolio'
             ? portSet.has(c.id)
             : true,
       ),
-    [model.coins, page, watchSet, portSet],
+    [model.coins, page, watchSet, portSet,deadView,archive],
   );
   const filtered = useMemo(() => {
     const v = q.trim().toLocaleLowerCase();
     return relevant
       .filter(
         (c) =>
-          (!v || (c.name+' '+c.ticker+' '+(c.themeName||'')).toLocaleLowerCase().includes(v)) &&
+          registryEligible(c,selectedView,model.time) && coinMatchScore(c,v)>0 &&
           (stage === 'all' || stage === c.stage) &&
           (severity === 'all' ||
             (severity === 'high' ? risk(c) >= 60 : risk(c) < 35)) &&
           (!minCap || c.marketCap >= Number(minCap)) &&
           (!growth || c.changePct > 0) && (!cnTheme || c.theme === 'cn') && (topic==='all'||(c.topic??c.studioTheme??(c.theme==='cn'?'cn':'classic'))===topic),
       )
-      .sort(sorter(sort));
-  }, [relevant, q, stage, severity, minCap, growth, cnTheme, topic, sort]);
+      .sort((a,b)=>deadView?((archiveSort==='newest'?b.listedAt-a.listedAt:a.listedAt-b.listedAt)||a.id.localeCompare(b.id)):coinMatchScore(b,v)-coinMatchScore(a,v)||sorter(sort)(a,b));
+  }, [relevant, q, stage, severity, minCap, growth, cnTheme, topic, sort,selectedView,model.time,deadView,archiveSort]);
   const groups = useMemo(
     () => ({
       new: filtered.filter((c) => c.stage === 'new'),
@@ -608,6 +626,8 @@ export default function Market({
     volume = liveSnapshot.coins.reduce((s, c) => s + c.volume, 0),
     liveTrades=liveSnapshot.coins.reduce((n,c)=>n+c.buys10s+c.sells10s,0);
   const tLabel = (x: Stage) => stageLabels[x][ru ? 0 : 1];
+  const viewLabel=(x:RegistryView)=>({all:tr('Все','All'),new:tr('Новые пары','New pairs'),trending:tr('В тренде','Trending'),graduated:tr('Выпускники','Graduated'),gainers:tr('Лидеры роста','Top gainers'),losers:tr('Лидеры падения','Top losers'),dead:tr('Мёртвые токены','Dead tokens')})[x];
+  const chooseView=(v:RegistryView)=>{setView(v);setArchiveOffset(0);setStage('all');setGrowth(false);setHeld(null);setSort(v==='gainers'?'change':v==='losers'?'loss':v==='trending'?'live':'fresh');};
   const openStart = () => {
     location.hash = 'discover';
   };
@@ -615,14 +635,14 @@ export default function Market({
     const b = basis[c.id],
       observe = typeof b === 'number' && b > 0 ? (c.price / b - 1) * 100 : null;
     return (
-      <article className="asset-line">
+      <article className="asset-line" data-coin-id={c.id} data-creator={c.creator} data-lifecycle={c.lifecycle}>
         <span className="asset-rank">
           {(n + 1).toString().padStart(2, '0')}
         </span>
         <button className="asset-name" onClick={() => open(c.id)}>
           <CoinAvatar id={c.id} size={32} />
           <span>
-            <strong>{c.ticker}<TopicTag topic={c.topic} lang={lang}/>{c.theme==='cn'&&<i className="market-theme-cn" title={ru?'Вымышленная китайскоязычная тема':'Fictional Chinese-language theme'}>中文</i>}</strong>
+            <strong>{c.ticker}{c.creator==='npc'&&<span className="registry-npc-label">NPC</span>}{c.lifecycle==='retired'&&<span className="registry-npc-label retired">{tr('Архив','Dead')}</span>}<TopicTag topic={c.topic} lang={lang}/>{c.theme==='cn'&&<i className="market-theme-cn" title={ru?'Вымышленная китайскоязычная тема':'Fictional Chinese-language theme'}>中文</i>}</strong>
             <small title={c.themeName?c.name:undefined}>{c.themeName||c.name}</small>
           </span>
         </button>
@@ -807,6 +827,11 @@ export default function Market({
           <ArrowUpRight size={13} />
         </button>
       )}
+      {registryPage&&<section className="registry-nav">
+        <nav role="group" aria-label={tr('Разделы виртуального рынка','Virtual market segments')}>{registryViews.map(v=><button type="button" key={v} data-testid={'market-registry-view-'+v} aria-pressed={selectedView===v} onClick={()=>chooseView(v)}>{viewLabel(v)}</button>)}</nav>
+        {liveSnapshot.npcLaunches&&<div className="registry-meta" data-testid="npc-launch-summary" data-total={liveSnapshot.npcLaunches.total} data-active={liveSnapshot.npcLaunches.active} data-retired={liveSnapshot.npcLaunches.retired}><Bot size={13}/><span>{tr('Выпуски NPC','NPC launches')}: <b>{compact(liveSnapshot.npcLaunches.total)}</b> · {tr('Активные','Active')} <b>{compact(liveSnapshot.npcLaunches.active)}</b> · {tr('Архив','Retired')} <b>{compact(liveSnapshot.npcLaunches.retired)}</b></span><small>SIM</small></div>}
+      </section>}
+      {deadView&&<p className="registry-explainer">{tr('Архив завершённых запусков NPC. Без поиска доступна полная история; по названию и тикеру поиск охватывает последние 5 000 запусков, по точному ID — весь архив. Остальные фильтры применяются к текущей странице.','Archive of retired NPC launches. Browse all history, search names and tickers within the latest 5,000 launches, or resolve an exact ID across the entire archive. Other filters apply to the current page.')}</p>}
       <div className="market-tools">
         <label className="market-search">
           <Search size={14} />
@@ -926,10 +951,10 @@ export default function Market({
           <ArrowDownUp size={14} />
           <select
             aria-label={tr('Сортировка', 'Sort order')}
-            value={sort}
-            onChange={(e) => setSort(e.target.value as Sort)}
+            value={deadView?archiveSort:sort}
+            onChange={(e) => deadView?setArchiveSort(e.target.value as 'newest'|'oldest'):setSort(e.target.value as Sort)}
           >
-            {sortOptions.map(([v, r, e]) => (
+            {(deadView?([['newest','Сначала новые','Newest first'],['oldest','Сначала старые','Oldest first']] as const):sortOptions).map(([v, r, e]) => (
               <option key={v} value={v}>
                 {ru ? r : e}
               </option>
@@ -950,7 +975,7 @@ export default function Market({
             </>
           )}
         </div>
-        {page === 'pulse' && (
+        {board && (
           <button
             type="button"
             className="layout-cycle"
@@ -962,7 +987,7 @@ export default function Market({
           </button>
         )}
       </div>
-      {page === 'pulse' ? (
+      {board ? (
         <>
           <div
             className="stage-tabs"
@@ -1044,7 +1069,7 @@ export default function Market({
               <Filter size={14} />
               {tr('Проекты', 'Projects')}
             </span>
-            <b>{filtered.length}</b>
+            <b>{deadView?archiveTotal:filtered.length}</b>
             <small>SIM / U</small>
           </div>
           <div className="table-heading asset-line">
@@ -1067,11 +1092,12 @@ export default function Market({
               table
               items={filtered}
               h={layout === 'compact' ? 48 : 58}
-              render={table}
+              render={(c,n)=>table(c,n+(deadView?archivePage*archivePageSize:0))}
             />
           ) : (
             empty()
           )}
+          {deadView&&archivePages>1&&<div className="registry-pagination"><button data-testid="registry-prev" disabled={archivePage===0} onClick={()=>setArchiveOffset(archivePage-1)}>{tr('Назад','Previous')}</button><span data-testid="registry-page" data-total={archiveTotal}>{archivePage+1} / {archivePages}</span><button data-testid="registry-next" disabled={archivePage===archivePages-1} onClick={()=>setArchiveOffset(archivePage+1)}>{tr('Далее','Next')}</button></div>}
         </section>
       )}
       <div className="market-foot">

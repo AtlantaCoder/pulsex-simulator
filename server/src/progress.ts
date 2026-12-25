@@ -125,7 +125,8 @@ export async function changeProgress(
               !p.replays.some(
                 (r) =>
                   r.seed === m.seed && r.tick === m.tick && r.label === m.label &&
-                  (r.model??"crowd-2")===(m.model??"crowd-2"),
+                  (r.model??"crowd-2")===(m.model??"crowd-2") &&
+                  r.npcLaunches===m.npcLaunches,
               )
             ) {
               capacity(p.replays.length, 60);
@@ -135,6 +136,7 @@ export async function changeProgress(
                 tick: m.tick,
                 label: m.label,
                 ...(m.model?{model:m.model}:{}),
+                ...(m.npcLaunches?{npcLaunches:true as const}:{}),
               });
             }
             break;

@@ -28,6 +28,12 @@ Stop with `docker compose down` (the named database volume is retained). Never s
 
 For a self-contained guest-only HTML file, use `npm ci && npm run build:offline`, then open `dist-offline/PulseX-Offline.html` in a JavaScript-capable browser. No HTTP, WebSocket, registration or account sync is available or attempted in this edition. The full-stack edition above provides account functionality. File-URL storage policies vary between browsers.
 
+## NPC launch wave and deeper SIM purchases · v1.9.0
+
+New simulated creators launch original fictional tokens continuously, follow shared invented themes and retain their own creator history. The launch registry is generated from the game seed and time, so refreshes do not produce duplicate or renamed assets. Live listings have individually financed virtual NPC rosters; older listings remain available for research. The canonical market population is unchanged. No real token identifier, price feed or wallet is involved.
+
+The rigid per-order buy-depth cap and fixed held-position count are removed. A purchase can use any positive representable budget up to the player's SIM balance, including the fee. The finite virtual AMM determines the resulting exact quantity and slippage, so large buys do not create an infinite supply or guarantee the price. Wallet storage and numeric integrity remain bounded. Legacy guest wallets, one-time bonus and saved Studio content are migrated, and earlier saved frames retain their previous launch model.
+
 ## Instant Pump and Dump · v1.8.2
 
 In Studio, select a fictional coin and confirm **Pump** or **Dump** as often as you like. You can switch direction immediately, even in the same simulated second. The newest command replaces the active signal on that coin; other coins keep their own signals. The duration controls the reaction window, not how long you must wait. A command never forces a price or creates funds.

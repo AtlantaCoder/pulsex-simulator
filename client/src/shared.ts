@@ -1,16 +1,16 @@
 export type Lang = 'ru' | 'en';
 export const tr = (l: Lang, ru: string, en: string) => (l === 'ru' ? ru : en);
 export const number = (n: number, l: Lang = 'en', digits = 2) =>
-  Intl.NumberFormat(l === 'ru' ? 'ru-RU' : 'en-US', {
+  !Number.isFinite(n) ? '—' : Math.abs(n)>=1e15 || (n!==0 && Math.abs(n)<10**-digits) ? n.toExponential(3) : Intl.NumberFormat(l === 'ru' ? 'ru-RU' : 'en-US', {
     maximumFractionDigits: digits,
   }).format(n);
 export const compact = (n: number, l: Lang = 'en') =>
-  Intl.NumberFormat(l === 'ru' ? 'ru-RU' : 'en-US', {
+  !Number.isFinite(n) ? '—' : Math.abs(n)>=1e15 ? n.toExponential(2) : Intl.NumberFormat(l === 'ru' ? 'ru-RU' : 'en-US', {
     notation: 'compact',
     maximumFractionDigits: 1,
   }).format(n);
 export const pct = (n: number) =>
-  (n > 0 ? '+' : '') + (Number.isFinite(n) ? n : 0).toFixed(2) + '%';
+  !Number.isFinite(n) ? '—' : (n > 0 ? '+' : '') + (Math.abs(n)>=1e8 ? n.toExponential(2) : n.toFixed(2)) + '%';
 export const time = (unix: number) =>
   new Date(unix * 1000).toISOString().slice(11, 19);
 export const moment = (unix: number, l: Lang = 'en') =>

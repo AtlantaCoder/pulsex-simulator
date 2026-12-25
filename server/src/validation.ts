@@ -127,8 +127,8 @@ export function readMutation(v: unknown): Mutation {
         optionIndex: o.optionIndex,
       };
     case "saveReplay": {
-      const explicitModel=Object.hasOwn(o,"model");
-      keys(o, ["action", "label", "seed", "tick",...(explicitModel?["model"]:[])]);
+      const explicitModel=Object.hasOwn(o,"model"),explicitLaunches=Object.hasOwn(o,"npcLaunches");
+      keys(o, ["action", "label", "seed", "tick",...(explicitModel?["model"]:[]),...(explicitLaunches?["npcLaunches"]:[])]);
       if (
         !safeText(o.label, 72) ||
         !o.label.trim() ||
@@ -138,7 +138,8 @@ export function readMutation(v: unknown): Mutation {
         !Number.isInteger(o.tick) ||
         o.tick < 0 ||
         o.tick > 0x7fffffff ||
-        (explicitModel && o.model!=="crowd-2" && o.model!=="crowd-3" && o.model!=="crowd-4" && o.model!=="crowd-5")
+        (explicitModel && o.model!=="crowd-2" && o.model!=="crowd-3" && o.model!=="crowd-4" && o.model!=="crowd-5") ||
+        (explicitLaunches && (o.npcLaunches!==true || o.model!=="crowd-5"))
       )
         return reject("Invalid replay");
       return {
@@ -147,6 +148,7 @@ export function readMutation(v: unknown): Mutation {
         seed: o.seed,
         tick: o.tick,
         ...(o.model==="crowd-2"||o.model==="crowd-3"||o.model==="crowd-4"||o.model==="crowd-5"?{model:o.model}:{}),
+        ...(o.npcLaunches===true?{npcLaunches:true as const}:{}),
       };
     }
     case "deleteReplay":

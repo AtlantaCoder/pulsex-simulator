@@ -1,0 +1,43 @@
+{
+  "seed": "v190-independent-registry",
+  "defaultPopulation15": {
+    "canonicalTotal": 40320,
+    "launchTotal": 198,
+    "total": 40518,
+    "perPool": 336,
+    "active10s": 5566,
+    "active60s": 15518
+  },
+  "defaultPopulation75": {
+    "canonicalTotal": 40320,
+    "launchTotal": 972,
+    "total": 41292,
+    "perPool": 336,
+    "active10s": 6681,
+    "active60s": 17504
+  },
+  "liveNewIn60Seconds": 20,
+  "defaultPopulationWallMs": 14703,
+  "activeAt630": 234,
+  "retiredBrowseDistinctPages": true,
+  "oldLookupRetained": true,
+  "creatorHistoryUniqueIdentity": true,
+  "npcRealBalancesNonnegative": true,
+  "actualTaggedNpcTrades": 124,
+  "npcListingAllBalanceBuy": true,
+  "npcArchivedFullExit": true,
+  "simulationSpanSeconds": 7200,
+  "catalogUniqueIds": 2400,
+  "catalogTotal": 2400,
+  "loadCountCanonicalPools": 6,
+  "activeGeneratedMax": 76,
+  "sampledSnapshots": 25,
+  "snapshotMedianMs": 687,
+  "snapshotWorstMs": 1717,
+  "heapStartBytes": 73437872,
+  "heapMaxBytes": 247892592,
+  "heapEndBytes": 156765120,
+  "loadWallMs": 45958,
+  "deterministicCatalogHash": "907a5f7e7b3e8a512e7e26a0233293bdf617ab9c561ebfd5e891b6c242ba8d03",
+  "note": "Heap readings without forced GC are descriptive only. NPC roster is measured separately in default 120-pool mode; long load uses six canonical pools and heterogeneous active NPC listings."
+}

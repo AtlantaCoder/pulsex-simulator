@@ -19,14 +19,18 @@ export const V18_GUEST_STUDIO_KEY = 'pulsex:v1.8:guestStudio';
 const V18_MIGRATION='pulsex:v1.8:studioMigrated';
 export const V181_GUEST_STUDIO_KEY = 'pulsex:v1.8.1:guestStudio';
 const V181_MIGRATION='pulsex:v1.8.1:studioMigrated';
-export const GUEST_STUDIO_KEY = 'pulsex:v1.8.2:guestStudio';
-const MIGRATION='pulsex:v1.8.2:studioMigrated';
+export const V182_GUEST_STUDIO_KEY = 'pulsex:v1.8.2:guestStudio';
+const V182_MIGRATION='pulsex:v1.8.2:studioMigrated';
+export const GUEST_STUDIO_KEY = 'pulsex:v1.9:guestStudio';
+const MIGRATION='pulsex:v1.9:studioMigrated';
 function rawFor(key:string):string|null{
   try{return localStorage.getItem(key);}catch{throw Error('NO_STORAGE');}
 }
 function rawState(){
   const raw=rawFor(GUEST_STUDIO_KEY);if(raw!==null)return raw;
   if(rawFor(MIGRATION)!==null)throw Error('BAD_STATE');
+  const v182=rawFor(V182_GUEST_STUDIO_KEY);if(v182!==null)return v182;
+  if(rawFor(V182_MIGRATION)!==null)throw Error('BAD_STATE');
   const v181=rawFor(V181_GUEST_STUDIO_KEY);if(v181!==null)return v181;
   if(rawFor(V181_MIGRATION)!==null)throw Error('BAD_STATE');
   const v18=rawFor(V18_GUEST_STUDIO_KEY);if(v18!==null)return v18;

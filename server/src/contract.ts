@@ -31,7 +31,7 @@ export interface Progress {
     xp: number;
     at: string;
   }[];
-  replays: { id: string; label: string; seed: string; tick: number; model?:ReplayModel }[];
+  replays: { id: string; label: string; seed: string; tick: number; model?:ReplayModel; npcLaunches?:true }[];
   settings: Settings;
   xp: number;
   level: number;
@@ -47,7 +47,7 @@ export type Mutation =
   | { action: "note"; coinId: string; text: string }
   | { action: "study"; coinId: string }
   | { action: "investigate"; caseId: string; optionIndex: number }
-  | { action: "saveReplay"; label: string; seed: string; tick: number; model?:ReplayModel }
+  | { action: "saveReplay"; label: string; seed: string; tick: number; model?:ReplayModel; npcLaunches?:true }
   | { action: "deleteReplay"; id: string }
   | ({ action: "settings" } & Settings)
   | { action: "tutorial"; complete: true };

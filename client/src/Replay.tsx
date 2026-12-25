@@ -42,6 +42,7 @@ export default function Replay() {
   const [seed, setSeed] = useState(s.seed),
     [seedDraft, setDraft] = useState(s.seed),
     [model,setModel]=useState<'crowd-2'|'crowd-3'|'crowd-4'|'crowd-5'>('crowd-5'),
+    [npcLaunches,setNpcLaunches]=useState(true),
     [tick, seek] = useState(s.tick),
     [speed, setSpeed] = useState(1),
     [playing, setPlaying] = useState(false),
@@ -54,7 +55,7 @@ export default function Replay() {
   const engine = useMemo(() => {
     const sc = seed.startsWith('px-scene:') ? seed.slice(9) : '';
     const market = createMarket(seed, {
-      count: 120,model,
+      count: 120,model,npcLaunches,
       ...(SCENARIOS.includes(sc as Scenario)
         ? { scenario: sc as Scenario }
         : {}),
@@ -63,7 +64,7 @@ export default function Replay() {
     // scenarios remain canonical independently reproducible worlds.
     if(seed===s.seed){market.setStudio(p.studio);market.setPlayerFlow(p.trading.marketFlow??[]);}
     return market;
-  }, [seed, model, s.seed, p.trading.marketFlow, p.studio, identity]);
+  }, [seed, model, npcLaunches, s.seed, p.trading.marketFlow, p.studio, identity]);
   const memo = useRef({ engine, tick: -1, ss: engine.snapshot() });
   if (memo.current.engine !== engine || memo.current.tick !== tick) {
     if (engine.tick !== tick) {
@@ -91,9 +92,9 @@ export default function Replay() {
   useEffect(() => {
     if (tick >= range) setPlaying(false);
   }, [tick, range]);
-  const choose = (k: string, n: number, version:'crowd-2'|'crowd-3'|'crowd-4'|'crowd-5'='crowd-5') => {
+  const choose = (k: string, n: number, version:'crowd-2'|'crowd-3'|'crowd-4'|'crowd-5'='crowd-5',launches=true) => {
     setPlaying(false);
-    setSeed(k);setModel(version);
+    setSeed(k);setModel(version);setNpcLaunches(launches&&version==='crowd-5');
     setDraft(k);
     seek(n);
     setIndex(0);
@@ -115,12 +116,12 @@ export default function Replay() {
             )}
           </p>
         </div>
-        <span className="px-tag" data-testid="replay-model" data-model={model}>REPLAY / {model==='crowd-2'?'LEGACY 1.5':model==='crowd-3'?'LEGACY 1.6':model==='crowd-4'?'LEGACY 1.7':'1.8'} / {playing ? 'RUN' : 'HOLD'}</span>
+        <span className="px-tag" data-testid="replay-model" data-model={model} data-npc-launches={npcLaunches}>REPLAY / {npcLaunches?'1.9':model==='crowd-2'?'LEGACY 1.5':model==='crowd-3'?'LEGACY 1.6':model==='crowd-4'?'LEGACY 1.7':'1.8'} / {playing ? 'RUN' : 'HOLD'}</span>
       </header>
       <div className="px-split">
         <div className="panel px-replay">
           <div className="px-tools">
-            <select data-testid="replay-model-select" aria-label={t('Версия рынка','Market model')} value={model} onChange={e=>{setPlaying(false);setModel(e.target.value as 'crowd-2'|'crowd-3'|'crowd-4'|'crowd-5');setIndex(0);}}><option value="crowd-5">{t('Рынок 1.8','Market 1.8')}</option><option value="crowd-4">{t('Архив 1.7','Archive 1.7')}</option><option value="crowd-3">{t('Архив 1.6','Archive 1.6')}</option><option value="crowd-2">{t('Архив 1.5','Archive 1.5')}</option></select>
+            <select data-testid="replay-model-select" aria-label={t('Версия рынка','Market model')} value={npcLaunches?'npc-launches':model} onChange={e=>{setPlaying(false);setNpcLaunches(e.target.value==='npc-launches');setModel(e.target.value==='npc-launches'?'crowd-5':e.target.value as 'crowd-2'|'crowd-3'|'crowd-4'|'crowd-5');setIndex(0);}}><option value="npc-launches">{t('Рынок 1.9','Market 1.9')}</option><option value="crowd-5">{t('Рынок 1.8','Market 1.8')}</option><option value="crowd-4">{t('Архив 1.7','Archive 1.7')}</option><option value="crowd-3">{t('Архив 1.6','Archive 1.6')}</option><option value="crowd-2">{t('Архив 1.5','Archive 1.5')}</option></select>
             <select
               value={index}
               aria-label={t('Проект повтора', 'Replay project')}
@@ -153,7 +154,7 @@ export default function Replay() {
               </div>
               <MarketChart
                 coinId={c.id}
-                contextId={seed + '|' + identity+'|'+model}
+                contextId={seed + '|' + identity+'|'+model+'|'+npcLaunches}
                 candles={engine.candles(c.id, tf, 160)}
                 events={detail.events}
                 fills={chartFills}
@@ -300,7 +301,7 @@ export default function Replay() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              if (seedDraft.trim()) choose(seedDraft.trim(), 0,model);
+              if (seedDraft.trim()) choose(seedDraft.trim(), 0,model,npcLaunches);
             }}
             className="px-form"
           >
@@ -334,7 +335,7 @@ export default function Replay() {
                   action: 'saveReplay',
                   label: label.trim(),
                   seed,
-                  tick,model,
+                  tick,model,...(npcLaunches?{npcLaunches:true as const}:{}),
                 }))
               ) {
                 setLabel('');
@@ -373,10 +374,10 @@ export default function Replay() {
           )}
           {p.replays.map((v) => (
             <div className="px-save" key={v.id}>
-              <button onClick={() => choose(v.seed, v.tick,v.model??'crowd-2')}>
+              <button onClick={() => choose(v.seed, v.tick,v.model??'crowd-2',v.npcLaunches===true)}>
                 <b>{v.label}</b>
                 <small>
-                  T+{v.tick} · {v.seed} · {v.model==='crowd-5'?'1.8':v.model==='crowd-4'?'1.7':v.model==='crowd-3'?'1.6':'1.5'}
+                  T+{v.tick} · {v.seed} · {v.npcLaunches?'1.9':v.model==='crowd-5'?'1.8':v.model==='crowd-4'?'1.7':v.model==='crowd-3'?'1.6':'1.5'}
                 </small>
               </button>
               <button

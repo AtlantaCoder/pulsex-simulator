@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.0 · NPC launch cadence and deeper simulated paper buys
+
+- Introduce a deterministic virtual creator registry, related fictional theme families, active launch rosters and archived listing access. Existing seeded market and previously saved exercise history remain valid.
+- Remove the proportional pool-depth check on purchases and fixed position-count gameplay cap. Settle only in the player's existing virtual budget using a finite invariant-conserving pool, precise lot/cent accounting and finite save bytes.
+- Preserve the existing standalone guest installation and archived market frames. No real financial operations, externally sent private records, or executable trading integrations.
+
+
 ## 1.8.2 · Immediate, repeatable private market exercises
 
 - Remove the cross-coin cooldown and the fixed launch-count quota for both Pump and Dump. Multiple confirmed commands in one simulated tick retain their persisted order.

@@ -22,10 +22,10 @@ describe('fictional SIM exchange',()=>{
   const b=add(initialTradeAccount(),'buy',500);expect(b.cash).toBe(0);
   const s=add(b,'sell',b.positions[0].quantity);expect(s.cash).toBeLessThan(500);expect(s.cash).toBeGreaterThan(460);expect(s.realized).toBeLessThan(0);expect(s.positions).toEqual([]);
  });
- it('larger orders cost more impact, and invalid thin depth is not filled',()=>{
+ it('larger orders cost more impact; positive thin depth remains tradable',()=>{
   const a=initialTradeAccount();
   expect(quoteTrade(a,order(a,'buy',500),m,0).impactBps).toBeGreaterThan(quoteTrade(a,order(a,'buy',2),m,0).impactBps);
-  expect(()=>quoteTrade(a,order(a,'buy',500),{...m,liquidity:300},0)).toThrow('LIMIT');
+  expect(quoteTrade(a,order(a,'buy',500),{...m,liquidity:300},0).cashDelta).toBe(-500);
   expect(()=>quoteTrade(a,order(a,'buy',2),{...m,liquidity:0},0)).toThrow('INVALID_MARKET');
  });
  it('rejects invalid numbers, wrong coin, fractions of a cent, limit price, insufficient assets',()=>{

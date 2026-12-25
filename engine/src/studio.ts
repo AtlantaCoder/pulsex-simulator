@@ -1,5 +1,5 @@
 /** Private, bounded game authoring data. No external publication, URLs or money. */
-import {canPublishAt} from './world-identity';
+import {canPublishAt,isNpcLaunchId} from './world-identity';
 export const STUDIO_LIFETIME_TICKS=7*86400;
 export const STUDIO_MAX_COINS=12, STUDIO_MAX_POSTS=40, STUDIO_NEWS_DURATION=90;
 // A storage budget, not a game quota: retain every receipt. Existing state is never
@@ -44,7 +44,7 @@ const idOK=(id:unknown,prefix:string):id is string=>typeof id==='string'&&id.sta
 function plain(x:unknown,min:number,max:number){if(typeof x!=='string'||x.length>max*3)fail('INVALID');const v=x.normalize('NFKC').trim().replace(/ +/g,' ');if(v.length<min||v.length>max||/[\p{Cc}\p{Cf}<>@]|(?:https?:|www\.|(?:^|\s)[\w-]+\.(?:com|org|io|ru|me)\b)/iu.test(v))fail('INVALID');return v}
 function meta(v:StudioMeta,prefix:string):StudioMeta{if(!rec(v)||!idOK(v.id,prefix)||typeof v.seed!=='string'||!v.seed.length||v.seed.length>128||!Number.isSafeInteger(v.createdTick)||v.createdTick<0||v.createdTick>2147483647||typeof v.requestId!=='string'||!/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,95}$/.test(v.requestId))fail('INVALID');return {id:v.id,seed:v.seed,createdTick:v.createdTick,requestId:v.requestId}}
 export function validateCoinDraft(x:unknown):StudioCoinDraft{if(!rec(x)||!STUDIO_THEMES.includes(x.theme as StudioTheme))fail('INVALID');const ticker=plain(x.ticker,2,8).toUpperCase();if(!/^[A-Z][A-Z0-9]{1,7}$/.test(ticker))fail('INVALID');return {name:plain(x.name,2,40),ticker,description:plain(x.description,3,180),theme:x.theme as StudioTheme}}
-export function validatePostDraft(x:unknown):StudioPostDraft{if(!rec(x)||!STUDIO_KINDS.includes(x.kind as StudioKind)||typeof x.coinId!=='string'||!(idOK(x.coinId,'sc-')||/^px-[0-9a-z]+-[0-9a-z]{1,3}-[0-9a-z]{1,8}$/.test(x.coinId)))fail('INVALID');return {coinId:x.coinId,title:plain(x.title,3,80),body:plain(x.body,3,420),kind:x.kind as StudioKind}}
+export function validatePostDraft(x:unknown):StudioPostDraft{if(!rec(x)||!STUDIO_KINDS.includes(x.kind as StudioKind)||typeof x.coinId!=='string'||!(idOK(x.coinId,'sc-')||isNpcLaunchId(x.coinId)||/^px-[0-9a-z]+-[0-9a-z]{1,3}-[0-9a-z]{1,8}$/.test(x.coinId)))fail('INVALID');return {coinId:x.coinId,title:plain(x.title,3,80),body:plain(x.body,3,420),kind:x.kind as StudioKind}}
 const exact=(x:object,keys:string[])=>Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 const sameDraft=(a:object,b:object)=>Object.entries(b).every(([k,v])=>Reflect.get(a,k)===v);
 function duplicate(state:StudioState,draft:object,m:StudioMeta,prefix:string){const all=[...state.coins,...state.posts,...(state.attention??[])],prior=all.find(p=>p.requestId===m.requestId);if(prior){if(prior.id.startsWith(prefix)&&prior.seed===m.seed){
@@ -56,7 +56,7 @@ export function appendStudioCoin(s:StudioState,d:StudioCoinDraft,m:StudioMeta):S
 function insertStudioPost(s:StudioState,d:StudioPostDraft,m:StudioMeta,broadcast:boolean,contextual:boolean):StudioState{const draft=validatePostDraft(d),metadata=meta(m,'sn-');if(duplicate(s,draft,metadata,'sn-'))return s;const active=draft.coinId.startsWith('sc-')?s.coins.some(c=>c.id===draft.coinId&&c.seed===metadata.seed&&c.createdTick<=metadata.createdTick&&metadata.createdTick<c.createdTick+STUDIO_LIFETIME_TICKS):canPublishAt(metadata.seed,draft.coinId,metadata.createdTick);if(!active)fail('NOT_FOUND');if(s.posts.length>=STUDIO_MAX_POSTS)fail('LIMIT');return {...s,posts:[...s.posts,{...draft,...metadata,...(broadcast?{broadcast:true as const}:{}),...(contextual?{contextual:true as const}:{})}]}}
 export function appendStudioPost(s:StudioState,d:StudioPostDraft,m:StudioMeta):StudioState{return insertStudioPost(s,d,m,true,true)}
 export function validateAttentionDraft(d:unknown):StudioAttentionDraft{
- if(!rec(d)||typeof d.coinId!=='string'||!(idOK(d.coinId,'sc-')||/^px-[0-9a-z]+-[0-9a-z]{1,3}-[0-9a-z]{1,8}$/.test(d.coinId)))fail('INVALID');
+ if(!rec(d)||typeof d.coinId!=='string'||!(idOK(d.coinId,'sc-')||isNpcLaunchId(d.coinId)||/^px-[0-9a-z]+-[0-9a-z]{1,3}-[0-9a-z]{1,8}$/.test(d.coinId)))fail('INVALID');
  if(d.kind!==undefined&&d.kind!=='dump'||d.strength!==undefined&&!STUDIO_STRENGTHS.includes(d.strength as StudioStrength)||d.duration!==undefined&&!STUDIO_WAVE_DURATIONS.includes(d.duration as StudioWaveDuration))fail('INVALID');
  return {coinId:d.coinId,...(d.kind==='dump'?{kind:'dump' as const}:{}),...(d.strength===undefined?{}:{strength:d.strength as StudioStrength}),...(d.duration===undefined?{}:{duration:d.duration as StudioWaveDuration})};
 }

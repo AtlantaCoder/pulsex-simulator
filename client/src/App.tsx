@@ -16,6 +16,7 @@ import { CoinAvatar } from './design/Visuals';
 import { clearNotice, connectWorld, market, mutate, useWorld } from './data';
 import { tr } from './shared';
 import { defaultChart } from './default-chart';
+import { rankCoins, normalizeCoinText } from './market-registry';
 const Studio=lazy(()=>import('./Studio'));
 const CoinPage = lazy(() => import('./CoinPage'));
 const NewsPage = lazy(() => import('./NewsPage'));
@@ -153,17 +154,13 @@ export default function App() {
     const live = new Set(s.coins.map((c) => c.id)),
       archive = ids
         .filter((id) => !live.has(id))
-        .map((id) => market().detail(id)?.coin)
-        .filter((c) => c !== undefined);
+        .map((id) => market().coin(id))
+        .filter((c) => c !== null);
     return archive.length ? { ...s, coins: [...s.coins, ...archive] } : s;
   }, [r.page, s, p.watchlist, p.portfolio]);
-  const filtered = s.coins
-    .filter((c) =>
-      (c.name+' '+c.ticker+' '+(c.themeName||''))
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
-    )
-    .slice(0, 8);
+  const recentMatches=useMemo(()=>rankCoins(s.coins,query).slice(0,8),[s.coins,query]);
+  const archiveMatches=useMemo(()=>search&&query.trim()&&recentMatches.length<8?market().npcRegistry(8,0,{retired:true,query:normalizeCoinText(query),sort:'newest'}):[],[search,query,recentMatches.length,s.seed,s.npcLaunches?.retired]);
+  const filtered=rankCoins([...recentMatches,...archiveMatches],query).slice(0,8);
   return (
     <>
       <Shell
@@ -209,7 +206,7 @@ export default function App() {
               />
             </>
           ) : r.page === 'charts' ? (
-            !r.id ? (<Loader />) : !market().detail(r.id) ? (
+            !r.id ? (<Loader />) : !market().coin(r.id) ? (
               <section className="px-page">
                 <h1>{t('Проект не найден', 'Unknown project')}</h1>
                 <p>
@@ -279,7 +276,7 @@ export default function App() {
               filtered.map((c) => (
                 <button
                   className="cmd-result"
-                  key={c.id}
+                  key={c.id} data-coin-id={c.id}
                   onClick={() => {
                     setSearch(false);
                     openCoin(c.id);

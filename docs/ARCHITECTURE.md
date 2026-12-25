@@ -1,5 +1,12 @@
 # Architecture and ownership
 
+## 1.9.0 · Versioned virtual launch registry and paper purchases
+
+The new market view opts into the deterministic NPC launch registry; the original crowd-5 market without it remains an explicit replay option. Each `nx` identity encodes the world seed and unique birth slot. Birth, finite simulated lifetime, creator/family membership and funded virtual roster derive from that immutable slot. No list of historical external symbols is imported. Active listings join the canonical market snapshot. Retired listings and creator histories are retrieved in bounded pages without retaining every lifetime tape in the active cache. Older canonical identities and receipt values are not rewritten. The saved replay flag identifies whether the newer registry is present.
+
+A new buy uses an exact cent budget, including the fee. The finite constant-product game pool determines the maximum representable micro-lot quantity that fits the budget, instead of an arbitrary share-of-depth check. Selling still cannot exceed owned units or empty a reserve. Wallet settlement uses integer minor-unit accounting with explicit finite numeric/storage envelopes; no fixed gameplay position counter remains. Exact receipts and position accounting remain in the player's save. There is no connection, export or path to real funds or instruments.
+
+
 ## 1.8.2 · Private scenario ordering
 
 Wave records form an append-only history. Simulation tick is the primary time coordinate; the original persisted order breaks ties between commands in the same simulated second. A newer signal permanently supersedes earlier signals for that coin from its publication tick; it never alters earlier ticks. Separate coins are independent. No gameplay counter or cross-coin cooldown is part of accepting these commands. The archive has a finite byte budget so oversized input can be rejected without silently truncating accepted history. Older version notes below describe their original bounds.

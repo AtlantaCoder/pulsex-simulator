@@ -8,10 +8,10 @@ export function activeWorld(
   startedAt: Date,
   now = () => Date.now(),
 ) {
-  const engine = createMarket(seed, { count: LIVE_COUNT, model:CURRENT_TRADE_MODEL });
+  const engine = createMarket(seed, { count: LIVE_COUNT, model:CURRENT_TRADE_MODEL, npcLaunches:true });
   // Private account projection is only used synchronously inside a request;
   // the public engine/clock never stores an account's orders or pool effects.
-  const personal = createMarket(seed, { count: LIVE_COUNT, model:CURRENT_TRADE_MODEL });
+  const personal = createMarket(seed, { count: LIVE_COUNT, model:CURRENT_TRADE_MODEL, npcLaunches:true });
   function clock(): Clock {
     return {
       revision: 1,
@@ -35,7 +35,7 @@ export function activeWorld(
     return snapshot;
   }
   function hasPublicListing(id:string, at=clock()) {
-    return canPublishAt(seed,id,at.tick) && parseInt(id.split("-")[2],36)<LIVE_COUNT;
+    return canPublishAt(seed,id,at.tick) && (id.startsWith("nx-")||parseInt(id.split("-")[2],36)<LIVE_COUNT);
   }
   function hasActiveListing(id:string,studio:StudioState,at=clock()) {
     return hasPublicListing(id,at) || studio.coins.some(c=>c.id===id&&c.seed===seed&&c.createdTick<=at.tick&&at.tick<c.createdTick+STUDIO_LIFETIME_TICKS);

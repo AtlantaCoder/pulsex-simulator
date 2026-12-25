@@ -93,7 +93,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
     [marked, setMarked] = useState(''),
     [markedFill, setMarkedFill] = useState(''),
     [tapeFilter, setTapeFilter] = useState<'all'|'buy'|'sell'|'player'>('all'),
-    [tapePause, setTapePause] = useState<{context:string;fills:MarketPrint[]}|null>(null);
+    [tapePause, setTapePause] = useState<{context:string;fills:MarketPrint[]}|null>(null),[creatorOpen,setCreatorOpen]=useState(false),[historyOffset,setHistoryOffset]=useState(0),[newsOffset,setNewsOffset]=useState(0);
   const attempt = useRef('');
   const [noteKey, setNoteKey] = useState('');
   const identity = account?.id || 'guest';
@@ -126,7 +126,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
     setActorId('');
     setMarkedFill('');
     setTapePause(null);
-    setTapeFilter('all');
+    setTapeFilter('all');setCreatorOpen(false);setHistoryOffset(0);setNewsOffset(0);
   }, [coinId, identity]);
   useEffect(() => {
     if (!markedFill || tab !== 'Activity') return;
@@ -149,6 +149,10 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
   const latestVisibleOwn = (flows ?? []).reduce((last,f) => f.coinId===coinId&&f.time<=snapshot.time&&!f.anchor?Math.max(last,f.time):last,-Infinity);
   const ownFills = useMemo(() => personalPrints(market(),coinId,flows,latestVisibleOwn),[coinId,flows,latestVisibleOwn,identity,snapshot.seed]);
   const allFills = useMemo(() => mergeFills(d?.fills ?? [],ownFills),[d,ownFills]);
+  // The creator index is deterministic. Hydrate only when the user opens a
+  // creator's history instead of rebuilding twenty archived tapes per quote.
+  const creatorKey=d?.coin.launch?.creatorId;
+  const creatorHistory=useMemo(()=>creatorOpen&&creatorKey?market().creatorHistory(creatorKey,20):[],[creatorOpen,creatorKey,snapshot.seed]);
   if (!d)
     return (
       <section className="workspace">
@@ -167,12 +171,14 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
         ? d.developer
         : d.participants.find((x) => x.id === actorId);
   const liveCoin = snapshot.coins.some(x=>x.id===c.id);
+  const historyList=[...d.events].sort((a,b)=>b.time-a.time),histPages=Math.max(1,Math.ceil(historyList.length/25)),histPage=Math.min(historyOffset,histPages-1),newsPages=Math.max(1,Math.ceil(d.news.length/25)),newsPage=Math.min(newsOffset,newsPages-1);
+  const pager=(page:number,pages:number,setPage:(n:number)=>void)=>pages>1&&<div className="registry-pagination"><button disabled={page===0} onClick={()=>setPage(page-1)}>{t('Назад','Previous')}</button><span>{page+1} / {pages}</span><button disabled={page===pages-1} onClick={()=>setPage(page+1)}>{t('Далее','Next')}</button></div>;
   const setEvent = (ev: MarketEvent) => {
     if (ev.newsId) {
       openNews(ev.newsId);
       return;
     }
-    setMarked(ev.id);
+    setMarked(ev.id);setHistoryOffset(Math.floor(Math.max(0,historyList.findIndex(e=>e.id===ev.id))/25));
     setTab('History');
   };
   const setFill = (fill: MarketPrint) => {
@@ -222,9 +228,18 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
               {t('ДОСЬЕ ПРОЕКТА', 'PROJECT INTELLIGENCE')}
             </span>
             <h1>
-              <span lang={c.theme==='cn'?'zh-Hans':undefined}>{c.name}</span> <em>{c.ticker}</em>
+              <span lang={c.theme==='cn'?'zh-Hans':undefined}>{c.themeName||c.name}</span> <em>{c.ticker}</em>{c.themeName&&c.themeName!==c.name&&<small className="cp-alt-name">{c.name}</small>}
             </h1>
             <TopicTag topic={c.topic} lang={lang}/><ContextBadges context={c.context} lang={lang} testId="coin-context-analysis"/>
+            {c.launch&&<div className="cp-launch-meta" data-testid="coin-launch-creator" data-creator-id={c.launch.creatorId} data-family-id={c.launch.familyId} data-sequence={c.launch.sequence} data-lifecycle={c.lifecycle}>
+              <span className="st-prv-tag">NPC · {t('Вымышленный проект','Fictional token')} · SIM</span> <b>{c.launch.creatorName}</b>
+              <p>{ru?c.launch.familyNameRu??c.launch.familyName:c.launch.familyName} · {t('Запуск','Launch')} #{c.launch.sequence} · {t('Предыдущие запуски','Previous launches')}: {c.launch.previousLaunches}</p>
+              <p className="st-coin-bio">{ru?c.launch.descriptionRu??c.description:c.description}</p>
+              <button type="button" className="cp-action" data-testid="launch-creator-history" aria-expanded={creatorOpen} onClick={()=>setCreatorOpen(!creatorOpen)}>{creatorOpen?t('Скрыть историю','Hide history'):t('Последние 20 запусков NPC','Latest 20 NPC launches')} <ChevronDown size={14}/></button>
+              {creatorOpen&&<div className="cp-launch-history">{creatorHistory.length?creatorHistory.map(x=><button type="button" key={x.id} data-coin-id={x.id} onClick={()=>openCoin(x.id)}><b>{x.ticker}</b><span>{x.themeName||x.name}</span><small>{x.lifecycle==='retired'?t('Архив','Dead'):t('Активна','Live')}</small></button>):<small>{t('Других запусков пока нет','No other launches yet')}</small>}</div>}
+              {c.launch.relatedCoinIds.length>0&&<div className="cp-launch-relations">{t('Связанные проекты','Related launches')}: {c.launch.relatedCoinIds.slice(0,8).map(id=><button key={id} onClick={()=>openCoin(id)}>{id.slice(-10)} ↗</button>)}</div>}
+            </div>}
+            {!liveCoin&&<span className="cp-dead-label">{t('Архив · новые сделки NPC завершены','Archived · NPC trading ended')}</span>}
             {c.creator==='player'&&<div><span className="st-prv-tag">{t('Монета из моей студии','My studio token')} · SIM</span><p className="st-coin-bio">{c.description}</p></div>}
             {c.theme==='cn'&&<span className="cp-theme-label" data-testid="coin-theme-cn"><b lang="zh-Hans" className="cp-theme-cn">{c.themeName||'中文'}</b>{t('Вымышленная китайскоязычная тема','Fictional Chinese-language theme')}</span>}
           </div>
@@ -388,7 +403,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
               )}
               {tab === 'News' &&
                 (d.news.length ? (
-                  d.news.map((n) => (
+                  <>{d.news.slice(newsPage*25,(newsPage+1)*25).map((n) => (
                     <button
                       className="cp-news-link"
                       key={n.id}
@@ -400,7 +415,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
                       <strong>{n.creator==='player'?n.title:translateEngineText(n.title,lang)}</strong>
                       <ArrowRight size={15} />
                     </button>
-                  ))
+                  ))}{pager(newsPage,newsPages,setNewsOffset)}</>
                 ) : (
                   <Empty
                     text={t(
@@ -441,9 +456,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
               {tab === 'History' &&
                 (d.events.length ? (
                   <div className="cp-history">
-                    {[...d.events]
-                      .sort((a, b) => b.time - a.time)
-                      .map((e,i) => (
+                    {historyList.slice(histPage*25,(histPage+1)*25).map((e,i) => (
                         <div
                           key={e.id+':'+i}
                           className={e.id === marked ? 'cp-highlight' : ''}
@@ -462,7 +475,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
                             </button>
                           )}
                         </div>
-                      ))}
+                      ))}{pager(histPage,histPages,setHistoryOffset)}
                   </div>
                 ) : (
                   <Empty
