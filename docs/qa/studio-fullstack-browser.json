@@ -1,0 +1,160 @@
+{
+  "node": "v24.24.0",
+  "chromium": "158.0.8127.0",
+  "postgres": "16.2 (disposable loopback-only)",
+  "mode": "real full-stack local deployment; not GitHub Pages server behavior",
+  "originalGeneralRun": {
+    "passed": 17,
+    "failed": 1,
+    "failedReason": "Inspector asserted a Chinese localized theme title in the canonical H1 rather than ticker. The canonical and optional themed name are distinct fields. No production change was needed.",
+    "tests": [
+      {
+        "name": "13 live routes and responsive viewport 360×800",
+        "result": "PASS",
+        "wall": "16.1s"
+      },
+      {
+        "name": "13 live routes and responsive viewport 390×844",
+        "result": "PASS",
+        "wall": "13.8s"
+      },
+      {
+        "name": "13 live routes and responsive viewport 412×915",
+        "result": "PASS",
+        "wall": "10.6s"
+      },
+      {
+        "name": "13 live routes and responsive viewport 768×1024",
+        "result": "PASS",
+        "wall": "12.8s"
+      },
+      {
+        "name": "13 live routes and responsive viewport 1366×768",
+        "result": "PASS",
+        "wall": "23.9s"
+      },
+      {
+        "name": "13 live routes and responsive viewport 1920×1080",
+        "result": "PASS",
+        "wall": "20.5s"
+      },
+      {
+        "name": "13 live routes and responsive viewport 2560×1440",
+        "result": "PASS",
+        "wall": "21.9s"
+      },
+      {
+        "name": "guest watchlist, portfolio, research notes, chart tabs and numeric timeframes",
+        "result": "FAILED",
+        "wall": "14.8s"
+      },
+      {
+        "name": "search, combined filters, sorting, hover freeze and live recovery",
+        "result": "PASS",
+        "wall": "10.1s"
+      },
+      {
+        "name": "true account registration, authenticated progress reload, sign-out, sign-in",
+        "result": "PASS",
+        "wall": "11.4s"
+      },
+      {
+        "name": "replay fixed seed, scrubbing, speed controls, perspective, save/restore",
+        "result": "PASS",
+        "wall": "7.9s"
+      },
+      {
+        "name": "investigation debrief, profile history, achievements, training and settings",
+        "result": "PASS",
+        "wall": "5.4s"
+      },
+      {
+        "name": "news-to-coin graph and distinct propagation metadata",
+        "result": "PASS",
+        "wall": "3.6s"
+      },
+      {
+        "name": "mobile menu, stage selector, local session fallback and websocket reconnection",
+        "result": "PASS",
+        "wall": "7.6s"
+      },
+      {
+        "name": "same document real WebSocket reconnect after one simulated transport drop",
+        "result": "PASS",
+        "wall": "5.0s"
+      },
+      {
+        "name": "production navigation and render measurements",
+        "result": "PASS",
+        "wall": "4.7s"
+      },
+      {
+        "name": "desktop sidebar buttons, keyboard command and Escape focus restoration",
+        "result": "PASS",
+        "wall": "9.3s"
+      },
+      {
+        "name": "paper trades: registered account persists across reload and is isolated from guest",
+        "result": "PASS",
+        "wall": "9.3s"
+      }
+    ]
+  },
+  "afterFixTargetedRerun": [
+    {
+      "name": "guest watchlist, portfolio, research notes, chart tabs and numeric timeframes",
+      "result": "PASS",
+      "wall": "15.3s"
+    }
+  ],
+  "distinctSpecializedStudioCases": [
+    {
+      "name": "Studio: guest, two accounts and wallet stay isolated across identity changes",
+      "result": "PASS",
+      "wall": "29.3s"
+    },
+    {
+      "name": "full server never grants a guest-only bonus to a signed-in PostgreSQL account",
+      "result": "PASS",
+      "wall": "5.1s"
+    }
+  ],
+  "uniqueFullServerCasesWithFinalEvidence": 20,
+  "singleRunAllGreen": false,
+  "responsiveMatrix": {
+    "routes": 13,
+    "widthsHeights": [
+      [
+        360,
+        800
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        412,
+        915
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        2560,
+        1440
+      ]
+    ],
+    "combinations": 91,
+    "overflowFailures": 0
+  },
+  "limitations": "Chromium viewport/device emulation and local disposable PostgreSQL only. Not a real phone, WebKit/Firefox run or hosted-account claim. An old end-to-end harness oracle was corrected and its single failing case rerun."
+}
