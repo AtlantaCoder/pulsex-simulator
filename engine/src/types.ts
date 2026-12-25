@@ -5,15 +5,16 @@ export type Stage = 'new'|'final'|'migrated';
 export const SCENARIOS = ['growth','viral','fade','panic','recovery','sideways','abandoned','fraud','comeback'] as const;
 export type Scenario = typeof SCENARIOS[number];
 export type Candle = {time:number;open:number;high:number;low:number;close:number;volume:number};
-import type {StudioKind,StudioTheme} from './studio';
-export type MarketModel='crowd-2'|'crowd-3';
-export interface NPCProfile {style:string;goal:string;risk:number}
-export interface NPCMemory {lastSide:'buy'|'sell'|null;lastMark:number|null;trades:number}
+import type {StudioKind,StudioTheme,StudioContext} from './studio';
+export type MarketModel='crowd-2'|'crowd-3'|'crowd-4';
+export interface NPCProfile {style:string;goal:string;risk:number;expertise?:StudioTheme[]}
+export interface NPCAnalysis {riskPerception:number;confidence:number;stance:'observe'|'cautious'|'curious';evidence:string[];asOf:number}
+export interface NPCMemory {lastSide:'buy'|'sell'|null;lastMark:number|null;trades:number;realized?:number}
 export interface SimFailure {kind:'liquidity-loss'|'abandoned'|'confidence-collapse';phase:'warning'|'resolved';time:number;explanation:string}
 export interface PopulationMetrics {total:number;perPool:number;active10s:number;active60s:number}
 export interface Coin {
- npcCount?:number;npcActive10s?:number;npcActive60s?:number;failure?:SimFailure;
- creator?:'player';description?:string;studioTheme?:StudioTheme;featuredLaunch?:true;topic?:StudioTheme;interestWave?:{id:string;startsAt:number;endsAt:number};
+ context?:StudioContext;npcCount?:number;npcActive10s?:number;npcActive60s?:number;failure?:SimFailure;
+ creator?:'player';description?:string;studioTheme?:StudioTheme;featuredLaunch?:true;topic?:StudioTheme;interestWave?:{id:string;startsAt:number;endsAt:number;kind?:'dump'};
  id:string; name:string; ticker:string; avatarSeed:number; color:string; stage:Stage; listedAt:number;listedUntil:number;
  price:number; marketCap:number; liquidity:number; volume:number; holders:number; changePct:number;theme?:'cn';themeName?:string;waveActive?:boolean;
  supply:number;baseReserve:number;quoteReserve:number;buys5m:number;sells5m:number;volume5m:number;buys10s:number;sells10s:number;volume10s:number;marketTime:number;lastTradeTime:number;
@@ -21,12 +22,12 @@ export interface Coin {
 }
 export type NewsDelivery={scope:'sandbox';at:number;pools:number;recipients:number};
 export interface News {
- delivery?:NewsDelivery;topic?:StudioTheme;scenarioKind?:'interest-wave';
+ delivery?:NewsDelivery;topic?:StudioTheme;context?:StudioContext;scenarioKind?:'interest-wave'|'risk-wave';
  creator?:'player';studioKind?:StudioKind;
  id:string; time:number; title:string; body:string; author:string; avatarSeed:number; views:number; comments:number; reposts:number;
  theme?:'cn';credibility:'unverified'|'corroborated'|'corrected'; coinIds:string[]; trail:{time:number;label:string}[]; replies:{author:string;text:string}[]; fictional:true;
 }
-export interface NPC {profile?:NPCProfile;memory?:NPCMemory;interests?:StudioTheme[];awareNews?:{id:string;time:number}[];id:string;name:string;role:string;theme?:'cn';avatarSeed:number;sharePct:number;cash:number;tokens:number;costBasis:number;buys:number;sells:number;lastTradeTime:number|null;state:'watching'|'holding'|'cooldown';initialCash:number;initialTokens:number}
+export interface NPC {profile?:NPCProfile;analysis?:NPCAnalysis;memory?:NPCMemory;interests?:StudioTheme[];awareNews?:{id:string;time:number}[];id:string;name:string;role:string;theme?:'cn';avatarSeed:number;sharePct:number;cash:number;tokens:number;costBasis:number;buys:number;sells:number;lastTradeTime:number|null;state:'watching'|'holding'|'cooldown';initialCash:number;initialTokens:number}
 /** Actual simulated AMM execution; markPrice is the post-swap marginal spot. */
 export interface MarketPrint {id:string;time:number;seq:number;side:'buy'|'sell';quantity:number;notional:number;price:number;markPrice:number;npcId:string;role:string;source:'npc'|'player';orderId?:string;studioNewsId?:string;theme?:'cn';wave?:boolean}
 /** Personal flow affects only that player's deterministic market branch. Ancient compacted flows use anchors, not fabricated prints. */

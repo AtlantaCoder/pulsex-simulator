@@ -1,0 +1,42 @@
+{
+  "sha": "f60bbcda414556420ea78661ff10afa894009077064ff2cda29059da12bc70a2",
+  "viewport": [
+    390,
+    844
+  ],
+  "reloadReadyMs": 3064,
+  "oldReadyMs": 5905,
+  "chartMs": 368,
+  "observedBootLongTasks": {
+    "count": 5,
+    "maxMs": 211,
+    "totalMs": 527,
+    "firstContentfulPaintMs": 120
+  },
+  "actualTaggedRows": 2,
+  "actualNPCAnalysis": {
+    "stance": "observe",
+    "risk": 51,
+    "confidence": 63
+  },
+  "oldWalletBonusReceiptsStudioPumpReplayPreserved": true,
+  "actualNewCrowd4Trade": true,
+  "deliveredNPCs": 40992,
+  "countryPoliticsContext": true,
+  "sharedCooldown": true,
+  "previousSHA256": "bd64d4cde4023c62eece4ed0852883c8ee3537af0121946cb4f2c6473c90b699",
+  "browser": "158.0.8127.0",
+  "oldModelReplayRetained": true,
+  "priorTradeReceipts": 2,
+  "oldPrivateNewsPreserved": true,
+  "actualTaggedBuyRows": 2,
+  "actualTaggedSellRows": 0,
+  "contextLabels": [
+    "Japan",
+    "Geographic reference",
+    "Political figure reference"
+  ],
+  "reloadedWalletCash": 1477.48,
+  "consoleErrors": 0,
+  "externalRequests": 0
+}

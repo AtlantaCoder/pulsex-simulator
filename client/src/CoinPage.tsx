@@ -31,6 +31,7 @@ import { compact, moment, number, pct, time } from './shared';
 import { priceText } from './chart-series';
 import {kindLabel} from './studio-labels';
 import TopicTag from './TopicTag';
+import ContextBadges from './ContextBadges';
 import FailureNotice from './FailureNotice';
 import './studio.css';
 import './coin-page.css';
@@ -222,7 +223,7 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
             <h1>
               <span lang={c.theme==='cn'?'zh-Hans':undefined}>{c.name}</span> <em>{c.ticker}</em>
             </h1>
-            <TopicTag topic={c.topic} lang={lang}/>
+            <TopicTag topic={c.topic} lang={lang}/><ContextBadges context={c.context} lang={lang} testId="coin-context-analysis"/>
             {c.creator==='player'&&<div><span className="st-prv-tag">{t('Монета из моей студии','My studio token')} · SIM</span><p className="st-coin-bio">{c.description}</p></div>}
             {c.theme==='cn'&&<span className="cp-theme-label" data-testid="coin-theme-cn"><b lang="zh-Hans" className="cp-theme-cn">{c.themeName||'中文'}</b>{t('Вымышленная китайскоязычная тема','Fictional Chinese-language theme')}</span>}
           </div>
@@ -266,8 +267,8 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
         ))}
       </div>
       <FailureNotice coin={c} lang={lang} openResearch={()=>setTab('Security')}/>
-      {c.interestWave&&<div className="cp-interest-wave" data-testid="coin-interest-wave" data-scenario-id={c.interestWave.id} data-seconds={Math.max(0,c.interestWave.endsAt-snapshot.time)}><Activity size={14}/>{t('Памп SIM · волна внимания','SIM pump · attention wave')} <b>{Math.max(0,c.interestWave.endsAt-snapshot.time)}s</b><button type="button" onClick={()=>openNews(c.interestWave!.id)}>{t('Протокол','Event log')}</button></div>}
-      {snapshot.coins.some(x=>x.id===coinId)&&<button type="button" className="cp-pump-shortcut" onClick={()=>{location.hash='studio/pump/'+encodeURIComponent(coinId);}}>{t('Запустить игровой сценарий','Start simulation scenario')} <ArrowRight size={13}/></button>}
+      {c.interestWave&&<div className={"cp-interest-wave "+(c.interestWave.kind==='dump'?'risk':'')} data-testid="coin-interest-wave" data-direction={c.interestWave.kind==='dump'?'dump':'pump'} data-scenario-id={c.interestWave.id} data-seconds={Math.max(0,c.interestWave.endsAt-snapshot.time)}><Activity size={14}/>{c.interestWave.kind==='dump'?t('Дамп SIM · волна риска','SIM dump · risk wave'):t('Памп SIM · волна внимания','SIM pump · attention wave')} <b>{Math.max(0,c.interestWave.endsAt-snapshot.time)}s</b><button type="button" onClick={()=>openNews(c.interestWave!.id)}>{t('Протокол','Event log')}</button></div>}
+      {snapshot.coins.some(x=>x.id===coinId)&&<div className="cp-scenario-shortcuts"><button type="button" className="cp-pump-shortcut" onClick={()=>{location.hash='studio/pump/'+encodeURIComponent(coinId);}}>{t('Памп SIM','SIM pump')} <ArrowRight size={13}/></button><button type="button" className="cp-pump-shortcut" onClick={()=>{location.hash='studio/dump/'+encodeURIComponent(coinId);}}>{t('Дамп SIM','SIM dump')} <ArrowRight size={13}/></button></div>}
       <button type="button" className="sim-shortcut" onClick={()=>{const node=document.getElementById('sim-trade-ticket');node?.focus({preventScroll:true});node?.scrollIntoView({block:'start'});}}>{t('К торговле SIM','Open SIM ticket')} <ArrowRight size={13}/></button>
       <div className="cp-body">
         <div className="cp-main">

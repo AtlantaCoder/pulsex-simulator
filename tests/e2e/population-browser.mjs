@@ -1,4 +1,5 @@
-// Final v1.6 Pages HTML, prior v1.5 actual artifact on same local origin.
+// ARCHIVAL v1.6 browser regression: pass the exact v1.6 HTML as PULSE_OFFLINE_HTML;
+// use dump-browser.mjs for the current model against the previous v1.6 edition.
 // Entirely synthetic game fixture generated from the exact previous source.
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';

@@ -1,4 +1,6 @@
-import {STUDIO_THEMES,type StudioTheme} from './studio';
+import {STUDIO_THEMES,type StudioTheme,type StudioContext} from './studio';
+import type {MarketModel} from './types';
+import {t} from './content';
 import {mix} from './world-identity';
 
 // A deliberately small bilingual fiction-only vocabulary. These are thematic
@@ -18,14 +20,53 @@ const topics:ReadonlyArray<[StudioTheme,RegExp]>=[
  ['nature',/^(?:nature|природ\p{L}*|forest\p{L}*|лес\p{L}*|flower\p{L}*|цвет\p{L}*|plant\p{L}*|растен\p{L}*|garden\p{L}*|сад\p{L}*|river\p{L}*|рек\p{L}*)$/u],
  ['cn',/^(?:china|chinese|кита\p{L}*|[\p{Script=Han}]+)$/u],
 ];
-export function classifyStudioTopic(text:string):StudioTheme{
+function legacyTopic(text:string):StudioTheme{
  const words=String(text).slice(0,2000).normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)??[];
  let label:StudioTheme='classic',max=0;
  for(const [topic,re] of topics){const score=words.reduce((n,w)=>n+Number(re.test(w)),0);if(score>max){label=topic;max=score}}
  return label;
 }
-const affinities=STUDIO_THEMES.filter(t=>t!=='classic');
+const affinities=STUDIO_THEMES.filter(t=>t!=='classic'&&t!=='world');
 export function npcInterests(seed:number,actor:number):StudioTheme[]{
  const n=mix(seed+Math.imul(actor+13,0x243f6a89)),i=n%affinities.length,j=(i+1+mix(n+1)%(affinities.length-1))%affinities.length;
  return [affinities[i],affinities[j]];
+}
+
+// Labels are only matched textual references within fictional user-authored
+// content. They do not infer an individual's nationality or beliefs.
+const labelRules:ReadonlyArray<[string,RegExp]>=[
+ [t('United States','США'),/^(?:usa(?:coin|token|meme|sim)?|unitedstates(?:coin|token|meme|sim)?|сша|america|америк\p{L}*)$/u],
+ [t('Russia','Россия'),/^(?:russia(?:coin|token|meme|sim)?|russian|росси\p{L}*|русск\p{L}*)$/u],
+ [t('China','Китай'),/^(?:china(?:coin|token|meme|sim)?|chinese|кита\p{L}*|中国|中國)$/u],
+ [t('United Kingdom','Великобритания'),/^(?:britain|unitedkingdom(?:coin|token|meme|sim)?|british|англи\p{L}*|британи\p{L}*|великобритан\p{L}*)$/u],
+ [t('Europe','Европа'),/^(?:europe|european|европ\p{L}*)$/u],
+ [t('Ukraine','Украина'),/^(?:ukraine|ukrainian|украин\p{L}*|україн\p{L}*)$/u],
+ [t('Japan','Япония'),/^(?:japan|japanese|япон\p{L}*|日本)$/u],
+ [t('Korea reference','Упоминание Кореи'),/^(?:korea|korean|коре\p{L}*|한국)$/u],
+ [t('India','Индия'),/^(?:india|indian|инди\p{L}*|भारत)$/u],
+ [t('Germany','Германия'),/^(?:germany|german|германи\p{L}*|deutschland)$/u],
+ [t('France','Франция'),/^(?:france|french|франци\p{L}*|француз\p{L}*)$/u],
+ [t('Brazil','Бразилия'),/^(?:brazil|brazilian|бразил\p{L}*)$/u],
+ [t('Türkiye','Турция'),/^(?:turkey|türkiye|turkish|турци\p{L}*|турец\p{L}*)$/u],
+ [t('Canada','Канада'),/^(?:canada|canadian|канад\p{L}*)$/u],
+ [t('Australia','Австралия'),/^(?:australia|australian|австрал\p{L}*)$/u],
+ [t('Geographic reference','Географическая тема'),/^(?:country|countries|страна|стран\p{L}*|geograph\p{L}*|географ\p{L}*)$/u],
+];
+const political=t('Political figure reference','Упоминание политической фигуры');
+const politicsReference=/^(?:trump(?:coin|token|meme|sim)?|трамп\p{L}*|biden(?:coin|token|meme|sim)?|байден\p{L}*|putin(?:coin|token|meme|sim)?|путин\p{L}*|politic\p{L}*|полит\p{L}*|president\p{L}*|президент\p{L}*)$/u;
+export function classifyStudioContext(text:string):StudioContext {
+ const normalized=String(text).slice(0,2000).normalize('NFKC'),lower=normalized.toLowerCase(),words=lower.match(/[\p{L}\p{N}]+/gu)??[];
+ const labels=labelRules.filter(([,rule])=>words.some(w=>rule.test(w))).map(([label])=>label);
+ if(/\bUS\b/.test(normalized)||/\bunited states\b/i.test(normalized))labels.push('United States');
+ if(/\bUK\b/.test(normalized)||/\bunited kingdom\b/i.test(normalized))labels.push('United Kingdom');
+ const topic=legacyTopic(lower),politicalRef=words.some(w=>politicsReference.test(w));
+ if(politicalRef)labels.push(political);
+ // Country/region labels alone describe topic, never predict the market side.
+ return {topic:politicalRef?'politics':labels.length&& (topic==='classic'||topic==='cn')?'world':topic,labels:[...new Set(labels)].slice(0,8)};
+}
+export function classifyStudioTopic(text:string,model:MarketModel='crowd-4'):StudioTheme{return model==='crowd-4'?classifyStudioContext(text).topic:legacyTopic(text)}
+const expertiseSubjects=STUDIO_THEMES.filter(t=>t!=='classic');
+export function npcExpertise(seed:number,actor:number):StudioTheme[]{
+ const subjects=expertiseSubjects,n=mix(seed+Math.imul(actor+41,0x27d4eb2d)),i=n%subjects.length,j=(i+1+mix(n+19)%(subjects.length-1))%subjects.length;
+ return [subjects[i],subjects[j]];
 }

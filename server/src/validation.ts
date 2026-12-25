@@ -74,10 +74,11 @@ export function readMutation(v: unknown): Mutation {
       try { return {action:o.action,requestId:o.requestId,...validatePostDraft(o)}; }
       catch (e) { if (e instanceof StudioError) return reject("INVALID_STUDIO_DRAFT"); throw e; }
     }
-    case "pump": {
+    case "pump":
+    case "dump": {
       keys(o, ["action","requestId","coinId"]);
       if (!studioRequestId(o.requestId)) return reject("INVALID_STUDIO_DRAFT");
-      try { return {action:o.action,requestId:o.requestId,...validateAttentionDraft(o)}; }
+      try { return {action:o.action,requestId:o.requestId,coinId:validateAttentionDraft(o).coinId}; }
       catch (e) { if (e instanceof StudioError) return reject("INVALID_STUDIO_DRAFT"); throw e; }
     }
     case "trade": {
@@ -134,7 +135,7 @@ export function readMutation(v: unknown): Mutation {
         !Number.isInteger(o.tick) ||
         o.tick < 0 ||
         o.tick > 0x7fffffff ||
-        (explicitModel && o.model!=="crowd-2" && o.model!=="crowd-3")
+        (explicitModel && o.model!=="crowd-2" && o.model!=="crowd-3" && o.model!=="crowd-4")
       )
         return reject("Invalid replay");
       return {
@@ -142,7 +143,7 @@ export function readMutation(v: unknown): Mutation {
         label: o.label.trim(),
         seed: o.seed,
         tick: o.tick,
-        ...(o.model==="crowd-2"||o.model==="crowd-3"?{model:o.model}:{}),
+        ...(o.model==="crowd-2"||o.model==="crowd-3"||o.model==="crowd-4"?{model:o.model}:{}),
       };
     }
     case "deleteReplay":

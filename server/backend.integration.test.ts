@@ -6,7 +6,7 @@ import { once } from "node:events";
 import { WebSocket } from "ws";
 import { makeApp } from "./src/app.js";
 import { createMarket } from "../engine/src/index.js";
-import type { Clock, Mutation, Progress } from "./src/contract.js";
+import type { Clock, Progress } from "./src/contract.js";
 
 const url = process.env.PULSE_TEST_DATABASE_URL;
 if (!url)
@@ -35,7 +35,8 @@ const header = (c: string) => ({
 });
 const read = (path: string, cookie?: string) =>
   app.inject({ method: "GET", url: path, headers: cookie ? { cookie } : {} });
-const act = (cookie: string, body: Mutation | Record<string, unknown>) =>
+// This HTTP test helper deliberately sends both valid and malformed JSON.
+const act = (cookie: string, body: Record<string, unknown>) =>
   app.inject({
     method: "POST",
     url: "/api/progress",

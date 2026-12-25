@@ -30,7 +30,21 @@ export const failureCaptions={
  abandoned:t('Attention to this fictional project declined. Inactive projects may remain quoted but become harder to exchange.','Внимание к этому игровому проекту снизилось. Даже при наличии котировки обмен может стать затруднительным.'),
  confidence:t('Confidence in the fictional project deteriorated. Compare actual fills, concentration and remaining reserves before drawing conclusions.','Доверие к вымышленному проекту ухудшилось. Сравните реальные игровые сделки, концентрацию и остаточные резервы перед выводом.'),
 } as const;
+export const analysisCaptions={
+ thin:t('Reduced simulated liquidity','Сниженная игровая ликвидность'),
+ concentration:t('Concentrated simulated holdings','Концентрация игровых активов'),
+ young:t('Short fictional listing history','Короткая игровая история'),
+ exposure:t('Own simulated inventory exposure','Собственная позиция NPC'),
+ basis:t('Own historical acquisition basis','Собственная история покупок NPC'),
+ expertise:t('Relevant fictional topic expertise','Индивидуальная тематическая экспертиза NPC'),
+ uncertainty:t('Uncorroborated fictional headline','Неподтверждённая игровая публикация'),
+ caution:t('Fictional risk exercise','Игровой сценарий риска'),
+ awareness:t('Fictional news context','Игровой новостной контекст'),
+ ordinary:t('Observed simulated market conditions','Наблюдаемые условия игрового рынка'),
+} as const;
 export const studioCaptions={
+ riskTitle:t('Fictional risk exercise · Dump','Игровой сценарий риска · Дамп'),
+ riskBody:t('The sandbox is exploring negative fictional sentiment. Independent NPCs may observe, buy, sell or ignore it. Price changes and outcomes are not guaranteed.','В симуляции запущен сценарий ухудшения игрового настроения. Независимые NPC могут наблюдать, покупать, продавать или игнорировать его. Изменение цены и результат не гарантированы.'),
  interestTitle:t('Fictional attention exercise','Игровая волна внимания'),
  interestBody:t('The sandbox is exploring a synthetic attention event. NPCs may observe, buy, sell or ignore it. No price outcome is guaranteed.','В симуляции запущена игровая волна внимания. NPC могут наблюдать, покупать, продавать или игнорировать её. Изменение цены не гарантировано.'),
  published:t('Private fictional publication','Личная игровая публикация'),

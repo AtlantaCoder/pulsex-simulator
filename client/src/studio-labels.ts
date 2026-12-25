@@ -21,6 +21,7 @@ export const studioThemes:Record<StudioTheme,readonly [string,string]>={
   music:['Музыка','Music'],
   food:['Еда','Food'],
   science:['Наука','Science'],
+  world:['Страны и мир','Countries and world'],
 };
 export const kindLabel=(kind:StudioPost['kind'],lang:Lang)=>studioKinds[kind][lang==='ru'?0:1];
 export const themeLabel=(theme:StudioTheme,lang:Lang)=>studioThemes[theme]?.[lang==='ru'?0:1]??theme;

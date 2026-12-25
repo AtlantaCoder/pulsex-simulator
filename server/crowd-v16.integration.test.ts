@@ -44,7 +44,7 @@ describe("PostgreSQL v1.6 large crowd and v1.5 ledger continuity",()=>{
     now+=33000;
   });
   afterAll(async()=>{if(app)await app.close();await db.player.deleteMany({where:{username:{in:names}}});await db.$disconnect();});
-  it("preserves exact sealed v1.5 JSONB receipts through old retries, disjoint concurrent writes and one new crowd-3 settlement",async()=>{
+  it("preserves exact sealed v1.5 JSONB receipts through old retries, disjoint concurrent writes and one new current-model settlement",async()=>{
     const [a]=actors,before=await read(a),legacy=oldRelease.studio.coins[0],oldPost=oldRelease.studio.posts[0],oldWave=oldRelease.studio.attention![0];
     const replay={id:"old-replay-v15",seed:oldRelease.seed,tick:oldRelease.tick,label:"Original crowd replay"};
     const prior={...before,studio:oldRelease.studio,trading:oldRelease.account,replays:[replay]};
@@ -89,7 +89,7 @@ describe("PostgreSQL v1.6 large crowd and v1.5 ledger continuity",()=>{
     expect(t1.trading.revision).toBe(restored.trading.revision+1);expect(t2.trading).toEqual(t1.trading);
     expect([note.statusCode,study.statusCode,previous.statusCode,prevExplicit.statusCode,current.statusCode]).toEqual([200,200,200,200,200]);
     const saved=await read(a);expect(saved.trading.cash).toBe(restored.trading.cash+saved.trading.history[0].cashDelta);
-    expect(saved.trading.history[0]).toMatchObject({id:order.id,coinId:legacy.id,amm:{flow:{model:"crowd-3"}}});
+    expect(saved.trading.history[0]).toMatchObject({id:order.id,coinId:legacy.id,amm:{flow:{model:CURRENT_TRADE_MODEL}}});
     expect(saved.trading.history[0].referencePrice).toBeCloseTo(mark.price,10);
     expect(saved.trading.history.slice(1)).toEqual(restored.trading.history);
     expect(saved.trading.positions[0].coinId).toBe(legacy.id);
@@ -153,7 +153,7 @@ describe("PostgreSQL v1.6 large crowd and v1.5 ledger continuity",()=>{
     const coin=minted.json<Progress>().studio.coins[0];
     const wave=await post(b,{action:"pump",requestId:randomUUID(),coinId:coin.id});expect(wave.statusCode,wave.body).toBe(200);
     const account=wave.json<Progress>(),event=account.studio.attention![0];
-    expect(account.trading).toEqual(before.trading);expect(CURRENT_TRADE_MODEL).toBe("crowd-3");
+    expect(account.trading).toEqual(before.trading);expect(CURRENT_TRADE_MODEL).toBe("crowd-4");
     expect((await post(a,{action:"pump",requestId:randomUUID(),coinId:coin.id})).statusCode).toBe(404);
     for(const bad of [{cash:1000},{marketModel:"crowd-2"},{quoteReserve:99},{price:99},{npcId:"forged"}])
       expect((await post(b,{action:"trade",id:randomUUID(),coinId:coin.id,revision:0,side:"buy",amount:5,...bad})).statusCode).toBe(400);
@@ -190,7 +190,7 @@ describe("PostgreSQL v1.6 large crowd and v1.5 ledger continuity",()=>{
       const trade=await post(b,{action:"trade",id:randomUUID(),coinId:coin.id,revision:current.trading.revision,side:"buy",amount:1});
       durations.push(performance.now()-start);expect(trade.statusCode,trade.body).toBe(200);
       current=trade.json<Progress>();expect(current.trading.history[0].referencePrice).toBeCloseTo(mark.price,10);
-      expect(current.trading.history[0].amm?.flow.model).toBe("crowd-3");
+      expect(current.trading.history[0].amm?.flow.model).toBe(CURRENT_TRADE_MODEL);
     }
     expect(current.trading.revision).toBe(8);expect(current.trading.cash).toBeCloseTo(492,2);
     expect((await read(a)).studio.coins.some(x=>x.id===coin.id)).toBe(false);

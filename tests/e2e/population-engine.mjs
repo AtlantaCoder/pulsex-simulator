@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 const seed='qa-v16-population',count=120,end=220,first=40,expectedRoster=336;
 assert.equal(NPC_ROSTER_SIZE,expectedRoster);
-const e=createMarket(seed,{count}).seek(end),begin=performance.now(),snap=e.snapshot(),coldMs=performance.now()-begin;
+const e=createMarket(seed,{count,model:'crowd-3'}).seek(end),begin=performance.now(),snap=e.snapshot(),coldMs=performance.now()-begin;
 const pop=snap.npcPopulation;assert(pop&&pop.total===40320&&pop.perPool===336);
 assert.equal(snap.coins.length,120);
 const ids=new Set(),execIDs=new Set(),goalTypes=new Map(),styles=new Set(),actorIds10=new Set(),actorIds60=new Set(),actorIndices=new Set(),bothSides=new Set();
@@ -43,16 +43,16 @@ for(const [i,c] of snap.coins.entries()){
 assert.equal(positiveFunding,40320);assert.equal(ids.size,40320);assert(actorIndices.has(335)&&highIDFills>0&&bothSides.size>0&&execIDs.size>10000&&goalTypes.size>1&&styles.size>1);
 assert.equal(pop.active10s,actorIds10.size);assert.equal(pop.active60s,actorIds60.size);
 const cumulative=performance.now()-begin;
-const repeated=createMarket(seed,{count}).seek(end);const representative=snap.coins.find(c=>c.npcActive60s>50);assert(representative);
+const repeated=createMarket(seed,{count,model:'crowd-3'}).seek(end);const representative=snap.coins.find(c=>c.npcActive60s>50);assert(representative);
 const tap=e.fills(representative.id,EPOCH+end-59,EPOCH+end+1,50000);assert.equal(hash(repeated.fills(representative.id,EPOCH+end-59,EPOCH+end+1,50000)),hash(tap));
 assert.deepEqual(repeated.detail(representative.id).participants.map(n=>[n.id,n.cash,n.tokens,n.profile,n.memory]),e.detail(representative.id).participants.map(n=>[n.id,n.cash,n.tokens,n.profile,n.memory]));
 // Verify the real prior wallet & exact historical crowd-2 model independently.
 const old=JSON.parse(await readFile('engine/fixtures/v15-population-qa.json','utf8'));assert(isTradeAccount(old.account)&&isStudioState(old.studio));
 const prev=createMarket(old.seed,{count:old.count,model:'crowd-2'}).setStudio(old.studio).setPlayerFlow(old.account.marketFlow).seek(old.tick);assert.equal(prev.detail(old.studio.coins[0].id).participants.length,72);assert.deepEqual(prev.coin(old.studio.coins[0].id),old.oldMarketAtFixture);
 const upgraded=createMarket(old.seed,{count:old.count}).setStudio(old.studio).setPlayerFlow(old.account.marketFlow).seek(old.tick),coin=upgraded.coin(old.studio.coins[0].id);assert.equal(upgraded.detail(coin.id).participants.length,336);
-const next=applyTrade(old.account,{id:'qa-v16-new-fill',revision:old.account.revision,coinId:coin.id,side:'buy',amount:3},coin,EPOCH+old.tick);assert(isTradeAccount(next)&&next.cash===old.account.cash-3);assert.equal(next.history[0].amm.flow.model,'crowd-3');assert.deepEqual(next.history.slice(1),old.account.history);assert.deepEqual(next.guestGrant,old.account.guestGrant);
+const next=applyTrade(old.account,{id:'qa-v16-new-fill',revision:old.account.revision,coinId:coin.id,side:'buy',amount:3},coin,EPOCH+old.tick);assert(isTradeAccount(next)&&next.cash===old.account.cash-3);assert.equal(next.history[0].amm.flow.model,'crowd-4');assert.deepEqual(next.history.slice(1),old.account.history);assert.deepEqual(next.guestGrant,old.account.guestGrant);
 // Risk is an outcome of the fictional engine, not a command to steal funds.
-let risk, riskMarket=createMarket('qa-failure-case',{count:24});
+let risk, riskMarket=createMarket('qa-failure-case',{count:24,model:'crowd-3'});
 for(let t=0;t<=1000&&!risk;t+=30){const s=riskMarket.seek(t).snapshot();const c=s.coins.find(c=>c.failure?.kind==='liquidity-loss'&&c.failure?.phase==='resolved');if(c)risk={id:c.id,tick:t,...c.failure}}
 assert(risk&&typeof risk.explanation==='string'&&risk.explanation.length>0);
 const rt=risk.time-EPOCH,riskCoin=riskMarket.seek(rt).coin(risk.id);assert(riskCoin&&riskCoin.failure);

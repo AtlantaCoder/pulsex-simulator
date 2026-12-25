@@ -1,0 +1,235 @@
+{
+  "seed": "qa-v17-fictional-risk",
+  "count": 18,
+  "classification": [
+    {
+      "text": "Россия",
+      "topic": "world",
+      "labels": [
+        "Russia"
+      ]
+    },
+    {
+      "text": "Japan",
+      "topic": "world",
+      "labels": [
+        "Japan"
+      ]
+    },
+    {
+      "text": "USA",
+      "topic": "world",
+      "labels": [
+        "United States"
+      ]
+    },
+    {
+      "text": "China",
+      "topic": "world",
+      "labels": [
+        "China"
+      ]
+    },
+    {
+      "text": "Germany",
+      "topic": "world",
+      "labels": [
+        "Germany"
+      ]
+    },
+    {
+      "text": "India",
+      "topic": "world",
+      "labels": [
+        "India"
+      ]
+    },
+    {
+      "text": "United States",
+      "topic": "world",
+      "labels": [
+        "United States"
+      ]
+    },
+    {
+      "text": "United Kingdom",
+      "topic": "world",
+      "labels": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "text": "Fictional election in Japan",
+      "topic": "politics",
+      "labels": [
+        "Japan"
+      ]
+    },
+    {
+      "text": "Вымышленная политика и выборы в России",
+      "topic": "politics",
+      "labels": [
+        "Russia",
+        "Political figure reference"
+      ]
+    }
+  ],
+  "publishedContext": {
+    "topic": "politics",
+    "labels": [
+      "Japan",
+      "Political figure reference"
+    ]
+  },
+  "fictionalNewsContext": {
+    "topic": "politics",
+    "labels": [
+      "Germany"
+    ]
+  },
+  "affectedPools": 20,
+  "immediateAwareness": 6720,
+  "rosterPerPool": 336,
+  "actualComparisons": [
+    {
+      "name": "dump",
+      "allFills": 160,
+      "actualBuys": 78,
+      "actualSells": 82,
+      "actualTaggedFills": 80,
+      "taggedBuys": 38,
+      "taggedSells": 42,
+      "distinctTaggedNPCs": 76,
+      "finalMark": 0.07313486451426203,
+      "actualExecutionSHA256": "837d7c2f7b87db9d9b52e849a25762f60381062ca0d16b951bc344b9bada91ea"
+    },
+    {
+      "name": "pump",
+      "allFills": 163,
+      "actualBuys": 79,
+      "actualSells": 84,
+      "actualTaggedFills": 83,
+      "taggedBuys": 39,
+      "taggedSells": 44,
+      "distinctTaggedNPCs": 79,
+      "finalMark": 0.0721576075157122,
+      "actualExecutionSHA256": "84478339a4d15c74804da81c98f8afa700b911f2fe94fc0988dc1b5c34e275f3"
+    },
+    {
+      "name": "control",
+      "allFills": 139,
+      "actualBuys": 68,
+      "actualSells": 71,
+      "actualTaggedFills": 0,
+      "taggedBuys": 0,
+      "taggedSells": 0,
+      "distinctTaggedNPCs": 0,
+      "finalMark": 0.0724498237480877,
+      "actualExecutionSHA256": "20f1323023891421413d3e086998a5222703f664fa7c3da9fd5c014c448994d5"
+    }
+  ],
+  "additionalPredeterminedSeedComparisons": [
+    {
+      "seed": "qa-v17-neutral-2",
+      "actualExecutionDiffers": true,
+      "comparisons": [
+        {
+          "kind": "dump",
+          "fills": 284,
+          "sells": 116,
+          "mark": 0.0760419012826825,
+          "executionSHA256": "4bf63fa20389c40631b7da4b47e81b64ba1dab4809fda49f0d36db737a20bba6"
+        },
+        {
+          "kind": "pump",
+          "fills": 289,
+          "sells": 116,
+          "mark": 0.07604002376923714,
+          "executionSHA256": "6a3f00f386e9eb42ba7b5f72fc48199866529a63ce1c311e17532af1090e5ebf"
+        },
+        {
+          "kind": "control",
+          "fills": 260,
+          "sells": 106,
+          "mark": 0.07620787817117744,
+          "executionSHA256": "07196c279893cd6aca6c1230d46d7845bea8877d59cbe21b68e3a71c2be8c723"
+        }
+      ]
+    },
+    {
+      "seed": "qa-v17-neutral-3",
+      "actualExecutionDiffers": true,
+      "comparisons": [
+        {
+          "kind": "dump",
+          "fills": 368,
+          "sells": 161,
+          "mark": 0.059227231487462347,
+          "executionSHA256": "16f2d2fe0f0cffe855b82815c198e7a51bceee0f783605f53e7998e9159364f1"
+        },
+        {
+          "kind": "pump",
+          "fills": 371,
+          "sells": 161,
+          "mark": 0.059333968382641405,
+          "executionSHA256": "1adb27ec6aa89080a715f30193637ed4d6449e16e3a2e54a3f9e397ea03352c4"
+        },
+        {
+          "kind": "control",
+          "fills": 348,
+          "sells": 151,
+          "mark": 0.05906550263435392,
+          "executionSHA256": "804e635b6f50c0d2f1a242f92d73001509a6ea10d83249488b2ecbfa7c816b4a"
+        }
+      ]
+    },
+    {
+      "seed": "qa-v17-neutral-4",
+      "actualExecutionDiffers": true,
+      "comparisons": [
+        {
+          "kind": "dump",
+          "fills": 283,
+          "sells": 120,
+          "mark": 0.08249967894128044,
+          "executionSHA256": "a0cb061c2f6ba6e91ba75b7366099b514eca214bacc87b062d93be3830fcbccc"
+        },
+        {
+          "kind": "pump",
+          "fills": 285,
+          "sells": 122,
+          "mark": 0.08239661462232244,
+          "executionSHA256": "da724c9114d46fe62a3076ffd4b794c5b258a084ca54627288a1569c685c2622"
+        },
+        {
+          "kind": "control",
+          "fills": 266,
+          "sells": 113,
+          "mark": 0.08312322715983182,
+          "executionSHA256": "cc777725c84470d7266017cd69d9ebb18d811b2ad80a41f2629fa9cfc7b4eee4"
+        }
+      ]
+    }
+  ],
+  "distinctNPCStances": [
+    "observe",
+    "curious"
+  ],
+  "distinctPerceptionValues": 17,
+  "actualBarsChecked": 89,
+  "sameTickMarkAndFundsUnchanged": true,
+  "prePublicationTapeUnchanged": true,
+  "sharedCooldown120": true,
+  "sharedLimit16": true,
+  "directionCollisionRejected": true,
+  "expiry90": true,
+  "privateIsolation": true,
+  "countryLabelNeutrality": {
+    "equalActualExecutions": 1163,
+    "equalNPCPerceptionAndStance": 336
+  },
+  "exactOldCrowd3Tape": true,
+  "oldLedgerAndBonusPreservedAfterNewFill": true,
+  "elapsedAuditMs": 333.540626,
+  "method": "Seeded fictional game model, no real-world claims, nationality targeting, live markets or external activity; not a physical-device speed measurement."
+}

@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 import {durableTick} from './durable-tick';
-import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, V15_GUEST_STUDIO_KEY, V142_GUEST_STUDIO_KEY, V141_GUEST_STUDIO_KEY, LEGACY_GUEST_STUDIO_KEY, migrateGuestStudio, readGuestStudio } from './guest-studio';
+import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, V16_GUEST_STUDIO_KEY, V15_GUEST_STUDIO_KEY, V142_GUEST_STUDIO_KEY, V141_GUEST_STUDIO_KEY, LEGACY_GUEST_STUDIO_KEY, migrateGuestStudio, readGuestStudio } from './guest-studio';
 import { initialStudioState, appendStudioCoin, appendStudioPost, appendStudioAttention, validateCoinDraft, validatePostDraft, type StudioState } from '@engine';
 import { offlineEdition } from './edition';
-import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, V15_GUEST_TRADE_KEY, V142_GUEST_TRADE_KEY, V141_GUEST_TRADE_KEY, V14_GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
+import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, V16_GUEST_TRADE_KEY, V15_GUEST_TRADE_KEY, V142_GUEST_TRADE_KEY, V141_GUEST_TRADE_KEY, V14_GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
 import type { TradeOrder, TradeFill, TradeAccount } from '../../engine/src/trade-types';
 import { createMarket, EPOCH, type MarketSnapshot } from '@engine';
 import { safeGet, safeSet, type Lang } from './shared';
@@ -231,7 +231,7 @@ export function connectWorld() {
   const migrate=()=>{void Promise.allSettled([migrateGuestAccount(),migrateGuestStudio()]).then(syncGuest);};
   const guestStorage = (event:StorageEvent) => {
     if(!get().user){
-      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY||event.key===V14_GUEST_TRADE_KEY||event.key===LEGACY_GUEST_STUDIO_KEY||event.key===V141_GUEST_TRADE_KEY||event.key===V141_GUEST_STUDIO_KEY||event.key===V142_GUEST_STUDIO_KEY||event.key===V142_GUEST_TRADE_KEY||event.key===V15_GUEST_TRADE_KEY||event.key===V15_GUEST_STUDIO_KEY)migrate();
+      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY||event.key===V14_GUEST_TRADE_KEY||event.key===LEGACY_GUEST_STUDIO_KEY||event.key===V141_GUEST_TRADE_KEY||event.key===V141_GUEST_STUDIO_KEY||event.key===V142_GUEST_STUDIO_KEY||event.key===V142_GUEST_TRADE_KEY||event.key===V15_GUEST_TRADE_KEY||event.key===V15_GUEST_STUDIO_KEY||event.key===V16_GUEST_STUDIO_KEY||event.key===V16_GUEST_TRADE_KEY)migrate();
       else if(event.key===GUEST_TRADE_KEY||event.key===GUEST_STUDIO_KEY||event.key===null)syncGuest();
     }
   };
@@ -517,7 +517,7 @@ function localMutation(p: Progress, m: Mutation): Progress {
 }
 let queue: Promise<unknown> = Promise.resolve();
 export function mutate(m: Mutation): Promise<boolean> {
-  if(m.action==='createToken'||m.action==='publishNews'||m.action==='pump')return submitStudio(m,get().user?.id||'guest').then(r=>Boolean(r.id));
+  if(m.action==='createToken'||m.action==='publishNews'||m.action==='pump'||m.action==='dump')return submitStudio(m,get().user?.id||'guest').then(r=>Boolean(r.id));
   if(m.action==='trade') return submitTrade(m,get().user?.id||'guest').then(r=>Boolean(r.fill));
   const expected = get().user?.id || 'guest';
   const run = async () => {
@@ -604,7 +604,7 @@ export function submitTrade(order:TradeOrder, expected:string):Promise<TradeResu
   const result=queue.then(run,run); queue=result; return result;
 }
 
-type StudioMutation=Extract<Mutation,{action:'createToken'|'publishNews'|'pump'}>;
+type StudioMutation=Extract<Mutation,{action:'createToken'|'publishNews'|'pump'|'dump'}>;
 export function submitStudio(m:StudioMutation, expected:string):Promise<{id?:string;error?:string}> {
   const epoch=authEpoch, same=()=>epoch===authEpoch&&(get().user?.id||'guest')===expected;
   const run=async()=>{
@@ -625,9 +625,9 @@ export function submitStudio(m:StudioMutation, expected:string):Promise<{id?:str
             if(!state.coins.some(c=>c.requestId===m.requestId)&&snap.coins.some(c=>c.ticker.toUpperCase()===ticker.trim().toUpperCase()))throw Error('CONFLICT');
             return appendStudioCoin(state,{name,ticker,description,theme},meta);
           }
-          if(m.action==='pump'){
+          if(m.action==='pump'||m.action==='dump'){
             if(!state.attention?.some(p=>p.requestId===m.requestId)&&!snap.coins.some(c=>c.id===m.coinId))throw Error('NOT_FOUND');
-            return appendStudioAttention(state,{coinId:m.coinId},meta);
+            return appendStudioAttention(state,{coinId:m.coinId,...(m.action==='dump'?{kind:'dump' as const}:{})},meta);
           }
           if(!state.posts.some(p=>p.requestId===m.requestId)&&!snap.coins.some(c=>c.id===m.coinId))throw Error('NOT_FOUND');
           const {title,body,coinId,kind}=validatePostDraft(m);

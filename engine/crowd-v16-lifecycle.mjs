@@ -1,6 +1,6 @@
 import {createMarket,EPOCH,NPC_ROSTER_SIZE} from './src/index.ts';
 import {writeFileSync} from 'node:fs';
-const seed='pulsex-lab-01',count=120,e=createMarket(seed,{count}),initial=e.snapshot(),indices=[0,5,11,18,24,32,41,53,64,78,95,119];
+const seed='pulsex-lab-01',count=120,e=createMarket(seed,{count,model:'crowd-3'}),initial=e.snapshot(),indices=[0,5,11,18,24,32,41,53,64,78,95,119];
 const start=performance.now(),runs=[];
 for(const lane of indices){
  const c=initial.coins[lane],end=c.listedUntil;

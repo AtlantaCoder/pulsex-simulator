@@ -3,3 +3,8 @@ services:
   db:
     ports:
       - "127.0.0.1:55432:5432"
+    # The production data network is internal; a separate development-only
+    # bridge gives the host-published loopback port a routable endpoint.
+    networks: [data, dev_db_host]
+networks:
+  dev_db_host: {}

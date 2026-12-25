@@ -1,0 +1,219 @@
+{
+  "commit": "6fddc31",
+  "seed": "qa-v17-old-ledger",
+  "count": 120,
+  "tick": 210,
+  "studio": {
+    "version": 1,
+    "coins": [
+      {
+        "name": "Fictional robot lab",
+        "ticker": "OLDLAB",
+        "description": "A wholly imaginary AI simulation",
+        "theme": "ai",
+        "id": "sc-00000000-0000-4000-8000-000000000001",
+        "seed": "qa-v17-old-ledger",
+        "createdTick": 10,
+        "requestId": "old-v16-sc-1",
+        "broadcastLaunch": true,
+        "contextual": true
+      }
+    ],
+    "posts": [
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "title": "Imaginary lab dispatch",
+        "body": "Entirely fictional private dispatch.",
+        "kind": "fake",
+        "id": "sn-00000000-0000-4000-8000-000000000002",
+        "seed": "qa-v17-old-ledger",
+        "createdTick": 30,
+        "requestId": "old-v16-sn-2",
+        "broadcast": true,
+        "contextual": true
+      }
+    ],
+    "attention": [
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "id": "sw-00000000-0000-4000-8000-000000000003",
+        "seed": "qa-v17-old-ledger",
+        "createdTick": 70,
+        "requestId": "old-v16-sw-3"
+      }
+    ]
+  },
+  "account": {
+    "version": 1,
+    "guestGrant": {
+      "id": "studio-owner-1000",
+      "cents": 100000,
+      "afterRevision": 0
+    },
+    "revision": 2,
+    "cash": 1480.48,
+    "realized": 0.49,
+    "fees": 0.13,
+    "positions": [
+      {
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "ticker": "OLDLAB",
+        "quantity": 290.01853,
+        "cost": 20.01
+      }
+    ],
+    "history": [
+      {
+        "id": "old-v16-sell",
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "side": "sell",
+        "amount": 290.018529,
+        "revision": 2,
+        "ticker": "OLDLAB",
+        "time": 1773849700,
+        "referencePrice": 0.07092483272160137,
+        "price": 0.07079724453429934,
+        "quantity": 290.018529,
+        "gross": 20.53,
+        "fee": 0.05,
+        "impactBps": 18,
+        "cashDelta": 20.48,
+        "realized": 0.49,
+        "amm": {
+          "baseReserve": 160928.00713975093,
+          "quoteReserve": 11413.791986607506,
+          "flow": {
+            "id": "old-v16-sell",
+            "coinId": "sc-00000000-0000-4000-8000-000000000001",
+            "time": 1773849700,
+            "side": "sell",
+            "factor": 0.9982010787702122,
+            "quantity": 290.018529,
+            "notional": 20.532512717090782,
+            "price": 0.07079724453429934,
+            "model": "crowd-3"
+          }
+        }
+      },
+      {
+        "id": "old-v16-buy",
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "side": "buy",
+        "amount": 40,
+        "revision": 1,
+        "ticker": "OLDLAB",
+        "time": 1773849655,
+        "referencePrice": 0.06858155772680856,
+        "price": 0.06882318868209668,
+        "quantity": 580.037059,
+        "gross": 39.92,
+        "fee": 0.08,
+        "impactBps": 35,
+        "cashDelta": -40,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 165210.62008203455,
+          "quoteReserve": 11330.40167823789,
+          "flow": {
+            "id": "old-v16-buy",
+            "coinId": "sc-00000000-0000-4000-8000-000000000001",
+            "time": 1773849655,
+            "side": "buy",
+            "factor": 1.003523264319114,
+            "quantity": 580.037059,
+            "notional": 39.91999995416544,
+            "price": 0.06882318868209668,
+            "model": "crowd-3"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "old-v16-buy",
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "time": 1773849655,
+        "side": "buy",
+        "factor": 1.003523264319114,
+        "quantity": 580.037059,
+        "notional": 39.91999995416544,
+        "price": 0.06882318868209668,
+        "model": "crowd-3"
+      },
+      {
+        "id": "old-v16-sell",
+        "coinId": "sc-00000000-0000-4000-8000-000000000001",
+        "time": 1773849700,
+        "side": "sell",
+        "factor": 0.9982010787702122,
+        "quantity": 290.018529,
+        "notional": 20.532512717090782,
+        "price": 0.07079724453429934,
+        "model": "crowd-3"
+      }
+    ]
+  },
+  "oldMarketAtFixture": {
+    "id": "sc-00000000-0000-4000-8000-000000000001",
+    "name": "Fictional robot lab",
+    "ticker": "OLDLAB",
+    "npcCount": 336,
+    "npcActive10s": 68,
+    "npcActive60s": 264,
+    "topic": "ai",
+    "creator": "player",
+    "description": "A wholly imaginary AI simulation",
+    "studioTheme": "ai",
+    "avatarSeed": 1648741139,
+    "color": "#ec959c",
+    "stage": "new",
+    "listedAt": 1773849610,
+    "listedUntil": 1774454409,
+    "price": 0.06792456911351624,
+    "marketCap": 67924.56911351625,
+    "liquidity": 22282.690912625396,
+    "volume": 31723.801748226044,
+    "supply": 1000000,
+    "baseReserve": 164025.26510978915,
+    "quoteReserve": 11141.345456312698,
+    "buys5m": 1105,
+    "sells5m": 849,
+    "volume5m": 31723.801748226044,
+    "buys10s": 38,
+    "sells10s": 30,
+    "volume10s": 1115.4223350743669,
+    "marketTime": 1773849810,
+    "lastTradeTime": 1773849810,
+    "holders": 336,
+    "changePct": 35.85,
+    "devPct": 10.84,
+    "topPct": 13.43,
+    "botPct": 8.3,
+    "risk": 10,
+    "signals": [],
+    "sparkline": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.062399905458125335,
+      0.06978158887681199,
+      0.07397174173108904,
+      0.07226273953110003,
+      0.06831827526137733,
+      0.06736921879919473,
+      0.06455608100258543,
+      0.06625066043687076,
+      0.06656129023496266,
+      0.06792456911351624
+    ],
+    "newsIds": [
+      "launch:sc-00000000-0000-4000-8000-000000000001",
+      "sn-00000000-0000-4000-8000-000000000002",
+      "sw-00000000-0000-4000-8000-000000000003"
+    ]
+  },
+  "verifiedOldRoster": 336,
+  "oldMarketFillCount": 783,
+  "oldMarketFillSHA256": "67d362dd57334519744f24c44ff671b202cb68c2265e286f8550026f9a7aaf8c"
+}

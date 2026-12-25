@@ -1,8 +1,8 @@
-import {npcInterests} from './studio-context';
+import {npcInterests,npcExpertise} from './studio-context';
 import type {NewsBus} from './news-bus';
-import {STUDIO_NEWS_DURATION,type StudioEvent,type StudioTheme} from './studio';
-import type {MarketPrint,PlayerMarketFlow,Scenario,NPC,MarketModel} from './types';
-import {actorNames,cnActorNames,roles,crowdProfiles} from './content';
+import {STUDIO_NEWS_DURATION,type StudioEvent,type StudioTheme,type StudioContext} from './studio';
+import type {MarketPrint,PlayerMarketFlow,Scenario,NPC,MarketModel,NPCAnalysis} from './types';
+import {actorNames,cnActorNames,roles,crowdProfiles,analysisCaptions} from './content';
 
 // Synthetic, self-contained participants. No real-world orders or feeds.
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
@@ -10,11 +10,11 @@ function mix(n:number){n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),
 const u=(v:number)=>mix(v)/4294967296;
 export const markPrice=(raw:number)=>raw;
 function upper<T>(a:readonly T[],x:number,key:(v:T)=>number){let l=0,r=a.length;while(l<r){const m=(l+r)>>>1;if(key(a[m])<=x)l=m+1;else r=m}return l}
-export interface TapeSpec {model?:MarketModel;id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number;theme?:'cn';demandWave?:boolean;waveStart?:number;waveEnd?:number;studioQuote?:number;studioPosts?:readonly StudioEvent[];topic?:StudioTheme;newsBus?:NewsBus}
+export interface TapeSpec {model?:MarketModel;id:string;h:number;born:number;period:number;base:number;supply:number;liq:number;attention:number;community:number;auto:number;control:number;weights:number[];scenario:Scenario;anomaly:boolean;category:number;event:number;correction:number;phase:number;theme?:'cn';demandWave?:boolean;waveStart?:number;waveEnd?:number;studioQuote?:number;studioPosts?:readonly StudioEvent[];topic?:StudioTheme;context?:StudioContext;newsBus?:NewsBus}
 export const NPC_ROSTER_SIZE=336, LEGACY_NPC_ROSTER_SIZE=72;
 const LEGACY_MAX_ATTEMPTS=224, MAX_ATTEMPTS=640, STRIDE=5;
 const EPS=1e-12;
-type Agent={interests?:StudioTheme[];role:number;risk:number;style:number;cash:number;tokens:number;cost:number;buys:number;sells:number;last:number;next:number;temper:number;patience:number;commitment:number;capital:number;initialCash:number;initialTokens:number;initialCost:number;mark:number};
+type Agent={interests?:StudioTheme[];expertise?:StudioTheme[];realized:number;role:number;risk:number;style:number;cash:number;tokens:number;cost:number;buys:number;sells:number;last:number;next:number;temper:number;patience:number;commitment:number;capital:number;initialCash:number;initialTokens:number;initialCost:number;mark:number};
 type Range={high:number;low:number;first?:number;last?:number};
 type Window={start:number;end:number;y:number;k:number;wave:boolean;openMark:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number;times:Uint32Array;cooldown:Uint8Array;storyReacts:Uint8Array;owners:Int16Array;values:Float64Array;buyPrefix:Uint16Array;holderPrefix:Uint16Array;shares:Float32Array;range?:Range};
 export type TapeState={time:number;x:number;y:number;price:number;volume:number;buys:number;sells:number;last:number;holders:number;devPct:number;topPct:number;botPct:number};
@@ -41,7 +41,7 @@ function roster(s:TapeSpec,x:number,y:number,extreme:boolean,size:number,modern:
   const cap=whale*(.35+1.5*u(seed+13));
   const owned=role===2||role===3||role===0||u(seed+17)<.38?whale*(.04+u(seed+19)):0;
   weights+=owned;capital+=cap;
-  agents.push({role,risk,style,cash:cap,tokens:owned,cost:0,buys:0,sells:0,last:s.born-1,next:s.born,temper,patience,commitment,capital:0,initialCash:0,initialTokens:0,initialCost:0,mark:s.base});
+  agents.push({role,risk,style,realized:0,cash:cap,tokens:owned,cost:0,buys:0,sells:0,last:s.born-1,next:s.born,temper,patience,commitment,capital:0,initialCash:0,initialTokens:0,initialCost:0,mark:s.base});
  }
  for(const a of agents){
   a.cash=y*(s.demandWave?13:extreme?18:6.5)*a.cash/capital;
@@ -55,6 +55,29 @@ function concentration(agents:Agent[],sorted:number[],supply:number){
  let dev=0,bot=0,holders=0;for(const a of agents){if(a.tokens>EPS)holders++;if(a.role===3)dev+=a.tokens;if(a.role===5||a.role===6||a.role===8)bot+=a.tokens}
  let top=0;for(let i=0;i<Math.min(5,sorted.length);i++)top+=agents[sorted[i]].tokens;
  return {holders,devPct:100*dev/supply,topPct:100*Math.max(top,dev)/supply,botPct:100*bot/supply};
+}
+type EvidenceRead={risk:number;confidence:number;matched:boolean;flags:number};
+const E_THIN=1,E_CONCENTRATION=2,E_YOUNG=4,E_EXPOSURE=8,E_BASIS=16,E_EXPERTISE=32,E_UNCERTAIN=64,E_CAUTION=128,E_NEWS=256;
+/** Fiction-only heuristic grounded in observed state, not facts about names,
+ * countries, people, or future returns. Individual expertise changes attention,
+ * never assigns a directional prediction just because of a label. */
+function readEvidence(s:TapeSpec,expertise:StudioTheme[],story:StudioEvent|undefined,at:number,
+ poolY:number,initialY:number,topPct:number,exposure:number,basisChange:number,ownRealized:number,capital:number,riskTolerance:number):EvidenceRead{
+ const subject=story?.topic??s.topic??'classic',matched=subject!=='classic'&&expertise.includes(subject);
+ const relatedLabel=!!story?.context?.labels.length&&!!s.context?.labels.some(label=>story.context!.labels.includes(label));
+ const young=clamp(1-(at-s.born)/120,0,1),thin=clamp(1-poolY/Math.max(initialY,EPS),0,1),concentration=clamp((topPct-24)/65,0,1);
+ const uncertainty=story?.kind==='fake'||story?.kind==='rumor'?0.38:story?.kind==='debunk'?.18:0;
+ const exercise=story?.scenarioKind==='risk-wave'?.32:0;
+ const drawdown=clamp(-basisChange/2,0,1),experience=clamp(ownRealized/Math.max(capital,EPS),-.8,.8);
+ const confidence=clamp(.53+(matched?.20:0)+(relatedLabel?.08:0)-.16*thin-.14*concentration-.13*young-uncertainty-.18*exercise+.07*experience,.06,.94);
+ const risk=clamp(.13+.29*thin+.22*concentration+.12*young+.16*exposure+.12*drawdown+.19*uncertainty+exercise-.08*riskTolerance-.10*confidence,.03,.97);
+ const flags=(thin>.22?E_THIN:0)|(concentration>.20?E_CONCENTRATION:0)|(young>.30?E_YOUNG:0)|(exposure>.35?E_EXPOSURE:0)|(Math.abs(basisChange)>.1||Math.abs(experience)>.02?E_BASIS:0)|(matched?E_EXPERTISE:0)|(uncertainty?E_UNCERTAIN:0)|(exercise?E_CAUTION:0)|(story?E_NEWS:0);
+ return {risk,confidence,matched,flags};
+}
+function explainEvidence(read:EvidenceRead,at:number):NPCAnalysis{
+ const labels:string[]=[];
+ for(const [flag,label] of [[E_CAUTION,analysisCaptions.caution],[E_UNCERTAIN,analysisCaptions.uncertainty],[E_THIN,analysisCaptions.thin],[E_CONCENTRATION,analysisCaptions.concentration],[E_YOUNG,analysisCaptions.young],[E_EXPOSURE,analysisCaptions.exposure],[E_BASIS,analysisCaptions.basis],[E_EXPERTISE,analysisCaptions.expertise],[E_NEWS,analysisCaptions.awareness]] as const)if(read.flags&flag)labels.push(label);
+ return {riskPerception:Math.round(read.risk*100),confidence:Math.round(read.confidence*100),stance:read.risk>.52?'cautious':read.confidence>.64?'curious':'observe',evidence:labels.length?labels.slice(0,6):[analysisCaptions.ordinary],asOf:at};
 }
 function activityRate(q:number){
  if(q<.18)return .035+.12*q/.18;
@@ -77,7 +100,7 @@ export class CausalTape {
  // The most recent window is often only partly observable. Keep one compact
  // pre-window checkpoint to regenerate its tail after a newly authored event.
  private readonly tailAgents:Float64Array;
- private readonly rosterSize:number;private readonly modern:boolean;
+ private readonly rosterSize:number;private readonly modern:boolean;private readonly enhanced:boolean;
  private readonly ranks:Uint16Array;private opportunities=0;private tailOpportunities=0;
  private readonly seen:Uint8Array;
  private participantMemo?:{tick:number;bus?:NewsBus;value:NPC[]};
@@ -86,7 +109,7 @@ export class CausalTape {
  private captureTail(){
   this.tailOpportunities=this.opportunities;
   this.tailState=[this.y,this.k,this.lpX,this.lpY,this.turnover,this.buys,this.sells,this.last,this.lastPrice,this.counts.holders,this.counts.devPct,this.counts.topPct,this.counts.botPct];
-  for(let i=0;i<this.rosterSize;i++){const a=this.agents[i],j=i*8;this.tailAgents[j]=a.cash;this.tailAgents[j+1]=a.tokens;this.tailAgents[j+2]=a.cost;this.tailAgents[j+3]=a.buys;this.tailAgents[j+4]=a.sells;this.tailAgents[j+5]=a.last;this.tailAgents[j+6]=a.next;this.tailAgents[j+7]=a.mark}
+  for(let i=0;i<this.rosterSize;i++){const a=this.agents[i],j=i*9;this.tailAgents[j]=a.cash;this.tailAgents[j+1]=a.tokens;this.tailAgents[j+2]=a.cost;this.tailAgents[j+3]=a.buys;this.tailAgents[j+4]=a.sells;this.tailAgents[j+5]=a.last;this.tailAgents[j+6]=a.next;this.tailAgents[j+7]=a.mark;this.tailAgents[j+8]=a.realized}
  }
  /** Return false only for older-window retrospective updates (rebuild needed).
   * Existing prepublication windows are immutable and can be reused. */
@@ -95,7 +118,7 @@ export class CausalTape {
   if(tick<w.start||!this.tailState)return false;
   const [y,k,lpX,lpY,turnover,buys,sells,last,lastPrice,holders,devPct,topPct,botPct]=this.tailState;
   this.y=y;this.k=k;this.lpX=lpX;this.lpY=lpY;this.turnover=turnover;this.buys=buys;this.sells=sells;this.last=last;this.lastPrice=lastPrice;
-  this.opportunities=this.tailOpportunities;this.participantMemo=undefined;this.counts={holders,devPct,topPct,botPct};for(let i=0;i<this.rosterSize;i++){const a=this.agents[i],j=i*8;a.cash=this.tailAgents[j];a.tokens=this.tailAgents[j+1];a.cost=this.tailAgents[j+2];a.buys=this.tailAgents[j+3];a.sells=this.tailAgents[j+4];a.last=this.tailAgents[j+5];a.next=this.tailAgents[j+6];a.mark=this.tailAgents[j+7]}
+  this.opportunities=this.tailOpportunities;this.participantMemo=undefined;this.counts={holders,devPct,topPct,botPct};for(let i=0;i<this.rosterSize;i++){const a=this.agents[i],j=i*9;a.cash=this.tailAgents[j];a.tokens=this.tailAgents[j+1];a.cost=this.tailAgents[j+2];a.buys=this.tailAgents[j+3];a.sells=this.tailAgents[j+4];a.last=this.tailAgents[j+5];a.next=this.tailAgents[j+6];a.mark=this.tailAgents[j+7];a.realized=this.tailAgents[j+8]}
   this.ordered.sort((a,b)=>this.agents[b].tokens-this.agents[a].tokens||a-b);for(let i=0;i<this.rosterSize;i++)this.ranks[this.ordered[i]]=i;this.windows.pop();return true;
  }
  private readonly bounds:number[];private readonly agents:Agent[];private readonly ordered:number[];
@@ -103,8 +126,8 @@ export class CausalTape {
  private counts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly initialCounts:{holders:number;devPct:number;topPct:number;botPct:number};private readonly rank:number;private readonly extreme:boolean;private readonly size:number;
  constructor(readonly spec:TapeSpec,readonly epoch:number,private readonly marketPhase:number){
   const s=spec;this.born=s.born;this.end=s.born+s.period-1;
-  this.modern=s.model!=='crowd-2';this.rosterSize=this.modern?NPC_ROSTER_SIZE:LEGACY_NPC_ROSTER_SIZE;
-  this.tailAgents=new Float64Array(this.rosterSize*8);this.ranks=new Uint16Array(this.rosterSize);this.seen=new Uint8Array(this.rosterSize);
+  this.modern=s.model!=='crowd-2';this.enhanced=s.model!=='crowd-2'&&s.model!=='crowd-3';this.rosterSize=this.modern?NPC_ROSTER_SIZE:LEGACY_NPC_ROSTER_SIZE;
+  this.tailAgents=new Float64Array(this.rosterSize*9);this.ranks=new Uint16Array(this.rosterSize);this.seen=new Uint8Array(this.rosterSize);
   const q=clamp((s.liq-.15)/.8,0,1),poolFraction=.04+.415*q**2.6;
   this.initialX=s.studioQuote!==undefined?s.studioQuote/s.base:s.supply*poolFraction;this.initialY=s.studioQuote??this.initialX*s.base;
   this.y=this.initialY;this.k=this.initialX*this.y;this.last=s.born-1;this.lastPrice=s.base;
@@ -209,6 +232,16 @@ export class CausalTape {
     if(a.style===8){buy*=1+.18*Math.max(0,-recent);sell*=1+.14*Math.max(0,recent)}
     if(a.style===2){buy*=.84;sell*=.9+.20*Math.max(0,change)}
    }
+   let evidence:EvidenceRead|undefined;
+   if(this.enhanced){
+    const expertise=a.expertise??(a.expertise=npcExpertise(s.h,actor));
+    evidence=readEvidence(s,expertise,story,at,this.y,this.initialY,this.counts.topPct,exposure,change,a.realized,a.capital,a.risk);
+    // Different fictional tolerances and knowledge drive opposing reactions or
+    // abstention. Risk awareness is not an instruction to trade a real asset.
+    const restraint=clamp(evidence.risk-a.risk,-.8,.8);
+    buy*=clamp(.91+.14*evidence.confidence-.32*Math.max(0,restraint)+.12*(evidence.matched?1:0),.48,1.30);
+    sell*=clamp(.90+.28*Math.max(0,restraint)+.10*Math.max(0,change),.50,1.45);
+   }
    if(pump){buy=liquid?Math.max(.72,buy):0;sell*=.05}
    // An original fictional language-based community event changes attention,
    // not the price equation. Finite well-funded characters can make larger
@@ -236,6 +269,7 @@ export class CausalTape {
       threshold=clamp(threshold*(affinity?1.27:.68)*(related?1.13:1)*(skeptical?.66+.30*a.temper:1),.08,.94);
       contextWeight=(affinity?1.30:.57)*(related?1.12:1)*(skeptical?.65+.35*(1-a.patience):1);
      }
+     if(this.enhanced&&evidence){threshold=clamp(threshold*(evidence.matched?1.18:.82)*(.70+.45*evidence.confidence),.08,.94);contextWeight*=.72+.50*evidence.confidence}
      if(interested>=threshold)reaction=0;
      else reaction*= (linked?1:.16)*(story.kind==='fake'||story.kind==='rumor'?(.35+.65*a.temper):1)*contextWeight;
     }
@@ -247,6 +281,13 @@ export class CausalTape {
      const curiosity=clamp(.24+.54*a.temper-.25*a.patience+(role===1?.10:role===2?-.08:0),.12,.85);
      buy*=1+reaction*curiosity;
      sell*=1+reaction*(1-curiosity+.12*exposure);
+    }
+    else if(story.scenarioKind==='risk-wave'){
+     // Negative scenario is a simulation-only risk observation. Some curious
+     // characters remain interested, others reduce exposure or wait.
+     const caution=evidence?clamp(evidence.risk-a.risk+.45,.08,.92):clamp(a.patience,.08,.92);
+     buy*=clamp(1-reaction*caution+.12*reaction*(1-caution),.40,1.25);
+     sell*=1+reaction*(.32+.68*caution);
     }
     else if(story.kind==='debunk'){sell*=1+reaction;buy*=1-reaction*.30}
     else if(story.kind==='fake'||story.kind==='rumor'){buy*=1+reaction*(1-a.patience);sell*=1+reaction*a.patience}
@@ -272,7 +313,7 @@ export class CausalTape {
     const partial=stress?.35+.58*u(key+23):.06+.42*u(key+23)*(1.2-a.patience);
     const qty=Math.min(a.tokens*partial,baseX*cap,Math.max(0,Math.sqrt(this.k/minPrice)-baseX));
     if(qty>Math.max(EPS,baseX*1e-10)){newX=baseX+qty;newY=this.k/newX;quantity=newX-baseX;notional=this.y-newY}
-    if(quantity>EPS&&notional>EPS){const removed=a.tokens>0?a.cost*(quantity/a.tokens):0;a.tokens=Math.max(0,a.tokens-quantity);a.cost=Math.max(0,a.cost-removed);a.cash+=notional;a.sells++}
+    if(quantity>EPS&&notional>EPS){const removed=a.tokens>0?a.cost*(quantity/a.tokens):0;a.tokens=Math.max(0,a.tokens-quantity);a.cost=Math.max(0,a.cost-removed);a.cash+=notional;a.realized+=notional-removed;a.sells++}
    }
    if(!(quantity>EPS&&notional>EPS&&newY>0))continue;
    // Cooldown persists across window boundaries. Short-horizon characters can
@@ -339,17 +380,24 @@ export class CausalTape {
  participants(at:number):NPC[]{
   const t=Math.floor(Math.min(this.end,at));if(t>=this.born)this.windowAt(t);
   if(this.participantMemo?.tick===t&&this.participantMemo.bus===this.spec.newsBus)return this.participantMemo.value;
-  const a=this.agents.map(p=>({lastSide:null as 'buy'|'sell'|null,lastMark:null as number|null,cash:p.initialCash,tokens:p.initialTokens,cost:p.initialCost,buys:0,sells:0,last:null as number|null,next:this.born}));
+  const a=this.agents.map(p=>({realized:0,lastSide:null as 'buy'|'sell'|null,lastMark:null as number|null,cash:p.initialCash,tokens:p.initialTokens,cost:p.initialCost,buys:0,sells:0,last:null as number|null,next:this.born}));
   for(const w of this.windows){if(w.start>t)break;const n=indexAt(w.times,t-w.start);for(let i=0;i<n;i++){
    const id=Math.abs(w.owners[i])-1,b=a[id],quantity=w.values[i*STRIDE],notional=w.values[i*STRIDE+1];
    if(w.owners[i]>0){b.cash=Math.max(0,b.cash-notional);b.tokens+=quantity;b.cost+=notional;b.buys++}
-   else{b.cost=Math.max(0,b.cost*(1-quantity/b.tokens));b.tokens=Math.max(0,b.tokens-quantity);b.cash+=notional;b.sells++}b.last=w.start+w.times[i];b.next=b.last+w.cooldown[i];b.lastSide=w.owners[i]>0?'buy':'sell';b.lastMark=w.values[i*STRIDE+4];
+   else{const removed=b.tokens>0?b.cost*quantity/b.tokens:0;b.realized+=notional-removed;b.cost=Math.max(0,b.cost*(1-quantity/b.tokens));b.tokens=Math.max(0,b.tokens-quantity);b.cash+=notional;b.sells++}b.last=w.start+w.times[i];b.next=b.last+w.cooldown[i];b.lastSide=w.owners[i]>0?'buy':'sell';b.lastMark=w.values[i*STRIDE+4];
   }}
   const received=this.spec.newsBus?.receivedThrough(this.born,this.end,t);
   const contextual=received?.some(p=>p.contextual);
   const awareNews=received?.map(p=>({id:p.id,time:this.epoch+Math.max(this.born,p.createdTick)}));
+  const observed=this.enhanced?this.state(t):undefined,story=observed?this.storyAt(t+1):undefined;
   const value:NPC[]=a.map((b,i)=>{const p=this.agents[i],last=b.last,role=p.role;
-   return {...(this.modern?{profile:{...crowdProfiles[p.style],risk:Math.round(p.risk*100)},memory:{lastSide:b.lastSide,lastMark:b.lastMark,trades:b.buys+b.sells}}:{}),...(contextual?{interests:npcInterests(this.spec.h,i)}:{}),...(awareNews?.length?{awareNews}:{}),id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
+   const expertise=this.enhanced?(p.expertise??(p.expertise=npcExpertise(this.spec.h,i))):undefined;
+   let analysis:NPCAnalysis|undefined;
+   if(observed&&expertise){
+    const wealth=b.cash+b.tokens*observed.price,exposure=wealth>EPS?b.tokens*observed.price/wealth:0,basis=b.tokens>EPS?b.cost/b.tokens:observed.price,change=basis>EPS?clamp(Math.log(observed.price/basis),-3,3):0;
+    analysis=explainEvidence(readEvidence(this.spec,expertise,story,t,observed.y,this.initialY,observed.topPct,exposure,change,b.realized,p.capital,p.risk),this.epoch+t);
+   }
+   return {...(this.modern?{profile:{...crowdProfiles[p.style],risk:Math.round(p.risk*100),...(expertise?{expertise}:{})},memory:{lastSide:b.lastSide,lastMark:b.lastMark,trades:b.buys+b.sells,...(this.enhanced?{realized:b.realized}:{})}}:{}),...(analysis?{analysis}:{}),...(contextual?{interests:npcInterests(this.spec.h,i)}:{}),...(awareNews?.length?{awareNews}:{}),id:`${this.spec.id}:npc:${i}`,name:(this.spec.theme?cnActorNames:actorNames)[role]+(i<roles.length?'':` ${Math.floor(i/roles.length)+1}`),role:roles[role],...(this.spec.theme?{theme:this.spec.theme}:{}),avatarSeed:mix(this.spec.h+i*19),sharePct:100*b.tokens/this.spec.supply,cash:b.cash,tokens:b.tokens,costBasis:b.cost,buys:b.buys,sells:b.sells,lastTradeTime:last===null?null:last+this.epoch,state:last!==null&&t<b.next?'cooldown':b.tokens>EPS?'holding':'watching',initialCash:p.initialCash,initialTokens:p.initialTokens};});
   this.participantMemo={tick:t,bus:this.spec.newsBus,value};return value;
  }
 }

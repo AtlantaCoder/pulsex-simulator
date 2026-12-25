@@ -1,0 +1,296 @@
+{
+  "scope": "Six predetermined seeds, 3 canonical pools plus one custom fictional listing, true simulated swaps only. No price outcome guarantee; percentages are observations from these fictional samples, not prices or advice.",
+  "rows": [
+    {
+      "seed": "risk-context-01",
+      "control": {
+        "hash": "ab9c34df7f0b37b7e00919bb2b4c643c92e0e0903049ef000233aef167924901",
+        "fills": 890,
+        "buys": 561,
+        "sells": 329,
+        "tagged": 0,
+        "priceChangePct": -9.144090738196041
+      },
+      "pump": {
+        "hash": "028d138428108620acd031d021089803eb0cc2486ef7bf3ab56cb4f0943059c5",
+        "fills": 923,
+        "buys": 587,
+        "sells": 336,
+        "tagged": 505,
+        "priceChangePct": -8.919568529289146
+      },
+      "dump": {
+        "hash": "fd18691597a388b66534111e9ecbce4c57044b8bf87906a2ec5dee754859dc0b",
+        "fills": 901,
+        "buys": 561,
+        "sells": 340,
+        "tagged": 470,
+        "priceChangePct": -10.446475145827616
+      },
+      "other": {
+        "hash": "4042fed87b9214b15c4d23674ddb642d963ecbd54d2b84394cce7bf8aa621987",
+        "fills": 893,
+        "buys": 560,
+        "sells": 333,
+        "tagged": 0,
+        "priceChangePct": -10.537402968739663
+      },
+      "old": {
+        "hash": "3be651fb0958bdaa80edbd712108da629012afa9d5dbb7e13ae3fe98afde4b20",
+        "fills": 911,
+        "buys": 563,
+        "sells": 348,
+        "tagged": 0,
+        "priceChangePct": -8.19926794276058
+      },
+      "controlVsOldDifferent": true,
+      "countryThemeVsAI": true,
+      "pumpVsDumpDifferent": true,
+      "dumpVsControlDifferent": true
+    },
+    {
+      "seed": "risk-context-02",
+      "control": {
+        "hash": "432c7f5d4e7cae80bbca2845d2dc03af14c731744061b34d678ec23472f6157b",
+        "fills": 250,
+        "buys": 198,
+        "sells": 52,
+        "tagged": 0,
+        "priceChangePct": 12.958990608325438
+      },
+      "pump": {
+        "hash": "f680bc4824ede4dd3704d655622f4bf1ef83b6d02aa1f6b088367dca0c7e5eb3",
+        "fills": 265,
+        "buys": 208,
+        "sells": 57,
+        "tagged": 134,
+        "priceChangePct": 13.678001200775892
+      },
+      "dump": {
+        "hash": "247febc5b1c3f552ddfdc38998f15e3bef5ea7d79b67d1dbe98d93eb8d389a31",
+        "fills": 258,
+        "buys": 202,
+        "sells": 56,
+        "tagged": 123,
+        "priceChangePct": 13.718039056319409
+      },
+      "other": {
+        "hash": "6cecb48b21f8229d4262dc552ac2d9328b9836647f1dd14c92c11a5b562d4549",
+        "fills": 250,
+        "buys": 198,
+        "sells": 52,
+        "tagged": 0,
+        "priceChangePct": 13.52634727386437
+      },
+      "old": {
+        "hash": "4ca6e8df1eef171e083cfbdad1a35c9868f576e8fce189b2d3f16fdb1041e9ff",
+        "fills": 253,
+        "buys": 195,
+        "sells": 58,
+        "tagged": 0,
+        "priceChangePct": 11.476022924581475
+      },
+      "controlVsOldDifferent": true,
+      "countryThemeVsAI": true,
+      "pumpVsDumpDifferent": true,
+      "dumpVsControlDifferent": true
+    },
+    {
+      "seed": "risk-context-03",
+      "control": {
+        "hash": "3ac722290816cb559fbb12ad34049f14b0f191d603cb9770142a9b6dfbf6e53c",
+        "fills": 1082,
+        "buys": 722,
+        "sells": 360,
+        "tagged": 0,
+        "priceChangePct": 3.3101115765746814
+      },
+      "pump": {
+        "hash": "a1148236c6561a30c3a52b8969eb940b10838c9d7c2b355d4310e79deba45e84",
+        "fills": 1101,
+        "buys": 737,
+        "sells": 364,
+        "tagged": 547,
+        "priceChangePct": 4.846677796575483
+      },
+      "dump": {
+        "hash": "1c09d347fdb26ec6d1080d829164c331b5b4827c6fbaaf0424ec68a6579b9449",
+        "fills": 1084,
+        "buys": 717,
+        "sells": 367,
+        "tagged": 527,
+        "priceChangePct": 3.5402734606012176
+      },
+      "other": {
+        "hash": "8d7e38a99c3ef38ce52444e163c6e5db1f0879081a1ed58d3309a83afc204949",
+        "fills": 1081,
+        "buys": 719,
+        "sells": 362,
+        "tagged": 0,
+        "priceChangePct": 2.0376125534439016
+      },
+      "old": {
+        "hash": "e6c1dc084b786c7d4220be8300b20b0d2fcd8dd1031baafbceccdf8a609d66c6",
+        "fills": 1110,
+        "buys": 725,
+        "sells": 385,
+        "tagged": 0,
+        "priceChangePct": 5.13626945705894
+      },
+      "controlVsOldDifferent": true,
+      "countryThemeVsAI": true,
+      "pumpVsDumpDifferent": true,
+      "dumpVsControlDifferent": true
+    },
+    {
+      "seed": "risk-context-04",
+      "control": {
+        "hash": "2612e5c893d8d5df0791220554fa35fba6e3cd1e634fba9e600994e5b8cd9f36",
+        "fills": 938,
+        "buys": 572,
+        "sells": 366,
+        "tagged": 0,
+        "priceChangePct": 8.622384930661987
+      },
+      "pump": {
+        "hash": "7df9567d2003317981f27c13d0147df3fc58b32807b12725a46667fc3898dfa4",
+        "fills": 964,
+        "buys": 587,
+        "sells": 377,
+        "tagged": 470,
+        "priceChangePct": 11.62210441432543
+      },
+      "dump": {
+        "hash": "b2a680181b295e3bb605f99f81b904a0691811766b0fa54c10fe010064470c9a",
+        "fills": 941,
+        "buys": 569,
+        "sells": 372,
+        "tagged": 437,
+        "priceChangePct": 10.491812842272541
+      },
+      "other": {
+        "hash": "c3f5c99a14ddbb83468525d80c8617011723794d658502fcc990935e6af1b07d",
+        "fills": 932,
+        "buys": 568,
+        "sells": 364,
+        "tagged": 0,
+        "priceChangePct": 12.102284500939863
+      },
+      "old": {
+        "hash": "8409a06edf1b5ab63a385b1dfdadb0ec8c18ca4977e90ce4fb00b9d0b409f621",
+        "fills": 944,
+        "buys": 567,
+        "sells": 377,
+        "tagged": 0,
+        "priceChangePct": 6.8770355795421345
+      },
+      "controlVsOldDifferent": true,
+      "countryThemeVsAI": true,
+      "pumpVsDumpDifferent": true,
+      "dumpVsControlDifferent": true
+    },
+    {
+      "seed": "risk-context-05",
+      "control": {
+        "hash": "e334af58b77c9b25561ab928381221e6caa381e238eddfc588e6a596875c1f53",
+        "fills": 389,
+        "buys": 253,
+        "sells": 136,
+        "tagged": 0,
+        "priceChangePct": 7.703759245892972
+      },
+      "pump": {
+        "hash": "47541f4fe2d68cd9511917b477e286b8ab85f5a8f9a76c3c1a354e71b1b553ef",
+        "fills": 406,
+        "buys": 263,
+        "sells": 143,
+        "tagged": 196,
+        "priceChangePct": 8.287910991090918
+      },
+      "dump": {
+        "hash": "99f6630ed064bc2814e133e6e63d7aa075526e410d29a42cfd5e581ff883cf8e",
+        "fills": 399,
+        "buys": 256,
+        "sells": 143,
+        "tagged": 181,
+        "priceChangePct": 7.116409588480832
+      },
+      "other": {
+        "hash": "e31f043f7002b5436354b6977be65eaac26d1cf881bdd09f58b3edee72e9fb08",
+        "fills": 389,
+        "buys": 251,
+        "sells": 138,
+        "tagged": 0,
+        "priceChangePct": 7.870338828994727
+      },
+      "old": {
+        "hash": "a4fd2e7e77b89550ab3aee1a5d9797f847295a861b93c14369c31aacc3a80896",
+        "fills": 395,
+        "buys": 250,
+        "sells": 145,
+        "tagged": 0,
+        "priceChangePct": 6.796180907119176
+      },
+      "controlVsOldDifferent": true,
+      "countryThemeVsAI": true,
+      "pumpVsDumpDifferent": true,
+      "dumpVsControlDifferent": true
+    },
+    {
+      "seed": "risk-context-06",
+      "control": {
+        "hash": "484f02a1ec0927e89fa298c8b66395c08cd21b04c659b9e36f6be12bb7938303",
+        "fills": 908,
+        "buys": 666,
+        "sells": 242,
+        "tagged": 0,
+        "priceChangePct": 9.115294050902122
+      },
+      "pump": {
+        "hash": "8f64e0986305b2e76a9a398a66b44cfdc6092eaae23526c22b25abf059bcf239",
+        "fills": 936,
+        "buys": 685,
+        "sells": 251,
+        "tagged": 436,
+        "priceChangePct": 9.660055064710814
+      },
+      "dump": {
+        "hash": "0e1d4ab03d496bbfa9b3ef343d3778236d69b6cd03b8821b7f2e862064890273",
+        "fills": 909,
+        "buys": 661,
+        "sells": 248,
+        "tagged": 401,
+        "priceChangePct": 7.729275727147189
+      },
+      "other": {
+        "hash": "fe2460b5bdcd4174bf6ffdd4ce2e0c178d663abd5399f0c74d72c6a877702067",
+        "fills": 905,
+        "buys": 664,
+        "sells": 241,
+        "tagged": 0,
+        "priceChangePct": 11.193429954840894
+      },
+      "old": {
+        "hash": "6b0e29072ac0d3a08e8114c183468e4db696503e5f28fd266f68a8365fb6addd",
+        "fills": 924,
+        "buys": 669,
+        "sells": 255,
+        "tagged": 0,
+        "priceChangePct": 9.291162184809853
+      },
+      "controlVsOldDifferent": true,
+      "countryThemeVsAI": true,
+      "pumpVsDumpDifferent": true,
+      "dumpVsControlDifferent": true
+    }
+  ],
+  "comparison": {
+    "total": 6,
+    "controlVsOld": 6,
+    "countryThemeVsAI": 6,
+    "pumpVsDump": 6,
+    "dumpVsControl": 6,
+    "dumpObservedPositive": 5,
+    "dumpObservedNegative": 1
+  }
+}

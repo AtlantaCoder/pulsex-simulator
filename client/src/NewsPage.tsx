@@ -14,6 +14,7 @@ import {
 import { translateEngineText, type News } from '@engine';
 import {DeliveryBadge} from './studio-delivery';
 import TopicTag from './TopicTag';
+import ContextBadges from './ContextBadges';
 import { kindLabel } from './studio-labels';
 import './studio.css';
 import { market, useWorld } from './data';
@@ -50,7 +51,7 @@ export default function NewsPage({
     (cached?.id === id && cached?.creator!=='player' ? cached : undefined) ||
     (id ? market().newsById(id) : null);
   const tx=useMemo(()=>{
-    if(!detail||(!detail.id.startsWith('sn-')&&detail.scenarioKind!=='interest-wave')||detail.creator!=='player'||!detail.coinIds[0])return null;
+    if(!detail||(!detail.id.startsWith('sn-')&&detail.scenarioKind!=='interest-wave'&&detail.scenarioKind!=='risk-wave')||detail.creator!=='player'||!detail.coinIds[0])return null;
     const fills=market().fills(detail.coinIds[0],detail.time,Math.min(detail.time+90,s.time+1),50000)
       .filter(f=>f.studioNewsId===detail.id);
     return {buys:fills.filter(f=>f.side==='buy').length,sells:fills.filter(f=>f.side==='sell').length};
@@ -140,13 +141,14 @@ export default function NewsPage({
               <p>{bodyText(n)}</p>
               <div className="px-flex">
                 <TopicTag topic={n.topic} lang={l} news/>
-                {n.scenarioKind==='interest-wave'&&<span className="st-prv-tag">{t('Памп SIM · игровая волна','SIM pump · fictional wave')}</span>}
+                {n.scenarioKind&&<span className={"st-prv-tag "+(n.scenarioKind==='risk-wave'?'fake':'')}>{n.scenarioKind==='risk-wave'?t('Дамп SIM · игровая волна риска','SIM dump · fictional risk wave'):t('Памп SIM · игровая волна','SIM pump · fictional wave')}</span>}
                 {n.studioKind&&<span className={'st-prv-tag '+n.studioKind}>{kindLabel(n.studioKind,l)} · SIM</span>}
                 <span className={'px-badge ' + n.credibility}>
                   {labels[n.credibility]}
                 </span>
                 {coinLinks(n.coinIds)}
               </div>
+              <ContextBadges context={n.context} lang={l}/>
               <DeliveryBadge news={n} lang={l}/>
               <button
                 className="px-post-meta"
@@ -189,7 +191,8 @@ export default function NewsPage({
               <h2>{titleText(detail)}</h2>
               <span className="px-badge">{labels[detail.credibility]}</span>
               <TopicTag topic={detail.topic} lang={l} news/>
-              {detail.scenarioKind==='interest-wave'&&<span className="st-prv-tag">{t('Памп SIM · игровая волна','SIM pump · fictional wave')}</span>}
+              <ContextBadges context={detail.context} lang={l} testId="news-context-analysis" detail/>
+              {detail.scenarioKind&&<span className={"st-prv-tag "+(detail.scenarioKind==='risk-wave'?'fake':'')}>{detail.scenarioKind==='risk-wave'?t('Дамп SIM · игровая волна риска','SIM dump · fictional risk wave'):t('Памп SIM · игровая волна','SIM pump · fictional wave')}</span>}
               <DeliveryBadge news={detail} lang={l} detail/>
               {detail.studioKind&&<span className={'st-prv-tag '+detail.studioKind}>{kindLabel(detail.studioKind,l)} · SIM</span>}
               {tx&&<div className="st-evidence" data-testid="studio-news-effect"><strong>{t('Реакция виртуальных NPC','Virtual NPC response')}</strong><br/>{t('Свопы целевой монеты, связанные с этой публикацией: ','Linked swaps on the target coin: ')}{t('покупки','buys')} {tx.buys} · {t('продажи','sells')} {tx.sells}. {t('Окно наблюдения: 90 игровых секунд.','Observation window: 90 simulation seconds.')}</div>}

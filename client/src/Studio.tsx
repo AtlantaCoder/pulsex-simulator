@@ -1,12 +1,13 @@
 import {useRef,useState, type FormEvent} from 'react';
 import {ArrowRight,ArrowUpRight,AudioLines,ChartCandlestick,CircleCheck,Coins,Feather,FlaskConical,LockKeyhole,Newspaper,PenLine,Plus,RadioTower,Shapes} from 'lucide-react';
 import type {StudioCoin,StudioPost} from '@engine';
-import {EPOCH,classifyStudioTopic} from '@engine';
+import {EPOCH,classifyStudioTopic,classifyStudioContext} from '@engine';
 import {market,submitStudio,useWorld} from './data';
 import {CoinAvatar} from './design/Visuals';
 import {kindLabel,studioKinds,studioThemes,themeLabel} from './studio-labels';
 import {moment} from './shared';
 import PumpDesk from './PumpDesk';
+import ContextBadges from './ContextBadges';
 import {DeliveryBadge} from './studio-delivery';
 import './studio.css';
 
@@ -23,8 +24,8 @@ export default function Studio({openCoin,openNews,initialSection}:Props){
   const [coinId,setCoin]=useState(''),[title,setTitle]=useState(''),[body,setBody]=useState(''),[kind,setKind]=useState<StudioPost['kind']>('report');
   const [tokenMsg,setTokenMsg]=useState<Feedback|null>(null),[newsMsg,setNewsMsg]=useState<Feedback|null>(null);
   const tokenAttempt=useRef({key:'',id:''}),postAttempt=useRef({key:'',id:''}),submitting=useRef(false);
-  const inferredTheme=classifyStudioTopic([name,ticker,description].join(' ')),chosenTheme=manualTheme?theme:inferredTheme;
-  const detectedNewsTopic=classifyStudioTopic(title+' '+body),linked=snap.coins.find(c=>c.id===coinId);
+  const draftContext=classifyStudioContext([name,ticker,description].join(' ')),inferredTheme=draftContext.topic,chosenTheme=manualTheme?theme:inferredTheme;
+  const newsContext=classifyStudioContext(title+' '+body),detectedNewsTopic=newsContext.topic,linked=snap.coins.find(c=>c.id===coinId);
   const newsTopic=detectedNewsTopic!=='classic'?detectedNewsTopic:linked?.topic??linked?.studioTheme??(linked?.theme==='cn'?'cn':classifyStudioTopic(linked?.name??''));
   const [desk,setDesk]=useState<'tokens'|'posts'>('tokens');
   // Stable order regardless of market activity, with private listings grouped first.
@@ -78,7 +79,7 @@ export default function Studio({openCoin,openNews,initialSection}:Props){
         <form onSubmit={submitToken} className="st-form">
           <div className="st-fields"><label>{t('Название','Token name')}<input id="st-token-name" data-testid="studio-token-name" required minLength={2} maxLength={40} placeholder={t('Например, Лунный мох','e.g. Lunar Moss')} value={name} onChange={e=>setName(e.target.value)}/></label>
           <label>{t('Тикер','Ticker')}<input data-testid="studio-token-ticker" type="text" className="st-mono" autoCapitalize="characters" spellCheck={false} required pattern="[A-Z][A-Z0-9]{1,7}" minLength={2} maxLength={8} title={t('2–8 латинских букв и цифр; первый символ — буква.','2–8 letters and digits, starting with a letter.')} placeholder="MOSS" value={ticker} onChange={e=>setTicker(e.target.value.toUpperCase())}/></label></div>
-          <label>{t('Тема','Theme')}<select data-testid="studio-token-theme" value={chosenTheme} onChange={e=>{setManualTheme(true);setTheme(e.target.value as StudioCoin['theme']);}}>{Object.entries(studioThemes).map(([v,p])=><option value={v} key={v}>{p[ru?0:1]}</option>)}</select></label><div className="st-topic-hint" data-testid="studio-theme-suggestion" data-theme={inferredTheme}><span>{t('Контекст по тексту','Context from text')}: <strong>{themeLabel(inferredTheme,lang)}</strong></span>{manualTheme&&chosenTheme!==inferredTheme&&<button type="button" className="st-studio-link" onClick={()=>setManualTheme(false)}>{t('Использовать подсказку','Use suggestion')}</button>}</div>
+          <label>{t('Тема','Theme')}<select data-testid="studio-token-theme" value={chosenTheme} onChange={e=>{setManualTheme(true);setTheme(e.target.value as StudioCoin['theme']);}}>{Object.entries(studioThemes).map(([v,p])=><option value={v} key={v}>{p[ru?0:1]}</option>)}</select></label><div className="st-topic-hint" data-testid="studio-theme-suggestion" data-theme={inferredTheme}><span>{t('Контекст по тексту','Context from text')}: <strong>{themeLabel(inferredTheme,lang)}</strong></span>{manualTheme&&chosenTheme!==inferredTheme&&<button type="button" className="st-studio-link" onClick={()=>setManualTheme(false)}>{t('Использовать подсказку','Use suggestion')}</button>}</div><ContextBadges context={draftContext} lang={lang} testId="studio-context-analysis" detail={draftContext.labels.length>0}/>
           <label>{t('Описание','Description')}<textarea data-testid="studio-token-description" required minLength={3} maxLength={180} rows={3} placeholder={t('Идея и история вашего мема…','The story behind your meme…')} value={description} onChange={e=>setDesc(e.target.value)}/></label>
           <small className="st-hint">{textHint}</small>
           <button type="submit" className="st-submit mint" data-testid="studio-token-create" disabled={busy||coins.length>=12}><Plus size={16}/>{t('Выпустить монету','Launch token')}<ArrowRight size={15}/></button>
@@ -89,12 +90,12 @@ export default function Studio({openCoin,openNews,initialSection}:Props){
           <label>{t('Тип сообщения','Dispatch type')}<select data-testid="studio-news-kind" value={kind} onChange={e=>setKind(e.target.value as StudioPost['kind'])}>{Object.keys(studioKinds).map(k=><option key={k} value={k}>{kindLabel(k as StudioPost['kind'],lang)}</option>)}</select></label></div>
           <label>{t('Заголовок','Headline')}<input data-testid="studio-news-title" required minLength={3} maxLength={80} placeholder={t('Что произошло в мире игры?','What happened in the simulation?')} value={title} onChange={e=>setTitle(e.target.value)}/></label>
           <label>{t('Текст новости','Dispatch text')}<textarea data-testid="studio-news-body" required minLength={3} maxLength={420} rows={3} placeholder={t('Опишите вымышленное событие…','Describe the fictional event…')} value={body} onChange={e=>setBody(e.target.value)}/></label>
-          <div className="st-topic-hint" data-testid="studio-news-topic" data-theme={newsTopic}>{t('Контекст новости для NPC','News context for NPCs')}: <strong>{themeLabel(newsTopic,lang)}</strong> · SIM</div>
+          <div className="st-topic-hint" data-testid="studio-news-topic" data-theme={newsTopic}>{t('Контекст новости для NPC','News context for NPCs')}: <strong>{themeLabel(newsTopic,lang)}</strong> · SIM</div><ContextBadges context={{...newsContext,topic:newsTopic}} lang={lang} testId="studio-news-context" detail={newsContext.labels.length>0}/>
           <small className="st-hint">{kind==='fake'?t('Читатели увидят метку «Игровой фейк».','Readers will see the “Fictional falsehood” label.'):textHint}</small>
           <button type="submit" className="st-submit signal" data-testid="studio-news-publish" disabled={busy||posts.length>=40}><Feather size={16}/>{t('Добавить в мою ленту','Publish to my feed')}<ArrowRight size={15}/></button><Message feedback={newsMsg} link={openNews} label={t('Открыть в ленте','Read dispatch')}/>
           {delivery&&<DeliveryBadge news={delivery} lang={lang} detail receipt/>}
         </form></article></div>
-    <PumpDesk initialCoin={initialSection?.startsWith('pump/')?initialSection.slice(5):''} openCoin={openCoin} openNews={openNews}/>
+    <PumpDesk initialKind={initialSection?.startsWith('dump/')?'dump':'pump'} initialCoin={initialSection?.startsWith('pump/')||initialSection?.startsWith('dump/')?initialSection.slice(5):''} openCoin={openCoin} openNews={openNews}/>
     <section className="st-library"><header><div><div className="st-kicker">{t('ЛИЧНАЯ КОЛЛЕКЦИЯ','PRIVATE COLLECTION')}</div><h2>{t('Архив студии','Studio archive')}</h2></div><div role="group" aria-label={t('Раздел архива','Archive view')}><button type="button" aria-pressed={desk==='tokens'} onClick={()=>setDesk('tokens')}>{t('Монеты','Tokens')} <small>{coins.length}</small></button><button type="button" aria-pressed={desk==='posts'} onClick={()=>setDesk('posts')}>{t('Новости','Dispatches')} <small>{posts.length}</small></button></div></header>
       {desk==='tokens'? coins.length?[...coins].reverse().map(c=><div className="st-record" key={c.id}><CoinAvatar id={c.id} size={36}/><div><strong>{c.name} <i>{c.ticker}</i></strong><p>{c.description}</p></div><button data-testid="studio-open-coin" disabled={c.seed!==snap.seed} onClick={()=>openCoin(c.id)} aria-label={t('Открыть график ','Open chart for ')+c.ticker}><ChartCandlestick size={15}/><span>{t('График','Chart')}</span><ArrowUpRight size={14}/></button></div>):<div className="st-empty"><Coins size={22}/><div><strong>{t('Пока нет своих монет','No tokens yet')}</strong><p>{t('После выпуска здесь появятся описание и ссылка на торговый график.','After launch, your token and its trading chart will appear here.')}</p></div></div>
       : posts.length?[...posts].reverse().map(n=><div className="st-record" key={n.id}><div className="st-record-icon"><AudioLines size={17}/></div><div><strong>{n.title}</strong><p>{kindLabel(n.kind,lang)} · {moment(EPOCH+n.createdTick,lang)} UTC</p>{archivedDelivery(n)}</div><button data-testid="studio-open-news" disabled={n.seed!==snap.seed} onClick={()=>openNews(n.id)} aria-label={t('Открыть новость ','Read dispatch ')+n.title}><Newspaper size={14}/><span>{t('Лента','Feed')}</span><ArrowUpRight size={14}/></button></div>):<div className="st-empty"><Newspaper size={21}/><div><strong>{t('Пока нет публикаций','No dispatches yet')}</strong><p>{t('Добавьте заметку о любой активной монете. Она останется в вашей игре.','Write about any active token. Your dispatch stays inside your simulation.')}</p></div></div>}

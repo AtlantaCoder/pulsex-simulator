@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0 · Private fictional confidence-risk scenarios
+- Add the confirmed Dump SIM scenario alongside the existing Pump SIM attention wave, shared bounded cooldown and event cap; expose actual delivery and funded execution counts.
+- Extend in-game thematic context to geographic and political references with NPC-specific expertise, risk perception and evidence. No real-world inference, guaranteed movement or external market integration.
+- Preserve explicit old crowd-2 and crowd-3 replays, wallet and one-time bonus lineage; upgrade the live simulated market to crowd-4.
+- Keep production PostgreSQL private; attach a dedicated non-internal development-only bridge for loopback host port access.
+
 ## 1.6.0 · Expanded fictional population
 - Increase each currently active pool from 72 to 336 independently funded, persistent NPC trader accounts (120 pools = 40,320); spread decision opportunities across cohorts rather than fake activity or force synchronized fills.
 - Inspect individual goals, risk behavior and recent actual swaps. Expand synthetic adverse-market scenarios and educational risk evidence.

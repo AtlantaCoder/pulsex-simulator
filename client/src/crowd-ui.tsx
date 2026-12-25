@@ -1,10 +1,12 @@
 import {useMemo,useState} from 'react';
-import { Activity, ArrowRight, Clock3, Goal, Mail, Search, Users, Wallet } from 'lucide-react';
+import { Activity, Brain, ArrowRight, Clock3, Goal, Mail, Search, Users, Wallet } from 'lucide-react';
 import { translateEngineText, type Coin, type MarketPrint, type NPC, type News } from '@engine';
 import { BotAvatar } from './BotAvatar';
 import { compact, moment, number, time, type Lang } from './shared';
 import {kindLabel,themeLabel} from './studio-labels';
 import TopicTag from './TopicTag';
+import ContextBadges from './ContextBadges';
+import './context.css';
 import './studio.css';
 import './population.css';
 import { priceText } from './chart-series';
@@ -46,15 +48,25 @@ export function BotProfile({actor,lang,fills,at,close,newsById,openNews}:{actor:
       <div><small>{tr(lang,'Цель','Objective')}</small><strong>{translateEngineText(actor.profile.goal,lang)}</strong></div>
       <div><small>{tr(lang,'Стиль','Style')}</small><strong>{translateEngineText(actor.profile.style,lang)}</strong></div>
       <div><small>{tr(lang,'Отношение к риску','Risk appetite')}</small><strong>{number(actor.profile.risk,lang,0)} / 100</strong></div>
-      {actor.memory&&<><div><small>{tr(lang,'Сделок в памяти','Observed fills')}</small><strong>{number(actor.memory.trades,lang,0)}</strong></div><div><small>{tr(lang,'Последнее действие','Last action')}</small><strong>{actor.memory.lastSide==='buy'?tr(lang,'Покупка','Buy'):actor.memory.lastSide==='sell'?tr(lang,'Продажа','Sell'):'—'}</strong></div><div><small>{tr(lang,'Последняя цена SIM','Last SIM mark')}</small><strong>{actor.memory.lastMark===null?'—':priceText(actor.memory.lastMark)}</strong></div></>}
+      {actor.memory&&<><div><small>{tr(lang,'Сделок в памяти','Observed fills')}</small><strong>{number(actor.memory.trades,lang,0)}</strong></div><div><small>{tr(lang,'Последнее действие','Last action')}</small><strong>{actor.memory.lastSide==='buy'?tr(lang,'Покупка','Buy'):actor.memory.lastSide==='sell'?tr(lang,'Продажа','Sell'):'—'}</strong></div><div><small>{tr(lang,'Последняя цена SIM','Last SIM mark')}</small><strong>{actor.memory.lastMark===null?'—':priceText(actor.memory.lastMark)}</strong></div>{actor.memory.realized!==undefined&&<div data-testid="bot-realized-sim" data-realized={actor.memory.realized}><small>{tr(lang,'Закрытый результат SIM','Realized SIM P&L')}</small><strong className={actor.memory.realized>=0?'positive':'negative'}>{actor.memory.realized>0?'+':''}{number(actor.memory.realized,lang,2)} SIM</strong></div>}</>}
       <p>{tr(lang,'Цель и риск относятся только к поведению этого виртуального NPC. Это не торговая рекомендация.','The objective and risk describe this virtual actor only. Not a trading recommendation.')}</p>
     </section>}
     <div className="cp-bot-profile-caption"><Clock3 size={12}/>{tr(lang,'Последняя сделка NPC','Last NPC swap')} · {actor.lastTradeTime===null?'—':moment(actor.lastTradeTime,lang)}{actor.lastTradeTime===null?'':` (${ageLabel(Math.max(0,at-actor.lastTradeTime),lang)})`}</div>
     {recent.length>0&&<div className="cp-bot-recent"><span>{tr(lang,'Последние сделки · ваша ветка','Recent swaps · your market branch')}</span>{recent.map(f=><div key={f.id}><time>{time(f.time)}</time><b className={f.side==='buy'?'positive':'negative'}>{f.side==='buy'?tr(lang,'Покупка','Buy'):tr(lang,'Продажа','Sell')}</b><span>{priceText(f.notional)} SIM</span><span title={tr(lang,'Кол-во токенов','Token quantity')}>{compact(f.quantity,lang)}</span></div>)}</div>}
+    {actor.analysis&&<section className="cp-npc-analysis" data-testid="bot-analysis" data-stance={actor.analysis.stance} data-risk-perception={actor.analysis.riskPerception} data-confidence={actor.analysis.confidence} data-as-of={actor.analysis.asOf}>
+      <header><Brain size={15}/>{tr(lang,'АНАЛИЗ NPC · SIM','NPC ANALYSIS · SIM')}</header><div className="cp-analysis-meters">
+       <div><small>{tr(lang,'Оценка риска','Perceived risk')}</small><strong>{number(actor.analysis.riskPerception,lang,0)} / 100</strong></div>
+       <div><small>{tr(lang,'Уверенность','Confidence')}</small><strong>{number(actor.analysis.confidence,lang,0)} / 100</strong></div>
+       <div><small>{tr(lang,'Позиция','Stance')}</small><strong>{actor.analysis.stance==='cautious'?tr(lang,'Осторожность','Cautious'):actor.analysis.stance==='curious'?tr(lang,'Интерес','Curious'):tr(lang,'Наблюдение','Observing')}</strong></div>
+      </div>
+      {!!actor.profile?.expertise?.length&&<div className="cp-npc-expertise"><small>{tr(lang,'Области игрового анализа','Simulated expertise')}</small>{actor.profile.expertise.map(topic=><span className="st-context-tag" data-expertise={topic} key={topic}>{themeLabel(topic,lang)}</span>)}</div>}
+      <ul>{actor.analysis.evidence.map((entry,i)=><li data-analysis-evidence={entry} key={entry+'-'+i}>{translateEngineText(entry,lang)}</li>)}</ul><small>{moment(actor.analysis.asOf,lang)} UTC</small>
+      <p>{tr(lang,'Оценка вычислена по признакам вымышленного рынка. Это не заявление о реальных людях, странах или событиях и не обещание дохода.','Assessment uses fictional market evidence. It is not a claim about real people, countries or events and not a promise of profit.')}</p>
+    </section>}
     {actor.interests&&actor.interests.length>0&&<div className="st-interest-list" data-testid="bot-interests"><header><Activity size={13}/>{tr(lang,'Интересы вымышленного NPC','Fictional NPC interests')}</header>{actor.interests.map(interest=><span className="st-context-tag" data-interest={interest} key={interest}>{themeLabel(interest,lang)}</span>)}<p>{tr(lang,'Темы влияют на внимание участника в модели. Совпадение интереса не гарантирует сделку.','Topics affect the participant’s simulated attention. A matching interest does not guarantee a trade.')}</p></div>}
     {inbox.length>0&&<section className="st-npc-inbox" data-testid="bot-news-inbox" data-count={inbox.length}><header><Mail size={14}/><strong>{tr(lang,'Лента полученных новостей','Received news')}</strong><b>{inbox.length}</b></header>
       {(expanded?inbox:inbox.slice(0,5)).map(receipt=>{
-        const item=newsById?.(receipt.id);return <button key={receipt.id} type="button" disabled={!item||!openNews} data-aware-news-id={receipt.id} data-seen-at={receipt.time} onClick={()=>openNews?.(receipt.id)}><div><strong>{item?.title??tr(lang,'Игровое сообщение','In-game dispatch')}</strong>{item?.topic&&<TopicTag topic={item.topic} lang={lang} news/>}{item?.scenarioKind==='interest-wave'&&<small>{tr(lang,'Памп SIM','SIM pump')}</small>}{item?.studioKind&&<small>{kindLabel(item.studioKind,lang)} · SIM</small>}</div><span>{tr(lang,'Получено','Seen')}<time>{moment(receipt.time,lang)} UTC</time></span><ArrowRight size={13}/></button>;
+        const item=newsById?.(receipt.id);return <button key={receipt.id} type="button" disabled={!item||!openNews} data-aware-news-id={receipt.id} data-seen-at={receipt.time} onClick={()=>openNews?.(receipt.id)}><div><strong>{item?.title??tr(lang,'Игровое сообщение','In-game dispatch')}</strong>{item?.topic&&<TopicTag topic={item.topic} lang={lang} news/>}{item?.context&&<ContextBadges context={item.context} lang={lang}/>}{item?.scenarioKind&&<small>{item.scenarioKind==='risk-wave'?tr(lang,'Дамп SIM','SIM dump'):tr(lang,'Памп SIM','SIM pump')}</small>}{item?.studioKind&&<small>{kindLabel(item.studioKind,lang)} · SIM</small>}</div><span>{tr(lang,'Получено','Seen')}<time>{moment(receipt.time,lang)} UTC</time></span><ArrowRight size={13}/></button>;
       })}
       {inbox.length>5&&<button type="button" className="st-inbox-more" onClick={()=>setExpanded(v=>!v)}>{expanded?tr(lang,'Свернуть','Show less'):tr(lang,'Показать все','Show all')}</button>}
       <p>{tr(lang,'Получение новости не означает, что NPC совершил сделку или поверил сообщению.','Receiving a dispatch does not mean an NPC traded or believed it.')}</p>
