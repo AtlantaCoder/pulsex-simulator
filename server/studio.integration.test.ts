@@ -115,10 +115,14 @@ describe("personal creator studio: authoritative clock, private authorship and p
     const imported={...saved,trading:{...saved.trading,cash:saved.trading.cash+1000,guestGrant:grant}};
     expect(isTradeAccount(imported.trading)).toBe(true); // valid for a local guest, never a server account
     await db.playerState.update({where:{playerId:a.id},data:{data:imported as unknown as Prisma.InputJsonValue}});
+    // Prisma/JSONB may canonicalize floating historical numbers at insertion.
+    // Denial must leave the *actual* stored fixture exactly unchanged.
+    const [persisted]=await db.$queryRaw<{data:string}[]>`SELECT data::text FROM "PlayerState" WHERE "playerId"=${a.id}::uuid`;
     try {
       expect((await read(a)).statusCode).toBe(503);
       expect((await post(a,trade(coin.id,saved.trading.revision))).statusCode).toBe(503);
-      expect((await db.playerState.findUniqueOrThrow({where:{playerId:a.id}})).data).toEqual(imported);
+      const [raw]=await db.$queryRaw<{data:string}[]>`SELECT data::text FROM "PlayerState" WHERE "playerId"=${a.id}::uuid`;
+      expect(raw.data).toBe(persisted.data);
     } finally {await db.playerState.update({where:{playerId:a.id},data:{data:saved as unknown as Prisma.InputJsonValue}});}
   });
   it("bounds personal write bursts but lets a legitimate retry succeed at quota",async()=>{

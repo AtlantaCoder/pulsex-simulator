@@ -7,6 +7,10 @@ export type Scenario = typeof SCENARIOS[number];
 export type Candle = {time:number;open:number;high:number;low:number;close:number;volume:number};
 import type {StudioKind,StudioTheme,StudioContext} from './studio';
 export type MarketModel='crowd-2'|'crowd-3'|'crowd-4';
+// The current private AMM supports deep exits; even squared marks and reciprocal
+// token reserves remain representable at this lower bound. It is not a size cap.
+export const MIN_PERSONAL_FACTOR=1e-100, MAX_PERSONAL_FACTOR=1e9;
+
 export interface NPCProfile {style:string;goal:string;risk:number;expertise?:StudioTheme[]}
 export interface NPCAnalysis {riskPerception:number;confidence:number;stance:'observe'|'cautious'|'curious';evidence:string[];asOf:number}
 export interface NPCMemory {lastSide:'buy'|'sell'|null;lastMark:number|null;trades:number;realized?:number}

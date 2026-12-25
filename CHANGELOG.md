@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.1 · Full owned-position simulated liquidation
+- Remove the proportional pool-size restriction for simulated sales of owned units, retaining authoritative reserve-based settlement, exact account conservation, price protection and buy-side limits.
+- Add a precise full-position amount control and honest warning/quote for severe simulated slippage. Preserve wallet and studio across the storage upgrade and leave the crowd-4 market baseline unchanged.
+- Compare native persisted PostgreSQL JSONB before and after deliberately rejected invalid-account requests in two regression tests, avoiding false failures caused by floating-point normalization.
+
 ## 1.7.0 · Private fictional confidence-risk scenarios
 - Add the confirmed Dump SIM scenario alongside the existing Pump SIM attention wave, shared bounded cooldown and event cap; expose actual delivery and funded execution counts.
 - Extend in-game thematic context to geographic and political references with NPC-specific expertise, risk perception and evidence. No real-world inference, guaranteed movement or external market integration.

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, Check, ChevronRight, Coins, ReceiptText, Wallet } from 'lucide-react';
+import { AlertCircle, ArrowDownLeft, ArrowUpRight, Check, ChevronRight, Coins, ReceiptText, Wallet } from 'lucide-react';
 import type { Coin } from '@engine';
 import { CURRENT_TRADE_MODEL, initialTradeAccount, quoteTrade, markPosition } from '../../engine/src/trading';
 import type { TradeFill, TradeOrder, TradeSide } from '../../engine/src/trade-types';
@@ -10,7 +10,12 @@ import './trade.css';
 const money=(n:number,lang:Lang)=>'$'+new Intl.NumberFormat(lang==='ru'?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 const unit=(n:number,lang:Lang)=>number(n,lang,n<0.01?8:6);
 const signed=(n:number,lang:Lang)=>(n>=0?'+':'−')+money(Math.abs(n),lang);
-const errText=(code:string,ru:boolean):string=>{
+const quotePrice=(n:number,lang:Lang)=>n>0&&n<1e-8?n.toExponential(4):unit(n,lang);
+const exactOwned=(quantity:number)=>quantity.toFixed(6).replace(/\.?0+$/,'');
+const errText=(code:string,ru:boolean,side?:TradeSide):string=>{
+  if(side==='sell'&&code==='TOO_SMALL')return ru?'После округления и комиссии чистое поступление меньше 1 цента SIM либо операция не представима. Токены не списаны.':'Net proceeds after rounding and fees are below one SIM cent, or the operation cannot be represented. No tokens were deducted.';
+  if(side==='sell'&&code==='LIMIT')return ru?'Расчёт выходит за безопасный числовой диапазон игрового счёта.':'The settlement exceeds the simulated account’s safe numeric range.';
+
   const errors:Record<string,[string,string]>={
     INVALID_ORDER:['Введите положительное число: до 2 знаков для $ SIM, до 6 для токенов.','Enter a positive number: up to 2 decimals for SIM cash, 6 for tokens.'],
     INSUFFICIENT_CASH:['Недостаточно игровых средств.','Not enough SIM cash.'],
@@ -50,8 +55,16 @@ export function TradeTicket({coin:requested}:{coin:Coin}){
   else if(!Number.isFinite(parsed)||parsed<=0)issue='INVALID_ORDER';
   else try{preview=quoteTrade(a,order,{...coin,impactTime:snapshot.time},snapshot.time);}catch(e){issue=(e as {code?:string}).code||'INVALID_ORDER';}
   const clear=()=>{setReview(null);setReceipt(null);setError('');};
-  const choose=(s:TradeSide)=>{clear();setSide(s);setAmount(s==='buy'?'25':owned?String(owned):'');};
-  const fraction=(p:number)=>{clear();const factor=side==='buy'?100:1000000,max=side==='buy'?a.cash:owned;setAmount(String(p===100?max:Math.floor(max*factor*p/100+1e-8)/factor));};
+  const choose=(s:TradeSide)=>{clear();setSide(s);setAmount(s==='buy'?'25':owned?exactOwned(owned):'');};
+  const fraction=(p:number)=>{
+    clear();
+    if(side==='sell'){
+      // Exact integer token lots, never a quote/liquidity-based maximum.
+      const all=Math.round(owned*1e6),selected=p===100?all:Number(BigInt(all)*BigInt(p)/100n);
+      setAmount(exactOwned(selected/1e6));return;
+    }
+    const max=a.cash;setAmount(String(p===100?max:Math.floor(max*100*p/100+1e-8)/100));
+  };
   const confirm=async()=>{
     if(!review||sending.current)return;
     if(Date.now()-review.created>60000){setError('EXPIRED');setReview(null);return;}
@@ -59,15 +72,16 @@ export function TradeTicket({coin:requested}:{coin:Coin}){
     try {
       const result=await submitTrade(review.order,review.actor);
       if(result.fill){setReceipt(result.fill);setReview(null);}
-      else{setError(result.error||'UNKNOWN');if(result.error&&['LIMIT','PRICE_LIMIT','STALE_ORDER','DUPLICATE_CONFLICT','INVALID_MARKET','INSUFFICIENT_CASH','INSUFFICIENT_TOKENS','IDENTITY_CHANGED'].includes(result.error))setReview(null);}
+      else{setError(result.error||'UNKNOWN');if(result.error&&['LIMIT','PRICE_LIMIT','TOO_SMALL','STALE_ORDER','DUPLICATE_CONFLICT','INVALID_MARKET','INSUFFICIENT_CASH','INSUFFICIENT_TOKENS','IDENTITY_CHANGED'].includes(result.error))setReview(null);}
     } finally {sending.current=false;setPending(false);}
   };
   const makeReview=()=>{
     if(!preview||issue||busy||pending)return;
     const id=crypto.randomUUID?.()||('order-'+Date.now().toString(36)+'-'+Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-'));
-    clear();setReview({order:{...order,id,limitPrice:side==='buy'?preview.price*1.01:preview.price*.99},fill:preview,actor,created:Date.now()});
+    clear();setReview({order:{...order,id,limitPrice:side==='buy'?preview.price*1.01:Math.max(1e-12,preview.price*.99)},fill:preview,actor,created:Date.now()});
   };
-  const q=review?.fill||preview;
+  const q=review?.fill||receipt||preview,mark=q?.amm?q.referencePrice*q.amm.flow.factor**2:undefined;
+  const largeSell=side==='sell'&&q&&(q.impactBps>=1000||(mark!==undefined&&mark<q.referencePrice*.8));
   return <section id="sim-trade-ticket" tabIndex={-1} data-testid="trade-ticket" className={'sim-ticket '+(side==='buy'?'is-buy':'is-sell')}>
     <div className="sim-kicker"><span className="sim-dot"/>{t('ИГРОВОЙ ТЕРМИНАЛ','SIM EXCHANGE')}<span>SIM</span></div>
     <h2>{t('Рыночная заявка','Market order')}</h2>
@@ -75,24 +89,27 @@ export function TradeTicket({coin:requested}:{coin:Coin}){
       <button data-testid="trade-buy" disabled={pending} aria-pressed={side==='buy'} onClick={()=>choose('buy')}>{t('Купить','Buy')}</button>
       <button data-testid="trade-sell" disabled={pending} aria-pressed={side==='sell'} onClick={()=>choose('sell')}>{t('Продать','Sell')}</button>
     </div>
-    <div className="sim-available"><span>{t('Доступно','Available')}</span><strong>{side==='buy'?money(a.cash,lang)+' SIM':unit(owned,lang)+' '+coin.ticker}</strong></div>
+    <div className="sim-available" data-owned={owned}><span>{t('Доступно','Available')}</span><strong>{side==='buy'?money(a.cash,lang)+' SIM':unit(owned,lang)+' '+coin.ticker}</strong></div>
     <label className="sim-input-label" htmlFor="trade-amount">{side==='buy'?t('Бюджет с комиссией','Budget including fee'):t('Количество токенов','Token quantity')}</label>
     <div className="sim-input"><input id="trade-amount" data-testid="trade-amount" inputMode="decimal" autoComplete="off" maxLength={24} value={amount} disabled={pending||!!review} onChange={e=>{clear();setAmount(e.target.value);}}/><span>{side==='buy'?'$ SIM':coin.ticker}</span></div>
-    <div className="sim-fractions">{[25,50,100].map(p=><button data-testid={'trade-fraction-'+p} key={p} disabled={pending||!!review} onClick={()=>fraction(p)}>{p}%</button>)}</div>
-    {q && <dl className="sim-quote">
-      <div><dt>{t('Цена исполнения','Fill price')}</dt><dd>{unit(q.price,lang)} SIM</dd></div>
-      <div><dt>{t('Проскальзывание','Execution slippage')}</dt><dd>{number(q.impactBps/100,lang,3)}%</dd></div>
-      {q.amm&&<div><dt>{t('Цена пула после заявки','Pool mark after order')}</dt><dd>{unit(q.referencePrice*q.amm.flow.factor**2,lang)} SIM</dd></div>}
-      <div><dt>{t('Комиссия','Fee')} · 0.20%</dt><dd>{money(q.fee,lang)} SIM</dd></div>
-      <div className="sim-result"><dt>{side==='buy'?t('Токенов к получению','Tokens received'):t('К зачислению','Net proceeds')}</dt><dd>{side==='buy'?unit(q.quantity,lang)+' '+coin.ticker:money(q.cashDelta,lang)+' SIM'}</dd></div>
+    <div className="sim-fractions">{[25,50,100].map(p=><button data-testid={'trade-fraction-'+p} key={p} disabled={pending||!!review||(side==='sell'&&owned<=0)} onClick={()=>fraction(p)} title={side==='sell'&&p===100?t('Выбрать всё количество в позиции','Select the entire owned position'):undefined} data-exact-owned={side==='sell'&&p===100?owned:undefined}>{p}%</button>)}</div>
+    {q && <dl className="sim-quote" data-quote-state={receipt&&!review?"filled":review?"review":"preview"}>
+      <div><dt>{t('Цена исполнения','Fill price')}</dt><dd>{quotePrice(q.price,lang)} SIM</dd></div>
+      <div><dt>{t('Проскальзывание','Execution slippage')}</dt><dd data-testid="trade-slippage" data-value={q.impactBps/100}>{number(q.impactBps/100,lang,3)}%</dd></div>
+      {mark!==undefined&&<div><dt>{t('Цена пула после заявки','Pool mark after order')}</dt><dd data-testid="trade-pool-mark" data-value={mark}>{quotePrice(mark,lang)} SIM</dd></div>}
+      {side==='sell'&&<div><dt>{t('Сумма до комиссии','Gross proceeds')}</dt><dd data-testid="trade-gross" data-value={q.gross}>{money(q.gross,lang)} SIM</dd></div>}
+      <div><dt>{t('Комиссия','Fee')} · 0.20%</dt><dd data-testid="trade-fee" data-value={q.fee}>{money(q.fee,lang)} SIM</dd></div>
+      <div className="sim-result"><dt>{side==='buy'?t('Токенов к получению','Tokens received'):t('К зачислению','Net proceeds')}</dt><dd data-testid={side==='sell'?'trade-net-proceeds':undefined} data-value={side==='sell'?q.cashDelta:undefined}>{side==='buy'?unit(q.quantity,lang)+' '+coin.ticker:money(q.cashDelta,lang)+' SIM'}</dd></div>
     </dl>}
+    {largeSell&&<p className="sim-illiquid-note" data-testid="trade-sell-impact-alert" role="note"><AlertCircle size={14}/><span>{t('Большое влияние на цену игрового пула. Сумма к зачислению рассчитывается по доступным резервам и может быть значительно ниже оценки позиции до продажи.','Large simulated price impact. Proceeds are calculated from available pool reserves and can be much lower than the position’s pre-sale mark value.')}</span></p>}
+    {side==='sell'&&(error||issue)==='TOO_SMALL'&&!receipt&&<small data-testid="trade-sell-lot-note" className="sim-explain">{t('Лимита объёма по ликвидности нет. Минимальное положительное поступление — 0,01 SIM после округления и комиссии.','There is no liquidity-based size cap. The minimum positive net settlement is 0.01 SIM after rounding and fees.')}</small>}
     {review ? <>
-      <p className="sim-explain">{t('Проверьте расчёт. Максимальное отклонение от показанной цены исполнения: 1%.','Review your quote. Maximum deviation from the shown fill price: 1%.')}</p>
+      <p className="sim-explain">{side==='sell'?t('Проверьте расчёт. Защита продажи не допускает цену исполнения ниже 99% показанной средней цены.','Review the quote. Sell protection prevents execution below 99% of the shown average fill price.'):t('Проверьте расчёт. Защита покупки не допускает цену выше 101% показанной средней цены.','Review the quote. Buy protection prevents execution above 101% of the shown average fill price.')}</p>
       <button data-testid="trade-confirm" className="sim-order" disabled={pending||busy} onClick={()=>void confirm()}>{pending?t('Исполнение…','Processing…'):t('Подтвердить ','Confirm ')+(side==='buy'?t('покупку','buy'):t('продажу','sell'))}</button>
       <button className="sim-cancel" disabled={pending} onClick={clear}>{t('Изменить заявку','Edit order')}</button>
     </>:<button data-testid="trade-review" className="sim-order" disabled={!preview||!!issue||pending||busy} onClick={makeReview}>{side==='buy'?t('Рассчитать покупку','Review buy'):t('Рассчитать продажу','Review sell')} <ChevronRight size={14}/></button>}
-    {receipt?<div className="sim-receipt" data-testid="trade-receipt" role="status"><Check size={14}/><span><b>{t('Исполнено','Filled')}</b> · {unit(receipt.quantity,lang)} {receipt.ticker}<br/>{signed(receipt.cashDelta,lang)} SIM · {unit(receipt.price,lang)} SIM/{receipt.ticker}</span></div>:null}
-    {(error||(!review&&issue&&!receipt)) && <p className="sim-error" data-testid="trade-error" role="status">{errText(error||issue,ru)}</p>}
+    {receipt?<div className="sim-receipt" data-testid="trade-receipt" role="status"><Check size={14}/><span><b>{t('Исполнено','Filled')}</b> · {unit(receipt.quantity,lang)} {receipt.ticker}<br/>{signed(receipt.cashDelta,lang)} SIM · {quotePrice(receipt.price,lang)} SIM/{receipt.ticker}</span></div>:null}
+    {(error||(!review&&issue&&!receipt)) && <p className="sim-error" data-testid="trade-error" role="status">{errText(error||issue,ru,side)}</p>}
     <p className="sim-explain">{!active?t('Архив: только закрытие позиции через ваш замороженный пул; торговля NPC завершена. ','Archived: liquidate only against your private frozen pool; NPC trading has ended. '):''}{t('Заявка изменяет ваш личный виртуальный пул и график. Только игровые $ SIM; пополнений и вывода нет.','Your order moves your personal simulated pool and chart. Fictional $ SIM only; no deposits or withdrawals.')}</p>
   </section>;
 }

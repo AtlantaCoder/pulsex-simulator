@@ -1,5 +1,5 @@
 import type {TradeOrder,TradeMarket,TradeAccount,TradeFill,TradeErrorCode,TradePosition} from './trade-types';
-import type {PlayerMarketFlow} from './types';
+import {MIN_PERSONAL_FACTOR,MAX_PERSONAL_FACTOR,type PlayerMarketFlow} from './types';
 export * from './trade-types';
 export const START_CASH=500, FEE_BPS=20, LOT_SCALE=1e6, MAX_HISTORY=100;
 export const CURRENT_TRADE_MODEL='crowd-4' as const;
@@ -34,22 +34,42 @@ function validOrder(o:unknown):o is TradeOrder{
 // The pool is a deterministic fictional reserve pair. Wallets round to cents and
 // lots; the pool always receives the corresponding exact invariant-conserving
 // notional, with sub-cent rounding dust kept out of the pool.
+function nextDownPositive(value:number){
+  const view=new DataView(new ArrayBuffer(8));view.setFloat64(0,value);view.setBigUint64(0,view.getBigUint64(0)-1n);return view.getFloat64(0);
+}
+function factorFloor(model:unknown){return model===CURRENT_TRADE_MODEL?MIN_PERSONAL_FACTOR:1e-9}
+function validSwapFactor(side:'buy'|'sell',factor:unknown,model:unknown){
+  if(!numeric(factor,factorFloor(model),MAX_PERSONAL_FACTOR))return false;
+  return side==='buy'?factor>1&&factor<=1.5+1e-8:factor<1&&(model===CURRENT_TRADE_MODEL||factor>=2/3-1e-8);
+}
 function reserveQuote(side:'buy'|'sell',q:number,x:number,y:number){
   if(!numeric(x,1e-10,1e24)||!numeric(y,1e-10,1e24)||!numeric(q,1e-6,1e9)|| (side==='buy'&&q>=x))fail('INVALID_MARKET');
   const ratio=q/x, factor=side==='buy'?1/(1-ratio):1/(1+ratio);
-  const notional=side==='buy'?y*ratio/(1-ratio):y*ratio/(1+ratio);
+  let notional=side==='buy'?y*ratio/(1-ratio):y*ratio/(1+ratio);
+  // Preserve old capped arithmetic exactly; for deep exits the stable
+  // remaining reserve also bounds the conservatively rounded notional.
+  if(side==='sell'&&factor<2/3-1e-8)notional=Math.min(notional,y-y*factor);
+  // A finite positive remaining reserve is never rounded into a full payout.
+  if(side==='sell'&&notional>=y)notional=nextDownPositive(y);
   return {factor,notional,price:notional/q};
 }
 const close=(a:number,b:number)=>Math.abs(a-b)<=1e-8*Math.max(Math.abs(a),Math.abs(b),1e-16);
-function settledGross(side:'buy'|'sell',notional:number){
+function settledGross(side:'buy'|'sell',notional:number,quoteReserve?:number,factor?:number){
   // Snap only machine epsilon-near whole cents; normal rounding is directional.
   const raw=notional*CENT, nearest=Math.round(raw), exact=Math.abs(raw-nearest)<1e-8?nearest:raw;
-  return side==='buy'?Math.ceil(exact):Math.floor(exact);
+  if(side==='buy')return Math.ceil(exact);
+  // Older capped fills keep their exact historical cent rounding. New deep
+  // exits round strictly down, and even floating-point near-drain cases can
+  // never turn the last part of the virtual reserve into spendable cents.
+  const deep=factor!==undefined&&factor<2/3-1e-8;
+  let gross=Math.floor(deep?raw:exact);
+  if(Number.isSafeInteger(gross)&&((deep&&gross/CENT>notional)||(quoteReserve!==undefined&&gross/CENT>=quoteReserve)))gross--;
+  return gross;
 }
 function validMarketFlow(f:unknown):f is PlayerMarketFlow{
-  if(!record(f)||(f.model!==undefined&&f.model!=='crowd-1'&&f.model!=='crowd-2'&&f.model!=='crowd-3'&&f.model!==CURRENT_TRADE_MODEL)||!idOK(f.id)||!idOK(f.coinId)||!whole(f.time,0,Number.MAX_SAFE_INTEGER)||!numeric(f.factor,1e-9,1e9)||(f.side!=='buy'&&f.side!=='sell'))return false;
+  if(!record(f)||(f.model!==undefined&&f.model!=='crowd-1'&&f.model!=='crowd-2'&&f.model!=='crowd-3'&&f.model!==CURRENT_TRADE_MODEL)||!idOK(f.id)||!idOK(f.coinId)||!whole(f.time,0,Number.MAX_SAFE_INTEGER)||!numeric(f.factor,factorFloor(f.model),MAX_PERSONAL_FACTOR)||(f.side!=='buy'&&f.side!=='sell'))return false;
   if(f.anchor===true)return f.quantity===0&&f.notional===0&&f.price===0;
-  if(f.anchor!==undefined||units(f.quantity,LOT_SCALE,MAX_LOTS)===null||!numeric(f.quantity,1e-6,1e9)||!numeric(f.notional,1e-9,1e13)||!numeric(f.price,1e-12,1e7)||!numeric(f.factor,2/3-1e-8,1.5+1e-8))return false;
+  if(f.anchor!==undefined||units(f.quantity,LOT_SCALE,MAX_LOTS)===null||!numeric(f.quantity,1e-6,1e9)||!numeric(f.notional,1e-9,1e13)||!numeric(f.price,1e-12,1e7)||!validSwapFactor(f.side,f.factor,f.model))return false;
   return close(f.notional,f.price*f.quantity)&&(f.side==='buy'?f.factor>1:f.factor<1);
 }
 function validFill(f:unknown):f is TradeFill{
@@ -70,7 +90,7 @@ function validFill(f:unknown):f is TradeFill{
     const flow=amm.flow;if(flow.id!==f.id||flow.coinId!==f.coinId||flow.side!==f.side||flow.time!==f.time||flow.quantity!==f.quantity||flow.price!==f.price)return false;
     try{
       const p=reserveQuote(f.side,qty/LOT_SCALE,amm.baseReserve,amm.quoteReserve);
-      if(!close(f.referencePrice as number,amm.quoteReserve/amm.baseReserve)||!close(flow.factor,p.factor)||!close(flow.notional,p.notional)||!close(flow.price,p.price)||settledGross(f.side,p.notional)!==gross||f.impactBps!==Math.round(Math.abs(p.price/(f.referencePrice as number)-1)*10000))return false;
+      if(!close(f.referencePrice as number,amm.quoteReserve/amm.baseReserve)||!close(flow.factor,p.factor)||!close(flow.notional,p.notional)||!close(flow.price,p.price)||settledGross(f.side,p.notional,amm.quoteReserve,p.factor)!==gross||f.impactBps!==Math.round(Math.abs(p.price/(f.referencePrice as number)-1)*10000))return false;
     }catch{return false;}
   }
   if(up(BigInt(gross)*BigInt(FEE_BPS),10_000n)!==BigInt(fee))return false;
@@ -90,7 +110,7 @@ function validFlowHistory(flow:unknown,history:TradeFill[],revision:number):bool
     else { const generation=f.model===CURRENT_TRADE_MODEL?4:f.model==='crowd-3'?3:f.model==='crowd-2'?2:f.model==='crowd-1'?1:0; if(f.id.startsWith('anchor:')||generation<enteredModel)return false; enteredModel=generation;recent++; }
     if(anchors.size>MAX_PERSONAL_ANCHORS||recent>MAX_PERSONAL_FLOWS||recent>revision)return false;
     const k=flowKey(f), product=(products.get(k)??1)*f.factor;
-    if(!numeric(product,1e-9,1e9))return false;
+    if(!numeric(product,factorFloor(f.model),MAX_PERSONAL_FACTOR))return false;
     products.set(k,product);ids.set(f.id,f);times.set(f.coinId,f.time);
   }
   if(anchors.size&&(recent!==MAX_PERSONAL_FLOWS||anchors.size>revision-recent))return false;
@@ -166,13 +186,14 @@ export function quoteTrade(a:TradeAccount,o:TradeOrder,m:TradeMarket,time:number
   const prior=duplicate(a,o);if(prior)return prior;
   if(o.id.startsWith('anchor:'))fail('INVALID_ORDER');
   if(o.revision!==a.revision)fail('STALE_ORDER');
-  if(!m||m.id!==o.coinId||!tickerOK(m.ticker)||!numeric(m.price,m.baseReserve===undefined&&m.quoteReserve===undefined?1e-8:1e-12,1e6)||!numeric(m.liquidity,.01,1e13)||!numeric(m.volume,0,1e15)||!whole(time,0,Number.MAX_SAFE_INTEGER))fail('INVALID_MARKET');
+  const reserveSell=o.side==='sell'&&m&&(m.baseReserve!==undefined||m.quoteReserve!==undefined);
+  if(!m||m.id!==o.coinId||!tickerOK(m.ticker)||!numeric(m.price,reserveSell?Number.MIN_VALUE:m.baseReserve===undefined&&m.quoteReserve===undefined?1e-8:1e-12,1e6)||!numeric(m.liquidity,reserveSell?1e-10:.01,1e13)||!numeric(m.volume,0,1e15)||!whole(time,0,Number.MAX_SAFE_INTEGER))fail('INVALID_MARKET');
   const p=a.positions.find(p=>p.coinId===o.coinId),positionLots=p?lots(p.quantity):0;
   if(o.side==='buy'&&cents(o.amount)>cents(a.cash))fail('INSUFFICIENT_CASH');
   if(o.side==='sell'&&lots(o.amount)>positionLots)fail('INSUFFICIENT_TOKENS');
   if(o.side==='buy'&&!p&&a.positions.length>=MAX_POSITIONS)fail('LIMIT');
   const notional=o.side==='buy'?o.amount:o.amount*m.price;
-  if(!Number.isFinite(notional)||notional>m.liquidity*.25)fail('LIMIT');
+  if(!Number.isFinite(notional)||!reserveSell&&notional>m.liquidity*.25)fail('LIMIT');
   if(m.baseReserve!==undefined||m.quoteReserve!==undefined){
     if(!numeric(m.baseReserve,1e-10,1e24)||!numeric(m.quoteReserve,1e-10,1e24)||!close(m.price,m.quoteReserve/m.baseReserve))fail('INVALID_MARKET');
     return quoteAMM(a,o,m,time,p,positionLots,m.baseReserve,m.quoteReserve);
@@ -214,15 +235,15 @@ function quoteAMM(a:TradeAccount,o:TradeOrder,m:TradeMarket,time:number,p:TradeP
     q=Math.floor(x*(grossBudget/(y+grossBudget))*LOT_SCALE);
   }else q=lots(o.amount);
   if(q<=0)fail('TOO_SMALL');if(!Number.isSafeInteger(q)||q>MAX_LOTS||(o.side==='buy'&&q+held>MAX_LOTS))fail('LIMIT');
-  // Maximum notional of half the pre-order quote reserve, protecting thin pools
-  // from singular prices while allowing authentic, potentially substantial impact.
-  if((q/LOT_SCALE)*(y/x)>y*.5)fail('LIMIT');
+  // A buy remains bounded by depth; a sell adds owned inventory and can
+  // move the quote sharply without ever taking more than the quote reserve.
+  if(o.side==='buy'&&(q/LOT_SCALE)*(y/x)>y*.5)fail('LIMIT');
   const quantity=q/LOT_SCALE, pool=reserveQuote(o.side,quantity,x,y), price=pool.price;
-  if(!numeric(price,1e-12,1e7)||!numeric(pool.factor,2/3-1e-8,1.5+1e-8))fail('LIMIT');
-  if(o.limitPrice!==undefined&&(o.side==='buy'?price>o.limitPrice:price<o.limitPrice))fail('PRICE_LIMIT');
-  const gross=BigInt(settledGross(o.side,pool.notional)), fee=up(gross*BigInt(FEE_BPS),10_000n);
+  const gross=BigInt(settledGross(o.side,pool.notional,y,pool.factor)), fee=up(gross*BigInt(FEE_BPS),10_000n);
   const delta=o.side==='buy'?-(gross+fee):gross-fee;
   if(gross<=0n||(o.side==='sell'&&delta<=0n))fail('TOO_SMALL');
+  if(!numeric(price,1e-12,1e7)||!validSwapFactor(o.side,pool.factor,CURRENT_TRADE_MODEL))fail('LIMIT');
+  if(o.limitPrice!==undefined&&(o.side==='buy'?price>o.limitPrice:price<o.limitPrice))fail('PRICE_LIMIT');
   if(o.side==='buy'&&(-delta>budget||-delta+BigInt(p?cents(p.cost):0)>BigInt(MAX_CENTS)))fail('LIMIT');
   const realized=o.side==='buy'?0n:delta-BigInt(cents(p!.cost))*BigInt(q)/BigInt(held);
   for(const v of [gross,fee,delta,realized,BigInt(cents(a.cash))+delta,BigInt(cents(a.realized))+realized,BigInt(cents(a.fees))+fee])if(v>BigInt(MAX_CENTS)||v < -BigInt(MAX_CENTS))fail('LIMIT');
@@ -237,7 +258,7 @@ function appendFlow(a:TradeAccount,f:PlayerMarketFlow,positions:TradePosition[])
   const all=a.marketFlow??[], anchors=all.filter(p=>p.anchor===true), recent=all.filter(p=>p.anchor!==true);
   if(all.some(p=>p.id===f.id))fail('DUPLICATE_CONFLICT');
   const product=all.filter(p=>flowKey(p)===flowKey(f)).reduce((v,p)=>v*p.factor,1)*f.factor;
-  if(!numeric(product,1e-9,1e9))fail('LIMIT');
+  if(!numeric(product,factorFloor(f.model),MAX_PERSONAL_FACTOR))fail('LIMIT');
   const last=all.filter(p=>p.coinId===f.coinId).at(-1);
   if(last&&f.time<last.time)fail('STALE_ORDER');
   recent.push(f);

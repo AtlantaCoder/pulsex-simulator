@@ -28,6 +28,10 @@ Stop with `docker compose down` (the named database volume is retained). Never s
 
 For a self-contained guest-only HTML file, use `npm ci && npm run build:offline`, then open `dist-offline/PulseX-Offline.html` in a JavaScript-capable browser. No HTTP, WebSocket, registration or account sync is available or attempted in this edition. The full-stack edition above provides account functionality. File-URL storage policies vary between browsers.
 
+## Full-position SIM sales · v1.7.1
+
+The player can now submit up to 100% of an owned virtual position as a single **Sell** order, without the previous proportional liquidity cap. The actual simulated AMM still determines available proceeds, price impact and fees. A very thin pool may pay far less than the displayed mark multiplied by the number of tokens. A quote that would credit less than one SIM cent after fees is rejected without consuming tokens; no rounding loss closes a position silently. Review the real quote and confirm; a sale cannot exceed held units or invent SIM from an empty pool. Buying limits are unchanged. Existing wallet, bonus, personal projects, news, scenarios and archive history migrate unchanged; the live synthetic market remains crowd-4.
+
 ## Private risk scenarios and contextual analysis · v1.7
 
 Studio now has two educational scenario controls: **Pump (attention wave)** and **Dump (confidence-risk wave)**. Choose an active fictional token, confirm a private event, and watch how the funded simulated NPCs react. Both controls share a bounded 90-second simulated event window, a 120-second cooldown and a cap of 16 stored scenario events; the old attention history is preserved without resetting the cap. A scenario changes the information available to characters, never sets a price or creates cash or tokens. The receipt counts real recipients and actual simulated trades. Some characters may buy, some sell, and others wait; a particular outcome is not guaranteed.

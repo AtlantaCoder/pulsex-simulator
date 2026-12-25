@@ -1,7 +1,7 @@
 import {npcInterests,npcExpertise} from './studio-context';
 import type {NewsBus} from './news-bus';
 import {STUDIO_NEWS_DURATION,type StudioEvent,type StudioTheme,type StudioContext} from './studio';
-import type {MarketPrint,PlayerMarketFlow,Scenario,NPC,MarketModel,NPCAnalysis} from './types';
+import {MIN_PERSONAL_FACTOR,MAX_PERSONAL_FACTOR,type MarketPrint,type PlayerMarketFlow,type Scenario,type NPC,type MarketModel,type NPCAnalysis} from './types';
 import {actorNames,cnActorNames,roles,crowdProfiles,analysisCaptions} from './content';
 
 // Synthetic, self-contained participants. No real-world orders or feeds.
@@ -411,7 +411,7 @@ export class TapeView {
  constructor(readonly tape:CausalTape,flows:readonly PlayerMarketFlow[]=[]){
   let factor=1,total=0,baseVolume=0,buys=0,sells=0;
   const sorted=flows.map((flow,i)=>({flow,i,when:Math.max(tape.born,Math.floor(flow.time-tape.epoch))})).sort((a,b)=>a.when-b.when||a.i-b.i);
-  for(const {flow,when} of sorted){if(!Number.isFinite(flow.factor)||flow.factor<=0)continue;const next=factor*flow.factor;if(!Number.isFinite(next)||next<1e-10||next>1e10)continue;
+  for(const {flow,when} of sorted){if(!Number.isFinite(flow.factor)||flow.factor<=0)continue;const next=factor*flow.factor;if(!Number.isFinite(next)||next<(flow.model==='crowd-4'?MIN_PERSONAL_FACTOR:1e-10)||next>(flow.model==='crowd-4'?MAX_PERSONAL_FACTOR:1e10))continue;
    const base=tape.state(when);total+=(base.volume-baseVolume)*factor;const before=factor;factor=next;baseVolume=base.volume;
    if(!flow.anchor){total+=flow.notional;if(flow.side==='buy')buys++;else sells++}
    this.records.push({flow,when,factor,before,volume:total,baseVolume,buys,sells,seq:10_000_000+this.records.length});

@@ -71,9 +71,12 @@ describe('authenticated private market branches, fixed simulated tick',()=>{
   const a=actors[1], prior=(await read(a)).json();
   const damaged={...prior,trading:{...prior.trading,marketFlow:[{id:'damaged',factor:-1}]}};
   await db.playerState.update({where:{playerId:a.id},data:{data:damaged as Prisma.InputJsonValue}});
+  // Capture the malicious fixture as stored by PostgreSQL JSONB, not the
+  // pre-insertion JavaScript spelling of floating quote/flow numbers.
+  const [persisted]=await db.$queryRaw<{data:string}[]>`SELECT data::text FROM "PlayerState" WHERE "playerId"=${a.id}::uuid`;
   expect((await read(a)).statusCode).toBeGreaterThanOrEqual(400);
   const rejected=await post(a,buy(randomUUID(),1));expect(rejected.statusCode).toBeGreaterThanOrEqual(400);
-  const raw=await db.playerState.findUniqueOrThrow({where:{playerId:a.id}});
-  expect(raw.data).toEqual(damaged);
+  const [raw]=await db.$queryRaw<{data:string}[]>`SELECT data::text FROM "PlayerState" WHERE "playerId"=${a.id}::uuid`;
+  expect(raw.data).toBe(persisted.data);
  });
 });

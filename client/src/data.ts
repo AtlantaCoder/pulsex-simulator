@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 import {durableTick} from './durable-tick';
-import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, V16_GUEST_STUDIO_KEY, V15_GUEST_STUDIO_KEY, V142_GUEST_STUDIO_KEY, V141_GUEST_STUDIO_KEY, LEGACY_GUEST_STUDIO_KEY, migrateGuestStudio, readGuestStudio } from './guest-studio';
+import { displayedStudio, editGuestStudio, GUEST_STUDIO_KEY, V17_GUEST_STUDIO_KEY, V16_GUEST_STUDIO_KEY, V15_GUEST_STUDIO_KEY, V142_GUEST_STUDIO_KEY, V141_GUEST_STUDIO_KEY, LEGACY_GUEST_STUDIO_KEY, migrateGuestStudio, readGuestStudio } from './guest-studio';
 import { initialStudioState, appendStudioCoin, appendStudioPost, appendStudioAttention, validateCoinDraft, validatePostDraft, type StudioState } from '@engine';
 import { offlineEdition } from './edition';
-import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, V16_GUEST_TRADE_KEY, V15_GUEST_TRADE_KEY, V142_GUEST_TRADE_KEY, V141_GUEST_TRADE_KEY, V14_GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
+import { redeemLocalStudioBonus, displayedGuestAccount, executeGuest, migrateGuestAccount, GUEST_TRADE_KEY, V17_GUEST_TRADE_KEY, V16_GUEST_TRADE_KEY, V15_GUEST_TRADE_KEY, V142_GUEST_TRADE_KEY, V141_GUEST_TRADE_KEY, V14_GUEST_TRADE_KEY, PRIOR_GUEST_TRADE_KEY, LEGACY_GUEST_TRADE_KEY } from './guest-trading';
 import type { TradeOrder, TradeFill, TradeAccount } from '../../engine/src/trade-types';
 import { createMarket, EPOCH, type MarketSnapshot } from '@engine';
 import { safeGet, safeSet, type Lang } from './shared';
@@ -231,7 +231,7 @@ export function connectWorld() {
   const migrate=()=>{void Promise.allSettled([migrateGuestAccount(),migrateGuestStudio()]).then(syncGuest);};
   const guestStorage = (event:StorageEvent) => {
     if(!get().user){
-      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY||event.key===V14_GUEST_TRADE_KEY||event.key===LEGACY_GUEST_STUDIO_KEY||event.key===V141_GUEST_TRADE_KEY||event.key===V141_GUEST_STUDIO_KEY||event.key===V142_GUEST_STUDIO_KEY||event.key===V142_GUEST_TRADE_KEY||event.key===V15_GUEST_TRADE_KEY||event.key===V15_GUEST_STUDIO_KEY||event.key===V16_GUEST_STUDIO_KEY||event.key===V16_GUEST_TRADE_KEY)migrate();
+      if(event.key===LEGACY_GUEST_TRADE_KEY||event.key===PRIOR_GUEST_TRADE_KEY||event.key===V14_GUEST_TRADE_KEY||event.key===LEGACY_GUEST_STUDIO_KEY||event.key===V141_GUEST_TRADE_KEY||event.key===V141_GUEST_STUDIO_KEY||event.key===V142_GUEST_STUDIO_KEY||event.key===V142_GUEST_TRADE_KEY||event.key===V15_GUEST_TRADE_KEY||event.key===V15_GUEST_STUDIO_KEY||event.key===V16_GUEST_STUDIO_KEY||event.key===V16_GUEST_TRADE_KEY||event.key===V17_GUEST_TRADE_KEY||event.key===V17_GUEST_STUDIO_KEY)migrate();
       else if(event.key===GUEST_TRADE_KEY||event.key===GUEST_STUDIO_KEY||event.key===null)syncGuest();
     }
   };

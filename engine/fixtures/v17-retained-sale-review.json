@@ -1,0 +1,122 @@
+{
+  "commit": "246fb9d",
+  "account": {
+    "version": 1,
+    "guestGrant": {
+      "id": "studio-owner-1000",
+      "cents": 100000,
+      "afterRevision": 0
+    },
+    "revision": 2,
+    "cash": 765.74,
+    "realized": 0.36,
+    "fees": 1.5,
+    "positions": [
+      {
+        "coinId": "review-thin-sim-ledger",
+        "ticker": "SIMLS",
+        "quantity": 682.72978,
+        "cost": 734.62
+      }
+    ],
+    "history": [
+      {
+        "id": "v17-old-partial",
+        "coinId": "review-thin-sim-ledger",
+        "side": "sell",
+        "amount": 5,
+        "revision": 2,
+        "ticker": "SIMLS",
+        "time": 1773849621,
+        "referencePrice": 1.1531581178377073,
+        "price": 1.1525392895271565,
+        "quantity": 5,
+        "gross": 5.76,
+        "fee": 0.02,
+        "impactBps": 5,
+        "cashDelta": 5.74,
+        "realized": 0.36,
+        "amm": {
+          "baseReserve": 9312.27022,
+          "quoteReserve": 10738.519999691332,
+          "flow": {
+            "id": "v17-old-partial",
+            "coinId": "review-thin-sim-ledger",
+            "time": 1773849621,
+            "side": "sell",
+            "factor": 0.9994633621348378,
+            "quantity": 5,
+            "notional": 5.762696447635782,
+            "price": 1.1525392895271565,
+            "model": "crowd-4"
+          }
+        }
+      },
+      {
+        "id": "v17-old-buy",
+        "coinId": "review-thin-sim-ledger",
+        "side": "buy",
+        "amount": 740,
+        "revision": 1,
+        "ticker": "SIMLS",
+        "time": 1773849620,
+        "referencePrice": 1,
+        "price": 1.0738519999691332,
+        "quantity": 687.72978,
+        "gross": 738.52,
+        "fee": 1.48,
+        "impactBps": 739,
+        "cashDelta": -740,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 10000,
+          "quoteReserve": 10000,
+          "flow": {
+            "id": "v17-old-buy",
+            "coinId": "review-thin-sim-ledger",
+            "time": 1773849620,
+            "side": "buy",
+            "factor": 1.0738519999691332,
+            "quantity": 687.72978,
+            "notional": 738.519999691332,
+            "price": 1.0738519999691332,
+            "model": "crowd-4"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "v17-old-buy",
+        "coinId": "review-thin-sim-ledger",
+        "time": 1773849620,
+        "side": "buy",
+        "factor": 1.0738519999691332,
+        "quantity": 687.72978,
+        "notional": 738.519999691332,
+        "price": 1.0738519999691332,
+        "model": "crowd-4"
+      },
+      {
+        "id": "v17-old-partial",
+        "coinId": "review-thin-sim-ledger",
+        "time": 1773849621,
+        "side": "sell",
+        "factor": 0.9994633621348378,
+        "quantity": 5,
+        "notional": 5.762696447635782,
+        "price": 1.1525392895271565,
+        "model": "crowd-4"
+      }
+    ]
+  },
+  "coin": {
+    "id": "review-thin-sim-ledger",
+    "ticker": "SIMLS",
+    "price": 1,
+    "liquidity": 20000,
+    "volume": 0,
+    "baseReserve": 10000,
+    "quoteReserve": 10000
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "fixtureSourceCommit": "246fb9d",
+  "oldSellActuallyDenied": "LIMIT",
+  "coinId": "px-1ovz6ub-t-1",
+  "heldUnits": 15.429092,
+  "oldCapSIM": 57.86161695115528,
+  "oldMarkNotionalSIM": 201.14471536336134,
+  "oldCapMultiple": 3.476306504416573,
+  "actualQuoteReserveBefore": 115.72323390231055,
+  "actualBaseReserveBefore": 8.87671554875709,
+  "actualAverageFill": 4.761135118435027,
+  "actualAMMNotional": 73.45999176676493,
+  "grossSIM": 73.45,
+  "feeSIM": 0.15,
+  "netProceedsSIM": 73.3,
+  "actualSlippagePct": 63.48,
+  "actualQuoteReserveAfter": 42.263242135545624,
+  "actualBaseReserveAfter": 24.305807548757095,
+  "actualMarkAfter": 1.7388125060550315,
+  "syntheticPositiveSettlementEdges": [
+    {
+      "baseReserve": 0.1,
+      "quoteReserve": 100,
+      "ratio": 154.29092,
+      "gross": 99.35,
+      "fee": 0.2,
+      "net": 99.15,
+      "rawRemainingQuote": 0.6439526535099418
+    },
+    {
+      "baseReserve": 0.000001,
+      "quoteReserve": 1,
+      "ratio": 15429092.000000002,
+      "gross": 0.99,
+      "fee": 0.01,
+      "net": 0.98,
+      "rawRemainingQuote": 6.481262382340702e-8
+    }
+  ],
+  "fullPositionRemoved": true,
+  "oneAdditionalReceipt": true,
+  "otherPositionAndOldReceiptsUnchanged": true,
+  "oldBonusIntact": true,
+  "exactRetryIdempotent": true,
+  "oversellDenied": true,
+  "buyLiquidityGuardUnchanged": true,
+  "userLimitPriceGuardUnchanged": true,
+  "subCentNoPositiveSettlementRejected": true,
+  "poolInvariantPreserved": true,
+  "actualChartPlayerPrint": true,
+  "quoteMs": 7.075135000000046,
+  "allValuesFictionalSIM": true
+}

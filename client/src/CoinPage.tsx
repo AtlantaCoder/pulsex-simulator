@@ -442,9 +442,9 @@ export default function CoinPage({ coinId, openCoin, openNews }: Props) {
                   <div className="cp-history">
                     {[...d.events]
                       .sort((a, b) => b.time - a.time)
-                      .map((e) => (
+                      .map((e,i) => (
                         <div
-                          key={e.id}
+                          key={e.id+':'+i}
                           className={e.id === marked ? 'cp-highlight' : ''}
                         >
                           <time>{moment(e.time, lang)}</time>

@@ -1,0 +1,33 @@
+{
+  "sha": "1ef9b537e144b4b51db7fb3bcb7d36f3f311c05ccb0ea8df869dbf8bdf86519c",
+  "previousSHA256": "f60bbcda414556420ea78661ff10afa894009077064ff2cda29059da12bc70a2",
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "158.0.8127.0",
+  "freshActualBuyHistory": false,
+  "priorVersionOldCapActuallyRejected": true,
+  "initialReadinessMs": 4224,
+  "ownedActualQuantity": 15.429092,
+  "oldCapSIM": 57.86161695115528,
+  "actualMarkNotional": 201.14471536336134,
+  "actualOldCapMultiple": 3.476306504416573,
+  "actualPreQuoteReserve": 115.72323390231055,
+  "actualAMMNotional": 73.45999176676493,
+  "actualGrossSIM": 73.45,
+  "actualFeeSIM": 0.15,
+  "actualNetSIM": 73.3,
+  "actualSlippagePct": 63.48,
+  "actualRemainingQuoteReserve": 42.263242135545624,
+  "oneSaleReceipt": true,
+  "otherPositionAndOldHistoryPreserved": true,
+  "bonusPreserved": true,
+  "oldStudioAndReplayPreserved": true,
+  "oversellDenied": true,
+  "subCentNoPositiveSettlementRejected": true,
+  "fullPositionClosed": true,
+  "savedCash": 1484.68,
+  "consoleErrors": 0,
+  "externalRequests": 0
+}

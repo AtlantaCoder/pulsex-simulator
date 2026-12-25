@@ -18,7 +18,7 @@ let doc=prior;const path='/pulsex-simulator/',srv=createServer((req,res)=>{if(re
 await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));const origin='http://127.0.0.1:'+srv.address().port+path;
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--disable-dev-shm-usage']});
 const report={browser:browser.version(),artifactSHA256:digest(current),previousSHA256:digest(previous),previousSourceGeneratedMigrationFixture:previousFixture.commit,viewports:[]};
-const id=(p,k)=>p.getByTestId(k),K0='pulsex:v1.4:',K='pulsex:v1.7:';
+const id=(p,k)=>p.getByTestId(k),K0='pulsex:v1.4:',K='pulsex:v1.7.1:';
 const read=(p,k)=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)||'null'),k),nav=(p,r)=>p.evaluate(x=>location.hash=x,r);
 async function overflow(p){assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.body.scrollWidth<=innerWidth+1&&!/\b(NaN|Infinity)\b/.test(document.body.innerText)));}
 async function mint(p,name,ticker){await id(p,'studio-token-name').fill(name);await id(p,'studio-token-ticker').fill(ticker);await id(p,'studio-token-theme').selectOption('space');await id(p,'studio-token-description').fill('Безобидный персонаж вымышленного рынка.');await id(p,'studio-token-create').click();}
