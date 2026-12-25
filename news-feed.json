@@ -2,22 +2,38 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-25T12:58:25.364Z",
+  "fetchedAt": "2026-12-25T13:58:29.481Z",
   "items": [
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2026-12-25T13:33:38.000Z",
+      "author": "Cointelegraph by Yohan Yun"
+    },
+    {
+      "id": "rss-37d6cfb0a86f0a37b682e972f99",
+      "source": "Cointelegraph",
+      "title": "Coinbase confirms exploit on Christmas, says user funds safe",
+      "url": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe",
+      "publishedAt": "2026-12-25T13:31:41.000Z",
+      "author": "Cointelegraph by Helen Partz"
+    },
+    {
+      "id": "rss-b3750469e9fb2b7d0b89581bc6a",
+      "source": "CoinDesk",
+      "title": "The SEC is breaking down the barriers between Wall Street and crypto",
+      "url": "https://www.coindesk.com/tokenization/2026/12/25/the-sec-is-breaking-down-the-barriers-between-wall-street-and-crypto",
+      "publishedAt": "2026-12-25T13:00:00.000Z",
+      "author": "Krisztian Sandor"
+    },
     {
       "id": "rss-b304132fa1b5b001816b89906a9",
       "source": "CoinDesk",
       "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
       "url": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
       "publishedAt": "2026-12-25T12:30:00.000Z",
-      "author": "Shaurya Malwa"
-    },
-    {
-      "id": "rss-0cdd1e2fa71a3930064cdc0028b",
-      "source": "CoinDesk",
-      "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target",
-      "url": "https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target",
-      "publishedAt": "2026-12-25T11:30:00.000Z",
       "author": "Shaurya Malwa"
     },
     {
@@ -34,22 +50,6 @@
       "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
       "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo",
       "publishedAt": "2026-12-25T09:57:25.000Z"
-    },
-    {
-      "id": "rss-4b0bc64c8ce5919449ac3ba47df",
-      "source": "Cointelegraph",
-      "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
-      "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds",
-      "publishedAt": "2026-12-25T09:42:25.000Z",
-      "author": "Cointelegraph by William Suberg"
-    },
-    {
-      "id": "rss-d5ccdcce1257cf869c3047f1f30",
-      "source": "Cointelegraph",
-      "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
-      "url": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses",
-      "publishedAt": "2026-12-25T08:44:07.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
     },
     {
       "id": "rss-3add61d7a1ba677cc2aef9a96b2",
