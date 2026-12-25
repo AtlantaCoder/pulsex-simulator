@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-25T11:47:59.852Z",
+  "fetchedAt": "2026-12-25T12:58:25.364Z",
   "items": [
+    {
+      "id": "rss-b304132fa1b5b001816b89906a9",
+      "source": "CoinDesk",
+      "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
+      "url": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
+      "publishedAt": "2026-12-25T12:30:00.000Z",
+      "author": "Shaurya Malwa"
+    },
     {
       "id": "rss-0cdd1e2fa71a3930064cdc0028b",
       "source": "CoinDesk",
@@ -34,14 +42,6 @@
       "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds",
       "publishedAt": "2026-12-25T09:42:25.000Z",
       "author": "Cointelegraph by William Suberg"
-    },
-    {
-      "id": "rss-0ecbe1e272fc1429d86f2f1dcd2",
-      "source": "CoinDesk",
-      "title": "Cardano asks ADA voters to update its constitution ahead of a major upgrade",
-      "url": "https://www.coindesk.com/policy/2026/12/24/cardano-asks-ada-voters-to-update-its-constitution-ahead-of-a-major-upgrade",
-      "publishedAt": "2026-12-25T09:37:58.000Z",
-      "author": "Shaurya Malwa"
     },
     {
       "id": "rss-d5ccdcce1257cf869c3047f1f30",
