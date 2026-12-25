@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-25T13:58:29.481Z",
+  "fetchedAt": "2026-12-25T14:52:09.114Z",
   "items": [
+    {
+      "id": "rss-e8e1ba12e91f3f284a55dfa0e6a",
+      "source": "CoinDesk",
+      "title": "Coinbase exploited for more than $80 million through deposit-processing bug",
+      "url": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million",
+      "publishedAt": "2026-12-25T14:24:30.000Z",
+      "author": "Sheldon Reback"
+    },
+    {
+      "id": "rss-04aa949abf15ce5b9b12bf9cb69",
+      "source": "BBC News",
+      "title": "China warns of global economic chaos over US chip law",
+      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno",
+      "publishedAt": "2026-12-25T14:01:20.000Z"
+    },
     {
       "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
       "source": "Cointelegraph",
@@ -21,6 +36,13 @@
       "author": "Cointelegraph by Helen Partz"
     },
     {
+      "id": "rss-c598039b4e29f4a884d7fd34da6",
+      "source": "BBC News",
+      "title": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+      "publishedAt": "2026-12-25T13:26:26.000Z"
+    },
+    {
       "id": "rss-b3750469e9fb2b7d0b89581bc6a",
       "source": "CoinDesk",
       "title": "The SEC is breaking down the barriers between Wall Street and crypto",
@@ -29,27 +51,12 @@
       "author": "Krisztian Sandor"
     },
     {
-      "id": "rss-b304132fa1b5b001816b89906a9",
-      "source": "CoinDesk",
-      "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
-      "url": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
-      "publishedAt": "2026-12-25T12:30:00.000Z",
-      "author": "Shaurya Malwa"
-    },
-    {
       "id": "rss-a270680eafd1c631c1f989c8624",
       "source": "Indian Express",
       "title": "World’s Best Cakes 2026: Odisha’s Chhena Poda makes the cut; here are the top 10",
       "url": "https://indianexpress.com/article/trending/top-10-listing/worlds-best-cakes-2026-odishas-chhena-poda-makes-the-cut-here-are-the-top-10-11020761/",
       "publishedAt": "2026-12-25T10:53:37.000Z",
       "author": "Aanya Mehta"
-    },
-    {
-      "id": "rss-818f643025d7c3f146fa1af5363",
-      "source": "BBC News",
-      "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
-      "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo",
-      "publishedAt": "2026-12-25T09:57:25.000Z"
     },
     {
       "id": "rss-3add61d7a1ba677cc2aef9a96b2",
@@ -65,13 +72,6 @@
       "url": "https://www.theblock.co/news/regulation/2026-12-24-asias-tokenization-push-2026-455761",
       "publishedAt": "2026-12-25T02:01:02.000Z",
       "author": "Timmy Shen"
-    },
-    {
-      "id": "rss-fac36ca1b3c11375f5156e1bd9d",
-      "source": "BBC News",
-      "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
-      "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o",
-      "publishedAt": "2026-12-25T01:21:15.000Z"
     },
     {
       "id": "public-holiday-culture-20261225",
