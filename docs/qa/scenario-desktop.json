@@ -1,0 +1,27 @@
+{
+  "sha": "598db7fe8c5711210a18c739c081983b533ab9cbddd94727adfcb16bb38a50a1",
+  "previousSHA256": "85dd1b321c74ba3c6bc8d5d50ff3a9c6f1856c668d1e3b6d9e558ca0ae96c0c0",
+  "viewport": [
+    1366,
+    768
+  ],
+  "browser": "158.0.8127.0",
+  "classifiedFictionalName": "politics",
+  "themeCount": 14,
+  "selectedToken": "POLSIM",
+  "launchPinVisible": true,
+  "oldWalletAndBonusIdentical": true,
+  "oldTradeReceipts": 2,
+  "oldNewsRetained": true,
+  "commandDeliveryNPCs": 8784,
+  "actualTaggedRowsObserved": 6,
+  "cooldownBlocksRepeat": true,
+  "chartCountdownVisible": true,
+  "npcInterestTopics": [
+    "cn",
+    "tech"
+  ],
+  "actualInboxReloaded": true,
+  "consoleErrors": 0,
+  "externalRequests": 0
+}
