@@ -1,5 +1,9 @@
 # Architecture and ownership
 
+## 1.4.2 · Launch announcement and placement
+
+The shared reducer stamps new authored coins with the additive `broadcastLaunch: true` marker; saved coins from prior editions lack that marker. A launch notice uses the existing deterministic `launch:<coin-id>` News identity and derives directly from the immutable creation tick. It is not a second authored post, so it consumes no news quota. The private shared bus exposes delivery to all active NPCs and later entrants without changing previous tapes. NPC actions still obey simulated resource limits, cadence and relevance. `Coin.featuredLaunch` is true only during the first 90 simulation seconds of a marked live listing; the UI adds a clearly distinguished panel outside the normal ranking.
+
 ## 1.4.1 · Private NPC broadcast channel
 
 New authored dispatches receive an additive `broadcast: true` marker internally when the shared reducer accepts them. The marker is not a user-selectable HTTP field. A duplicate request returns the same saved dispatch, including an older post without a marker. A private room uses a bounded shared news log with its own seed and current viewer's Studio context. Active roster counts at the dispatch tick determine the displayed delivery receipt; later arrivals can read retained news starting at their listing birth. No copy of each full dispatch is persisted for every actor. No real messaging, remote feed, wallet movement or other-player audience is involved.

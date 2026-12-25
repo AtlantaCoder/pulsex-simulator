@@ -1,0 +1,15 @@
+.launch-feature{min-width:0;margin:0 clamp(14px,2.1vw,36px) 14px;padding:13px 15px 11px;background:#172320;border:1px solid #33564c;border-radius:6px;color:#dfe9e7}
+.launch-feature header{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.launch-feature header>span{display:flex;align-items:center;gap:7px;color:#a8e7d2;font-size:10px;font-weight:650;letter-spacing:.07em}
+.launch-feature header>small,.launch-feature p{color:#a7beb6;font-size:10px;line-height:1.45}
+.launch-feature p{margin:8px 0 0}.launch-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:7px;max-height:300px;overflow:auto;overscroll-behavior:contain}
+.launch-item{display:flex;gap:8px;align-items:center;min-width:0;padding:8px;border:1px solid #38564f;background:#101b19;color:#d7e8e2;border-radius:4px;text-align:left;font:inherit;cursor:pointer}
+.launch-item:hover,.launch-item:focus-visible{background:#243a33;border-color:#76bda6}
+.launch-item>.launch-token{flex:1;min-width:0;word-break:break-word}
+.launch-token strong{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.launch-token i{font-style:normal;color:#a3d8c5;background:#243d35;border-radius:3px;padding:2px 3px;font-size:8px;line-height:1}
+.launch-token>small,.launch-reach small,.launch-time small{display:block;color:#a6bcb5;font-size:9px;line-height:1.4}
+.launch-reach{display:flex;align-items:center;gap:4px;color:#b1e3d2;flex-shrink:0}.launch-reach b,.launch-time b{font:600 11px var(--mono,monospace);white-space:nowrap}
+.launch-time{text-align:right;flex-shrink:0;color:#dfece7}.launch-item>svg:last-child{flex-shrink:0;color:#acd8ca}
+@media(min-width:1000px){.launch-items{grid-template-columns:repeat(2,minmax(0,1fr));max-height:240px}}
+@media(max-width:440px){.launch-feature{padding:10px;margin-bottom:10px}.launch-item{gap:5px;padding:6px}.launch-reach>svg{display:none}.launch-time small,.launch-reach small{font-size:8px}.launch-reach b,.launch-time b{font-size:10px}.launch-item>svg:last-child{width:12px}.launch-token strong{font-size:12px}.launch-token i{font-size:7px}.launch-item>.launch-token small{overflow-wrap:anywhere}}

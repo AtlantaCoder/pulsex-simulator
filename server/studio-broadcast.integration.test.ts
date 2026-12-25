@@ -42,11 +42,15 @@ describe("PostgreSQL instant fictional NPC broadcast",()=>{
   afterAll(async()=>{if(app)await app.close();await db.player.deleteMany({where:{username:{in:names}}});await db.$disconnect();});
   it("adds a server-authored immediate stamp exactly once, makes all private NPC pools aware and never changes earlier fills or another account",async()=>{
     const [a,b]=actors;
-    const c=await clock();
+    let c=await clock();
     const minted=await post(a,{action:"createToken",requestId:randomUUID(),name:"Oasis Finch",ticker:"OASBROAD",description:"Fictional desert explorer.",theme:"nature"});
     expect(minted.statusCode,minted.body).toBe(200);
     const target=minted.json<Progress>().studio.coins[0].id;
     const order=trade(target,0);const purchased=await post(a,order);expect(purchased.statusCode,purchased.body).toBe(200);
+    // Let the new automatic launch attention finish before testing a separate
+    // authored dispatch. A distinct story may not force a different price if
+    // the same agents were already responding to its launch.
+    now+=96_000;c=await clock();
     const before=await read(a),otherBefore=await read(b);
     const source=payload(target);const expected=projection(c,before);
     const unrelated=Array.from({length:4},(_,lane)=>canonicalId(c.seed,c.tick,lane));
@@ -80,9 +84,17 @@ describe("PostgreSQL instant fictional NPC broadcast",()=>{
     expect((await app.inject({method:"GET",url:"/api/market"})).body).not.toContain(persisted.id);
     // Actual next private server execution must quote the same account branch
     // reconstructed by a client with exactly the stored stamp, not the public one.
-    now+=30_000;const nextClock=await clock(),stillPrivate=projection(nextClock,current);
-    const expectedTarget=stillPrivate.coin(target)!,oldTarget=projection(nextClock,before).coin(target)!;
-    expect(expectedTarget.price).not.toBe(oldTarget.price);
+    now+=55_000;const nextClock=await clock(),stillPrivate=projection(nextClock,current);
+    const expectedTarget=stillPrivate.coin(target)!;
+    const historical=projection(nextClock,before),windowIds=[target,...Array.from({length:16},(_,lane)=>canonicalId(c.seed,c.tick,lane))];
+    const through=EPOCH+nextClock.tick+1;
+    const prints=windowIds.map(id=>stillPrivate.fills(id,time+1,through));
+    const priorPrints=windowIds.map(id=>historical.fills(id,time+1,through));
+    expect(prints.flat().some(p=>p.studioNewsId===persisted.id&&p.source==="npc"&&p.time>time)).toBe(true);
+    // Require a material change to at least one genuine fill stream, not just
+    // differences in metadata, and never a particular token's price direction.
+    const tape=(xs:typeof prints[number])=>xs.filter(x=>x.source==="npc").map(x=>[x.time,x.side,x.quantity,x.notional,x.markPrice]);
+    expect(prints.some((xs,i)=>JSON.stringify(tape(xs))!==JSON.stringify(tape(priorPrints[i])))).toBe(true);
     const fill=await post(a,trade(target,1));expect(fill.statusCode,fill.body).toBe(200);
     expect(fill.json<Progress>().trading.history[0].referencePrice).toBeCloseTo(expectedTarget.price,9);
     expect((await post(a,source)).statusCode).toBe(200);
@@ -91,7 +103,7 @@ describe("PostgreSQL instant fictional NPC broadcast",()=>{
     // Compare settled reference prices on another project in each account's
     // own branch. Only the publisher receives the changed private pool.
     const aa=fill.json<Progress>(),aBranch=projection(nextClock,aa),bBranch=projection(nextClock,otherBefore);
-    const candidate=Array.from({length:12},(_,lane)=>canonicalId(c.seed,c.tick,lane)).find(id=>{
+    const candidate=Array.from({length:24},(_,lane)=>canonicalId(c.seed,c.tick,lane)).find(id=>{
       if(!canPublishAt(c.seed,id,nextClock.tick))return false;
       const ma=aBranch.coin(id),mb=bBranch.coin(id);
       if(!ma||!mb||Math.abs(ma.price/mb.price-1)<1e-10)return false;

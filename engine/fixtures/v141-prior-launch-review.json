@@ -1,0 +1,195 @@
+{
+  "commit": "96e3308",
+  "seed": "v142-audit-prior",
+  "count": 6,
+  "tick": 130,
+  "studio": {
+    "version": 1,
+    "coins": [
+      {
+        "name": "Fictional Fern",
+        "ticker": "FRNX",
+        "description": "Original study project",
+        "theme": "nature",
+        "id": "sc-4cabef01-de14-42c5-9478-000000000001",
+        "seed": "v142-audit-prior",
+        "createdTick": 21,
+        "requestId": "review-old-sc-1"
+      }
+    ],
+    "posts": [
+      {
+        "coinId": "sc-4cabef01-de14-42c5-9478-000000000001",
+        "title": "A made up fern",
+        "body": "Only an imaginary experiment",
+        "kind": "fake",
+        "id": "sn-4cabef01-de14-42c5-9478-000000000002",
+        "seed": "v142-audit-prior",
+        "createdTick": 45,
+        "requestId": "review-old-sn-2",
+        "broadcast": true
+      }
+    ]
+  },
+  "account": {
+    "version": 1,
+    "guestGrant": {
+      "id": "studio-owner-1000",
+      "cents": 100000,
+      "afterRevision": 0
+    },
+    "revision": 2,
+    "cash": 905.8,
+    "realized": 3.81,
+    "fees": 1.42,
+    "positions": [
+      {
+        "coinId": "sc-4cabef01-de14-42c5-9478-000000000001",
+        "ticker": "FRNX",
+        "quantity": 9390.606036,
+        "cost": 598.01
+      }
+    ],
+    "history": [
+      {
+        "id": "release-v141-partial-sale",
+        "coinId": "sc-4cabef01-de14-42c5-9478-000000000001",
+        "side": "sell",
+        "amount": 816.574437,
+        "revision": 2,
+        "ticker": "FRNX",
+        "time": 1773849730,
+        "referencePrice": 0.06881196163540398,
+        "price": 0.06849033340798742,
+        "quantity": 816.574437,
+        "gross": 55.92,
+        "fee": 0.12,
+        "impactBps": 47,
+        "cashDelta": 55.8,
+        "realized": 3.81,
+        "amm": {
+          "baseReserve": 173888.51685002522,
+          "quoteReserve": 11965.609950321235,
+          "flow": {
+            "id": "release-v141-partial-sale",
+            "coinId": "sc-4cabef01-de14-42c5-9478-000000000001",
+            "time": 1773849730,
+            "side": "sell",
+            "factor": 0.9953259837421771,
+            "quantity": 816.574437,
+            "notional": 55.927455442569624,
+            "price": 0.06849033340798742,
+            "model": "crowd-2"
+          }
+        }
+      },
+      {
+        "id": "release-v141-funded-buy",
+        "coinId": "sc-4cabef01-de14-42c5-9478-000000000001",
+        "side": "buy",
+        "amount": 650,
+        "revision": 1,
+        "ticker": "FRNX",
+        "time": 1773849672,
+        "referencePrice": 0.060030723950023596,
+        "price": 0.06355329972386768,
+        "quantity": 10207.180473,
+        "gross": 648.7,
+        "fee": 1.3,
+        "impactBps": 587,
+        "cashDelta": -650,
+        "realized": 0,
+        "amm": {
+          "baseReserve": 184155.0165515023,
+          "quoteReserve": 11054.958962615261,
+          "flow": {
+            "id": "release-v141-funded-buy",
+            "coinId": "sc-4cabef01-de14-42c5-9478-000000000001",
+            "time": 1773849672,
+            "side": "buy",
+            "factor": 1.0586795484388407,
+            "quantity": 10207.180473,
+            "notional": 648.6999999361785,
+            "price": 0.06355329972386768,
+            "model": "crowd-2"
+          }
+        }
+      }
+    ],
+    "marketFlow": [
+      {
+        "id": "release-v141-funded-buy",
+        "coinId": "sc-4cabef01-de14-42c5-9478-000000000001",
+        "time": 1773849672,
+        "side": "buy",
+        "factor": 1.0586795484388407,
+        "quantity": 10207.180473,
+        "notional": 648.6999999361785,
+        "price": 0.06355329972386768,
+        "model": "crowd-2"
+      },
+      {
+        "id": "release-v141-partial-sale",
+        "coinId": "sc-4cabef01-de14-42c5-9478-000000000001",
+        "time": 1773849730,
+        "side": "sell",
+        "factor": 0.9953259837421771,
+        "quantity": 816.574437,
+        "notional": 55.927455442569624,
+        "price": 0.06849033340798742,
+        "model": "crowd-2"
+      }
+    ]
+  },
+  "history": [
+    {
+      "id": "px-2n2ctr-0-2",
+      "fills": "f15d750ba5a5fc459172c4938bdf567b70de39994c73d3d0e7931f36edc0352b",
+      "candles": "1d67b2ca9a7e3dd719e740fe28692599ba97218046fbf98f4d90fd182e21a3c9",
+      "price": 0.02513265152803588,
+      "aware": "3d1fc2818cac890f91945b4651c8c15deff334b60af0f7624d97fbc7220d6c26"
+    },
+    {
+      "id": "px-2n2ctr-1-2",
+      "fills": "968b94c35d524c3aaaf30570354ea4689ebcc9db035e7a46c73f77eb5b16a062",
+      "candles": "df610bd6810e640cd69bc3a398682b4572d4cea4b2eba0237dbec0bd60c473b1",
+      "price": 0.42604679120194433,
+      "aware": "c1fb1a7c1b3ad068ea67d1971a80e759217575f87b254cb8c6072fb25ebe442a"
+    },
+    {
+      "id": "px-2n2ctr-2-2",
+      "fills": "0a430e78477267191cf36292b68ba4096b65176e1e273a419183a9ce0234244c",
+      "candles": "025e9419924ba2e8f19da3394b983c16afcf7e0e242cd122a66269c1496c5443",
+      "price": 0.32125993719887425,
+      "aware": "19a0b9190100f481ff2de3c3922092a35f9ee3f2ec823d0253e0f1f36a7c5b2d"
+    },
+    {
+      "id": "px-2n2ctr-3-1",
+      "fills": "0d75109bed78d8e08b0f26f66fe1587ac833b87a2061bcccf186a8f3720b9e0d",
+      "candles": "77bf98d000643b0bcd153bb99697c4db88155afe88b955a4256d4c8c550fb45d",
+      "price": 7.160986587380982,
+      "aware": "8a6e008502f85c1fa08105734cd1ba8fe52ee82121019547566cdf42d5509626"
+    },
+    {
+      "id": "px-2n2ctr-4-1",
+      "fills": "1eeca43b44f9feeb4fd01a51017c34e984b878b2fffc06e92e03a09f108f1379",
+      "candles": "79389d248bc8cbe27f45dd1bb490ca79ad18c685de35b79c06355ee551019ef3",
+      "price": 10.60704597562929,
+      "aware": "8a6e008502f85c1fa08105734cd1ba8fe52ee82121019547566cdf42d5509626"
+    },
+    {
+      "id": "px-2n2ctr-5-1",
+      "fills": "d1785930c26b77998bb81338ca98b9190b604441d6ee8f6a7b1cb52b828f6eb4",
+      "candles": "33e779ca91690916bce80a3fc32b52fdf0c6cc32ef3b43bea3b15b5417a499b4",
+      "price": 56.74881276611473,
+      "aware": "8a6e008502f85c1fa08105734cd1ba8fe52ee82121019547566cdf42d5509626"
+    },
+    {
+      "id": "sc-4cabef01-de14-42c5-9478-000000000001",
+      "fills": "ddf5094d5f58be803e5118db5ddf0c2844ea5b3147ddec6d99ebf20de56ca7bf",
+      "candles": "41fb744c01a0a1a79bd5c671203c89ef6f958da7a287b45cb107467ad13cb18f",
+      "price": 0.0681702084761348,
+      "aware": "8a6e008502f85c1fa08105734cd1ba8fe52ee82121019547566cdf42d5509626"
+    }
+  ]
+}

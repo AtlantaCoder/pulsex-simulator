@@ -1,0 +1,15 @@
+{
+  "sha": "6ece03e119d8939f5b7931d68f4c163ab22506058a7a411b6c232b4db7f2446b",
+  "browser": "158.0.8127.0",
+  "viewport": [
+    390,
+    844
+  ],
+  "pools": 120,
+  "recipients": 8640,
+  "unrelatedNPCInbox": true,
+  "explicitFakeBadge": true,
+  "privateNewsReloaded": true,
+  "consoleErrors": 0,
+  "externalRequests": 0
+}

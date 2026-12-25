@@ -7,7 +7,7 @@ export type Scenario = typeof SCENARIOS[number];
 export type Candle = {time:number;open:number;high:number;low:number;close:number;volume:number};
 import type {StudioKind,StudioTheme} from './studio';
 export interface Coin {
- creator?:'player';description?:string;studioTheme?:StudioTheme;
+ creator?:'player';description?:string;studioTheme?:StudioTheme;featuredLaunch?:true;
  id:string; name:string; ticker:string; avatarSeed:number; color:string; stage:Stage; listedAt:number;listedUntil:number;
  price:number; marketCap:number; liquidity:number; volume:number; holders:number; changePct:number;theme?:'cn';themeName?:string;waveActive?:boolean;
  supply:number;baseReserve:number;quoteReserve:number;buys5m:number;sells5m:number;volume5m:number;buys10s:number;sells10s:number;volume10s:number;marketTime:number;lastTradeTime:number;

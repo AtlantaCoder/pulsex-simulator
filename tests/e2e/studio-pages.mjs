@@ -15,7 +15,7 @@ const srv=createServer((req,res)=>{if(req.url!==base){res.writeHead(404).end();r
 await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));const origin='http://127.0.0.1:'+srv.address().port+base;
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--disable-dev-shm-usage']});
 const report={browser:browser.version(),artifactSHA256:digest(current),previousSHA256:digest(legacy),viewports:[]};
-const id=(p,k)=>p.getByTestId(k),currentLedger='pulsex:v1.4.1:guestTrading',oldLedger='pulsex:v1.3:guestTrading',studio='pulsex:v1.4.1:guestStudio';
+const id=(p,k)=>p.getByTestId(k),currentLedger='pulsex:v1.4.2:guestTrading',oldLedger='pulsex:v1.3:guestTrading',studio='pulsex:v1.4.2:guestStudio';
 const read=(p,k)=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)||'null'),k);
 const nav=(p,r)=>p.evaluate(k=>{location.hash=k},r);
 async function order(p,key,action,amount){

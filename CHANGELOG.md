@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.2 · Featured private launches
+- Pin newly launched personal SIM listings in a distinct, time-limited area on the main market views without changing the normal activity ranking.
+- Deliver a fictional launch notice immediately to the actual active NPC population, using the existing shared private newswire, without forcing any trades or allocating assets to the player.
+- Preserve old account/guest balances, one-time grant receipt, legacy authored listings, news and archived tape.
+
 ## 1.4.1 · Private NPC newswire
 - Deliver each new fictional Studio dispatch at its publication tick to all active NPC traders in the owner's sandbox. Linked projects retain distinct relevance for the simulated trading response.
 - Show actual roster-based delivery counts and individual NPC read receipts, separate from executed swaps.

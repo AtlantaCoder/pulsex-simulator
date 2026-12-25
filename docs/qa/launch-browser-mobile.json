@@ -1,0 +1,21 @@
+{
+  "sha": "85dd1b321c74ba3c6bc8d5d50ff3a9c6f1856c668d1e3b6d9e558ca0ae96c0c0",
+  "browser": "158.0.8127.0",
+  "viewport": [
+    390,
+    844
+  ],
+  "pools": 121,
+  "recipients": 8712,
+  "createdCoinId": "sc-4f5c7a23-0da8-476b-991f-606207ed601b",
+  "pinnedRoutes": [
+    "pulse",
+    "discover",
+    "trending"
+  ],
+  "unrelatedNPCInbox": true,
+  "launchDidNotConsumeNewsQuota": true,
+  "privateLaunchReloaded": true,
+  "consoleErrors": 0,
+  "externalRequests": 0
+}

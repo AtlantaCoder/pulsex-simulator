@@ -1,5 +1,9 @@
 # PulseX v1 · Release notes
 
+## Version 1.4.2 · Featured private launches
+
+New personal SIM coins get a separate featured placement for the first 90 simulated seconds in Pulse, Discover and Trending. The pin is a launch announcement, not a manipulated market-cap/volume sort result. It links to the real simulated coin and trading chart and then expires automatically. The launch's own news receipt counts the active NPC rosters at the creation tick; the shared private news history makes retained notices available to future entrants. Normal bounded NPC decisions drive all prices. No inventory or funds are granted to the author; there is no real mint, publication, order or external financial integration. Previously authored listings and their old prices/receipts are preserved, with separate versioned guest storage protecting migrated state from old tabs.
+
 ## Version 1.4.1 · Private NPC newswire
 
 A new Studio post is immediately available to every currently active simulated trader in your own world. The delivery card reports the number of real modeled NPC recipients and active pools at the exact creation tick. An NPC profile has a personal inbox assembled from the same private event history; it is not an external account. For later entrants, awareness begins on their entry tick. Reading a post does not force any order; relevant participants may react in their normal modeled trading decisions.

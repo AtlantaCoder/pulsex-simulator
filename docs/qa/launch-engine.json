@@ -1,0 +1,18 @@
+{
+  "seed": "qa-launch-dec25",
+  "count": 120,
+  "publishTick": 40,
+  "poolsAtLaunch": 121,
+  "verifiedNPCs": 8712,
+  "lateEntrantNPCs": 72,
+  "featuredThroughExclusiveTick": 130,
+  "priorFillTapeUntouchedAtEvent": true,
+  "actualSampledPools": 14,
+  "actualChangedTapes": 12,
+  "actualTaggedFills": 1070,
+  "actualTaggedBuys": 550,
+  "actualTaggedSells": 520,
+  "verifiedCandles": 1260,
+  "privateWorldIsolated": true,
+  "launchNewsDoesNotConsumePostQuota": true
+}

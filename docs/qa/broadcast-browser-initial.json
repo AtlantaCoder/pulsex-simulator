@@ -1,0 +1,25 @@
+{
+  "artifactSHA256": "6ece03e119d8939f5b7931d68f4c163ab22506058a7a411b6c232b4db7f2446b",
+  "previousSHA256": "029274804a036777ade750c4095562f3a8df0bf871b8b69e4a51465d76c1c180",
+  "browser": "Chromium 158.0.8127.0",
+  "mobileViewport": [
+    390,
+    844
+  ],
+  "testedPriorFixtureSourceCommit": "dbf2eee",
+  "priorWalletCash": 824.78,
+  "priorReceipts": 2,
+  "priorGrantPreserved": true,
+  "priorStudioUnmarkedPostPreserved": true,
+  "publishPools": 122,
+  "publishRecipients": 8784,
+  "fakeMarkVisible": true,
+  "visualScreenshots": [
+    "docs/screenshots/broadcast-studio-390.png",
+    "docs/screenshots/broadcast-news-390.png"
+  ],
+  "initialRun": {
+    "partial": "All assertions through News delivery succeeded; the next lazy chart canvas was still at Loading at shared CPU-contended default 5s expectation."
+  },
+  "limitations": "Not all end-to-end checks completed on this initial exact artifact run. Engine and full-stack API boundaries are separately covered."
+}

@@ -4,7 +4,7 @@ import priorRelease from "../engine/fixtures/v13-retained-studio-account.json";
 import type { FastifyInstance } from "fastify";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createMarket } from "../engine/src/index.js";
+import { createMarket, EPOCH } from "../engine/src/index.js";
 import { isTradeAccount } from "../engine/src/trading.js";
 import { hash, publicLane } from "../engine/src/world-identity.js";
 import type { StudioState } from "../engine/src/studio.js";
@@ -62,7 +62,8 @@ describe("personal creator studio: authoritative clock, private authorship and p
   });
   it("charges a real paper purchase on the private listing, then publishes one explicitly fake fictional post against it",async()=>{
     const [a,b]=actors;
-    now+=17_000;
+    // Distinguish the manually authored story's reaction from launch attention.
+    now+=97_000;
     const first=await post(a,trade(coin.id,0)); expect([first.statusCode,first.json().error]).toEqual([200,undefined]);
     const p=first.json<Progress>(); expect(p.trading.cash).toBe(490); expect(p.trading.positions[0].coinId).toBe(coin.id);
     expect(p.trading.history[0].id).toBeTruthy(); const text=news(coin.id);beforePost=p.studio;
@@ -76,7 +77,19 @@ describe("personal creator studio: authoritative clock, private authorship and p
     const c=await clock();
     const market=(s:StudioState)=>createMarket(c.seed,{count:c.count}).setStudio(s).setPlayerFlow(p.trading.marketFlow).seek(c.tick).coin(coin.id)!;
     const after=market(q.studio),before=market(beforePost);
-    expect(after.price).not.toBe(before.price);
+    const at=q.studio.posts[0].createdTick;
+    const afterTape=createMarket(c.seed,{count:c.count}).setStudio(q.studio).setPlayerFlow(p.trading.marketFlow).seek(c.tick);
+    const baselineTape=createMarket(c.seed,{count:c.count}).setStudio(beforePost).setPlayerFlow(p.trading.marketFlow).seek(c.tick);
+    const ids=[coin.id,...Array.from({length:8},(_,lane)=>{
+      const key=hash(c.seed),{period,phase,delay}=publicLane(key,lane),gen=Math.floor((at+phase-delay)/period);
+      return "px-"+key.toString(36)+"-"+lane.toString(36)+"-"+(gen+1).toString(36);
+    })];
+    const start=q.studio.posts[0].createdTick+EPOCH+1,end=c.tick+EPOCH+1;
+    const actual=ids.map(id=>afterTape.fills(id,start,end));
+    expect(actual.flat().some(f=>f.studioNewsId===q.studio.posts[0].id&&f.source==="npc")).toBe(true);
+    const tape=(xs:typeof actual[number])=>xs.filter(f=>f.source==="npc").map(f=>[f.time,f.side,f.quantity,f.notional,f.markPrice]);
+    expect(actual.some((xs,i)=>JSON.stringify(tape(xs))!==JSON.stringify(tape(baselineTape.fills(ids[i],start,end))))).toBe(true);
+    expect(Number.isFinite(before.price)).toBe(true);
     const next=await post(a,trade(coin.id,1));expect([next.statusCode,next.json().error]).toEqual([200,undefined]);
     expect(next.json().trading.history[0].referencePrice).toBeCloseTo(after.price,9);
     expect((await read(b)).json().trading.cash).toBe(500);

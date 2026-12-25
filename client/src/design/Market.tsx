@@ -40,6 +40,7 @@ import {
 import type { Coin, MarketSnapshot, Stage } from '../../../engine/src/types';
 import { translateEngineText } from '../../../engine/src/content';
 import { CoinAvatar, Sparkline } from './Visuals';
+import FeaturedLaunch from '../FeaturedLaunch';
 type Lang = 'ru' | 'en';
 type Props = {
   page: string;
@@ -747,6 +748,7 @@ export default function Market({
           </b>
         </div>
       </div>
+      {["pulse","discover","trending"].includes(page)&&<FeaturedLaunch snapshot={liveSnapshot} lang={lang} open={open} eligible={counts||q?new Set(filtered.map(c=>c.id)):undefined}/>}
       <div className="market-summary">
         <MiniIndex coins={liveSnapshot.coins} lang={lang} />
         <div className="summary-cell">

@@ -1,0 +1,17 @@
+{
+  "oldSHA256": "6ece03e119d8939f5b7931d68f4c163ab22506058a7a411b6c232b4db7f2446b",
+  "newSHA256": "85dd1b321c74ba3c6bc8d5d50ff3a9c6f1856c668d1e3b6d9e558ca0ae96c0c0",
+  "viewport": [
+    1366,
+    768
+  ],
+  "browser": "158.0.8127.0",
+  "oldWalletCash": 824.78,
+  "oldTradeReceipts": 2,
+  "priorGrantAndStateIdentical": true,
+  "priorLaunchNotRepromoted": true,
+  "newLaunchRecipients": 8784,
+  "featuredReloadPersists": true,
+  "consoleErrors": 0,
+  "externalRequests": 0
+}

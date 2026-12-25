@@ -28,6 +28,10 @@ Stop with `docker compose down` (the named database volume is retained). Never s
 
 For a self-contained guest-only HTML file, use `npm ci && npm run build:offline`, then open `dist-offline/PulseX-Offline.html` in a JavaScript-capable browser. No HTTP, WebSocket, registration or account sync is available or attempted in this edition. The full-stack edition above provides account functionality. File-URL storage policies vary between browsers.
 
+## Featured launch · v1.4.2
+
+A newly authored coin appears in the clearly labeled Featured launch area above the regular Pulse, Discover and Trending lists for its first 90 simulation seconds. This is placement, not a claim about its genuine popularity or a guaranteed price move. Every active NPC roster in the owner's private simulation receives a launch notice at creation; the engine's actual trade decisions remain independent and funded. A launch grants no tokens, cash, or recurring wallet gift.
+
 ## NPC newswire · v1.4.1
 
 New Studio dispatches are delivered immediately to the active NPC trader population throughout your private game, not only to traders of the linked coin. Open News to see the actual recipient and receiving-pool counts, and inspect an individual fictional trader to see what they know. Receipt of news is not a swap. The link still establishes the directly relevant coin, and each simulated trader may react differently, including doing nothing. NPC awareness does not leave your simulation. No external publication, real order or social-media integration exists.

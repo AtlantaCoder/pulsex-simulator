@@ -4,8 +4,9 @@ import {createHash} from 'node:crypto';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import assert from 'node:assert/strict';
-import {chromium,expect} from '@playwright/test';
+import {chromium,expect as baseExpect} from '@playwright/test';
 import {createMarket,EPOCH} from '../../engine/src/index.ts';
+const expect=baseExpect.configure({timeout:45000});
 const current=await readFile(process.env.PULSE_OFFLINE_HTML||'dist-offline/PulseX-Offline.html');
 const previous=await readFile(process.env.PULSE_PREVIOUS_HTML);
 const digest=(a,enc='hex')=>createHash('sha256').update(a).digest(enc);
@@ -17,7 +18,7 @@ let doc=prior;const path='/pulsex-simulator/',srv=createServer((req,res)=>{if(re
 await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));const origin='http://127.0.0.1:'+srv.address().port+path;
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--disable-dev-shm-usage']});
 const report={browser:browser.version(),artifactSHA256:digest(current),previousSHA256:digest(previous),previousSourceGeneratedMigrationFixture:previousFixture.commit,viewports:[]};
-const id=(p,k)=>p.getByTestId(k),K0='pulsex:v1.4:',K='pulsex:v1.4.1:';
+const id=(p,k)=>p.getByTestId(k),K0='pulsex:v1.4:',K='pulsex:v1.4.2:';
 const read=(p,k)=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)||'null'),k),nav=(p,r)=>p.evaluate(x=>location.hash=x,r);
 async function overflow(p){assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.body.scrollWidth<=innerWidth+1&&!/\b(NaN|Infinity)\b/.test(document.body.innerText)));}
 async function mint(p,name,ticker){await id(p,'studio-token-name').fill(name);await id(p,'studio-token-ticker').fill(ticker);await id(p,'studio-token-theme').selectOption('space');await id(p,'studio-token-description').fill('Безобидный персонаж вымышленного рынка.');await id(p,'studio-token-create').click();}
@@ -31,7 +32,7 @@ async function profile(p,coin,news){
 }
 try{
  for(const [w,h] of [[390,844],[1366,768]]){
-  doc=prior;const ctx=await browser.newContext({viewport:{width:w,height:h},isMobile:w<500,hasTouch:w<500,locale:'ru-RU'}),p=await ctx.newPage();p.setDefaultTimeout(18000);
+  doc=prior;const ctx=await browser.newContext({viewport:{width:w,height:h},isMobile:w<500,hasTouch:w<500,locale:'ru-RU'}),p=await ctx.newPage();p.setDefaultTimeout(45000);
   const errors=[],network=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   p.on('request',r=>{if(r.url().startsWith('http')&&(r.url()!==origin||r.resourceType()!=='document'))network.push(r.url())});p.on('websocket',r=>network.push(r.url()));
   await ctx.addInitScript(fixture=>{if(location.origin.startsWith('http')&&!localStorage.getItem('pulse-fixture-applied')){localStorage.setItem('pulse-fixture-applied','yes');localStorage.setItem('pulsex:v1.4:guestTrading',JSON.stringify(fixture.account));localStorage.setItem('pulsex:v1.4:guestStudio',JSON.stringify(fixture.studio));localStorage.setItem('pulsex:v1:clock',JSON.stringify({seed:fixture.seed,count:120,tick:fixture.tick,revision:1}));}},previousFixture);
@@ -58,6 +59,7 @@ try{
   await overflow(p);assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
   const cold=await browser.newContext({viewport:{width:w,height:h}}),q=await cold.newPage();await q.goto(origin+'#news/'+msg.id);await expect(q.locator('#news-evidence')).toBeVisible();assert.equal(await q.getByText(title,{exact:true}).count(),0);assert.equal(await read(q,K+'guestStudio'),null);await cold.close();
   report.viewports.push({viewport:[w,h],priorWalletCash:wallet.cash,priorReceipts:wallet.history.length,priorGrantMigrated:true,oldUnmarkedPostPreserved:true,actualDeliveredPools:active.length,actualRecipients:count,immediateSameTick:true,newsMarkedFake:true,unrelatedCustomAndBaseProfiles:true,privateStateReloaded:true,staleTabIsolated:true,replayBeforePostNoLeak:true,otherBrowserContextNoLeak:true,networkRequests:network.length,consoleErrors:errors.length});await ctx.close();
+  await writeFile(output+'/progress.json',JSON.stringify(report,null,2)+'\n');console.log('Viewport passed:',w,h);
  }
  await writeFile(output+'/browser.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 }finally{await browser.close();await new Promise(ok=>srv.close(ok))}

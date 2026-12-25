@@ -22,7 +22,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||u
 const result={browser:browser.version(),artifactSHA256:createHash('sha256').update(artifact).digest('hex'),legacyUpgrade:false,viewports:[]};
 async function nav(page,route){await page.evaluate(r=>{location.hash=r},route);await expect(page).toHaveTitle(new RegExp(route.split('/')[0],'i'));await expect(page.locator('#px-content h1')).toBeVisible()}
 const testid=(page,id)=>page.getByTestId('trade-'+id);
-async function readLedger(page){return await page.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1.4.1:guestTrading')||localStorage.getItem('pulsex:v1:guestTrading')||'null'))}
+async function readLedger(page){return await page.evaluate(()=>JSON.parse(localStorage.getItem('pulsex:v1.4.2:guestTrading')||localStorage.getItem('pulsex:v1:guestTrading')||'null'))}
 async function overflow(page){assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1 && document.body.scrollWidth<=innerWidth+1 && !/\b(NaN|Infinity)\b/.test(document.body.innerText)), 'layout overflows or nonfinite numbers');}
 async function execute(page,before){
  await testid(page,'review').click();await expect(testid(page,'confirm')).toBeVisible();

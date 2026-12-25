@@ -1,8 +1,9 @@
-import {test, expect, type Page} from '@playwright/test';
+import {test, expect as baseExpect, type Page} from '@playwright/test';
 import {randomBytes} from 'node:crypto';
 import {createMarket,EPOCH} from '../../engine/src/index';
+const expect=baseExpect.configure({timeout:45000});
 test('Broadcast inbox and exact delivery private to authenticated account; guest and other account do not see it',async({page,browser,baseURL})=>{
- test.setTimeout(120000);const suffix=randomBytes(6).toString('hex'),owner='bcasta'+suffix,other='bcastb'+suffix,password=randomBytes(16).toString('hex');
+ test.setTimeout(200000);const suffix=randomBytes(6).toString('hex'),owner='bcasta'+suffix,other='bcastb'+suffix,password=randomBytes(16).toString('hex');
  const go=(p:Page,hash:string)=>p.evaluate(r=>{location.hash=r},hash),get=async(p:Page)=>{const r=await p.request.get('/api/me');expect(r.status()).toBe(200);return r.json()};
  const register=async(p:Page,name:string)=>{await go(p,'profile');await p.locator('.px-side .px-tabs button').last().click();await p.locator('input[autocomplete=username]').fill(name);await p.locator('input[type=password]').fill(password);await p.locator('.px-form button').last().click();await expect(p.locator('.px-profile h2')).toHaveText(name)};
  const see=async(p:Page,coin:string,post:string)=>{await go(p,'charts/'+coin);await expect(p.locator('.px-chart-canvas canvas').first()).toBeVisible();await p.getByTestId('open-bot-roster').click();await p.getByTestId('bot-roster').locator('button[data-bot-id]').first().click();await expect(p.getByTestId('bot-profile')).toBeVisible();return p.locator('[data-aware-news-id="'+post+'"]')};

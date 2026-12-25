@@ -57,7 +57,7 @@ describe('broadcast awareness rendered from actual private market',()=>{
    const seed=market().seed,tick=market().tick,token='sc-'+req(),coinMeta={id:token,seed,createdTick:tick,requestId:req()};
    const coin=appendStudioCoin(initialStudioState(),{name:'Quiet birch',ticker:'QB1',description:'Original guest listing',theme:'nature'},coinMeta);
    const created=appendStudioPost(coin,{coinId:token,kind:'report',title:'Archived headline',body:'Old article with original scope'},{id:'sn-'+req(),seed,createdTick:tick,requestId:req()});
-   const legacy={...created,posts:created.posts.map(p=>{const copy={...p};delete copy.broadcast;return copy;})};
+   const legacy={...created,coins:created.coins.map(c=>{const x={...c};delete x.broadcastLaunch;return x;}),posts:created.posts.map(p=>{const copy={...p};delete copy.broadcast;return copy;})};
    const original:unknown=fixture.account; if(!isTradeAccount(original))throw Error('Invalid archived fixture');
    const wallet=applyGuestStudioGrant(original),rawWallet=JSON.stringify(wallet),rawStudio=JSON.stringify(legacy);
    localStorage.setItem(V14_GUEST_TRADE_KEY,rawWallet);localStorage.setItem(LEGACY_GUEST_STUDIO_KEY,rawStudio);

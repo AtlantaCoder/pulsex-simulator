@@ -2,6 +2,12 @@
 
 **Scope:** the owned PulseX source-release candidate; Fastify HTTP/WebSocket server, Prisma/PostgreSQL persistence, browser client, dependency lock, CI and container configuration. Tests used local synthetic accounts and a disposable PostgreSQL 16.2 cluster. No third-party service was tested. This is a source review and targeted regression suite, not a penetration test or certification. No verified Critical or High finding remains in the reviewed application. Read the limitations below.
 
+## 1.4.2 – private token-launch announcements (2026-12-25)
+
+**Independent 3/3 focused engine regressions passed** in 6.07 seconds. The 11/11 existing broadcast and isolation regressions passed in a separate rerun (16.88 seconds). A new accepted coin can produce one derived announcement using its existing `launch:<coin ID>` identity, not an extra authored post or an external message. Its immutable `broadcastLaunch:true` marker distinguishes newly created coins from retained v1.4/v1.4.1 coins. Saved-state validation rejects false/nonboolean markers, invented counters and scope metadata; retries do not upgrade old launches. A launch counts each actual active synthetic roster exactly once at the original tick, remains private to that engine and seed, and leaves all earlier participant awareness, fill tapes and candle prices unchanged. No real cash, holdings or reward is created by the broadcast; simulated NPC trades retain finite cash and inventories. Warm incremental publication equals a cold deterministic replay.
+
+The prior-release fixture `engine/fixtures/v141-prior-launch-review.json` was produced directly from commit `96e3308`. It includes a marked v1.4.1 news post, a preexisting unmarked launch, the one-time +1000 SIM guest credit, a purchase and partial sale. Exact previous-release candle, fill and NPC-awareness SHA-256 digests match the upgraded engine; the receipt and prior positions remain spendable under the unchanged ledger. Tested synthetic accounts only. No known new Critical/High finding in this focused engine review. The previous limitations on browser-local storage, synthetic identities, fictional economies and account separation still apply.
+
 ## 1.4.1 – instant private NPC broadcast (2026-12-25)
 
 **Scope:** private, fictional studio broadcasts and deterministic local market reactions only. The client cannot distribute news to real people, real markets, other user accounts, or external services. Public HTTP and WebSocket paths expose the shared simulation clock, not a private account's stories.
