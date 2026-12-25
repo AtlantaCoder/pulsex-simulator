@@ -2,7 +2,7 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-25T10:37:19.279Z",
+  "fetchedAt": "2026-12-25T10:48:23.725Z",
   "items": [
     {
       "id": "rss-818f643025d7c3f146fa1af5363",
@@ -20,6 +20,14 @@
       "author": "Cointelegraph by William Suberg"
     },
     {
+      "id": "rss-0ecbe1e272fc1429d86f2f1dcd2",
+      "source": "CoinDesk",
+      "title": "Cardano asks ADA voters to update its constitution ahead of a major upgrade",
+      "url": "https://www.coindesk.com/policy/2026/12/24/cardano-asks-ada-voters-to-update-its-constitution-ahead-of-a-major-upgrade",
+      "publishedAt": "2026-12-25T09:37:58.000Z",
+      "author": "Shaurya Malwa"
+    },
+    {
       "id": "rss-d5ccdcce1257cf869c3047f1f30",
       "source": "Cointelegraph",
       "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
@@ -33,6 +41,14 @@
       "title": "Keralam headmistress goes viral for school-bus drop; safety debate erupts",
       "url": "https://indianexpress.com/article/trending/trending-in-india/keralam-headmistress-goes-viral-for-school-bus-drop-safety-debate-erupts-11020746/",
       "publishedAt": "2026-12-25T08:14:39.000Z"
+    },
+    {
+      "id": "rss-2ef06a7dabec2d89f6d717912d6",
+      "source": "CoinDesk",
+      "title": "China moves to ban building, selling and even storing bitcoin mining machines",
+      "url": "https://www.coindesk.com/tech/2026/12/25/china-moves-to-ban-building-selling-and-even-storing-bitcoin-mining-machines",
+      "publishedAt": "2026-12-25T06:45:19.000Z",
+      "author": "Shaurya Malwa"
     },
     {
       "id": "rss-fe4184cfb69ea3c974c8baccf37",
@@ -87,12 +103,12 @@
       "publishedAt": "2026-12-24"
     },
     {
-      "id": "rss-8b82ffd1ffff06484cfa7cf0581",
+      "id": "rss-ccc4bd30fa29f676997f7428781",
       "source": "The Guardian",
-      "title": "Trump administration blocked from deporting Somali immigrants admitted as refugees",
-      "url": "https://www.theguardian.com/us-news/2026/dec/23/judge-blocks-somali-refugee-deportations-trump",
-      "publishedAt": "2026-12-23T20:55:41.000Z",
-      "author": "Auzzy Byrdsell"
+      "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites",
+      "url": "https://www.theguardian.com/world/2026/dec/23/bolivia-reports-35-miners-trapped-after-deadly-floods",
+      "publishedAt": "2026-12-23T22:46:32.000Z",
+      "author": "Tiago Rogero South America correspondent"
     },
     {
       "id": "rss-155032f9c6f2a5b3068f2c7cc17",
@@ -123,13 +139,6 @@
       "publishedAt": "2026-12-23"
     },
     {
-      "id": "rss-69e9a19afe5bb640a9bea9b4b6f",
-      "source": "Google",
-      "title": "How we got Gemini back to the frontier",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
-      "publishedAt": "2026-12-22T19:20:00.000Z"
-    },
-    {
       "id": "public-uk-ai-20261222",
       "source": "GOV.UK",
       "title": "Правительство Великобритании провело первое заседание комитета кабинета по искусственному интеллекту",
@@ -142,13 +151,6 @@
       "title": "Reuters опросило аналитиков о макроэкономических и киберрисках для крипторынка на 2027 год",
       "url": "https://www.reuters.com/business/bitcoin-likely-remain-subdued-next-year-after-painful-2026-2026-12-18/",
       "publishedAt": "2026-12-18"
-    },
-    {
-      "id": "rss-3378cda800c93f5a14179b38c2f",
-      "source": "YouTube Blog",
-      "title": "Inside The Human Element, Johnny Harris’s new documentary series",
-      "url": "https://blog.youtube/creator-and-artist-stories/johnny-harris-human-element-interview/",
-      "publishedAt": "2026-12-17T19:00:00.000Z"
     },
     {
       "id": "public-google-search-20261209",
