@@ -1,0 +1,71 @@
+/** All names, stories and activity are in-world fiction. No financial services or external feeds. */
+import type {Scenario} from './types';
+export const names = [
+ ['Glitch Finch','FINCH'],['Tape Parade','TAPE'],['Signal Moth','MOTH'],['Orbit Otter','OTTR'],
+ ['Moon Sandwich','SANDO'],['Raster Raccoon','RASTR'],['Disco Pebble','PEBBL'],['Moss Radio','MOSS'],
+ ['Packet Petrel','PTR'],['Velvet Router','VELV'],['Static Turnip','TRNP'],['Minted Mittens','MITT'],
+ ['Paper Meteor','METR'],['Pocket Comet','PCKT'],['Plasma Pudding','PUD'],['Midnight Crouton','CROUT'],
+ ['Pixel Pigeon','PIGN'],['Crystal Cassette','CASS'],['Turbo Kettle','KTTL'],['Analog Axolotl','AXOL'],
+ ['Soup Frequency','SOUP'],['Quiet Quasar','QSR'],['Buffer Bunny','BNNY'],['Neon Noodle','NOOD'],
+] as const;
+export const adjectives=['Cosmic','Velvet','Radio','Clockwork','Mirror','Pixel','Static','Night','Sonic','Feral','Solar','Paper','Turbo','Orbit','Frost','Vanilla','Cherry','Pocket','Echo','Loop','Raster','Plasma','Copper','Iris','Ivory','Summer','Indigo','Flash','Mini','Bubble','Alpine','Phantom'];
+export const nouns=['Heron','Pancake','Badger','Pudding','Tape','Meerkat','Bean','Moth','Yak','Otter','Kettle','Comet','Finch','Carousel','Mango','Medusa','Daisy','Violin','Panda','Raven','Gecko','Cloud','Jelly','Saturn','Pretzel','Turnip','Palace','Meteor','Spoon','Grove','Modem','Cassette'];
+export const colors=['#8c9aff','#62d5b5','#e3bc75','#ec959c','#89c3e3','#a0d39a','#d5a5d6','#abb7cd'];
+const lex=new Map<string,string>();
+function phrase(en:string,ru:string){lex.set(en,ru);return en}
+export const t=phrase;
+export function translateEngineText(text:string,locale:string){return locale.toLowerCase().startsWith('ru')?lex.get(text)??text:text}
+export const roles=[
+ t('Regular observer','Обычный участник'),t('Newcomer','Новичок'),t('Large holder','Крупный держатель'),t('Developer','Разработчик'),
+ t('Influencer','Инфлюенсер'),t('Automated participant','Автоматический участник'),t('Launch-time sniper NPC','Стартовый NPC-снайпер'),
+ t('Suspicious account','Подозрительная учётная запись'),t('Synthetic engagement NPC','NPC искусственной активности')];
+export const actorNames=['Mara Finch','Ellis Frame','Tarn Archive','Kei Studio','Rook Bulletin','Index Node','First Frame','Alias Nine','Echo Relay'];
+export const acts=[
+ t('Compared the latest reports','Сопоставил последние сообщения'),t('Discovered this project','Заметил проект'),t('Changed its observed share','Изменил свою долю'),t('Published a project note','Опубликовал заметку о проекте'),
+ t('Shared a briefing','Поделился обзором'),t('Refreshed an activity signal','Обновил сигнал активности'),t('Appeared at launch','Появился при запуске'),
+ t('Appeared in a flagged cluster','Замечен в отмеченной группе'),t('Repeated a previous reaction','Повторил прежнюю реакцию')];
+export const sources=['Sable Dispatch','The Frame Desk','Cloudline Wire','Night Archive','Atlas Room','The Loop Journal'];
+// News, story bodies and social replies are wholly original fiction.
+export const stories=[
+ [t('A pigeon conducts the rooftop orchestra','Голубь дирижирует оркестром на крыше'),t('A short clip from a fictional rooftop rehearsal is circulating. Several projects have adopted the same motif.','По сети расходится ролик с вымышленной репетиции на крыше. Сразу несколько проектов выбрали тот же мотив.')],
+ [t('The kettle choir broadcasts at midnight','Чайниковый хор выходит в эфир в полночь'),t('A late-night sound experiment has turned an ordinary kitchen object into an in-world meme.','Ночной звуковой эксперимент превратил обычный кухонный предмет во внутриигровой мем.')],
+ [t('An illustrator rediscovers the paper moon','Иллюстратор заново открывает бумажную луну'),t('An old hand-cut poster has resurfaced in the archive. New imitators are claiming its imagery.','В архиве нашли старый бумажный плакат. Новые подражатели уже присваивают его образы.')],
+ [t('Festival mascot steals the curtain call','Талисман фестиваля затмил актёров на поклоне'),t('A fictional stage mascot accidentally took the final bow and inspired a wave of related projects.','Вымышленный талисман случайно вышел на финальный поклон и вдохновил целую волну проектов.')],
+ [t('Claims about a glass moon divide the studio','Слухи о стеклянной луне раскололи студию'),t('A creator has repeated a striking claim without a primary source. The desk is comparing independent accounts.','Автор повторил громкий слух без первоисточника. Редакция сверяет независимые свидетельства.')],
+ [t('Cloud portrait goes viral overnight','Портрет в облаках за ночь стал вирусным'),t('A fictional photograph is being shared far more widely than its original caption. Context remains incomplete.','Вымышленное фото разошлось гораздо шире исходной подписи. Контекст пока неясен.')],
+ [t('Workshop debuts a pocket weather station','Мастерская представила карманную метеостанцию'),t('A tabletop invention from the virtual studio prompted a stream of community interpretations.','Настольное изобретение виртуальной студии вызвало поток интерпретаций сообщества.')],
+ [t('Arcade championship ends in an unlikely draw','Аркадный чемпионат завершился неожиданной ничьей'),t('A simulated arcade match has created a shared catchphrase. Several communities are using it independently.','Вымышленный матч породил общую крылатую фразу. Несколько сообществ независимо друг от друга стали её использовать.')],
+ [t('Archive corrects a miscaptioned poster','Архив исправил неверную подпись к плакату'),t('The archive published a correction after comparing its own record with the circulating claim.','Архив опубликовал поправку, сопоставив свою запись с популярной версией.')],
+] as const;
+export const captions={
+ origin:t('First fictional report','Первое вымышленное сообщение'), relay:t('Picked up by the community','Подхвачено сообществом'), check:t('Independent desk adds context','Независимая редакция добавила контекст'),
+ open:t('Project first observed','Проект впервые замечен'), attention:t('Community attention increased','Внимание сообщества выросло'), migrate:t('Project reached its next stage','Проект перешёл на следующий этап'),
+ late:t('Attention returned to baseline','Внимание вернулось к обычному уровню'),
+ replies:[t('Is there an independent source?','Есть ли независимый источник?'),t('The timeline is more useful than the headline.','Хронология полезнее одного заголовка.'),t('Keeping this on my observation list.','Оставлю это в списке наблюдений.')],
+};
+export const scenarioDescriptions:Record<Scenario,string>={
+ growth:t('Steady community growth','Постепенный рост сообщества'),viral:t('Viral attention wave','Волна вирусного интереса'),fade:t('Attention rapidly fades','Быстрое угасание внимания'),
+ panic:t('A broad panic wave','Волна массовой паники'),recovery:t('Community activity recovers','Активность сообщества восстанавливается'),sideways:t('A quiet sideways phase','Спокойная боковая фаза'),
+ abandoned:t('Development updates stop','Обновления проекта прекратились'),fraud:t('An investigation confirms misleading claims','Расследование выявило вводящие в заблуждение заявления'),comeback:t('An old meme returns','Старый мем снова популярен'),
+};
+export const sig={
+ concentration:t('Concentrated ownership','Высокая концентрация долей'), bots:t('Repeated synthetic engagement','Повторяющаяся искусственная активность'),
+ source:t('No independent source','Нет независимого источника'), gap:t('Developer updates stopped','Обновления разработчика прекратились'),
+ clone:t('Identity overlaps another project','Название и образ совпадают с другим проектом'), pool:t('Virtual liquidity disappeared','Виртуальная ликвидность исчезла'),
+ silence:t('Community activity vanished','Активность сообщества исчезла'), counts:t('Displayed reach disagrees with distinct participants','Заявленный охват расходится с числом уникальных участников'),
+};
+export const otherOptions=[
+ t('A bright avatar proves the claim','Яркий аватар доказывает заявление'),t('A short ticker confirms the source','Короткий тикер подтверждает источник'),
+ t('Recent popularity guarantees authenticity','Недавняя популярность гарантирует подлинность'),t('A price move alone identifies the cause','Одно изменение цены раскрывает причину'),
+];
+export const patterns=[
+ ['rug',t('Vanishing pool','Исчезнувший пул'),sig.pool,sig.concentration,t('The archived reserve fell while control was concentrated. Compare the sequence with other records; a price fall alone proves nothing.','Архивный резерв сократился при концентрированном контроле. Сверяйте последовательность с другими данными: одно падение цены ничего не доказывает.')],
+ ['developer',t('The silent studio','Замолчавшая студия'),sig.gap,sig.silence,t('Promised updates stopped before engagement declined. Check old statements and look for independent evidence of ongoing work.','Обещанные обновления прекратились до снижения интереса. Сверяйте старые заявления и ищите независимые подтверждения работы.')],
+ ['boost',t('The echo chamber','Эхо-камера'),sig.bots,sig.counts,t('Repetitive reactions came from a narrow set of profiles. Broad reach did not translate into independent participation.','Однотипные реакции исходили от узкой группы профилей. Большой охват не означал независимого участия.')],
+ ['community',t('The hollow crowd','Мнимая толпа'),sig.counts,sig.bots,t('The reported audience grew without a corresponding increase in distinct voices. Inspect different sources rather than trusting a single counter.','Заявленная аудитория росла без роста числа самостоятельных голосов. Сопоставляйте разные источники вместо доверия одному счётчику.')],
+ ['false-news',t('An unverified headline','Непроверенный заголовок'),sig.source,sig.counts,t('A second account repeated the original claim but did not independently verify it. Trace the report back to its first source.','Второй аккаунт повторил исходное сообщение, но не проверил его независимо. Проследите сообщение до первоисточника.')],
+ ['clone',t('Two similar identities','Два похожих образа'),sig.clone,sig.source,t('A new project borrowed another project’s visual identity. Compare the original timeline and listed author rather than relying on a logo.','Новый проект заимствовал образ другого. Сверяйте исходную хронологию и автора, а не только логотип.')],
+ ['concentration',t('A small circle','Узкий круг'),sig.concentration,sig.pool,t('The largest profiles controlled an outsized share. Compare the distribution through time before interpreting community support.','Крупнейшие профили контролировали непропорционально большую долю. Сравните распределение во времени, прежде чем оценивать поддержку сообщества.')],
+ ['statistics',t('Conflicting counters','Противоречивые счётчики'),sig.counts,sig.source,t('The activity counter and distinct participants told different stories. Compare measurement definitions and independent evidence.','Счётчик активности и число участников показали разное. Сопоставьте определения метрик и независимые данные.')],
+ ['disappearance',t('A sudden silence','Внезапная тишина'),sig.silence,sig.bots,t('A sharp drop followed synchronized activity. The sequence merits investigation, but an isolated quiet period does not establish fraud.','После синхронной активности произошёл резкий спад. Последовательность заслуживает проверки, но один период тишины не доказывает мошенничество.')],
+] as const;

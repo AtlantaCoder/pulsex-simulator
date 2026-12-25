@@ -1,0 +1,13 @@
+{
+  "node": "v24.24.0",
+  "coins": 1000,
+  "snapshots": 168,
+  "spacing": "hourly snapshots of a simulated week, accelerated (not seven elapsed days)",
+  "checkedCoinRows": 168000,
+  "minimumHolders": 14,
+  "elapsedMs": 10247,
+  "p50SnapshotMs": 32.02,
+  "p95SnapshotMs": 61.52,
+  "maxSnapshotMs": 236.53,
+  "retainedHeapDeltaBytes": 518784
+}

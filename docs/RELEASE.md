@@ -1,0 +1,36 @@
+# PulseX v1 · Release notes
+
+## What you can do
+
+Compare a generated headline with the assets that appeared after it. Inspect the developer's share, concentrated ownership and automated NPC activity; jump from a chart mark to the story; save the project with a personal hypothesis. Mark the evidence in an investigation, review the explanation and reopen a saved frame at a slower speed. The live world advances when you change screens and does not change just because you click a button. These are comparison and observation mechanics, not virtual orders or bets.
+
+All 12 requested routes are implemented: Discover, Pulse, Trending, Charts, Watchlist, Portfolio, News, Market Replay, Investigations, Achievements, Profile and Settings. Market, replay and scoring run from shared TypeScript code rather than a static dataset. A room uses a versioned seed/tick descriptor over WebSocket; PostgreSQL persists account data and the world epoch. Navigation works by URL fragment without separate server page routes. Optional guest mode is local, with no silent import of editable guest XP into a server account.
+
+**Boundaries:** member profiles and live WebSockets require the full server with PostgreSQL. There are deliberately no real assets, exchange quotes, wallets, orders, financial transfers, paid mechanics, external APIs or prizes. Large moves, including fictional fraud events, are explained from the observer's perspective. No managed public game server is implied by distributing these sources.
+
+## Concrete corrections during integration
+
+- Archived projects no longer silently open a different currently active coin when reached from saved observations, news or investigations.
+- Account mutations bind to the identity the browser expected, in addition to the session credential. A stale tab cannot turn its earlier intent into another newly signed-in account's change. Corrections and regression evidence: [security report](../SECURITY_REPORT.md).
+- Patched the static-file middleware and pinned fixed transitive configuration libraries; regenerated the Prisma client and repeated actual database and HTTP tests.
+- Uses external same-origin font files in the server build. Small subsets were previously inlined by Vite and rejected by the strict font policy. No broader CSP exception was added.
+- The volume histogram has its own pane and axis. A clearly labeled logarithmic price axis keeps a large drop from producing misleading negative axis labels under a positive price series. Fullscreen has keyboard exit and an in-page fallback.
+- Account/test isolation: integration suites require a deliberately selected disposable database, not an arbitrary production environment variable.
+- Public hashed assets have a separate, bounded request budget and immutable caching. Reloading multiple tabs no longer spends the lower account/API request budget on fonts and chunks.
+- API privacy, origin checks and non-cacheable responses are now selected using the matched route as well as defensive handling of unknown endpoints; alternate normalized URLs get the same protections.
+- The selected investigation remains pinned while the user is answering; a changing live index cannot silently swap the case.
+- Server startup uses the Node loader directly rather than requiring an unnecessary interprocess socket from the development CLI.
+
+## Reproduce the evidence
+
+Read [QA_REPORT.md](../QA_REPORT.md) for actual builds, browser test results, viewport matrix and remaining gaps. See [SECURITY_REPORT.md](../SECURITY_REPORT.md) for evidence per control, not a blanket claim of security. [Engine benchmark](../engine/benchmark-results.json) includes raw timing and memory readings, CPU/runtime and simulation span. An emulator viewport is not a physical-phone measurement.
+
+**Architecture:** [system boundaries](ARCHITECTURE.md), [simulation internals](../engine/README.md), [API](../server/API.md), [assets](ASSETS.md). **Run:** [local installation](../README.md#play-locally), [Docker and HTTPS](DEPLOYMENT.md), [Russian instructions](../README_RU.md).
+
+## Roles
+
+The principal implementation agent and the specialized architecture, frontend, backend, simulation, UI/UX, QA, defensive security and DevOps work used the explicitly requested GPT-6.2 Astra model with the Ultra reasoning setting. The principal architect integrated the client, charts, package graph, offline build and runbook. Frontend delivered user journeys, account sync and state; UI/UX delivered the original visual system and adaptive board; backend implemented protected state and transport; simulation implemented replay, actors and event history; independent QA exercised the actual browser and database; security reviewed configuration and added regressions; DevOps built the release/CI/Compose paths and checked deployment prerequisites.
+
+## Verified release gates
+
+Clean npm install, Prisma generation/migrations, strict TypeScript, lint, production build, unit/component/integration suite (59/59), browser end-to-end (17/17) and source/security checks passed. The source archive was rebuilt in a fresh dependency tree. Fifteen viewport screenshots are included. Docker configuration was verified, but a daemon for building/running the image and a public GitHub repository/CI run were not available during this verification. The source ZIP is the fallback; no repository URL or live service is implied.

@@ -1,0 +1,81 @@
+{
+  "scope": "Supplemental frontend developer end-to-end journey; independent QA results are in QA_REPORT.md.",
+  "browser": "Chromium 158.0.8127.0 / Playwright",
+  "server": "Isolated production build; Fastify with disposable PostgreSQL 16.2",
+  "viewport_desktop": [
+    1366,
+    768
+  ],
+  "viewport_mobile": [
+    390,
+    844
+  ],
+  "report": [
+    [
+      "keyboard dialog + focus return",
+      true
+    ],
+    [
+      "pulse",
+      24
+    ],
+    [
+      "watch",
+      "SANDO\nMoon Sandwich"
+    ],
+    [
+      "chart",
+      11
+    ],
+    [
+      "registration",
+      true
+    ],
+    [
+      "grade",
+      "Answer debrief · +0 XP"
+    ],
+    [
+      "replay",
+      "Replay evidence\nT+48 · px-scene:fraud"
+    ],
+    [
+      "news",
+      "Festival mascot steals the curtain call"
+    ],
+    [
+      "pulse mobile width",
+      390
+    ],
+    [
+      "charts mobile width",
+      390
+    ],
+    [
+      "news mobile width",
+      390
+    ],
+    [
+      "replay mobile width",
+      390
+    ],
+    [
+      "investigations mobile width",
+      390
+    ],
+    [
+      "profile mobile width",
+      390
+    ],
+    [
+      "settings mobile width",
+      390
+    ],
+    [
+      "logout",
+      true
+    ]
+  ],
+  "errors": [],
+  "consoleErr": []
+}

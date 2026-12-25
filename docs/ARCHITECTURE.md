@@ -1,0 +1,37 @@
+# Architecture and ownership
+
+PulseX is a research game with two trust domains: a public deterministic world and a private record of what a player has studied. Both use a shared time-indexed engine. It does not import any real market or payment information.
+
+```text
+ PostgreSQL ── Prisma ── Fastify ── same-origin HTTP ── React terminal
+      │                     └── WebSocket seed/tick ───────┘
+  world epoch, sessions,                   │
+  private player progress          isomorphic market engine
+                                    cases, news, history
+```
+
+## Source map
+
+| Location | Responsibility |
+|---|---|
+| `engine/src/types.ts`, `index.ts`, `content.ts` | Domain model, bounded seed/tick generator, scenarios, actors, evidence, candle history and in-world narrative dictionary. No network or database dependency. |
+| `server/src/world.ts` | Derives canonical tick from stored epoch and shares deterministic case grading. |
+| `server/src/app.ts`, `auth.ts`, `progress.ts` | Same-origin transport, security policies, account and session management, per-player progress and idempotent observations. |
+| `server/prisma/` | PostgreSQL schema and committed migrations. |
+| `client/src/data.ts` | Zustand store, bounded reconnection, offline/guest state, authoritative account requests. |
+| `client/src/design/` | Responsive terminal navigation, market boards, visual identity and deterministic original vector portraits. |
+| `client/src/CoinPage.tsx`, `market-chart.tsx` | Research workspace, actor timeline, notes, chart modes, markers and graphic lifecycle cleanup. |
+| `client/src/Replay.tsx`, `Learn.tsx`, `NewsPage.tsx`, `Account.tsx` | Isolated replay clock, educational feedback, source trace, progression and profile. |
+| `scripts/`, `infra/`, compose files | Secret generation, restricted DB application role, deployment and reproducible checks. |
+
+## Frame and identity
+
+An immutable world seed and PostgreSQL creation timestamp define the active frame. Every client receives a small versioned clock descriptor rather than hundreds of serialized instrument cards. A reconnect starts with a snapshot of the clock. A client with no working API can study a separately labeled local market. Profile writes are never reported as synchronized when the server is unreachable.
+
+Time-indexed seeded functions bind a project to its birth, news cycle, NPC roles and scenario. They make seeking independent of how long the browser has been open. A generation change produces a new coin ID; old IDs remain distinct from new projects in the same lane. OHLC and volume are computed from the model's historical timeline, not a live network feed. Higher-duration prehistory uses a coarser deterministic source cadence to bound reconstruction work. See the engine documentation and QA measurements for details, domain boundaries and historical resolution.
+
+Signed-in account state is checked against the world on the server. Progress payloads accept commands, not arbitrary fields; study, investigative answers, favorites, observer baselines, personal notes and replay frames belong to the authenticated session. Guest storage is deliberately local and editable: it is not a trusted score and is not imported into an account.
+
+## Operational limits
+
+This repository is a deployable single-node service, not an already hosted multi-tenant financial product. Use a TLS reverse proxy and a persistent PostgreSQL volume outside development. In-memory transport limits are per process; scaling horizontally requires an explicit proxy and distributed rate-limit design. No payment custody, blockchain, external account connection, real-time external news, order book or real-money mechanism is implemented. No generated game shape is a trading signal.

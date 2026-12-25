@@ -1,0 +1,5 @@
+# Optional override: expose the database *only* to the local development host.
+services:
+  db:
+    ports:
+      - "127.0.0.1:55432:5432"

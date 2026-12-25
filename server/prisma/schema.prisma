@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Player {
+  id           String   @id @default(uuid()) @db.Uuid
+  username     String   @unique @db.VarChar(32)
+  passwordHash String   @db.VarChar(256)
+  createdAt    DateTime @default(now())
+  state        PlayerState?
+  sessions     Session[]
+}
+model PlayerState {
+  playerId String @id @db.Uuid
+  player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  data     Json   @db.JsonB
+}
+model Session {
+  digest    String   @id @db.Char(64)
+  playerId  String   @db.Uuid
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([playerId])
+  @@index([expiresAt])
+}
+model World {
+  id         String @id @db.VarChar(32)
+  seed       String @db.VarChar(64)
+  startedAt  DateTime @default(now())
+}

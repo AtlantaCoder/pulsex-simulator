@@ -1,0 +1,214 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowUpRight,
+  CheckCheck,
+  Clock3,
+  Eye,
+  GitBranch,
+  MessageCircle,
+  Radio,
+  Repeat2,
+  Search,
+} from 'lucide-react';
+import { translateEngineText, type News } from '@engine';
+import { market, useWorld } from './data';
+import { compact, moment, tr } from './shared';
+import { CoinAvatar } from './design/Visuals';
+export default function NewsPage({
+  id,
+  openCoin,
+  openNews,
+}: {
+  id: string;
+  openCoin: (id: string) => void;
+  openNews: (id: string) => void;
+}) {
+  const s = useWorld((x) => x.snapshot),
+    l = useWorld((x) => x.progress.settings.language),
+    [filter, setFilter] = useState('all'),
+    [q, setQ] = useState(''),
+    [page, setPage] = useState(12);
+  const t = (r: string, e: string) => tr(l, r, e),
+    T = (v: string) => translateEngineText(v, l);
+  const side = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (id && window.matchMedia?.('(max-width:900px)').matches)
+      side.current?.scrollIntoView?.({ behavior: 'instant', block: 'start' });
+  }, [id]);
+  const [cached, setCached] = useState<News | null>(null);
+  const pick = s.news.find((n) => n.id === id) || undefined;
+  useEffect(() => {
+    if (pick) setCached(pick);
+  }, [pick]);
+  const detail =
+    pick ||
+    (cached?.id === id ? cached : undefined) ||
+    (id ? market().newsById(id) : null);
+  const labels = {
+    unverified: t('Не подтверждено', 'Unverified'),
+    corroborated: t('Есть подтверждение', 'Corroborated'),
+    corrected: t('Опровержение', 'Corrected'),
+  };
+  const visible = s.news.filter(
+    (n) =>
+      (filter === 'all' || filter === n.credibility) &&
+      (T(n.title) + ' ' + n.author + ' ' + T(n.body))
+        .toLowerCase()
+        .includes(q.toLowerCase()),
+  );
+  const coinLinks = (ids: string[]) =>
+    ids.map((id) => {
+      const c = s.coins.find((c) => c.id === id) || market().detail(id)?.coin;
+      return c ? (
+        <button className="px-tag" key={id} onClick={() => openCoin(id)}>
+          {c.ticker}
+          <ArrowUpRight size={12} />
+        </button>
+      ) : null;
+    });
+  return (
+    <section className="px-page">
+      <header className="px-heading">
+        <div>
+          <div className="eyebrow">
+            <Radio size={13} /> SIGNAL DESK / 06
+          </div>
+          <h1>{t('Лента новостей', 'News wire')}</h1>
+          <p>
+            {t(
+              'Вымышленная редакция. Сверяйте источник и наблюдайте реакцию рынка.',
+              'A fictional newsroom. Compare sources and trace the market response.',
+            )}
+          </p>
+        </div>
+        <span className="px-tag">
+          {t('ВЫМЫСЕЛ · НЕ НОВОСТИ', 'FICTION · NOT REAL NEWS')}
+        </span>
+      </header>
+      <div className="px-split">
+        <div className="panel px-feed">
+          <div className="px-tools">
+            <label className="px-search">
+              <Search size={15} />
+              <input
+                aria-label={t('Поиск новостей', 'Search news')}
+                placeholder={t('Поиск по ленте', 'Search dispatches')}
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+              />
+            </label>
+            <select
+              aria-label={t('Достоверность', 'Credibility')}
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+            >
+              <option value="all">{t('Все источники', 'All sources')}</option>
+              {Object.entries(labels).map(([v, n]) => (
+                <option key={v} value={v}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </div>
+          {visible.slice(0, page).map((n) => (
+            <article
+              key={n.id}
+              className={'px-post ' + (n.id === id ? 'selected' : '')}
+            >
+              <div className="px-byline">
+                <CoinAvatar id={String(n.avatarSeed)} size={27} />
+                <strong>{n.author}</strong>
+                <small>{moment(n.time, l)} UTC</small>
+              </div>
+              <button className="px-postlink" onClick={() => openNews(n.id)}>
+                {T(n.title)}
+              </button>
+              <p>{T(n.body)}</p>
+              <div className="px-flex">
+                <span className={'px-badge ' + n.credibility}>
+                  {labels[n.credibility]}
+                </span>
+                {coinLinks(n.coinIds)}
+              </div>
+              <button
+                className="px-post-meta"
+                onClick={() => openNews(n.id)}
+                aria-label={t(
+                  'Комментарии и история распространения',
+                  'Comments and propagation history',
+                )}
+              >
+                <Eye size={14} />
+                {compact(n.views, l)}
+                <MessageCircle size={14} />
+                {compact(n.comments, l)}
+                <Repeat2 size={14} />
+                {compact(n.reposts, l)}
+              </button>
+            </article>
+          ))}
+          {!visible.length && (
+            <p className="empty-state">
+              {t(
+                'По этому фильтру сообщений нет.',
+                'No dispatches match these filters.',
+              )}
+            </p>
+          )}
+          {visible.length > page && (
+            <button className="px-btn" onClick={() => setPage((n) => n + 12)}>
+              {t('Показать ещё', 'Load more')}
+            </button>
+          )}
+        </div>
+        <aside ref={side} className="panel px-side" id="news-evidence">
+          <div className="eyebrow">
+            <GitBranch size={13} />
+            {t('КАРТА РАСПРОСТРАНЕНИЯ', 'PROPAGATION MAP')}
+          </div>
+          {detail ? (
+            <>
+              <h2>{T(detail.title)}</h2>
+              <span className="px-badge">{labels[detail.credibility]}</span>
+              <h3>
+                <Clock3 size={15} />
+                {t('Хронология', 'Timeline')}
+              </h3>
+              <ol className="px-timeline">
+                {detail.trail.map((v, i) => (
+                  <li key={i}>
+                    <small>{moment(v.time, l)} UTC</small>
+                    <span>{T(v.label)}</span>
+                  </li>
+                ))}
+              </ol>
+              <h3>
+                <MessageCircle size={15} />
+                {t('Обсуждение NPC', 'NPC discussion')}
+              </h3>
+              {detail.replies.map((v, i) => (
+                <div className="px-reply" key={i}>
+                  <strong>{v.author}</strong>
+                  <p>{T(v.text)}</p>
+                </div>
+              ))}
+              <h3>{t('На график', 'Open chart')}</h3>
+              <div className="px-flex">{coinLinks(detail.coinIds)}</div>
+            </>
+          ) : (
+            <>
+              <h2>{t('Выберите публикацию', 'Select a dispatch')}</h2>
+              <p>
+                {t(
+                  'Откройте заголовок, чтобы сопоставить время публикации, реакции NPC и свечи связанных проектов.',
+                  'Open a headline to compare publication time, NPC reactions and related project candles.',
+                )}
+              </p>
+              <CheckCheck size={25} />
+            </>
+          )}
+        </aside>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:17-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pulsex
+      POSTGRES_PASSWORD: ${DB_BOOTSTRAP_PASSWORD:?Generate .env with node scripts/init-env.mjs}
+      PULSEX_DATABASE_PASSWORD: ${DB_APP_PASSWORD:?Generate .env with node scripts/init-env.mjs}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/init-db.sh:/docker-entrypoint-initdb.d/10-pulsex.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d pulsex"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [data]
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:4000}
+      DATABASE_URL: postgresql://pulsex_app:${DB_APP_PASSWORD:?Generate .env with node scripts/init-env.mjs}@db:5432/pulsex
+    ports:
+      - "127.0.0.1:${PULSE_PORT:-4000}:4000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    networks: [data, edge]
+networks:
+  data:
+    internal: true
+  edge: {}
+volumes:
+  pgdata: {}

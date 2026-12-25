@@ -1,0 +1,280 @@
+{
+  "scope": "Designer-side Playwright review against the production client, exercising an explicitly offline guest. Independent full-stack QA and screenshots are reported separately.",
+  "browser": "Chromium 158.0.8127.0 (headless, Linux)",
+  "viewportChecks": [
+    {
+      "size": [
+        360,
+        800
+      ],
+      "documentWidth": 360,
+      "renderedCards": 20,
+      "visibleCards": [
+        [
+          "none",
+          "24"
+        ],
+        [
+          "none",
+          "61"
+        ],
+        [
+          "block",
+          "35"
+        ]
+      ],
+      "firstCardClipping": [
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ]
+      ],
+      "fonts": true
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "renderedCards": 20,
+      "visibleCards": [
+        [
+          "none",
+          "24"
+        ],
+        [
+          "none",
+          "61"
+        ],
+        [
+          "block",
+          "35"
+        ]
+      ],
+      "firstCardClipping": [
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ]
+      ],
+      "fonts": true
+    },
+    {
+      "size": [
+        412,
+        915
+      ],
+      "documentWidth": 412,
+      "renderedCards": 21,
+      "visibleCards": [
+        [
+          "none",
+          "24"
+        ],
+        [
+          "none",
+          "61"
+        ],
+        [
+          "block",
+          "35"
+        ]
+      ],
+      "firstCardClipping": [
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ]
+      ],
+      "fonts": true
+    },
+    {
+      "size": [
+        768,
+        1024
+      ],
+      "documentWidth": 768,
+      "renderedCards": 27,
+      "visibleCards": [
+        [
+          "block",
+          "24"
+        ],
+        [
+          "block",
+          "61"
+        ],
+        [
+          "block",
+          "35"
+        ]
+      ],
+      "firstCardClipping": [
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ]
+      ],
+      "fonts": true
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "documentWidth": 1366,
+      "renderedCards": 24,
+      "visibleCards": [
+        [
+          "block",
+          "24"
+        ],
+        [
+          "block",
+          "61"
+        ],
+        [
+          "block",
+          "35"
+        ]
+      ],
+      "firstCardClipping": [
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ]
+      ],
+      "fonts": true
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "documentWidth": 1920,
+      "renderedCards": 30,
+      "visibleCards": [
+        [
+          "block",
+          "24"
+        ],
+        [
+          "block",
+          "61"
+        ],
+        [
+          "block",
+          "35"
+        ]
+      ],
+      "firstCardClipping": [
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ]
+      ],
+      "fonts": true
+    },
+    {
+      "size": [
+        2560,
+        1440
+      ],
+      "documentWidth": 2560,
+      "renderedCards": 33,
+      "visibleCards": [
+        [
+          "block",
+          "24"
+        ],
+        [
+          "block",
+          "61"
+        ],
+        [
+          "block",
+          "35"
+        ]
+      ],
+      "firstCardClipping": [
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ],
+        [
+          173,
+          173
+        ]
+      ],
+      "fonts": true
+    }
+  ],
+  "interactionsVerified": [
+    "column reorder",
+    "positive momentum filter",
+    "filter reset",
+    "save to watchlist then navigate into list",
+    "mobile stage switch",
+    "mobile drawer to Discover",
+    "open project chart from Discover"
+  ],
+  "pageErrors": [],
+  "excluded": [
+    "real Android or iOS hardware",
+    "iOS Safari measurements",
+    "API authentication, covered separately by QA"
+  ]
+}

@@ -1,0 +1,54 @@
+name: PulseX checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: pulse-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out one revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Use Node 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Refuse credentials and local state
+        run: node scripts/check-release.mjs
+      - name: Install exact dependencies
+        run: npm ci --no-fund && npm run db:generate
+      - name: Generate local credentials and start isolated database
+        run: |
+          node scripts/init-env.mjs
+          docker compose -f docker-compose.yml -f compose.dev.yml up -d --wait db
+      - name: Run type checks, lint, dependency audit and tests
+        run: |
+          set -a; source .env; set +a
+          npm run db:migrate
+          npm run typecheck
+          npm run lint
+          npm audit --audit-level=high
+          PULSE_TEST_DATABASE_URL="$DATABASE_URL" npm test
+      - name: Production client and image
+        run: |
+          npm run build
+          node scripts/check-security-static.mjs
+          docker compose build app
+          docker compose up -d --no-deps --wait app
+          node scripts/smoke.mjs
+      - name: Exercise browser entry point
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          set -a; source .env; set +a
+          BASE_URL=http://localhost:4000 PLAYWRIGHT_BASE_URL=http://localhost:4000 npm run test:e2e
+      - name: Tear down disposable state
+        if: always()
+        run: docker compose -f docker-compose.yml -f compose.dev.yml down -v --remove-orphans

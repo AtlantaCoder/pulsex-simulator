@@ -1,0 +1,112 @@
+{
+  "scope": "Local immutable Vite production client + Fastify + migrated PostgreSQL 16.2; genuine headless Chromium; two concurrent Playwright workers",
+  "stats": {
+    "startTime": "2026-12-24T21:02:21.731Z",
+    "duration": 62823.585,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "journeys": [
+    {
+      "journey": "12 live routes and responsive viewport 360×800",
+      "status": "passed",
+      "durationMs": 5929
+    },
+    {
+      "journey": "12 live routes and responsive viewport 390×844",
+      "status": "passed",
+      "durationMs": 8621
+    },
+    {
+      "journey": "12 live routes and responsive viewport 412×915",
+      "status": "passed",
+      "durationMs": 4993
+    },
+    {
+      "journey": "12 live routes and responsive viewport 768×1024",
+      "status": "passed",
+      "durationMs": 5256
+    },
+    {
+      "journey": "12 live routes and responsive viewport 1366×768",
+      "status": "passed",
+      "durationMs": 5961
+    },
+    {
+      "journey": "12 live routes and responsive viewport 1920×1080",
+      "status": "passed",
+      "durationMs": 8299
+    },
+    {
+      "journey": "12 live routes and responsive viewport 2560×1440",
+      "status": "passed",
+      "durationMs": 13064
+    },
+    {
+      "journey": "guest watchlist, portfolio, research notes, chart tabs and numeric timeframes",
+      "status": "passed",
+      "durationMs": 14220
+    },
+    {
+      "journey": "search, combined filters, sorting, hover freeze and live recovery",
+      "status": "passed",
+      "durationMs": 7227
+    },
+    {
+      "journey": "true account registration, authenticated progress reload, sign-out, sign-in",
+      "status": "passed",
+      "durationMs": 7199
+    },
+    {
+      "journey": "replay fixed seed, scrubbing, speed controls, perspective, save/restore",
+      "status": "passed",
+      "durationMs": 6271
+    },
+    {
+      "journey": "investigation debrief, profile history, achievements, training and settings",
+      "status": "passed",
+      "durationMs": 4151
+    },
+    {
+      "journey": "news-to-coin graph and distinct propagation metadata",
+      "status": "passed",
+      "durationMs": 2057
+    },
+    {
+      "journey": "mobile menu, stage selector, local session fallback and websocket reconnection",
+      "status": "passed",
+      "durationMs": 4111
+    },
+    {
+      "journey": "same document real WebSocket reconnect after one simulated transport drop",
+      "status": "passed",
+      "durationMs": 3828
+    },
+    {
+      "journey": "production navigation and render measurements",
+      "status": "passed",
+      "durationMs": 3161
+    },
+    {
+      "journey": "desktop sidebar buttons, keyboard command and Escape focus restoration",
+      "status": "passed",
+      "durationMs": 8267
+    }
+  ],
+  "singleTabTiming": {
+    "browser": "158.0.8127.0",
+    "viewport": "1366x768",
+    "readyMs": 724,
+    "domContentLoadedMs": 85,
+    "loadMs": 85,
+    "resources": 10,
+    "renderedCards": 24,
+    "marketSize": "120",
+    "frames": 90,
+    "p50Ms": 16.7,
+    "p95Ms": 50,
+    "longestMs": 150
+  }
+}

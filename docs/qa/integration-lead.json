@@ -1,0 +1,118 @@
+{
+  "scope": "Release integration by principal implementer; not additional independent QA tests.",
+  "toolchain": {
+    "node": "v24.24.0",
+    "npm": "11.21.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12",
+    "postgresql": "16.2"
+  },
+  "cleanInstall": {
+    "command": "npm ci --no-fund --no-audit",
+    "result": "pass",
+    "packagesAdded": 431,
+    "separateFreshDirectory": true,
+    "archiveRebuild": {
+      "prismaGenerate": "pass",
+      "build": "pass",
+      "staticScan": "pass"
+    }
+  },
+  "productionBuild": {
+    "succeeded": true,
+    "entryGzipKB": 103.15,
+    "chartChunkGzipKB": 62.58,
+    "note": "Measured Vite build output on the integrated candidate. Not a page-load or physical-device performance metric."
+  },
+  "strictTypescript": "pass",
+  "eslintMaxWarnings0": "pass",
+  "prismaGenerateAndMigrate": "pass",
+  "vitest": {
+    "testFiles": 8,
+    "passed": 59,
+    "failed": 0,
+    "skipped": 0,
+    "wallSeconds": 33.79,
+    "database": "dedicated randomly initialized local PostgreSQL, actual SQL migrations"
+  },
+  "httpSmoke": [
+    "/healthz returned OK",
+    "/api/market returned valid seed/tick/count",
+    "/ returned built React mount"
+  ],
+  "sourceAndBundleStaticCheck": {
+    "scannedApplicationFiles": 24,
+    "scannedProductionTextAssets": 12,
+    "forbiddenSourcePatterns": 5,
+    "credentialIndicators": 6,
+    "passed": true
+  },
+  "fullDependencyAudit": {
+    "coverage": "locked npm dependency graph",
+    "metadataTotal": 508,
+    "critical": 0,
+    "high": 0,
+    "moderate": 0,
+    "low": 0,
+    "info": 0
+  },
+  "chartReview": {
+    "browser": "Chromium 158.0.8127.0",
+    "entry": "live production server",
+    "desktop": [
+      1366,
+      768
+    ],
+    "mobileEmulation": [
+      390,
+      844
+    ],
+    "positivePriceAxis": "separate pane; labelled logarithmic",
+    "volumeScale": "separate normal axis",
+    "controls": [
+      "volume hide/show",
+      "fullscreen and Escape",
+      "1D to 1S"
+    ],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "mobileDocumentWidth": 390
+  },
+  "optionalOfflineEdition": {
+    "entry": "file:// local HTML opened with no local web server",
+    "browser": "Chromium 158.0.8127.0",
+    "mobileEmulation": [
+      390,
+      844
+    ],
+    "localNoteRetainedAfterReload": true,
+    "renderedCards": 8,
+    "investigationAndReplayOpened": true,
+    "passwordInputs": 0,
+    "observedHttpOrWebsocketRequests": 0,
+    "pageAndConsoleErrors": 0,
+    "contentSecurityPolicyScriptHashMatches": true
+  },
+  "notVerifiedHere": [
+    "physical Android/iOS",
+    "runtime container image execution",
+    "remote deployment",
+    "public GitHub Actions execution"
+  ],
+  "finalQuotaCorrections": {
+    "staticAndApiBudgetsSeparated": true,
+    "normalizedPrivateRoutesProtected": true,
+    "fullVitestPassed": true,
+    "subsetPostPatchBrowser": {
+      "passed": 3,
+      "failures": 0,
+      "scope": [
+        "persisted guest notes/portfolio/charts",
+        "real signup/authenticated progress/signout/signin",
+        "real WebSocket automatic reconnection"
+      ]
+    },
+    "independentQA": "17/17; details in independent-browser.json",
+    "independentSecurityRateRerun": "16/16 (overlap with Vitest; not additional)"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "worker": "single Node process; not a mobile or UI frame-rate measurement"
+  },
+  "run": {
+    "120": {
+      "seek": {
+        "samples": 80,
+        "p50Ms": 0.001,
+        "p95Ms": 0.005,
+        "maxMs": 0.013
+      },
+      "snapshot": {
+        "samples": 80,
+        "p50Ms": 0.943,
+        "p95Ms": 2.674,
+        "maxMs": 4.137
+      },
+      "detail": {
+        "samples": 80,
+        "p50Ms": 0.049,
+        "p95Ms": 0.516,
+        "maxMs": 0.789
+      },
+      "chart": {
+        "samples": 80,
+        "p50Ms": 0.059,
+        "p95Ms": 0.272,
+        "maxMs": 1.041
+      }
+    },
+    "1000": {
+      "seek": {
+        "samples": 80,
+        "p50Ms": 0.001,
+        "p95Ms": 0.005,
+        "maxMs": 0.893
+      },
+      "snapshot": {
+        "samples": 80,
+        "p50Ms": 15.442,
+        "p95Ms": 44.622,
+        "maxMs": 91.347
+      },
+      "detail": {
+        "samples": 80,
+        "p50Ms": 0.084,
+        "p95Ms": 1.662,
+        "maxMs": 2.245
+      },
+      "chart": {
+        "samples": 80,
+        "p50Ms": 0.086,
+        "p95Ms": 1.136,
+        "maxMs": 4.904
+      }
+    }
+  },
+  "endurance": {
+    "sessionSpanSeconds": 604800,
+    "strideSeconds": 600,
+    "snapshots": 1008,
+    "wallMs": 8747.11,
+    "method": "one sampled snapshot per 10 simulated minutes, not 7 wall-clock days"
+  },
+  "postGcHeapMiB": [
+    17.1,
+    17.1,
+    17.1,
+    17.1,
+    17.1,
+    17.1
+  ],
+  "heapNote": "Six samples after 90 snapshot+chart reads each. Bounded caches; this is not proof of no leaks."
+}
