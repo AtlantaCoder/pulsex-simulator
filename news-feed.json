@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T08:51:42.705Z",
+  "fetchedAt": "2026-12-26T09:45:31.347Z",
   "items": [
+    {
+      "id": "rss-ac2f6e3394b0c891e85a712868a",
+      "source": "BBC News",
+      "title": "Russia resumes strikes across Ukraine after ceasefire ends",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo",
+      "publishedAt": "2026-12-26T09:35:19.000Z"
+    },
     {
       "id": "rss-c1965760c07af21070a3cd58112",
       "source": "BBC News",
@@ -42,13 +49,6 @@
       "url": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach",
       "publishedAt": "2026-12-25T21:50:46.000Z",
       "author": "Cointelegraph by Ana Paula Pereira"
-    },
-    {
-      "id": "rss-c598039b4e29f4a884d7fd34da6",
-      "source": "BBC News",
-      "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
-      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
-      "publishedAt": "2026-12-25T21:15:05.000Z"
     },
     {
       "id": "rss-33d9c6bc0d3720e800eeeedf952",
