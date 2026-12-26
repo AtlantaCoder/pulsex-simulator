@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T19:43:34.974Z",
+  "fetchedAt": "2026-12-26T21:41:19.628Z",
   "items": [
+    {
+      "id": "rss-24d1c193cc07aec505773da4102",
+      "source": "The Block",
+      "title": "UAE ‘spy sheikh’ gives up 49% stakes in Trump-backed World Liberty Financial and its proposed bank: reports",
+      "url": "https://www.theblock.co/news/business/2026-12-26-uae-spy-sheikh-gives-up-49-stakes-in-trump-backed-world-liberty-financial-and-its-proposed-bank-reports-457863",
+      "publishedAt": "2026-12-26T21:23:08.000Z",
+      "author": "Zack Abrams"
+    },
     {
       "id": "rss-7c4786fbcc260631f3ca69fcff9",
       "source": "The Block",
@@ -25,14 +33,6 @@
       "title": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
       "url": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o",
       "publishedAt": "2026-12-26T18:18:43.000Z"
-    },
-    {
-      "id": "rss-d2992162a7ac512a6e9a699ee0c",
-      "source": "The Block",
-      "title": "Coinbase loses $86 million, more than last quarter’s operating income, to Christmas Day hack: onchain data",
-      "url": "https://www.theblock.co/news/business/2026-12-26-coinbase-loses-86-million-more-than-last-quarters-operating-income-to-christmas-day-hack-onchain-data-457852",
-      "publishedAt": "2026-12-26T18:12:39.000Z",
-      "author": "Zack Abrams"
     },
     {
       "id": "rss-0328b262fc53334015b98d998f8",
