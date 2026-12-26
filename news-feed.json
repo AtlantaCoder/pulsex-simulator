@@ -2,7 +2,7 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T05:49:13.817Z",
+  "fetchedAt": "2026-12-26T07:04:19.109Z",
   "items": [
     {
       "id": "rss-e751121a33b5fd9c9e2dd97c448",
@@ -29,6 +29,13 @@
       "author": "Cointelegraph by Ana Paula Pereira"
     },
     {
+      "id": "rss-c598039b4e29f4a884d7fd34da6",
+      "source": "BBC News",
+      "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
+      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+      "publishedAt": "2026-12-25T21:15:05.000Z"
+    },
+    {
       "id": "rss-ac2f6e3394b0c891e85a712868a",
       "source": "BBC News",
       "title": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
@@ -50,13 +57,6 @@
       "url": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary",
       "publishedAt": "2026-12-25T18:00:00.000Z",
       "author": "Cointelegraph by Nate Kostar"
-    },
-    {
-      "id": "rss-c108d3c503201d5bf8b78251699",
-      "source": "BBC News",
-      "title": "Harry Potter fans and critics give their verdicts on new TV show",
-      "url": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo",
-      "publishedAt": "2026-12-25T17:42:42.000Z"
     },
     {
       "id": "rss-42244abf14d536b701e3a0f6102",
