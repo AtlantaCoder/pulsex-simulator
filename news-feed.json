@@ -2,8 +2,38 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T17:40:13.670Z",
+  "fetchedAt": "2026-12-26T18:51:53.458Z",
   "items": [
+    {
+      "id": "rss-278f31fe65ee0a9c0f42a7d908f",
+      "source": "BBC News",
+      "title": "Hezbollah protests hit airport again after Christmas pause in Beirut",
+      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo",
+      "publishedAt": "2026-12-26T18:27:47.000Z"
+    },
+    {
+      "id": "rss-311f93a5a9d56c036ba46b06a2d",
+      "source": "BBC News",
+      "title": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
+      "url": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o",
+      "publishedAt": "2026-12-26T18:18:43.000Z"
+    },
+    {
+      "id": "rss-d2992162a7ac512a6e9a699ee0c",
+      "source": "The Block",
+      "title": "Coinbase loses $86 million, more than last quarter’s operating income, to Christmas Day hack: onchain data",
+      "url": "https://www.theblock.co/news/business/2026-12-26-coinbase-loses-86-million-more-than-last-quarters-operating-income-to-christmas-day-hack-onchain-data-457852",
+      "publishedAt": "2026-12-26T18:12:39.000Z",
+      "author": "Zack Abrams"
+    },
+    {
+      "id": "rss-0328b262fc53334015b98d998f8",
+      "source": "Cointelegraph",
+      "title": "US crypto regulation: The year in review and what’s at stake in 2027",
+      "url": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027",
+      "publishedAt": "2026-12-26T18:00:00.000Z",
+      "author": "Cointelegraph by Jona Jaupi"
+    },
     {
       "id": "rss-2772b8650e966f6888b5c8c8a67",
       "source": "CoinDesk",
@@ -11,20 +41,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
       "publishedAt": "2026-12-26T17:30:00.000Z",
       "author": "Shaurya Malwa"
-    },
-    {
-      "id": "rss-da5235316d27c4bfda11a43a050",
-      "source": "BBC News",
-      "title": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
-      "url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno",
-      "publishedAt": "2026-12-26T16:14:23.000Z"
-    },
-    {
-      "id": "rss-c1965760c07af21070a3cd58112",
-      "source": "BBC News",
-      "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
-      "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo",
-      "publishedAt": "2026-12-26T15:19:58.000Z"
     },
     {
       "id": "rss-415d1619ab0faaf2891073ad3e4",
@@ -74,28 +90,12 @@
       "publishedAt": "2026-12-26T09:28:48.000Z"
     },
     {
-      "id": "rss-1e1de9298dd910c0a5880cdf760",
-      "source": "Cointelegraph",
-      "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
-      "url": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach",
-      "publishedAt": "2026-12-25T21:50:46.000Z",
-      "author": "Cointelegraph by Ana Paula Pereira"
-    },
-    {
       "id": "rss-33d9c6bc0d3720e800eeeedf952",
       "source": "The Block",
       "title": "Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
       "url": "https://www.theblock.co/news/markets/2026-12-25-cryptos-12-biggest-stories-of-2026-from-bitcoins-bear-market-to-strategys-btc-sales-tokenized-stocks-and-the-6-3-billion-binance-hack-447061",
       "publishedAt": "2026-12-25T19:01:02.000Z",
       "author": "James Hunt"
-    },
-    {
-      "id": "rss-9bc30c9968d75a6093b21553b01",
-      "source": "The Block",
-      "title": "Crypto DATs in 2026: A year of reckoning and changing business models",
-      "url": "https://www.theblock.co/news/ecosystems/2026-12-25-crypto-dats-in-2026-a-year-of-reckoning-and-changing-business-models-455765",
-      "publishedAt": "2026-12-25T15:01:03.000Z",
-      "author": "Brian Danga"
     },
     {
       "id": "public-holiday-culture-20261225",
