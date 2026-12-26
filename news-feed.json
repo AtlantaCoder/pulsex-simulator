@@ -2,22 +2,29 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T07:59:39.558Z",
+  "fetchedAt": "2026-12-26T08:51:42.705Z",
   "items": [
+    {
+      "id": "rss-c1965760c07af21070a3cd58112",
+      "source": "BBC News",
+      "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+      "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo",
+      "publishedAt": "2026-12-26T08:34:20.000Z"
+    },
+    {
+      "id": "rss-973e403958a93413562d9b9d9a3",
+      "source": "The Guardian",
+      "title": "‘My house blew into the mangrove’: rebuilding the lives torn apart by Hurricane Melissa",
+      "url": "https://www.theguardian.com/society/2026/dec/26/hurricane-melissa-guardian-charity-appeal-caribbean",
+      "publishedAt": "2026-12-26T08:00:17.000Z",
+      "author": "Natricia Duncan"
+    },
     {
       "id": "rss-0ff130acfa2c42acc965a44c461",
       "source": "The Guardian",
       "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
       "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
       "publishedAt": "2026-12-26T07:15:27.000Z",
-      "author": "Agence France-Presse"
-    },
-    {
-      "id": "rss-e751121a33b5fd9c9e2dd97c448",
-      "source": "The Guardian",
-      "title": "At least 14 die in retirement home fire in Brazil",
-      "url": "https://www.theguardian.com/world/2026/dec/26/deadly-retirement-home-fire-brazil",
-      "publishedAt": "2026-12-26T05:27:33.000Z",
       "author": "Agence France-Presse"
     },
     {
@@ -42,13 +49,6 @@
       "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
       "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
       "publishedAt": "2026-12-25T21:15:05.000Z"
-    },
-    {
-      "id": "rss-ac2f6e3394b0c891e85a712868a",
-      "source": "BBC News",
-      "title": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
-      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo",
-      "publishedAt": "2026-12-25T21:14:34.000Z"
     },
     {
       "id": "rss-33d9c6bc0d3720e800eeeedf952",
