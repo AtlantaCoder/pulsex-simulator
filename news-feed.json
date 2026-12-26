@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T16:44:39.389Z",
+  "fetchedAt": "2026-12-26T17:40:13.670Z",
   "items": [
+    {
+      "id": "rss-2772b8650e966f6888b5c8c8a67",
+      "source": "CoinDesk",
+      "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
+      "url": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
+      "publishedAt": "2026-12-26T17:30:00.000Z",
+      "author": "Shaurya Malwa"
+    },
     {
       "id": "rss-da5235316d27c4bfda11a43a050",
       "source": "BBC News",
@@ -17,6 +25,14 @@
       "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
       "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo",
       "publishedAt": "2026-12-26T15:19:58.000Z"
+    },
+    {
+      "id": "rss-415d1619ab0faaf2891073ad3e4",
+      "source": "Indian Express",
+      "title": "Okinawa tops Lonely Planet’s Best Places to Visit in Asia 2027: Gujarat at 3, Jaipur 10",
+      "url": "https://indianexpress.com/article/trending/top-10-listing/okinawa-tops-lonely-planets-best-places-to-visit-in-asia-2027-gujarat-at-3-jaipur-10-11021789/",
+      "publishedAt": "2026-12-26T14:47:13.000Z",
+      "author": "Aanya Mehta"
     },
     {
       "id": "rss-7de7330ec13b405bd03e7b6d693",
@@ -56,21 +72,6 @@
       "title": "Viral Russian robot ‘Sema’ falls in snowdrift, ditches shovel and runs off in Saratov clips",
       "url": "https://indianexpress.com/article/trending/trending-globally/viral-russian-robot-sema-falls-in-snowdrift-ditches-shovel-and-runs-off-in-saratov-clips-11021645/",
       "publishedAt": "2026-12-26T09:28:48.000Z"
-    },
-    {
-      "id": "rss-fd3e9da5845159a24117941980c",
-      "source": "Indian Express",
-      "title": "‘Better than European Christmas’: 200-year-old tree in Fort Kochi dazzles in blue lights",
-      "url": "https://indianexpress.com/article/trending/trending-in-india/better-than-european-christmas-200-year-old-tree-in-fort-kochi-dazzles-in-blue-lights-11021647/",
-      "publishedAt": "2026-12-26T06:42:40.000Z"
-    },
-    {
-      "id": "rss-2037e5ad248163c0ce633ccabfd",
-      "source": "CoinDesk",
-      "title": "Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.",
-      "url": "https://www.coindesk.com/tech/2026/12/26/japan-s-biggest-power-company-sold-its-bitcoin-miner-business-an-onsen-may-give-it-a-second-life",
-      "publishedAt": "2026-12-26T02:00:00.000Z",
-      "author": "Shaurya Malwa"
     },
     {
       "id": "rss-1e1de9298dd910c0a5880cdf760",
