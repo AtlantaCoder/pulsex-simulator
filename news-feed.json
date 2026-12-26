@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T21:41:19.628Z",
+  "fetchedAt": "2026-12-26T22:42:41.245Z",
   "items": [
+    {
+      "id": "rss-6352410cc24ce2f3120f97fe1af",
+      "source": "BBC News",
+      "title": "Hezbollah's top military commander targeted in air strike, Israel says",
+      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o",
+      "publishedAt": "2026-12-26T21:38:10.000Z"
+    },
     {
       "id": "rss-24d1c193cc07aec505773da4102",
       "source": "The Block",
@@ -26,13 +33,6 @@
       "title": "Hezbollah protests hit airport again after Christmas pause in Beirut",
       "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo",
       "publishedAt": "2026-12-26T18:27:47.000Z"
-    },
-    {
-      "id": "rss-311f93a5a9d56c036ba46b06a2d",
-      "source": "BBC News",
-      "title": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
-      "url": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o",
-      "publishedAt": "2026-12-26T18:18:43.000Z"
     },
     {
       "id": "rss-0328b262fc53334015b98d998f8",
