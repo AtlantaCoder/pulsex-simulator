@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T13:50:04.429Z",
+  "fetchedAt": "2026-12-26T15:41:59.384Z",
   "items": [
+    {
+      "id": "rss-c598039b4e29f4a884d7fd34da6",
+      "source": "BBC News",
+      "title": "US storm continues to disrupt holiday travel",
+      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+      "publishedAt": "2026-12-26T15:12:08.000Z"
+    },
     {
       "id": "rss-7de7330ec13b405bd03e7b6d693",
       "source": "CoinDesk",
@@ -49,13 +56,6 @@
       "title": "Viral Russian robot ‘Sema’ falls in snowdrift, ditches shovel and runs off in Saratov clips",
       "url": "https://indianexpress.com/article/trending/trending-globally/viral-russian-robot-sema-falls-in-snowdrift-ditches-shovel-and-runs-off-in-saratov-clips-11021645/",
       "publishedAt": "2026-12-26T09:28:48.000Z"
-    },
-    {
-      "id": "rss-c1965760c07af21070a3cd58112",
-      "source": "BBC News",
-      "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
-      "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo",
-      "publishedAt": "2026-12-26T08:34:20.000Z"
     },
     {
       "id": "rss-fd3e9da5845159a24117941980c",
