@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-25T22:46:04.280Z",
+  "fetchedAt": "2026-12-26T02:02:13.562Z",
   "items": [
+    {
+      "id": "rss-2037e5ad248163c0ce633ccabfd",
+      "source": "CoinDesk",
+      "title": "Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.",
+      "url": "https://www.coindesk.com/tech/2026/12/26/japan-s-biggest-power-company-sold-its-bitcoin-miner-business-an-onsen-may-give-it-a-second-life",
+      "publishedAt": "2026-12-26T02:00:00.000Z",
+      "author": "Shaurya Malwa"
+    },
     {
       "id": "rss-1e1de9298dd910c0a5880cdf760",
       "source": "Cointelegraph",
@@ -57,14 +65,6 @@
       "url": "https://www.theblock.co/news/ecosystems/2026-12-25-crypto-dats-in-2026-a-year-of-reckoning-and-changing-business-models-455765",
       "publishedAt": "2026-12-25T15:01:03.000Z",
       "author": "Brian Danga"
-    },
-    {
-      "id": "rss-fc90388a40aaaf20cb814250797",
-      "source": "CoinDesk",
-      "title": "It’s time to update the store-of-value definition in the age of AI and hacking",
-      "url": "https://www.coindesk.com/opinion/2026/12/25/it-s-time-to-update-the-store-of-value-definition-in-the-age-of-ai-and-hacking",
-      "publishedAt": "2026-12-25T15:00:00.000Z",
-      "author": "Omkar Godbole"
     },
     {
       "id": "rss-a270680eafd1c631c1f989c8624",
