@@ -2,14 +2,21 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T15:41:59.384Z",
+  "fetchedAt": "2026-12-26T16:44:39.389Z",
   "items": [
     {
-      "id": "rss-c598039b4e29f4a884d7fd34da6",
+      "id": "rss-da5235316d27c4bfda11a43a050",
       "source": "BBC News",
-      "title": "US storm continues to disrupt holiday travel",
-      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
-      "publishedAt": "2026-12-26T15:12:08.000Z"
+      "title": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
+      "url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno",
+      "publishedAt": "2026-12-26T16:14:23.000Z"
+    },
+    {
+      "id": "rss-c1965760c07af21070a3cd58112",
+      "source": "BBC News",
+      "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+      "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo",
+      "publishedAt": "2026-12-26T15:19:58.000Z"
     },
     {
       "id": "rss-7de7330ec13b405bd03e7b6d693",
@@ -42,13 +49,6 @@
       "url": "https://www.theguardian.com/us-news/2026/dec/26/miami-cuban-exiles-marco-rubio",
       "publishedAt": "2026-12-26T11:00:21.000Z",
       "author": "Angélica Franganillo Diaz in Miami"
-    },
-    {
-      "id": "rss-ac2f6e3394b0c891e85a712868a",
-      "source": "BBC News",
-      "title": "Russia resumes strikes across Ukraine after ceasefire ends",
-      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo",
-      "publishedAt": "2026-12-26T09:35:19.000Z"
     },
     {
       "id": "rss-08f483ac43f1578a0c1d8332a6f",
