@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T02:02:13.562Z",
+  "fetchedAt": "2026-12-26T05:49:13.817Z",
   "items": [
+    {
+      "id": "rss-e751121a33b5fd9c9e2dd97c448",
+      "source": "The Guardian",
+      "title": "At least 14 die in retirement home fire in Brazil",
+      "url": "https://www.theguardian.com/world/2026/dec/26/deadly-retirement-home-fire-brazil",
+      "publishedAt": "2026-12-26T05:27:33.000Z",
+      "author": "Agence France-Presse"
+    },
     {
       "id": "rss-2037e5ad248163c0ce633ccabfd",
       "source": "CoinDesk",
@@ -44,11 +52,11 @@
       "author": "Cointelegraph by Nate Kostar"
     },
     {
-      "id": "rss-c598039b4e29f4a884d7fd34da6",
+      "id": "rss-c108d3c503201d5bf8b78251699",
       "source": "BBC News",
-      "title": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
-      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
-      "publishedAt": "2026-12-25T17:30:13.000Z"
+      "title": "Harry Potter fans and critics give their verdicts on new TV show",
+      "url": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo",
+      "publishedAt": "2026-12-25T17:42:42.000Z"
     },
     {
       "id": "rss-42244abf14d536b701e3a0f6102",
@@ -109,14 +117,6 @@
       "title": "На МКС завершился первый выход в открытый космос для ремонта системы охлаждения",
       "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
       "publishedAt": "2026-12-24"
-    },
-    {
-      "id": "rss-ccc4bd30fa29f676997f7428781",
-      "source": "The Guardian",
-      "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites",
-      "url": "https://www.theguardian.com/world/2026/dec/23/bolivia-reports-35-miners-trapped-after-deadly-floods",
-      "publishedAt": "2026-12-23T22:46:32.000Z",
-      "author": "Tiago Rogero South America correspondent"
     },
     {
       "id": "rss-155032f9c6f2a5b3068f2c7cc17",
