@@ -2,7 +2,7 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T12:55:29.491Z",
+  "fetchedAt": "2026-12-26T13:50:04.429Z",
   "items": [
     {
       "id": "rss-7de7330ec13b405bd03e7b6d693",
@@ -44,11 +44,25 @@
       "publishedAt": "2026-12-26T09:35:19.000Z"
     },
     {
+      "id": "rss-08f483ac43f1578a0c1d8332a6f",
+      "source": "Indian Express",
+      "title": "Viral Russian robot ‘Sema’ falls in snowdrift, ditches shovel and runs off in Saratov clips",
+      "url": "https://indianexpress.com/article/trending/trending-globally/viral-russian-robot-sema-falls-in-snowdrift-ditches-shovel-and-runs-off-in-saratov-clips-11021645/",
+      "publishedAt": "2026-12-26T09:28:48.000Z"
+    },
+    {
       "id": "rss-c1965760c07af21070a3cd58112",
       "source": "BBC News",
       "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
       "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo",
       "publishedAt": "2026-12-26T08:34:20.000Z"
+    },
+    {
+      "id": "rss-fd3e9da5845159a24117941980c",
+      "source": "Indian Express",
+      "title": "‘Better than European Christmas’: 200-year-old tree in Fort Kochi dazzles in blue lights",
+      "url": "https://indianexpress.com/article/trending/trending-in-india/better-than-european-christmas-200-year-old-tree-in-fort-kochi-dazzles-in-blue-lights-11021647/",
+      "publishedAt": "2026-12-26T06:42:40.000Z"
     },
     {
       "id": "rss-2037e5ad248163c0ce633ccabfd",
@@ -81,21 +95,6 @@
       "url": "https://www.theblock.co/news/ecosystems/2026-12-25-crypto-dats-in-2026-a-year-of-reckoning-and-changing-business-models-455765",
       "publishedAt": "2026-12-25T15:01:03.000Z",
       "author": "Brian Danga"
-    },
-    {
-      "id": "rss-a270680eafd1c631c1f989c8624",
-      "source": "Indian Express",
-      "title": "World’s Best Cakes 2026: Odisha’s Chhena Poda makes the cut; here are the top 10",
-      "url": "https://indianexpress.com/article/trending/top-10-listing/worlds-best-cakes-2026-odishas-chhena-poda-makes-the-cut-here-are-the-top-10-11020761/",
-      "publishedAt": "2026-12-25T10:53:37.000Z",
-      "author": "Aanya Mehta"
-    },
-    {
-      "id": "rss-3add61d7a1ba677cc2aef9a96b2",
-      "source": "Indian Express",
-      "title": "Keralam headmistress goes viral for school-bus drop; safety debate erupts",
-      "url": "https://indianexpress.com/article/trending/trending-in-india/keralam-headmistress-goes-viral-for-school-bus-drop-safety-debate-erupts-11020746/",
-      "publishedAt": "2026-12-25T08:14:39.000Z"
     },
     {
       "id": "public-holiday-culture-20261225",
