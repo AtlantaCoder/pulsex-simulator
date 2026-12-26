@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T07:04:19.109Z",
+  "fetchedAt": "2026-12-26T07:59:39.558Z",
   "items": [
+    {
+      "id": "rss-0ff130acfa2c42acc965a44c461",
+      "source": "The Guardian",
+      "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
+      "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
+      "publishedAt": "2026-12-26T07:15:27.000Z",
+      "author": "Agence France-Presse"
+    },
     {
       "id": "rss-e751121a33b5fd9c9e2dd97c448",
       "source": "The Guardian",
@@ -102,14 +110,6 @@
       "title": "NASA опубликовало астрономический снимок области звездообразования S106 с необычной формой облака",
       "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
       "publishedAt": "2026-12-25"
-    },
-    {
-      "id": "rss-a0c29b1910185ab6eee5698c6cc",
-      "source": "The Guardian",
-      "title": "26 Bolivian miners trapped by El Niño floods rescued after two days underground",
-      "url": "https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground",
-      "publishedAt": "2026-12-24T15:23:55.000Z",
-      "author": "Tiago Rogero South America correspondent"
     },
     {
       "id": "public-nasa-station-20261224",
