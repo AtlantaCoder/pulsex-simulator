@@ -2,21 +2,21 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T01:09:15.393Z",
+  "fetchedAt": "2026-12-27T07:01:57.724Z",
   "items": [
+    {
+      "id": "rss-93ce87dff74765cf8e6255a1462",
+      "source": "BBC News",
+      "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+      "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo",
+      "publishedAt": "2026-12-27T02:07:06.000Z"
+    },
     {
       "id": "rss-278f31fe65ee0a9c0f42a7d908f",
       "source": "BBC News",
       "title": "Beirut suspends all flights as protests block roads again after Christmas pause",
       "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo",
       "publishedAt": "2026-12-26T23:03:13.000Z"
-    },
-    {
-      "id": "rss-6352410cc24ce2f3120f97fe1af",
-      "source": "BBC News",
-      "title": "Hezbollah's top military commander targeted in air strike, Israel says",
-      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o",
-      "publishedAt": "2026-12-26T21:38:10.000Z"
     },
     {
       "id": "rss-24d1c193cc07aec505773da4102",
