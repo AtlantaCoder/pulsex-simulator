@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T14:44:06.398Z",
+  "fetchedAt": "2026-12-27T15:41:58.203Z",
   "items": [
+    {
+      "id": "rss-4619e5b1c467f919b71f8ec5912",
+      "source": "BBC News",
+      "title": "Record Himalayan snow and rain raises threat of avalanches and landslides",
+      "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o",
+      "publishedAt": "2026-12-27T15:04:29.000Z"
+    },
     {
       "id": "rss-b7ec94eb272d3d03672299bbe1d",
       "source": "Cointelegraph",
@@ -26,13 +33,6 @@
       "url": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026",
       "publishedAt": "2026-12-27T12:00:00.000Z",
       "author": "Cointelegraph by Yohan Yun"
-    },
-    {
-      "id": "rss-278f31fe65ee0a9c0f42a7d908f",
-      "source": "BBC News",
-      "title": "Beirut flights to resume after street protests stopped air travel",
-      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo",
-      "publishedAt": "2026-12-27T09:18:03.000Z"
     },
     {
       "id": "rss-24d1c193cc07aec505773da4102",
