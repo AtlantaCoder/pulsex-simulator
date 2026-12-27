@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T18:51:27.977Z",
+  "fetchedAt": "2026-12-27T19:44:20.118Z",
   "items": [
+    {
+      "id": "rss-3b76cdb5340424e81c2550fb697",
+      "source": "CoinDesk",
+      "title": "How to talk to journalists: State of Crypto",
+      "url": "https://www.coindesk.com/policy/2026/12/27/how-to-talk-to-journalists-state-of-crypto",
+      "publishedAt": "2026-12-27T19:30:00.000Z",
+      "author": "Nikhilesh De"
+    },
+    {
+      "id": "rss-a01d28db37b055c9da00e326321",
+      "source": "The Block",
+      "title": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash’s fund takes the crown",
+      "url": "https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
+      "publishedAt": "2026-12-27T18:59:19.000Z",
+      "author": "Zack Abrams"
+    },
     {
       "id": "rss-02cbd1e8a836362ab359a8a3f4c",
       "source": "Cointelegraph",
@@ -51,14 +67,6 @@
       "author": "Zack Abrams"
     },
     {
-      "id": "rss-7c4786fbcc260631f3ca69fcff9",
-      "source": "The Block",
-      "title": "North Korean hackers breached two Binance executives’ computers before separate group stole $6.3 billion: WSJ",
-      "url": "https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856",
-      "publishedAt": "2026-12-26T19:09:56.000Z",
-      "author": "Zack Abrams"
-    },
-    {
       "id": "rss-2772b8650e966f6888b5c8c8a67",
       "source": "CoinDesk",
       "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
@@ -73,14 +81,6 @@
       "url": "https://indianexpress.com/article/trending/top-10-listing/okinawa-tops-lonely-planets-best-places-to-visit-in-asia-2027-gujarat-at-3-jaipur-10-11021789/",
       "publishedAt": "2026-12-26T14:47:13.000Z",
       "author": "Aanya Mehta"
-    },
-    {
-      "id": "rss-7de7330ec13b405bd03e7b6d693",
-      "source": "CoinDesk",
-      "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
-      "url": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
-      "publishedAt": "2026-12-26T12:30:00.000Z",
-      "author": "Shaurya Malwa"
     },
     {
       "id": "rss-b579b1b39b224dd356664bd65ce",
