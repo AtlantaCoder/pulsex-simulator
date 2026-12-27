@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T07:01:57.724Z",
+  "fetchedAt": "2026-12-27T12:57:18.704Z",
   "items": [
+    {
+      "id": "rss-04bd152498a759cb70d018b58a4",
+      "source": "Cointelegraph",
+      "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
+      "url": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026",
+      "publishedAt": "2026-12-27T12:00:00.000Z",
+      "author": "Cointelegraph by Yohan Yun"
+    },
     {
       "id": "rss-93ce87dff74765cf8e6255a1462",
       "source": "BBC News",
@@ -73,14 +81,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu",
       "publishedAt": "2026-12-26T12:00:22.000Z",
       "author": "Eromo Egbejule in Port Harcourt and Yenagoa"
-    },
-    {
-      "id": "rss-4118f8bab43384250073974cbbc",
-      "source": "Cointelegraph",
-      "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
-      "url": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout",
-      "publishedAt": "2026-12-26T12:00:00.000Z",
-      "author": "Cointelegraph by Helen Partz"
     },
     {
       "id": "rss-5b3a3375b27d2c57712853f88e9",
