@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T20:43:33.797Z",
+  "fetchedAt": "2026-12-27T21:41:29.427Z",
   "items": [
+    {
+      "id": "rss-a9f5286fbf94475ace387279b93",
+      "source": "The Block",
+      "title": "Bitcoin mining difficulty drops 5.9%, making 2026 its first down year ever",
+      "url": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880",
+      "publishedAt": "2026-12-27T21:20:35.000Z",
+      "author": "Zack Abrams"
+    },
     {
       "id": "rss-1aee3c86923e06573ff97b8acfa",
       "source": "BBC News",
@@ -36,6 +44,13 @@
       "author": "Zack Abrams"
     },
     {
+      "id": "rss-4619e5b1c467f919b71f8ec5912",
+      "source": "BBC News",
+      "title": "Record Himalayan snow and rain raises threat of avalanches and landslides",
+      "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o",
+      "publishedAt": "2026-12-27T18:18:37.000Z"
+    },
+    {
       "id": "rss-02cbd1e8a836362ab359a8a3f4c",
       "source": "Cointelegraph",
       "title": "The $10B question: Where is crypto safe after 2026?",
@@ -52,27 +67,12 @@
       "author": "Sam Jones and agencies"
     },
     {
-      "id": "rss-a0f5c59e3be3f33093a214294c4",
-      "source": "BBC News",
-      "title": "Historic Paris BHV department store closes after 170 years",
-      "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro",
-      "publishedAt": "2026-12-27T16:09:39.000Z"
-    },
-    {
       "id": "rss-b7ec94eb272d3d03672299bbe1d",
       "source": "Cointelegraph",
       "title": "The West is building walls. Build your plan B first",
       "url": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first",
       "publishedAt": "2026-12-27T14:00:00.000Z",
       "author": "Cointelegraph by Efrat Fenigson"
-    },
-    {
-      "id": "rss-24d1c193cc07aec505773da4102",
-      "source": "The Block",
-      "title": "UAE ‘spy sheikh’ gives up 49% stakes in Trump-backed World Liberty Financial and its proposed bank: reports",
-      "url": "https://www.theblock.co/news/business/2026-12-26-uae-spy-sheikh-gives-up-49-stakes-in-trump-backed-world-liberty-financial-and-its-proposed-bank-reports-457863",
-      "publishedAt": "2026-12-26T21:23:08.000Z",
-      "author": "Zack Abrams"
     },
     {
       "id": "rss-2772b8650e966f6888b5c8c8a67",
