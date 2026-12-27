@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-26T23:39:48.919Z",
+  "fetchedAt": "2026-12-27T01:09:15.393Z",
   "items": [
+    {
+      "id": "rss-278f31fe65ee0a9c0f42a7d908f",
+      "source": "BBC News",
+      "title": "Beirut suspends all flights as protests block roads again after Christmas pause",
+      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo",
+      "publishedAt": "2026-12-26T23:03:13.000Z"
+    },
     {
       "id": "rss-6352410cc24ce2f3120f97fe1af",
       "source": "BBC News",
@@ -18,13 +25,6 @@
       "url": "https://www.theblock.co/news/business/2026-12-26-uae-spy-sheikh-gives-up-49-stakes-in-trump-backed-world-liberty-financial-and-its-proposed-bank-reports-457863",
       "publishedAt": "2026-12-26T21:23:08.000Z",
       "author": "Zack Abrams"
-    },
-    {
-      "id": "rss-311f93a5a9d56c036ba46b06a2d",
-      "source": "BBC News",
-      "title": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
-      "url": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o",
-      "publishedAt": "2026-12-26T20:45:16.000Z"
     },
     {
       "id": "rss-7c4786fbcc260631f3ca69fcff9",
