@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T19:44:20.118Z",
+  "fetchedAt": "2026-12-27T20:43:33.797Z",
   "items": [
+    {
+      "id": "rss-1aee3c86923e06573ff97b8acfa",
+      "source": "BBC News",
+      "title": "Polls close in Serbia's election for new president weeks after Vučić ousted",
+      "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro",
+      "publishedAt": "2026-12-27T20:01:39.000Z"
+    },
+    {
+      "id": "rss-e519aab611e046f5cf9d7885579",
+      "source": "The Guardian",
+      "title": "Caribbean countries offer to mediate talks between Cuba and the US",
+      "url": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
+      "publishedAt": "2026-12-27T19:52:14.000Z",
+      "author": "Edward Helmore"
+    },
     {
       "id": "rss-3b76cdb5340424e81c2550fb697",
       "source": "CoinDesk",
@@ -44,13 +59,6 @@
       "publishedAt": "2026-12-27T16:09:39.000Z"
     },
     {
-      "id": "rss-4619e5b1c467f919b71f8ec5912",
-      "source": "BBC News",
-      "title": "Record Himalayan snow and rain raises threat of avalanches and landslides",
-      "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o",
-      "publishedAt": "2026-12-27T15:04:29.000Z"
-    },
-    {
       "id": "rss-b7ec94eb272d3d03672299bbe1d",
       "source": "Cointelegraph",
       "title": "The West is building walls. Build your plan B first",
@@ -81,14 +89,6 @@
       "url": "https://indianexpress.com/article/trending/top-10-listing/okinawa-tops-lonely-planets-best-places-to-visit-in-asia-2027-gujarat-at-3-jaipur-10-11021789/",
       "publishedAt": "2026-12-26T14:47:13.000Z",
       "author": "Aanya Mehta"
-    },
-    {
-      "id": "rss-b579b1b39b224dd356664bd65ce",
-      "source": "The Guardian",
-      "title": "Economic hardship bites as Nigeria’s president ‘T-Pain’ seeks re-election",
-      "url": "https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu",
-      "publishedAt": "2026-12-26T12:00:22.000Z",
-      "author": "Eromo Egbejule in Port Harcourt and Yenagoa"
     },
     {
       "id": "rss-08f483ac43f1578a0c1d8332a6f",
