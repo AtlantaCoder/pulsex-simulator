@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T15:41:58.203Z",
+  "fetchedAt": "2026-12-27T16:45:05.490Z",
   "items": [
+    {
+      "id": "rss-a0f5c59e3be3f33093a214294c4",
+      "source": "BBC News",
+      "title": "Historic Paris BHV department store closes after 170 years",
+      "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro",
+      "publishedAt": "2026-12-27T16:09:39.000Z"
+    },
     {
       "id": "rss-4619e5b1c467f919b71f8ec5912",
       "source": "BBC News",
@@ -18,13 +25,6 @@
       "url": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first",
       "publishedAt": "2026-12-27T14:00:00.000Z",
       "author": "Cointelegraph by Efrat Fenigson"
-    },
-    {
-      "id": "rss-923ce999694d214250d5df88cf8",
-      "source": "BBC News",
-      "title": "El Niño-linked heatwave in Bolivia kills 13, president says",
-      "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko",
-      "publishedAt": "2026-12-27T13:34:38.000Z"
     },
     {
       "id": "rss-04bd152498a759cb70d018b58a4",
