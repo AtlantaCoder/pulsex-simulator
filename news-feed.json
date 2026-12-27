@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T12:57:18.704Z",
+  "fetchedAt": "2026-12-27T13:52:12.553Z",
   "items": [
+    {
+      "id": "rss-923ce999694d214250d5df88cf8",
+      "source": "BBC News",
+      "title": "El Niño-linked heatwave in Bolivia kills 13, president says",
+      "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko",
+      "publishedAt": "2026-12-27T13:34:38.000Z"
+    },
     {
       "id": "rss-04bd152498a759cb70d018b58a4",
       "source": "Cointelegraph",
@@ -18,13 +25,6 @@
       "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
       "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo",
       "publishedAt": "2026-12-27T02:07:06.000Z"
-    },
-    {
-      "id": "rss-278f31fe65ee0a9c0f42a7d908f",
-      "source": "BBC News",
-      "title": "Beirut suspends all flights as protests block roads again after Christmas pause",
-      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo",
-      "publishedAt": "2026-12-26T23:03:13.000Z"
     },
     {
       "id": "rss-24d1c193cc07aec505773da4102",
