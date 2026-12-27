@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T13:52:12.553Z",
+  "fetchedAt": "2026-12-27T14:44:06.398Z",
   "items": [
+    {
+      "id": "rss-b7ec94eb272d3d03672299bbe1d",
+      "source": "Cointelegraph",
+      "title": "The West is building walls. Build your plan B first",
+      "url": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first",
+      "publishedAt": "2026-12-27T14:00:00.000Z",
+      "author": "Cointelegraph by Efrat Fenigson"
+    },
     {
       "id": "rss-923ce999694d214250d5df88cf8",
       "source": "BBC News",
@@ -20,11 +28,11 @@
       "author": "Cointelegraph by Yohan Yun"
     },
     {
-      "id": "rss-93ce87dff74765cf8e6255a1462",
+      "id": "rss-278f31fe65ee0a9c0f42a7d908f",
       "source": "BBC News",
-      "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
-      "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo",
-      "publishedAt": "2026-12-27T02:07:06.000Z"
+      "title": "Beirut flights to resume after street protests stopped air travel",
+      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo",
+      "publishedAt": "2026-12-27T09:18:03.000Z"
     },
     {
       "id": "rss-24d1c193cc07aec505773da4102",
@@ -41,14 +49,6 @@
       "url": "https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856",
       "publishedAt": "2026-12-26T19:09:56.000Z",
       "author": "Zack Abrams"
-    },
-    {
-      "id": "rss-0328b262fc53334015b98d998f8",
-      "source": "Cointelegraph",
-      "title": "US crypto regulation: The year in review and what’s at stake in 2027",
-      "url": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027",
-      "publishedAt": "2026-12-26T18:00:00.000Z",
-      "author": "Cointelegraph by Jona Jaupi"
     },
     {
       "id": "rss-2772b8650e966f6888b5c8c8a67",
