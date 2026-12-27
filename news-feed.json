@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T16:45:05.490Z",
+  "fetchedAt": "2026-12-27T17:39:59.124Z",
   "items": [
+    {
+      "id": "rss-fcc337210055452c2c5dce5983d",
+      "source": "The Guardian",
+      "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+      "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+      "publishedAt": "2026-12-27T16:48:23.000Z",
+      "author": "Sam Jones and agencies"
+    },
     {
       "id": "rss-a0f5c59e3be3f33093a214294c4",
       "source": "BBC News",
@@ -81,14 +89,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu",
       "publishedAt": "2026-12-26T12:00:22.000Z",
       "author": "Eromo Egbejule in Port Harcourt and Yenagoa"
-    },
-    {
-      "id": "rss-5b3a3375b27d2c57712853f88e9",
-      "source": "The Guardian",
-      "title": "Miami’s Cuban exiles pin hopes on Marco Rubio as speculation grows over 2028 run",
-      "url": "https://www.theguardian.com/us-news/2026/dec/26/miami-cuban-exiles-marco-rubio",
-      "publishedAt": "2026-12-26T11:00:21.000Z",
-      "author": "Angélica Franganillo Diaz in Miami"
     },
     {
       "id": "rss-08f483ac43f1578a0c1d8332a6f",
