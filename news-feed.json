@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T17:39:59.124Z",
+  "fetchedAt": "2026-12-27T18:51:27.977Z",
   "items": [
+    {
+      "id": "rss-02cbd1e8a836362ab359a8a3f4c",
+      "source": "Cointelegraph",
+      "title": "The $10B question: Where is crypto safe after 2026?",
+      "url": "https://cointelegraph.com/magazine/the-10b-question-where-crypto-safe-after-2026",
+      "publishedAt": "2026-12-27T18:00:00.000Z",
+      "author": "Cointelegraph by Isabelle Castro"
+    },
     {
       "id": "rss-fcc337210055452c2c5dce5983d",
       "source": "The Guardian",
@@ -33,14 +41,6 @@
       "url": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first",
       "publishedAt": "2026-12-27T14:00:00.000Z",
       "author": "Cointelegraph by Efrat Fenigson"
-    },
-    {
-      "id": "rss-04bd152498a759cb70d018b58a4",
-      "source": "Cointelegraph",
-      "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
-      "url": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026",
-      "publishedAt": "2026-12-27T12:00:00.000Z",
-      "author": "Cointelegraph by Yohan Yun"
     },
     {
       "id": "rss-24d1c193cc07aec505773da4102",
