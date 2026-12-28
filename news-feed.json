@@ -2,15 +2,31 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T11:55:28.812Z",
+  "fetchedAt": "2026-12-28T13:10:10.989Z",
   "items": [
     {
-      "id": "rss-1cc48433804c599acfe3d535c99",
+      "id": "rss-f55752c63714769db29bd7c9ce1",
+      "source": "The Guardian",
+      "title": "‘It never ended’: former imperial powers accused of perpetuating colonialism",
+      "url": "https://www.theguardian.com/news/2026/dec/28/former-imperial-powers-accused-perpetuating-colonialism",
+      "publishedAt": "2026-12-28T13:00:20.000Z",
+      "author": "Chris Osuh Community affairs correspondent"
+    },
+    {
+      "id": "rss-da8d731dbb6edf7fc7f21e3eae9",
       "source": "Cointelegraph",
-      "title": "Nomura agrees to sell crypto subsidiary Laser Digital to Marex",
-      "url": "https://cointelegraph.com/news/nomura-sell-crypto-subsidiary-laser-digital-2027",
-      "publishedAt": "2026-12-28T11:39:47.000Z",
+      "title": "eCash warns Cashtab breach may have exposed users’ seed phrases",
+      "url": "https://cointelegraph.com/news/ecash-warns-malicious-wallet-exposed-users-seed-phrases",
+      "publishedAt": "2026-12-28T12:16:09.000Z",
       "author": "Cointelegraph by Zoltan Vardai"
+    },
+    {
+      "id": "rss-06860493ff6ac67e5965e46dd6f",
+      "source": "Cointelegraph",
+      "title": "Can crypto self-custody survive the next decade?",
+      "url": "https://cointelegraph.com/magazine/self-custody-hardware-wallets-next-decade",
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "author": "Cointelegraph by Helen Partz"
     },
     {
       "id": "rss-4988ea99c5b99781e8f4ff46284",
@@ -26,22 +42,6 @@
       "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
       "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo",
       "publishedAt": "2026-12-28T10:58:53.000Z"
-    },
-    {
-      "id": "rss-349282f736fa7f5c34b4fe4775c",
-      "source": "The Guardian",
-      "title": "US launches ‘precision strike’ against Cuba, Trump says",
-      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
-      "publishedAt": "2026-12-28T10:49:45.000Z",
-      "author": "Léonie Chao-Fong , David Smith in Washington and Julian Borger in London"
-    },
-    {
-      "id": "rss-1010b73ce9c2e73559135084def",
-      "source": "Cointelegraph",
-      "title": "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week",
-      "url": "https://cointelegraph.com/markets/cuba-strike-btc-price-three-things-bitcoin-this-week",
-      "publishedAt": "2026-12-28T10:36:35.000Z",
-      "author": "Cointelegraph by William Suberg"
     },
     {
       "id": "rss-86b4ced148227d7d8856a73df12",
