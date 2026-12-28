@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T06:15:30.990Z",
+  "fetchedAt": "2026-12-28T07:44:26.132Z",
   "items": [
+    {
+      "id": "rss-e3e2e240cb3b522f76f79fe6177",
+      "source": "CoinDesk",
+      "title": "Trump names America's most dangerous enemy, and it's the same one early bitcoiners fought",
+      "url": "https://www.coindesk.com/markets/2026/12/28/trump-names-america-s-most-dangerous-enemy-and-it-s-the-same-one-early-bitcoiners-fought",
+      "publishedAt": "2026-12-28T07:07:51.000Z",
+      "author": "Omkar Godbole"
+    },
+    {
+      "id": "rss-9c772b1d287eaab7eede1c50da5",
+      "source": "The Block",
+      "title": "Mt. Gox moves $1.66 billion worth of bitcoin to fresh wallets after six-month pause",
+      "url": "https://www.theblock.co/news/business/2026-12-28-mt-gox-moves-bitcoin-to-fresh-wallets-457896",
+      "publishedAt": "2026-12-28T07:01:42.000Z",
+      "author": "Danny Park"
+    },
     {
       "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
       "source": "Cointelegraph",
@@ -19,14 +35,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/28/it-s-almost-2027-and-xrp-bulls-still-haven-t-solved-the-2017-problem",
       "publishedAt": "2026-12-28T05:31:28.000Z",
       "author": "Omkar Godbole"
-    },
-    {
-      "id": "rss-448cb537ac75d4f628958217940",
-      "source": "CoinDesk",
-      "title": "Bitcoin mining difficulty heads for its first annual decline since its 2009 launch",
-      "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-mining-difficulty-heads-for-its-first-annual-decline-since-its-2009-launch",
-      "publishedAt": "2026-12-28T05:08:50.000Z",
-      "author": "Shaurya Malwa"
     },
     {
       "id": "rss-4f276591589d1984751eb5e13ae",
@@ -64,14 +72,6 @@
       "title": "Israeli officer indicted for Iran strike Polymarket bets also wagered on Yemen strike 23 minutes before public warning",
       "url": "https://www.theblock.co/news/regulation/2026-12-27-israeli-officer-polymarket-bets-457888",
       "publishedAt": "2026-12-28T02:09:09.000Z",
-      "author": "Zack Abrams"
-    },
-    {
-      "id": "rss-a9f5286fbf94475ace387279b93",
-      "source": "The Block",
-      "title": "Bitcoin mining difficulty drops 5.9%, making 2026 its first down year ever",
-      "url": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880",
-      "publishedAt": "2026-12-27T21:20:35.000Z",
       "author": "Zack Abrams"
     },
     {
