@@ -2,8 +2,32 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T10:10:42.294Z",
+  "fetchedAt": "2026-12-28T11:00:24.652Z",
   "items": [
+    {
+      "id": "rss-349282f736fa7f5c34b4fe4775c",
+      "source": "The Guardian",
+      "title": "US launches ‘precision strike’ against Cuba, Trump says",
+      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
+      "publishedAt": "2026-12-28T10:49:45.000Z",
+      "author": "Léonie Chao-Fong , David Smith in Washington and Julian Borger in London"
+    },
+    {
+      "id": "rss-1010b73ce9c2e73559135084def",
+      "source": "Cointelegraph",
+      "title": "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week",
+      "url": "https://cointelegraph.com/markets/cuba-strike-btc-price-three-things-bitcoin-this-week",
+      "publishedAt": "2026-12-28T10:36:35.000Z",
+      "author": "Cointelegraph by William Suberg"
+    },
+    {
+      "id": "rss-86b4ced148227d7d8856a73df12",
+      "source": "CoinDesk",
+      "title": "Lido moves $400 million in ether after contractor breach cuts staking returns",
+      "url": "https://www.coindesk.com/markets/2026/12/28/lido-moves-usd400-million-in-ether-after-contractor-breach-cuts-staking-returns",
+      "publishedAt": "2026-12-28T10:20:49.000Z",
+      "author": "Shaurya Malwa"
+    },
     {
       "id": "rss-7b8a979355c1560b40b9cad69c4",
       "source": "Cointelegraph",
@@ -50,30 +74,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/28/mt-gox-wallets-move-usd1-6-billion-in-btc-ending-six-months-of-inactivity",
       "publishedAt": "2026-12-28T08:35:30.000Z",
       "author": "Omkar Godbole"
-    },
-    {
-      "id": "rss-cd9a32b37f4dfc837ef7feb44d5",
-      "source": "Cointelegraph",
-      "title": "China warns of crypto mining malware targeting AI developers",
-      "url": "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies",
-      "publishedAt": "2026-12-28T08:33:45.000Z",
-      "author": "Cointelegraph by Helen Partz"
-    },
-    {
-      "id": "rss-19a22cd547578c0908a636c307d",
-      "source": "CoinDesk",
-      "title": "U.S. launches military strike on Cuba. Bitcoin and gold drop",
-      "url": "https://www.coindesk.com/markets/2026/12/28/u-s-attacks-cuba-bitcoin-and-gold-drop",
-      "publishedAt": "2026-12-28T07:54:30.000Z",
-      "author": "Omkar Godbole"
-    },
-    {
-      "id": "rss-4f276591589d1984751eb5e13ae",
-      "source": "The Guardian",
-      "title": "‘Controlled chaos’: the South African spinners looking to take motorsport to new heights",
-      "url": "https://www.theguardian.com/world/2026/dec/28/south-africa-spinning-motorsport",
-      "publishedAt": "2026-12-28T05:00:10.000Z",
-      "author": "Rachel Savage Southern Africa correspondent. Photography and video by James Oatway"
     },
     {
       "id": "rss-6f19d83920380ecbd09175e35b0",
