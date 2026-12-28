@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T13:10:10.989Z",
+  "fetchedAt": "2026-12-28T14:17:54.449Z",
   "items": [
+    {
+      "id": "rss-5c2673b95c97d9c08bc064c3cab",
+      "source": "Cointelegraph",
+      "title": "Vietnam grants first crypto exchange license to SCEX",
+      "url": "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex",
+      "publishedAt": "2026-12-28T13:48:41.000Z",
+      "author": "Cointelegraph by Helen Partz"
+    },
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2026-12-28T13:30:05.000Z",
+      "author": "Cointelegraph by Yohan Yun"
+    },
     {
       "id": "rss-f55752c63714769db29bd7c9ce1",
       "source": "The Guardian",
@@ -11,22 +27,6 @@
       "url": "https://www.theguardian.com/news/2026/dec/28/former-imperial-powers-accused-perpetuating-colonialism",
       "publishedAt": "2026-12-28T13:00:20.000Z",
       "author": "Chris Osuh Community affairs correspondent"
-    },
-    {
-      "id": "rss-da8d731dbb6edf7fc7f21e3eae9",
-      "source": "Cointelegraph",
-      "title": "eCash warns Cashtab breach may have exposed users’ seed phrases",
-      "url": "https://cointelegraph.com/news/ecash-warns-malicious-wallet-exposed-users-seed-phrases",
-      "publishedAt": "2026-12-28T12:16:09.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
-    },
-    {
-      "id": "rss-06860493ff6ac67e5965e46dd6f",
-      "source": "Cointelegraph",
-      "title": "Can crypto self-custody survive the next decade?",
-      "url": "https://cointelegraph.com/magazine/self-custody-hardware-wallets-next-decade",
-      "publishedAt": "2026-12-28T12:00:00.000Z",
-      "author": "Cointelegraph by Helen Partz"
     },
     {
       "id": "rss-4988ea99c5b99781e8f4ff46284",
