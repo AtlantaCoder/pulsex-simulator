@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T22:50:12.057Z",
+  "fetchedAt": "2026-12-28T23:48:52.668Z",
   "items": [
+    {
+      "id": "rss-0a7865e5e87c0dc89222da0b523",
+      "source": "The Guardian",
+      "title": "Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
+      "publishedAt": "2026-12-28T22:24:45.000Z",
+      "author": "Tess Ikonomou"
+    },
     {
       "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
       "source": "Cointelegraph",
@@ -35,14 +43,6 @@
       "url": "https://www.coindesk.com/tokenization/2026/12/28/crypto-tokenized-assets-could-be-coming-to-a-brokerage-account-near-you-under-sec-proposal",
       "publishedAt": "2026-12-28T20:34:24.000Z",
       "author": "Krisztian Sandor"
-    },
-    {
-      "id": "rss-908b14f238412be71f3c7662d7c",
-      "source": "The Guardian",
-      "title": "Trump claims Cuban drones posed a threat to the US. Not everyone is convinced",
-      "url": "https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis",
-      "publishedAt": "2026-12-28T19:30:29.000Z",
-      "author": "Dan Sabbagh Defence and security editor"
     },
     {
       "id": "rss-1219cd011dd476d358b00295f2c",
