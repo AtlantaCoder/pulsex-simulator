@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T16:58:56.019Z",
+  "fetchedAt": "2026-12-28T17:53:28.910Z",
   "items": [
+    {
+      "id": "rss-c13014ebec23078a53d4da7e691",
+      "source": "The Guardian",
+      "title": "US ‘may go all the way’ says Trump as world leaders condemn strikes on Cuba",
+      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
+      "publishedAt": "2026-12-28T17:40:38.000Z",
+      "author": "Sam Jones, David Smith in Washington and Julian Borger in London"
+    },
     {
       "id": "rss-ef24064f95a00346d3017aaddf3",
       "source": "Cointelegraph",
@@ -34,14 +42,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
       "publishedAt": "2026-12-28T15:54:02.000Z",
       "author": "Joseph Gedeon in Washington and Edward Helmore"
-    },
-    {
-      "id": "rss-d59ced9d9ae4c4f2f6af9d791b3",
-      "source": "The Guardian",
-      "title": "Cuban Americans in Miami hail Trump and celebrate US strikes on the island",
-      "url": "https://www.theguardian.com/us-news/2026/dec/28/cuban-americans-miami-strike-reaction",
-      "publishedAt": "2026-12-28T15:49:51.000Z",
-      "author": "Richard Luscombe in Miami"
     },
     {
       "id": "rss-0f0a6139ed14bf0ec52e6a36b2b",
