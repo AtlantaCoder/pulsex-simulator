@@ -2,8 +2,31 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T11:00:24.652Z",
+  "fetchedAt": "2026-12-28T11:55:28.812Z",
   "items": [
+    {
+      "id": "rss-1cc48433804c599acfe3d535c99",
+      "source": "Cointelegraph",
+      "title": "Nomura agrees to sell crypto subsidiary Laser Digital to Marex",
+      "url": "https://cointelegraph.com/news/nomura-sell-crypto-subsidiary-laser-digital-2027",
+      "publishedAt": "2026-12-28T11:39:47.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
+    {
+      "id": "rss-4988ea99c5b99781e8f4ff46284",
+      "source": "The Guardian",
+      "title": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
+      "url": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
+      "publishedAt": "2026-12-28T11:09:04.000Z",
+      "author": "Andrew Roth Global affairs correspondent"
+    },
+    {
+      "id": "rss-5ee68fb7160da30563d7036a7e1",
+      "source": "BBC News",
+      "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+      "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo",
+      "publishedAt": "2026-12-28T10:58:53.000Z"
+    },
     {
       "id": "rss-349282f736fa7f5c34b4fe4775c",
       "source": "The Guardian",
@@ -27,22 +50,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/28/lido-moves-usd400-million-in-ether-after-contractor-breach-cuts-staking-returns",
       "publishedAt": "2026-12-28T10:20:49.000Z",
       "author": "Shaurya Malwa"
-    },
-    {
-      "id": "rss-7b8a979355c1560b40b9cad69c4",
-      "source": "Cointelegraph",
-      "title": "GOPAX partially resumes crypto deposits and withdrawals after 52-day halt",
-      "url": "https://cointelegraph.com/news/gopax-resumes-crypto-deposits-withdrawals-52-day",
-      "publishedAt": "2026-12-28T10:02:14.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
-    },
-    {
-      "id": "rss-6dcf65cedb78a46790677ed9dcf",
-      "source": "The Guardian",
-      "title": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
-      "url": "https://www.theguardian.com/world/2026/nov/14/fires-heat-floods-extreme-weather-2026",
-      "publishedAt": "2026-12-28T09:56:40.000Z",
-      "author": "Jonathan Watts; graphics by Sara Fiorillo"
     },
     {
       "id": "rss-29db2a82a1a5e272029a683be0c",
@@ -81,13 +88,6 @@
       "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
       "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo",
       "publishedAt": "2026-12-28T04:52:41.000Z"
-    },
-    {
-      "id": "rss-c2964db96f562c58663e2a0ffde",
-      "source": "BBC News",
-      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo",
-      "publishedAt": "2026-12-28T03:37:58.000Z"
     },
     {
       "id": "rss-415d1619ab0faaf2891073ad3e4",
