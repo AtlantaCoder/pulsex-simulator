@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T17:53:28.910Z",
+  "fetchedAt": "2026-12-28T18:58:27.185Z",
   "items": [
+    {
+      "id": "rss-1219cd011dd476d358b00295f2c",
+      "source": "The Block",
+      "title": "Vietnam grants SCEX its first crypto exchange license as regulated market takes shape",
+      "url": "https://www.theblock.co/news/regulation/2026-12-28-vietnam-grants-scex-first-crypto-exchange-license-regulated-market-takes-shape-457936",
+      "publishedAt": "2026-12-28T18:45:16.000Z",
+      "author": "Sarah Wynn"
+    },
+    {
+      "id": "rss-d59ced9d9ae4c4f2f6af9d791b3",
+      "source": "The Guardian",
+      "title": "Cuban Americans in Miami hail Trump and celebrate US strikes on the island",
+      "url": "https://www.theguardian.com/us-news/2026/dec/28/cuban-americans-miami-strike-reaction",
+      "publishedAt": "2026-12-28T18:20:10.000Z",
+      "author": "Richard Luscombe in Miami"
+    },
     {
       "id": "rss-c13014ebec23078a53d4da7e691",
       "source": "The Guardian",
@@ -36,14 +52,6 @@
       "author": "Kyle Baird"
     },
     {
-      "id": "rss-3a2e03a765206ca24bef5218ed6",
-      "source": "The Guardian",
-      "title": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
-      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
-      "publishedAt": "2026-12-28T15:54:02.000Z",
-      "author": "Joseph Gedeon in Washington and Edward Helmore"
-    },
-    {
       "id": "rss-0f0a6139ed14bf0ec52e6a36b2b",
       "source": "Cointelegraph",
       "title": "Strategy pauses Bitcoin purchases, buys back $243M in STRC shares",
@@ -65,14 +73,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/28/lido-moves-usd400-million-in-ether-after-contractor-breach-cuts-staking-returns",
       "publishedAt": "2026-12-28T10:20:49.000Z",
       "author": "Shaurya Malwa"
-    },
-    {
-      "id": "rss-29db2a82a1a5e272029a683be0c",
-      "source": "The Block",
-      "title": "South Korea unveils post-quantum cryptography plans for financial and crypto sectors",
-      "url": "https://www.theblock.co/news/regulation/2026-12-28-south-korea-post-quantum-cryptography-plans-457910",
-      "publishedAt": "2026-12-28T09:51:23.000Z",
-      "author": "Timmy Shen"
     },
     {
       "id": "rss-73baac35303233af0d331ae7225",
