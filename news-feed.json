@@ -2,8 +2,40 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T09:11:42.129Z",
+  "fetchedAt": "2026-12-28T10:10:42.294Z",
   "items": [
+    {
+      "id": "rss-7b8a979355c1560b40b9cad69c4",
+      "source": "Cointelegraph",
+      "title": "GOPAX partially resumes crypto deposits and withdrawals after 52-day halt",
+      "url": "https://cointelegraph.com/news/gopax-resumes-crypto-deposits-withdrawals-52-day",
+      "publishedAt": "2026-12-28T10:02:14.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
+    {
+      "id": "rss-6dcf65cedb78a46790677ed9dcf",
+      "source": "The Guardian",
+      "title": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
+      "url": "https://www.theguardian.com/world/2026/nov/14/fires-heat-floods-extreme-weather-2026",
+      "publishedAt": "2026-12-28T09:56:40.000Z",
+      "author": "Jonathan Watts; graphics by Sara Fiorillo"
+    },
+    {
+      "id": "rss-29db2a82a1a5e272029a683be0c",
+      "source": "The Block",
+      "title": "South Korea unveils post-quantum cryptography plans for financial and crypto sectors",
+      "url": "https://www.theblock.co/news/regulation/2026-12-28-south-korea-post-quantum-cryptography-plans-457910",
+      "publishedAt": "2026-12-28T09:51:23.000Z",
+      "author": "Timmy Shen"
+    },
+    {
+      "id": "rss-85049565f4fe2b718a6813c324c",
+      "source": "The Block",
+      "title": "Nomura to sell crypto subsidiary Laser Digital to UK firm due to low profitability",
+      "url": "https://www.theblock.co/news/business/2026-12-28-nomura-to-sell-crypto-subsidiary-laser-digital-457905",
+      "publishedAt": "2026-12-28T09:45:58.000Z",
+      "author": "Danny Park"
+    },
     {
       "id": "rss-73baac35303233af0d331ae7225",
       "source": "Indian Express",
@@ -36,22 +68,6 @@
       "author": "Omkar Godbole"
     },
     {
-      "id": "rss-9c772b1d287eaab7eede1c50da5",
-      "source": "The Block",
-      "title": "Mt. Gox moves $1.66 billion worth of bitcoin to fresh wallets after six-month pause",
-      "url": "https://www.theblock.co/news/business/2026-12-28-mt-gox-moves-bitcoin-to-fresh-wallets-457896",
-      "publishedAt": "2026-12-28T07:01:42.000Z",
-      "author": "Danny Park"
-    },
-    {
-      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-      "publishedAt": "2026-12-28T06:00:00.000Z",
-      "author": "Cointelegraph by Felix Ng"
-    },
-    {
       "id": "rss-4f276591589d1984751eb5e13ae",
       "source": "The Guardian",
       "title": "‘Controlled chaos’: the South African spinners looking to take motorsport to new heights",
@@ -72,22 +88,6 @@
       "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
       "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo",
       "publishedAt": "2026-12-28T03:37:58.000Z"
-    },
-    {
-      "id": "rss-f439a471d030a7aec8444c9bf57",
-      "source": "The Block",
-      "title": "Israeli officer indicted for Iran strike Polymarket bets also wagered on Yemen strike 23 minutes before public warning",
-      "url": "https://www.theblock.co/news/regulation/2026-12-27-israeli-officer-polymarket-bets-457888",
-      "publishedAt": "2026-12-28T02:09:09.000Z",
-      "author": "Zack Abrams"
-    },
-    {
-      "id": "rss-e519aab611e046f5cf9d7885579",
-      "source": "The Guardian",
-      "title": "Caribbean countries offer to mediate talks between Cuba and the US",
-      "url": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
-      "publishedAt": "2026-12-27T19:52:14.000Z",
-      "author": "Edward Helmore"
     },
     {
       "id": "rss-415d1619ab0faaf2891073ad3e4",
