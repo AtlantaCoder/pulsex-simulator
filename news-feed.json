@@ -2,8 +2,39 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T15:56:22.584Z",
+  "fetchedAt": "2026-12-28T16:58:56.019Z",
   "items": [
+    {
+      "id": "rss-ef24064f95a00346d3017aaddf3",
+      "source": "Cointelegraph",
+      "title": "Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks",
+      "url": "https://cointelegraph.com/markets/bitcoin-holds-48k-us-strikes-cuba-weigh-stocks",
+      "publishedAt": "2026-12-28T16:43:29.000Z",
+      "author": "Cointelegraph by William Suberg"
+    },
+    {
+      "id": "rss-448b9e6dbe46fe01080f52af00c",
+      "source": "Google",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "publishedAt": "2026-12-28T16:00:00.000Z"
+    },
+    {
+      "id": "rss-c90cf067d95c230bbed3429b7e5",
+      "source": "The Block",
+      "title": "Strategy skips bitcoin purchases, spends $243 million on STRC buyback as Strive adds 94 BTC",
+      "url": "https://www.theblock.co/news/markets/2026-12-28-strategy-skips-bitcoin-purchases-spends-243-million-strc-buyback-strive-adds-94-btc-457923",
+      "publishedAt": "2026-12-28T15:58:28.000Z",
+      "author": "Kyle Baird"
+    },
+    {
+      "id": "rss-3a2e03a765206ca24bef5218ed6",
+      "source": "The Guardian",
+      "title": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
+      "publishedAt": "2026-12-28T15:54:02.000Z",
+      "author": "Joseph Gedeon in Washington and Edward Helmore"
+    },
     {
       "id": "rss-d59ced9d9ae4c4f2f6af9d791b3",
       "source": "The Guardian",
@@ -19,22 +50,6 @@
       "url": "https://cointelegraph.com/news/strategy-skips-bitcoin-buy-243m-strc-repurchase",
       "publishedAt": "2026-12-28T14:17:03.000Z",
       "author": "Cointelegraph by Zoltan Vardai"
-    },
-    {
-      "id": "rss-5c2673b95c97d9c08bc064c3cab",
-      "source": "Cointelegraph",
-      "title": "Vietnam grants first crypto exchange license to SCEX",
-      "url": "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex",
-      "publishedAt": "2026-12-28T13:48:41.000Z",
-      "author": "Cointelegraph by Helen Partz"
-    },
-    {
-      "id": "rss-f55752c63714769db29bd7c9ce1",
-      "source": "The Guardian",
-      "title": "‘It never ended’: former imperial powers accused of perpetuating colonialism",
-      "url": "https://www.theguardian.com/news/2026/dec/28/former-imperial-powers-accused-perpetuating-colonialism",
-      "publishedAt": "2026-12-28T13:00:20.000Z",
-      "author": "Chris Osuh Community affairs correspondent"
     },
     {
       "id": "rss-5ee68fb7160da30563d7036a7e1",
@@ -58,14 +73,6 @@
       "url": "https://www.theblock.co/news/regulation/2026-12-28-south-korea-post-quantum-cryptography-plans-457910",
       "publishedAt": "2026-12-28T09:51:23.000Z",
       "author": "Timmy Shen"
-    },
-    {
-      "id": "rss-85049565f4fe2b718a6813c324c",
-      "source": "The Block",
-      "title": "Nomura to sell crypto subsidiary Laser Digital to UK firm due to low profitability",
-      "url": "https://www.theblock.co/news/business/2026-12-28-nomura-to-sell-crypto-subsidiary-laser-digital-457905",
-      "publishedAt": "2026-12-28T09:45:58.000Z",
-      "author": "Danny Park"
     },
     {
       "id": "rss-73baac35303233af0d331ae7225",
@@ -124,13 +131,6 @@
       "title": "Emily D. Baker on the power of live streaming and memberships",
       "url": "https://blog.youtube/creator-and-artist-stories/youtube-live-features-monetization-emily-d-baker/",
       "publishedAt": "2026-12-23T17:00:00.000Z"
-    },
-    {
-      "id": "rss-e8f3f0b0545f62b8906bf8e7090",
-      "source": "Google",
-      "title": "How we’re partnering with Japan’s creative community to build AI responsibly",
-      "url": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/",
-      "publishedAt": "2026-12-23T02:00:00.000Z"
     },
     {
       "id": "public-whitehouse-policy-20261223",
