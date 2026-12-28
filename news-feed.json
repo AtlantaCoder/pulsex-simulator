@@ -2,8 +2,47 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T04:04:20.506Z",
+  "fetchedAt": "2026-12-28T05:17:12.498Z",
   "items": [
+    {
+      "id": "rss-448cb537ac75d4f628958217940",
+      "source": "CoinDesk",
+      "title": "Bitcoin mining difficulty heads for its first annual decline since its 2009 launch",
+      "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-mining-difficulty-heads-for-its-first-annual-decline-since-its-2009-launch",
+      "publishedAt": "2026-12-28T05:08:50.000Z",
+      "author": "Shaurya Malwa"
+    },
+    {
+      "id": "rss-4f276591589d1984751eb5e13ae",
+      "source": "The Guardian",
+      "title": "‘Controlled chaos’: the South African spinners looking to take motorsport to new heights",
+      "url": "https://www.theguardian.com/world/2026/dec/28/south-africa-spinning-motorsport",
+      "publishedAt": "2026-12-28T05:00:10.000Z",
+      "author": "Rachel Savage Southern Africa correspondent. Photography and video by James Oatway"
+    },
+    {
+      "id": "rss-6f19d83920380ecbd09175e35b0",
+      "source": "BBC News",
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo",
+      "publishedAt": "2026-12-28T04:52:41.000Z"
+    },
+    {
+      "id": "rss-ec4c2e28b974492005d4d698317",
+      "source": "Cointelegraph",
+      "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
+      "url": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high",
+      "publishedAt": "2026-12-28T04:50:19.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
+    {
+      "id": "rss-4925889d5d4cfabfa9473893c8a",
+      "source": "CoinDesk",
+      "title": "Bitcoin slips under $48,500 as Trump clears way for China chip curbs",
+      "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
+      "publishedAt": "2026-12-28T04:04:25.000Z",
+      "author": "Shaurya Malwa"
+    },
     {
       "id": "rss-78ce01c1296c3b2f624906c14ea",
       "source": "Cointelegraph",
@@ -20,27 +59,12 @@
       "publishedAt": "2026-12-28T03:10:33.000Z"
     },
     {
-      "id": "rss-c2964db96f562c58663e2a0ffde",
-      "source": "BBC News",
-      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo",
-      "publishedAt": "2026-12-28T02:47:31.000Z"
-    },
-    {
       "id": "rss-f439a471d030a7aec8444c9bf57",
       "source": "The Block",
       "title": "Israeli officer indicted for Iran strike Polymarket bets also wagered on Yemen strike 23 minutes before public warning",
       "url": "https://www.theblock.co/news/regulation/2026-12-27-israeli-officer-polymarket-bets-457888",
       "publishedAt": "2026-12-28T02:09:09.000Z",
       "author": "Zack Abrams"
-    },
-    {
-      "id": "rss-897760c994cfd60c2a40fba2f8b",
-      "source": "Cointelegraph",
-      "title": "Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest",
-      "url": "https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest",
-      "publishedAt": "2026-12-28T01:41:23.000Z",
-      "author": "Cointelegraph by Felix Ng"
     },
     {
       "id": "rss-a9f5286fbf94475ace387279b93",
@@ -57,30 +81,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
       "publishedAt": "2026-12-27T19:52:14.000Z",
       "author": "Edward Helmore"
-    },
-    {
-      "id": "rss-3b76cdb5340424e81c2550fb697",
-      "source": "CoinDesk",
-      "title": "How to talk to journalists: State of Crypto",
-      "url": "https://www.coindesk.com/policy/2026/12/27/how-to-talk-to-journalists-state-of-crypto",
-      "publishedAt": "2026-12-27T19:30:00.000Z",
-      "author": "Nikhilesh De"
-    },
-    {
-      "id": "rss-fcc337210055452c2c5dce5983d",
-      "source": "The Guardian",
-      "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
-      "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
-      "publishedAt": "2026-12-27T16:48:23.000Z",
-      "author": "Sam Jones and agencies"
-    },
-    {
-      "id": "rss-2772b8650e966f6888b5c8c8a67",
-      "source": "CoinDesk",
-      "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
-      "url": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
-      "publishedAt": "2026-12-26T17:30:00.000Z",
-      "author": "Shaurya Malwa"
     },
     {
       "id": "rss-415d1619ab0faaf2891073ad3e4",
