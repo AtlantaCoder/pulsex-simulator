@@ -2,8 +2,38 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-27T21:41:29.427Z",
+  "fetchedAt": "2026-12-28T02:57:17.639Z",
   "items": [
+    {
+      "id": "rss-c2964db96f562c58663e2a0ffde",
+      "source": "BBC News",
+      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo",
+      "publishedAt": "2026-12-28T02:47:31.000Z"
+    },
+    {
+      "id": "rss-f439a471d030a7aec8444c9bf57",
+      "source": "The Block",
+      "title": "Israeli officer indicted for Iran strike Polymarket bets also wagered on Yemen strike 23 minutes before public warning",
+      "url": "https://www.theblock.co/news/regulation/2026-12-27-israeli-officer-polymarket-bets-457888",
+      "publishedAt": "2026-12-28T02:09:09.000Z",
+      "author": "Zack Abrams"
+    },
+    {
+      "id": "rss-897760c994cfd60c2a40fba2f8b",
+      "source": "Cointelegraph",
+      "title": "Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest",
+      "url": "https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest",
+      "publishedAt": "2026-12-28T01:41:23.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
+    {
+      "id": "rss-4e0a3c788a7c88e94674b377f82",
+      "source": "BBC News",
+      "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+      "url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do",
+      "publishedAt": "2026-12-28T01:13:42.000Z"
+    },
     {
       "id": "rss-a9f5286fbf94475ace387279b93",
       "source": "The Block",
@@ -11,13 +41,6 @@
       "url": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880",
       "publishedAt": "2026-12-27T21:20:35.000Z",
       "author": "Zack Abrams"
-    },
-    {
-      "id": "rss-1aee3c86923e06573ff97b8acfa",
-      "source": "BBC News",
-      "title": "Polls close in Serbia's election for new president weeks after Vučić ousted",
-      "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro",
-      "publishedAt": "2026-12-27T20:01:39.000Z"
     },
     {
       "id": "rss-e519aab611e046f5cf9d7885579",
@@ -36,21 +59,6 @@
       "author": "Nikhilesh De"
     },
     {
-      "id": "rss-a01d28db37b055c9da00e326321",
-      "source": "The Block",
-      "title": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash’s fund takes the crown",
-      "url": "https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
-      "publishedAt": "2026-12-27T18:59:19.000Z",
-      "author": "Zack Abrams"
-    },
-    {
-      "id": "rss-4619e5b1c467f919b71f8ec5912",
-      "source": "BBC News",
-      "title": "Record Himalayan snow and rain raises threat of avalanches and landslides",
-      "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o",
-      "publishedAt": "2026-12-27T18:18:37.000Z"
-    },
-    {
       "id": "rss-02cbd1e8a836362ab359a8a3f4c",
       "source": "Cointelegraph",
       "title": "The $10B question: Where is crypto safe after 2026?",
@@ -65,14 +73,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
       "publishedAt": "2026-12-27T16:48:23.000Z",
       "author": "Sam Jones and agencies"
-    },
-    {
-      "id": "rss-b7ec94eb272d3d03672299bbe1d",
-      "source": "Cointelegraph",
-      "title": "The West is building walls. Build your plan B first",
-      "url": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first",
-      "publishedAt": "2026-12-27T14:00:00.000Z",
-      "author": "Cointelegraph by Efrat Fenigson"
     },
     {
       "id": "rss-2772b8650e966f6888b5c8c8a67",
