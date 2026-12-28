@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T02:57:17.639Z",
+  "fetchedAt": "2026-12-28T04:04:20.506Z",
   "items": [
+    {
+      "id": "rss-78ce01c1296c3b2f624906c14ea",
+      "source": "Cointelegraph",
+      "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
+      "url": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam",
+      "publishedAt": "2026-12-28T03:28:24.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
+    {
+      "id": "rss-1aee3c86923e06573ff97b8acfa",
+      "source": "BBC News",
+      "title": "Serbia's student-led movement declares victory in presidential election",
+      "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro",
+      "publishedAt": "2026-12-28T03:10:33.000Z"
+    },
     {
       "id": "rss-c2964db96f562c58663e2a0ffde",
       "source": "BBC News",
@@ -28,13 +43,6 @@
       "author": "Cointelegraph by Felix Ng"
     },
     {
-      "id": "rss-4e0a3c788a7c88e94674b377f82",
-      "source": "BBC News",
-      "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
-      "url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do",
-      "publishedAt": "2026-12-28T01:13:42.000Z"
-    },
-    {
       "id": "rss-a9f5286fbf94475ace387279b93",
       "source": "The Block",
       "title": "Bitcoin mining difficulty drops 5.9%, making 2026 its first down year ever",
@@ -57,14 +65,6 @@
       "url": "https://www.coindesk.com/policy/2026/12/27/how-to-talk-to-journalists-state-of-crypto",
       "publishedAt": "2026-12-27T19:30:00.000Z",
       "author": "Nikhilesh De"
-    },
-    {
-      "id": "rss-02cbd1e8a836362ab359a8a3f4c",
-      "source": "Cointelegraph",
-      "title": "The $10B question: Where is crypto safe after 2026?",
-      "url": "https://cointelegraph.com/magazine/the-10b-question-where-crypto-safe-after-2026",
-      "publishedAt": "2026-12-27T18:00:00.000Z",
-      "author": "Cointelegraph by Isabelle Castro"
     },
     {
       "id": "rss-fcc337210055452c2c5dce5983d",
