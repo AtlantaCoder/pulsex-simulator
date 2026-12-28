@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T19:53:49.161Z",
+  "fetchedAt": "2026-12-28T20:50:30.884Z",
   "items": [
+    {
+      "id": "rss-f6d29a46689d677bdae51e18ea9",
+      "source": "CoinDesk",
+      "title": "Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal",
+      "url": "https://www.coindesk.com/tokenization/2026/12/28/crypto-tokenized-assets-could-be-coming-to-a-brokerage-account-near-you-under-sec-proposal",
+      "publishedAt": "2026-12-28T20:34:24.000Z",
+      "author": "Krisztian Sandor"
+    },
     {
       "id": "rss-b42618f3177aab691ae9e5502cb",
       "source": "Cointelegraph",
@@ -80,14 +88,6 @@
       "title": "Swiggy delivery partner works part-time to fund his exams, inspiring video wins hearts online",
       "url": "https://indianexpress.com/article/trending/trending-in-india/swiggy-delivery-partner-works-part-time-to-fund-his-exams-inspiring-video-wins-hearts-online-11023821/",
       "publishedAt": "2026-12-28T08:39:38.000Z"
-    },
-    {
-      "id": "rss-9f60463f7dccda4bc8697031c01",
-      "source": "CoinDesk",
-      "title": "Defunct exchange Mt. Gox moves $1.6 billion in bitcoin, ending six-months of inactivity",
-      "url": "https://www.coindesk.com/markets/2026/12/28/mt-gox-wallets-move-usd1-6-billion-in-btc-ending-six-months-of-inactivity",
-      "publishedAt": "2026-12-28T08:35:30.000Z",
-      "author": "Omkar Godbole"
     },
     {
       "id": "rss-6f19d83920380ecbd09175e35b0",
