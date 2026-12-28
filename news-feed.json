@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T21:47:31.108Z",
+  "fetchedAt": "2026-12-28T22:50:12.057Z",
   "items": [
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2026-12-28T21:59:07.000Z",
+      "author": "Cointelegraph by Ana Paula Pereira"
+    },
     {
       "id": "rss-c13014ebec23078a53d4da7e691",
       "source": "The Guardian",
@@ -19,14 +27,6 @@
       "url": "https://cointelegraph.com/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools",
       "publishedAt": "2026-12-28T21:14:45.000Z",
       "author": "Cointelegraph by Nate Kostar"
-    },
-    {
-      "id": "rss-4fea1fa1584bdafcf64bbc5aad7",
-      "source": "Cointelegraph",
-      "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
-      "url": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum",
-      "publishedAt": "2026-12-28T20:56:12.000Z",
-      "author": "Cointelegraph by Isabelle Castro"
     },
     {
       "id": "rss-f6d29a46689d677bdae51e18ea9",
