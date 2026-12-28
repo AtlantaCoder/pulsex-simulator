@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T05:17:12.498Z",
+  "fetchedAt": "2026-12-28T06:15:30.990Z",
   "items": [
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2026-12-28T06:00:00.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
+    {
+      "id": "rss-6eb80a4845d428de954dc8eb88f",
+      "source": "CoinDesk",
+      "title": "It's almost 2027, and XRP bulls still haven't solved the 2017 problem",
+      "url": "https://www.coindesk.com/markets/2026/12/28/it-s-almost-2027-and-xrp-bulls-still-haven-t-solved-the-2017-problem",
+      "publishedAt": "2026-12-28T05:31:28.000Z",
+      "author": "Omkar Godbole"
+    },
     {
       "id": "rss-448cb537ac75d4f628958217940",
       "source": "CoinDesk",
@@ -36,27 +52,11 @@
       "author": "Cointelegraph by Felix Ng"
     },
     {
-      "id": "rss-4925889d5d4cfabfa9473893c8a",
-      "source": "CoinDesk",
-      "title": "Bitcoin slips under $48,500 as Trump clears way for China chip curbs",
-      "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
-      "publishedAt": "2026-12-28T04:04:25.000Z",
-      "author": "Shaurya Malwa"
-    },
-    {
-      "id": "rss-78ce01c1296c3b2f624906c14ea",
-      "source": "Cointelegraph",
-      "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
-      "url": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam",
-      "publishedAt": "2026-12-28T03:28:24.000Z",
-      "author": "Cointelegraph by Felix Ng"
-    },
-    {
-      "id": "rss-1aee3c86923e06573ff97b8acfa",
+      "id": "rss-c2964db96f562c58663e2a0ffde",
       "source": "BBC News",
-      "title": "Serbia's student-led movement declares victory in presidential election",
-      "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro",
-      "publishedAt": "2026-12-28T03:10:33.000Z"
+      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo",
+      "publishedAt": "2026-12-28T03:37:58.000Z"
     },
     {
       "id": "rss-f439a471d030a7aec8444c9bf57",
