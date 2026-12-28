@@ -2,14 +2,37 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T07:44:26.132Z",
+  "fetchedAt": "2026-12-28T09:11:42.129Z",
   "items": [
     {
-      "id": "rss-e3e2e240cb3b522f76f79fe6177",
+      "id": "rss-73baac35303233af0d331ae7225",
+      "source": "Indian Express",
+      "title": "Swiggy delivery partner works part-time to fund his exams, inspiring video wins hearts online",
+      "url": "https://indianexpress.com/article/trending/trending-in-india/swiggy-delivery-partner-works-part-time-to-fund-his-exams-inspiring-video-wins-hearts-online-11023821/",
+      "publishedAt": "2026-12-28T08:39:38.000Z"
+    },
+    {
+      "id": "rss-9f60463f7dccda4bc8697031c01",
       "source": "CoinDesk",
-      "title": "Trump names America's most dangerous enemy, and it's the same one early bitcoiners fought",
-      "url": "https://www.coindesk.com/markets/2026/12/28/trump-names-america-s-most-dangerous-enemy-and-it-s-the-same-one-early-bitcoiners-fought",
-      "publishedAt": "2026-12-28T07:07:51.000Z",
+      "title": "Defunct exchange Mt. Gox moves $1.6 billion in bitcoin, ending six-months of inactivity",
+      "url": "https://www.coindesk.com/markets/2026/12/28/mt-gox-wallets-move-usd1-6-billion-in-btc-ending-six-months-of-inactivity",
+      "publishedAt": "2026-12-28T08:35:30.000Z",
+      "author": "Omkar Godbole"
+    },
+    {
+      "id": "rss-cd9a32b37f4dfc837ef7feb44d5",
+      "source": "Cointelegraph",
+      "title": "China warns of crypto mining malware targeting AI developers",
+      "url": "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies",
+      "publishedAt": "2026-12-28T08:33:45.000Z",
+      "author": "Cointelegraph by Helen Partz"
+    },
+    {
+      "id": "rss-19a22cd547578c0908a636c307d",
+      "source": "CoinDesk",
+      "title": "U.S. launches military strike on Cuba. Bitcoin and gold drop",
+      "url": "https://www.coindesk.com/markets/2026/12/28/u-s-attacks-cuba-bitcoin-and-gold-drop",
+      "publishedAt": "2026-12-28T07:54:30.000Z",
       "author": "Omkar Godbole"
     },
     {
@@ -29,14 +52,6 @@
       "author": "Cointelegraph by Felix Ng"
     },
     {
-      "id": "rss-6eb80a4845d428de954dc8eb88f",
-      "source": "CoinDesk",
-      "title": "It's almost 2027, and XRP bulls still haven't solved the 2017 problem",
-      "url": "https://www.coindesk.com/markets/2026/12/28/it-s-almost-2027-and-xrp-bulls-still-haven-t-solved-the-2017-problem",
-      "publishedAt": "2026-12-28T05:31:28.000Z",
-      "author": "Omkar Godbole"
-    },
-    {
       "id": "rss-4f276591589d1984751eb5e13ae",
       "source": "The Guardian",
       "title": "‘Controlled chaos’: the South African spinners looking to take motorsport to new heights",
@@ -50,14 +65,6 @@
       "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
       "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo",
       "publishedAt": "2026-12-28T04:52:41.000Z"
-    },
-    {
-      "id": "rss-ec4c2e28b974492005d4d698317",
-      "source": "Cointelegraph",
-      "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
-      "url": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high",
-      "publishedAt": "2026-12-28T04:50:19.000Z",
-      "author": "Cointelegraph by Felix Ng"
     },
     {
       "id": "rss-c2964db96f562c58663e2a0ffde",
@@ -89,13 +96,6 @@
       "url": "https://indianexpress.com/article/trending/top-10-listing/okinawa-tops-lonely-planets-best-places-to-visit-in-asia-2027-gujarat-at-3-jaipur-10-11021789/",
       "publishedAt": "2026-12-26T14:47:13.000Z",
       "author": "Aanya Mehta"
-    },
-    {
-      "id": "rss-08f483ac43f1578a0c1d8332a6f",
-      "source": "Indian Express",
-      "title": "Viral Russian robot ‘Sema’ falls in snowdrift, ditches shovel and runs off in Saratov clips",
-      "url": "https://indianexpress.com/article/trending/trending-globally/viral-russian-robot-sema-falls-in-snowdrift-ditches-shovel-and-runs-off-in-saratov-clips-11021645/",
-      "publishedAt": "2026-12-26T09:28:48.000Z"
     },
     {
       "id": "public-holiday-culture-20261225",
