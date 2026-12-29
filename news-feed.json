@@ -2,8 +2,32 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T13:05:01.939Z",
+  "fetchedAt": "2026-12-29T14:06:57.408Z",
   "items": [
+    {
+      "id": "rss-af658661bdbc09a9b054ea9cfde",
+      "source": "Cointelegraph",
+      "title": "Metaplanet invests in Japanese fintech Nudge, plans Bitcoin rewards card",
+      "url": "https://cointelegraph.com/news/metaplanet-invests-fintech-nudge-bitcoin-rewards-card",
+      "publishedAt": "2026-12-29T13:46:45.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2026-12-29T13:28:28.000Z",
+      "author": "Cointelegraph by Yohan Yun"
+    },
+    {
+      "id": "rss-c52c047df179d3d30f494aa4996",
+      "source": "The Guardian",
+      "title": "Experts and officials question what’s next after Trump’s strikes on Cuba",
+      "url": "https://www.theguardian.com/world/2026/dec/29/whats-next-trump-airstrikes-cuba",
+      "publishedAt": "2026-12-29T13:00:54.000Z",
+      "author": "Angélica Franganillo Diaz in Miami"
+    },
     {
       "id": "rss-05668e95a14e47ed2453f326b5c",
       "source": "CoinDesk",
@@ -13,27 +37,11 @@
       "author": "Shaurya Malwa"
     },
     {
-      "id": "rss-0355810921d1041e6d6005a4826",
-      "source": "Cointelegraph",
-      "title": "South Korea’s FTC backs plan to let crypto exchanges hire market makers",
-      "url": "https://cointelegraph.com/news/south-koreas-ftc-plan-crypto-exchanges-hire-market-makers",
-      "publishedAt": "2026-12-29T12:51:46.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
-    },
-    {
       "id": "rss-9f7a1188ca765004190d266b901",
       "source": "Indian Express",
       "title": "Chennai VC questions start-up founders taking holiday break, sparks debate on work-life balance",
       "url": "https://indianexpress.com/article/trending/trending-in-india/chennai-vc-questions-start-up-founders-taking-holiday-break-sparks-debate-on-work-life-balance-11024213/",
       "publishedAt": "2026-12-29T12:28:57.000Z"
-    },
-    {
-      "id": "rss-ddb83476d23b9097dff5008f37c",
-      "source": "Cointelegraph",
-      "title": "Kazakhstan adds mined Bitcoin to crypto reserve, minister says",
-      "url": "https://cointelegraph.com/news/kazakhstan-mined-bitcoin-state-crypto-reserve",
-      "publishedAt": "2026-12-29T12:11:54.000Z",
-      "author": "Cointelegraph by Helen Partz"
     },
     {
       "id": "rss-a4ce962c4428f34d55792a46fca",
@@ -65,14 +73,6 @@
       "url": "https://www.theblock.co/news/business/2026-12-29-artemis-shuts-down-crypto-business-457964",
       "publishedAt": "2026-12-29T09:17:57.000Z",
       "author": "Timmy Shen"
-    },
-    {
-      "id": "rss-5a5984170fc9ebe0389617490ab",
-      "source": "The Guardian",
-      "title": "UK ‘can’t support’ US strikes against Cuba, Ed Miliband says",
-      "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
-      "publishedAt": "2026-12-29T09:05:45.000Z",
-      "author": "Rowena Mason Whitehall editor"
     },
     {
       "id": "rss-3bef419be82afffad27ed556a2e",
