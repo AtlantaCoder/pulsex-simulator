@@ -2,8 +2,31 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T20:52:32.931Z",
+  "fetchedAt": "2026-12-29T21:49:30.612Z",
   "items": [
+    {
+      "id": "rss-90f8af25096b0fa9b024453c0b3",
+      "source": "BBC News",
+      "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+      "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo",
+      "publishedAt": "2026-12-29T21:34:32.000Z"
+    },
+    {
+      "id": "rss-96a7a07ec9bd9df9fd7540187a7",
+      "source": "Cointelegraph",
+      "title": "BitMart liquidators, founder clash over unauthorized crypto transfers",
+      "url": "https://cointelegraph.com/news/bitmart-linked-assets-moved-after-liquidators-flag-unauthorized-transfers",
+      "publishedAt": "2026-12-29T21:25:13.000Z",
+      "author": "Cointelegraph by Isabelle Castro"
+    },
+    {
+      "id": "rss-6cbbb5e9e316eb53aea81bb0d0f",
+      "source": "The Guardian",
+      "title": "Astronauts restore ISS functionality on third spacewalk to repair station’s cooling system",
+      "url": "https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk",
+      "publishedAt": "2026-12-29T21:03:34.000Z",
+      "author": "Keely Aouga"
+    },
     {
       "id": "rss-55d6961a1ca81e6c9b3e4229007",
       "source": "Cointelegraph",
@@ -29,14 +52,6 @@
       "author": "Aoyon Ashraf"
     },
     {
-      "id": "rss-351fbaa9a4550dcc6bb3a70e41c",
-      "source": "Cointelegraph",
-      "title": "Argentina rules out crypto payments for citizenship amid economic recession",
-      "url": "https://cointelegraph.com/news/argentina-rules-out-crypto-payments-citizenship-economic-recession",
-      "publishedAt": "2026-12-29T19:07:10.000Z",
-      "author": "Cointelegraph by Isabelle Castro"
-    },
-    {
       "id": "rss-141dbc2be48c365c1e547075e5f",
       "source": "The Block",
       "title": "Judge halts CFTC approval of single-stock perpetual futures, says agency ‘acted unlawfully’",
@@ -50,14 +65,6 @@
       "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
       "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o",
       "publishedAt": "2026-12-29T17:54:00.000Z"
-    },
-    {
-      "id": "rss-431af33f2700ede6fb14190794a",
-      "source": "The Guardian",
-      "title": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
-      "url": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
-      "publishedAt": "2026-12-29T17:22:00.000Z",
-      "author": "Keely Aouga"
     },
     {
       "id": "rss-4caa6da0c47b42cff0b3da60279",
@@ -81,13 +88,6 @@
       "title": "The latest AI news we announced in December 2026",
       "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "publishedAt": "2026-12-29T15:00:00.000Z"
-    },
-    {
-      "id": "rss-8cbfd793c4c26fdcf1a29d1925c",
-      "source": "BBC News",
-      "title": "US strike on Havana in maps and images",
-      "url": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o",
-      "publishedAt": "2026-12-29T13:34:52.000Z"
     },
     {
       "id": "rss-9f7a1188ca765004190d266b901",
