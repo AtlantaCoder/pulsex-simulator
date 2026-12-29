@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T09:58:42.691Z",
+  "fetchedAt": "2026-12-29T10:57:57.816Z",
   "items": [
+    {
+      "id": "rss-c13283382db2df77c2d616a55f9",
+      "source": "Cointelegraph",
+      "title": "Putin signs law requiring crypto exchanges to withhold investor taxes",
+      "url": "https://cointelegraph.com/news/putin-law-require-exchanges-withhold-taxes",
+      "publishedAt": "2026-12-29T10:35:56.000Z",
+      "author": "Cointelegraph by Helen Partz"
+    },
+    {
+      "id": "rss-194b4c9aebb53d0943d6c0e7077",
+      "source": "The Guardian",
+      "title": "Cuba shows war is lame duck Trump’s hallmark – despite what US voters want",
+      "url": "https://www.theguardian.com/us-news/2026/dec/29/cuba-trump-war",
+      "publishedAt": "2026-12-29T10:00:48.000Z",
+      "author": "Robert Tait in Washington"
+    },
     {
       "id": "rss-ed93deed639283919bc5174fb69",
       "source": "Cointelegraph",
@@ -29,14 +45,6 @@
       "author": "Rowena Mason Whitehall editor"
     },
     {
-      "id": "rss-f8f44b33b2799da997460b17db2",
-      "source": "Cointelegraph",
-      "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
-      "url": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day",
-      "publishedAt": "2026-12-29T08:29:09.000Z",
-      "author": "Cointelegraph by Helen Partz"
-    },
-    {
       "id": "rss-3bef419be82afffad27ed556a2e",
       "source": "The Block",
       "title": "South Korea to ease restrictions to promote blockchain adoption among financial institutions",
@@ -59,14 +67,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
       "publishedAt": "2026-12-29T06:55:28.000Z",
       "author": "Omkar Godbole"
-    },
-    {
-      "id": "rss-86d13e7295c85475cf9d70c8662",
-      "source": "The Guardian",
-      "title": "Tuesday briefing: What happened in Cuba, and what comes next?",
-      "url": "https://www.theguardian.com/world/2026/dec/29/tuesday-briefing-what-happened-in-cuba-and-what-comes-next",
-      "publishedAt": "2026-12-29T06:40:41.000Z",
-      "author": "Libby Brooks"
     },
     {
       "id": "rss-464e9df0073bd6b7b9e614ba08a",
