@@ -2,8 +2,32 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T14:57:27.904Z",
+  "fetchedAt": "2026-12-29T15:56:38.679Z",
   "items": [
+    {
+      "id": "rss-56bd07ecab66fe6ef44e1926ffb",
+      "source": "CoinDesk",
+      "title": "Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers",
+      "url": "https://www.coindesk.com/tech/2026/12/29/zcash-unveils-hinoki-upgrade-to-further-protect-private-payments-from-quantum-computers",
+      "publishedAt": "2026-12-29T15:36:05.000Z",
+      "author": "Shaurya Malwa"
+    },
+    {
+      "id": "rss-1628da0ce3325b43f6ff0396dba",
+      "source": "Cointelegraph",
+      "title": "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
+      "url": "https://cointelegraph.com/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo",
+      "publishedAt": "2026-12-29T15:00:00.000Z",
+      "author": "Cointelegraph by Yohan Yun"
+    },
+    {
+      "id": "rss-5a5984170fc9ebe0389617490ab",
+      "source": "The Guardian",
+      "title": "Burnham stops short of saying US breached international law with strikes on Cuba",
+      "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+      "publishedAt": "2026-12-29T14:57:07.000Z",
+      "author": "Rowena Mason Whitehall editor"
+    },
     {
       "id": "rss-75f99fdeab8c18282db8ab34f58",
       "source": "Google",
@@ -18,14 +42,6 @@
       "url": "https://cointelegraph.com/news/metaplanet-invests-fintech-nudge-bitcoin-rewards-card",
       "publishedAt": "2026-12-29T13:46:45.000Z",
       "author": "Cointelegraph by Zoltan Vardai"
-    },
-    {
-      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-      "publishedAt": "2026-12-29T13:28:28.000Z",
-      "author": "Cointelegraph by Yohan Yun"
     },
     {
       "id": "rss-c52c047df179d3d30f494aa4996",
@@ -56,22 +72,6 @@
       "title": "Pope welcomes Chow Chow puppy Max to Vatican",
       "url": "https://www.bbc.co.uk/news/articles/cq7778nxlre4o",
       "publishedAt": "2026-12-29T11:19:52.000Z"
-    },
-    {
-      "id": "rss-7766047de245b1daabc16098698",
-      "source": "CoinDesk",
-      "title": "USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin",
-      "url": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
-      "publishedAt": "2026-12-29T11:15:28.000Z",
-      "author": "Omkar Godbole"
-    },
-    {
-      "id": "rss-194b4c9aebb53d0943d6c0e7077",
-      "source": "The Guardian",
-      "title": "Cuba shows war is lame duck Trump’s hallmark – despite what US voters want",
-      "url": "https://www.theguardian.com/us-news/2026/dec/29/cuba-trump-war",
-      "publishedAt": "2026-12-29T10:00:48.000Z",
-      "author": "Robert Tait in Washington"
     },
     {
       "id": "rss-59475ce8e1eb1888c9d33d0e0c9",
