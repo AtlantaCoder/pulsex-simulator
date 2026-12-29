@@ -2,8 +2,32 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T05:57:00.964Z",
+  "fetchedAt": "2026-12-29T07:29:01.789Z",
   "items": [
+    {
+      "id": "rss-5a7b34bd49eddf7d7f3ed99e5a5",
+      "source": "CoinDesk",
+      "title": "Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor logins",
+      "url": "https://www.coindesk.com/tech/2026/12/29/crypto-mining-campaign-that-fooled-chatgpt-now-targets-claude-code-and-cursor-logins",
+      "publishedAt": "2026-12-29T07:05:23.000Z",
+      "author": "Shaurya Malwa"
+    },
+    {
+      "id": "rss-a8e311781a03b0948be13f6503d",
+      "source": "CoinDesk",
+      "title": "U.S. 10-year yield could log its first year-end above 5% since 2001",
+      "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
+      "publishedAt": "2026-12-29T06:55:28.000Z",
+      "author": "Omkar Godbole"
+    },
+    {
+      "id": "rss-86d13e7295c85475cf9d70c8662",
+      "source": "The Guardian",
+      "title": "Tuesday briefing: What happened in Cuba, and what comes next?",
+      "url": "https://www.theguardian.com/world/2026/dec/29/tuesday-briefing-what-happened-in-cuba-and-what-comes-next",
+      "publishedAt": "2026-12-29T06:40:41.000Z",
+      "author": "Libby Brooks"
+    },
     {
       "id": "rss-aefb1e1baee4876235f08e2f2c0",
       "source": "The Guardian",
@@ -18,22 +42,6 @@
       "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
       "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro",
       "publishedAt": "2026-12-29T05:11:42.000Z"
-    },
-    {
-      "id": "rss-e1b018fa54c8f08b42f3f4f8c22",
-      "source": "CoinDesk",
-      "title": "Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks",
-      "url": "https://www.coindesk.com/markets/2026/12/29/zcash-jumps-5-as-bitcoin-ether-and-sol-climb-with-asian-chip-stocks",
-      "publishedAt": "2026-12-29T05:10:02.000Z",
-      "author": "Shaurya Malwa"
-    },
-    {
-      "id": "rss-5e4c137ed2c4c61b5875fd6927b",
-      "source": "CoinDesk",
-      "title": "Bitcoin's quantum upgrade needs wallet rules, and now it has a draft",
-      "url": "https://www.coindesk.com/tech/2026/12/29/bitcoin-s-quantum-upgrade-needs-wallet-rules-and-now-it-has-a-draft",
-      "publishedAt": "2026-12-29T04:52:00.000Z",
-      "author": "Omkar Godbole"
     },
     {
       "id": "rss-64ada6989d0c10f66be6b2e4620",
@@ -57,14 +65,6 @@
       "url": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind",
       "publishedAt": "2026-12-29T00:20:45.000Z",
       "author": "Cointelegraph by Felix Ng"
-    },
-    {
-      "id": "rss-0a7865e5e87c0dc89222da0b523",
-      "source": "The Guardian",
-      "title": "Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
-      "publishedAt": "2026-12-28T22:24:45.000Z",
-      "author": "Tess Ikonomou"
     },
     {
       "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
