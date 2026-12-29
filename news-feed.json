@@ -2,8 +2,54 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T01:55:58.870Z",
+  "fetchedAt": "2026-12-29T05:57:00.964Z",
   "items": [
+    {
+      "id": "rss-aefb1e1baee4876235f08e2f2c0",
+      "source": "The Guardian",
+      "title": "Cuba’s leader says country will not surrender as Trump issues threats after US strike",
+      "url": "https://www.theguardian.com/world/2026/dec/29/cuba-leader-no-surrender-us-trump-threatens-more-strikes",
+      "publishedAt": "2026-12-29T05:34:15.000Z",
+      "author": "Justin McCurry with agencies"
+    },
+    {
+      "id": "rss-464e9df0073bd6b7b9e614ba08a",
+      "source": "BBC News",
+      "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+      "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro",
+      "publishedAt": "2026-12-29T05:11:42.000Z"
+    },
+    {
+      "id": "rss-e1b018fa54c8f08b42f3f4f8c22",
+      "source": "CoinDesk",
+      "title": "Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks",
+      "url": "https://www.coindesk.com/markets/2026/12/29/zcash-jumps-5-as-bitcoin-ether-and-sol-climb-with-asian-chip-stocks",
+      "publishedAt": "2026-12-29T05:10:02.000Z",
+      "author": "Shaurya Malwa"
+    },
+    {
+      "id": "rss-5e4c137ed2c4c61b5875fd6927b",
+      "source": "CoinDesk",
+      "title": "Bitcoin's quantum upgrade needs wallet rules, and now it has a draft",
+      "url": "https://www.coindesk.com/tech/2026/12/29/bitcoin-s-quantum-upgrade-needs-wallet-rules-and-now-it-has-a-draft",
+      "publishedAt": "2026-12-29T04:52:00.000Z",
+      "author": "Omkar Godbole"
+    },
+    {
+      "id": "rss-64ada6989d0c10f66be6b2e4620",
+      "source": "The Block",
+      "title": "Putin signs law imposing up to five years in prison for illegal crypto mining",
+      "url": "https://www.theblock.co/news/regulation/2026-12-28-putin-signs-law-illegal-crypto-mining-457944",
+      "publishedAt": "2026-12-29T04:36:52.000Z",
+      "author": "Timmy Shen"
+    },
+    {
+      "id": "rss-c00d958b013682f531a5a3d1a1b",
+      "source": "BBC News",
+      "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+      "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo",
+      "publishedAt": "2026-12-29T01:41:10.000Z"
+    },
     {
       "id": "rss-780b0b5d3f9605547e192b5f21c",
       "source": "Cointelegraph",
@@ -11,13 +57,6 @@
       "url": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind",
       "publishedAt": "2026-12-29T00:20:45.000Z",
       "author": "Cointelegraph by Felix Ng"
-    },
-    {
-      "id": "rss-45c3d79e30fe6d63f967c1fdf6b",
-      "source": "BBC News",
-      "title": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
-      "url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko",
-      "publishedAt": "2026-12-29T00:02:30.000Z"
     },
     {
       "id": "rss-0a7865e5e87c0dc89222da0b523",
@@ -36,22 +75,6 @@
       "author": "Cointelegraph by Ana Paula Pereira"
     },
     {
-      "id": "rss-c13014ebec23078a53d4da7e691",
-      "source": "The Guardian",
-      "title": "US ‘may go all the way’ says Trump as world leaders condemn strikes on Cuba",
-      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
-      "publishedAt": "2026-12-28T21:19:24.000Z",
-      "author": "Sam Jones, David Smith in Washington and Julian Borger in London"
-    },
-    {
-      "id": "rss-f6d29a46689d677bdae51e18ea9",
-      "source": "CoinDesk",
-      "title": "Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal",
-      "url": "https://www.coindesk.com/tokenization/2026/12/28/crypto-tokenized-assets-could-be-coming-to-a-brokerage-account-near-you-under-sec-proposal",
-      "publishedAt": "2026-12-28T20:34:24.000Z",
-      "author": "Krisztian Sandor"
-    },
-    {
       "id": "rss-1219cd011dd476d358b00295f2c",
       "source": "The Block",
       "title": "Vietnam grants SCEX its first crypto exchange license as regulated market takes shape",
@@ -65,29 +88,6 @@
       "title": "6 ways to stick to your 2027 resolutions with Search",
       "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
       "publishedAt": "2026-12-28T16:00:00.000Z"
-    },
-    {
-      "id": "rss-c90cf067d95c230bbed3429b7e5",
-      "source": "The Block",
-      "title": "Strategy skips bitcoin purchases, spends $243 million on STRC buyback as Strive adds 94 BTC",
-      "url": "https://www.theblock.co/news/markets/2026-12-28-strategy-skips-bitcoin-purchases-spends-243-million-strc-buyback-strive-adds-94-btc-457923",
-      "publishedAt": "2026-12-28T15:58:28.000Z",
-      "author": "Kyle Baird"
-    },
-    {
-      "id": "rss-5ee68fb7160da30563d7036a7e1",
-      "source": "BBC News",
-      "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
-      "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo",
-      "publishedAt": "2026-12-28T10:58:53.000Z"
-    },
-    {
-      "id": "rss-86b4ced148227d7d8856a73df12",
-      "source": "CoinDesk",
-      "title": "Lido moves $400 million in ether after contractor breach cuts staking returns",
-      "url": "https://www.coindesk.com/markets/2026/12/28/lido-moves-usd400-million-in-ether-after-contractor-breach-cuts-staking-returns",
-      "publishedAt": "2026-12-28T10:20:49.000Z",
-      "author": "Shaurya Malwa"
     },
     {
       "id": "rss-73baac35303233af0d331ae7225",
