@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T16:56:58.678Z",
+  "fetchedAt": "2026-12-29T17:52:10.275Z",
   "items": [
+    {
+      "id": "rss-cd86408ff49b5e18ba863ca6c8b",
+      "source": "Cointelegraph",
+      "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
+      "url": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack",
+      "publishedAt": "2026-12-29T17:41:49.000Z",
+      "author": "Cointelegraph by Nate Kostar"
+    },
+    {
+      "id": "rss-431af33f2700ede6fb14190794a",
+      "source": "The Guardian",
+      "title": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
+      "url": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
+      "publishedAt": "2026-12-29T17:22:00.000Z",
+      "author": "Keely Aouga"
+    },
     {
       "id": "rss-e21760efea9a83ffa84cdaa17e9",
       "source": "Cointelegraph",
@@ -29,14 +45,6 @@
       "author": "Shaurya Malwa"
     },
     {
-      "id": "rss-1628da0ce3325b43f6ff0396dba",
-      "source": "Cointelegraph",
-      "title": "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
-      "url": "https://cointelegraph.com/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo",
-      "publishedAt": "2026-12-29T15:00:00.000Z",
-      "author": "Cointelegraph by Yohan Yun"
-    },
-    {
       "id": "rss-5a5984170fc9ebe0389617490ab",
       "source": "The Guardian",
       "title": "Burnham stops short of saying US breached international law with strikes on Cuba",
@@ -59,14 +67,6 @@
       "publishedAt": "2026-12-29T13:34:52.000Z"
     },
     {
-      "id": "rss-c52c047df179d3d30f494aa4996",
-      "source": "The Guardian",
-      "title": "Experts and officials question what’s next after Trump’s strikes on Cuba",
-      "url": "https://www.theguardian.com/world/2026/dec/29/whats-next-trump-airstrikes-cuba",
-      "publishedAt": "2026-12-29T13:00:54.000Z",
-      "author": "Angélica Franganillo Diaz in Miami"
-    },
-    {
       "id": "rss-05668e95a14e47ed2453f326b5c",
       "source": "CoinDesk",
       "title": "Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
@@ -82,11 +82,11 @@
       "publishedAt": "2026-12-29T12:28:57.000Z"
     },
     {
-      "id": "rss-a4ce962c4428f34d55792a46fca",
+      "id": "rss-464e9df0073bd6b7b9e614ba08a",
       "source": "BBC News",
-      "title": "Pope welcomes Chow Chow puppy Max to Vatican",
-      "url": "https://www.bbc.co.uk/news/articles/cq7778nxlre4o",
-      "publishedAt": "2026-12-29T11:19:52.000Z"
+      "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+      "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro",
+      "publishedAt": "2026-12-29T11:22:35.000Z"
     },
     {
       "id": "rss-59475ce8e1eb1888c9d33d0e0c9",
