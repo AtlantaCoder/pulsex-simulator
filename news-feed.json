@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-28T23:48:52.668Z",
+  "fetchedAt": "2026-12-29T01:55:58.870Z",
   "items": [
+    {
+      "id": "rss-780b0b5d3f9605547e192b5f21c",
+      "source": "Cointelegraph",
+      "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
+      "url": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind",
+      "publishedAt": "2026-12-29T00:20:45.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
+    {
+      "id": "rss-45c3d79e30fe6d63f967c1fdf6b",
+      "source": "BBC News",
+      "title": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
+      "url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko",
+      "publishedAt": "2026-12-29T00:02:30.000Z"
+    },
     {
       "id": "rss-0a7865e5e87c0dc89222da0b523",
       "source": "The Guardian",
@@ -27,14 +42,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
       "publishedAt": "2026-12-28T21:19:24.000Z",
       "author": "Sam Jones, David Smith in Washington and Julian Borger in London"
-    },
-    {
-      "id": "rss-2113dc9faaf704a413d9dc7a4ea",
-      "source": "Cointelegraph",
-      "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
-      "url": "https://cointelegraph.com/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools",
-      "publishedAt": "2026-12-28T21:14:45.000Z",
-      "author": "Cointelegraph by Nate Kostar"
     },
     {
       "id": "rss-f6d29a46689d677bdae51e18ea9",
@@ -88,13 +95,6 @@
       "title": "Swiggy delivery partner works part-time to fund his exams, inspiring video wins hearts online",
       "url": "https://indianexpress.com/article/trending/trending-in-india/swiggy-delivery-partner-works-part-time-to-fund-his-exams-inspiring-video-wins-hearts-online-11023821/",
       "publishedAt": "2026-12-28T08:39:38.000Z"
-    },
-    {
-      "id": "rss-6f19d83920380ecbd09175e35b0",
-      "source": "BBC News",
-      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo",
-      "publishedAt": "2026-12-28T04:52:41.000Z"
     },
     {
       "id": "rss-415d1619ab0faaf2891073ad3e4",
