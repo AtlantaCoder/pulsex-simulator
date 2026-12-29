@@ -2,8 +2,39 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T11:53:11.014Z",
+  "fetchedAt": "2026-12-29T13:05:01.939Z",
   "items": [
+    {
+      "id": "rss-05668e95a14e47ed2453f326b5c",
+      "source": "CoinDesk",
+      "title": "Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
+      "url": "https://www.coindesk.com/markets/2026/12/29/kazakhstan-starts-adding-locally-mined-bitcoin-to-state-crypto-reserve",
+      "publishedAt": "2026-12-29T12:58:52.000Z",
+      "author": "Shaurya Malwa"
+    },
+    {
+      "id": "rss-0355810921d1041e6d6005a4826",
+      "source": "Cointelegraph",
+      "title": "South Korea’s FTC backs plan to let crypto exchanges hire market makers",
+      "url": "https://cointelegraph.com/news/south-koreas-ftc-plan-crypto-exchanges-hire-market-makers",
+      "publishedAt": "2026-12-29T12:51:46.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
+    {
+      "id": "rss-9f7a1188ca765004190d266b901",
+      "source": "Indian Express",
+      "title": "Chennai VC questions start-up founders taking holiday break, sparks debate on work-life balance",
+      "url": "https://indianexpress.com/article/trending/trending-in-india/chennai-vc-questions-start-up-founders-taking-holiday-break-sparks-debate-on-work-life-balance-11024213/",
+      "publishedAt": "2026-12-29T12:28:57.000Z"
+    },
+    {
+      "id": "rss-ddb83476d23b9097dff5008f37c",
+      "source": "Cointelegraph",
+      "title": "Kazakhstan adds mined Bitcoin to crypto reserve, minister says",
+      "url": "https://cointelegraph.com/news/kazakhstan-mined-bitcoin-state-crypto-reserve",
+      "publishedAt": "2026-12-29T12:11:54.000Z",
+      "author": "Cointelegraph by Helen Partz"
+    },
     {
       "id": "rss-a4ce962c4428f34d55792a46fca",
       "source": "BBC News",
@@ -18,22 +49,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
       "publishedAt": "2026-12-29T11:15:28.000Z",
       "author": "Omkar Godbole"
-    },
-    {
-      "id": "rss-e39d8e571f91bc95f7fd5bdda7c",
-      "source": "Cointelegraph",
-      "title": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
-      "url": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts",
-      "publishedAt": "2026-12-29T11:00:20.000Z",
-      "author": "Cointelegraph by William Suberg"
-    },
-    {
-      "id": "rss-91d08b1437c7dd5e55288a537bd",
-      "source": "Cointelegraph",
-      "title": "Crypto’s biggest market winners and losers of 2026",
-      "url": "https://cointelegraph.com/magazine/cryptos-biggest-market-winners-losers-2026",
-      "publishedAt": "2026-12-29T11:00:00.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
     },
     {
       "id": "rss-194b4c9aebb53d0943d6c0e7077",
@@ -68,14 +83,6 @@
       "author": "Danny Park"
     },
     {
-      "id": "rss-5a7b34bd49eddf7d7f3ed99e5a5",
-      "source": "CoinDesk",
-      "title": "Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor logins",
-      "url": "https://www.coindesk.com/tech/2026/12/29/crypto-mining-campaign-that-fooled-chatgpt-now-targets-claude-code-and-cursor-logins",
-      "publishedAt": "2026-12-29T07:05:23.000Z",
-      "author": "Shaurya Malwa"
-    },
-    {
       "id": "rss-464e9df0073bd6b7b9e614ba08a",
       "source": "BBC News",
       "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
@@ -95,14 +102,6 @@
       "title": "Swiggy delivery partner works part-time to fund his exams, inspiring video wins hearts online",
       "url": "https://indianexpress.com/article/trending/trending-in-india/swiggy-delivery-partner-works-part-time-to-fund-his-exams-inspiring-video-wins-hearts-online-11023821/",
       "publishedAt": "2026-12-28T08:39:38.000Z"
-    },
-    {
-      "id": "rss-415d1619ab0faaf2891073ad3e4",
-      "source": "Indian Express",
-      "title": "Okinawa tops Lonely Planet’s Best Places to Visit in Asia 2027: Gujarat at 3, Jaipur 10",
-      "url": "https://indianexpress.com/article/trending/top-10-listing/okinawa-tops-lonely-planets-best-places-to-visit-in-asia-2027-gujarat-at-3-jaipur-10-11021789/",
-      "publishedAt": "2026-12-26T14:47:13.000Z",
-      "author": "Aanya Mehta"
     },
     {
       "id": "public-holiday-culture-20261225",
