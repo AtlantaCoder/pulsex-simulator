@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T19:56:54.310Z",
+  "fetchedAt": "2026-12-29T20:52:32.931Z",
   "items": [
+    {
+      "id": "rss-55d6961a1ca81e6c9b3e4229007",
+      "source": "Cointelegraph",
+      "title": "Ethereum to pause attester slashing amid AI security concerns",
+      "url": "https://cointelegraph.com/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns",
+      "publishedAt": "2026-12-29T20:35:54.000Z",
+      "author": "Cointelegraph by Nate Kostar"
+    },
+    {
+      "id": "rss-aa0529c374bcc4e39c36dd32af2",
+      "source": "The Guardian",
+      "title": "Hakeem Jeffries and incoming Democrats prepare to press White House over Cuba strikes",
+      "url": "https://www.theguardian.com/us-news/2026/dec/29/democrats-congress-question-white-house-cuba-strike",
+      "publishedAt": "2026-12-29T20:16:21.000Z",
+      "author": "Shrai Popat"
+    },
     {
       "id": "rss-9506615ee8c57f3a6b64085c160",
       "source": "CoinDesk",
@@ -36,14 +52,6 @@
       "publishedAt": "2026-12-29T17:54:00.000Z"
     },
     {
-      "id": "rss-cd86408ff49b5e18ba863ca6c8b",
-      "source": "Cointelegraph",
-      "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
-      "url": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack",
-      "publishedAt": "2026-12-29T17:41:49.000Z",
-      "author": "Cointelegraph by Nate Kostar"
-    },
-    {
       "id": "rss-431af33f2700ede6fb14190794a",
       "source": "The Guardian",
       "title": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
@@ -73,14 +81,6 @@
       "title": "The latest AI news we announced in December 2026",
       "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "publishedAt": "2026-12-29T15:00:00.000Z"
-    },
-    {
-      "id": "rss-5a5984170fc9ebe0389617490ab",
-      "source": "The Guardian",
-      "title": "Burnham stops short of saying US breached international law with strikes on Cuba",
-      "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
-      "publishedAt": "2026-12-29T14:57:07.000Z",
-      "author": "Rowena Mason Whitehall editor"
     },
     {
       "id": "rss-8cbfd793c4c26fdcf1a29d1925c",
