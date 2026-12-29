@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T21:49:30.612Z",
+  "fetchedAt": "2026-12-29T22:43:49.692Z",
   "items": [
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2026-12-29T22:19:46.000Z",
+      "author": "Cointelegraph by Ana Paula Pereira"
+    },
+    {
+      "id": "rss-685db934e9fca88fcaa870c7246",
+      "source": "Cointelegraph",
+      "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
+      "url": "https://cointelegraph.com/news/strategy-bought-2500-bitcoin-but-btc-per-share-fell-5",
+      "publishedAt": "2026-12-29T22:12:43.000Z",
+      "author": "Cointelegraph by Adrian Zmudzinski"
+    },
     {
       "id": "rss-90f8af25096b0fa9b024453c0b3",
       "source": "BBC News",
@@ -12,28 +28,12 @@
       "publishedAt": "2026-12-29T21:34:32.000Z"
     },
     {
-      "id": "rss-96a7a07ec9bd9df9fd7540187a7",
-      "source": "Cointelegraph",
-      "title": "BitMart liquidators, founder clash over unauthorized crypto transfers",
-      "url": "https://cointelegraph.com/news/bitmart-linked-assets-moved-after-liquidators-flag-unauthorized-transfers",
-      "publishedAt": "2026-12-29T21:25:13.000Z",
-      "author": "Cointelegraph by Isabelle Castro"
-    },
-    {
       "id": "rss-6cbbb5e9e316eb53aea81bb0d0f",
       "source": "The Guardian",
       "title": "Astronauts restore ISS functionality on third spacewalk to repair station’s cooling system",
       "url": "https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk",
       "publishedAt": "2026-12-29T21:03:34.000Z",
       "author": "Keely Aouga"
-    },
-    {
-      "id": "rss-55d6961a1ca81e6c9b3e4229007",
-      "source": "Cointelegraph",
-      "title": "Ethereum to pause attester slashing amid AI security concerns",
-      "url": "https://cointelegraph.com/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns",
-      "publishedAt": "2026-12-29T20:35:54.000Z",
-      "author": "Cointelegraph by Nate Kostar"
     },
     {
       "id": "rss-aa0529c374bcc4e39c36dd32af2",
