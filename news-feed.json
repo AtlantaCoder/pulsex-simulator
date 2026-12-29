@@ -2,8 +2,32 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T09:02:24.419Z",
+  "fetchedAt": "2026-12-29T09:58:42.691Z",
   "items": [
+    {
+      "id": "rss-ed93deed639283919bc5174fb69",
+      "source": "Cointelegraph",
+      "title": "Lido plans January governance vote for post-quantum staking transition",
+      "url": "https://cointelegraph.com/news/lido-january-vote-post-quantum-staking-transition",
+      "publishedAt": "2026-12-29T09:42:18.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
+    {
+      "id": "rss-59475ce8e1eb1888c9d33d0e0c9",
+      "source": "The Block",
+      "title": "Artemis shuts down crypto business following acquisition by Token Terminal",
+      "url": "https://www.theblock.co/news/business/2026-12-29-artemis-shuts-down-crypto-business-457964",
+      "publishedAt": "2026-12-29T09:17:57.000Z",
+      "author": "Timmy Shen"
+    },
+    {
+      "id": "rss-5a5984170fc9ebe0389617490ab",
+      "source": "The Guardian",
+      "title": "UK ‘can’t support’ US strikes against Cuba, Ed Miliband says",
+      "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+      "publishedAt": "2026-12-29T09:05:45.000Z",
+      "author": "Rowena Mason Whitehall editor"
+    },
     {
       "id": "rss-f8f44b33b2799da997460b17db2",
       "source": "Cointelegraph",
@@ -45,14 +69,6 @@
       "author": "Libby Brooks"
     },
     {
-      "id": "rss-aefb1e1baee4876235f08e2f2c0",
-      "source": "The Guardian",
-      "title": "Cuba’s leader says country will not surrender as Trump issues threats after US strike",
-      "url": "https://www.theguardian.com/world/2026/dec/29/cuba-leader-no-surrender-us-trump-threatens-more-strikes",
-      "publishedAt": "2026-12-29T05:34:15.000Z",
-      "author": "Justin McCurry with agencies"
-    },
-    {
       "id": "rss-464e9df0073bd6b7b9e614ba08a",
       "source": "BBC News",
       "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
@@ -60,27 +76,11 @@
       "publishedAt": "2026-12-29T05:11:42.000Z"
     },
     {
-      "id": "rss-64ada6989d0c10f66be6b2e4620",
-      "source": "The Block",
-      "title": "Putin signs law imposing up to five years in prison for illegal crypto mining",
-      "url": "https://www.theblock.co/news/regulation/2026-12-28-putin-signs-law-illegal-crypto-mining-457944",
-      "publishedAt": "2026-12-29T04:36:52.000Z",
-      "author": "Timmy Shen"
-    },
-    {
       "id": "rss-c00d958b013682f531a5a3d1a1b",
       "source": "BBC News",
       "title": "Democrats push war powers measure after Trump's strikes on Cuba",
       "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo",
       "publishedAt": "2026-12-29T01:41:10.000Z"
-    },
-    {
-      "id": "rss-780b0b5d3f9605547e192b5f21c",
-      "source": "Cointelegraph",
-      "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
-      "url": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind",
-      "publishedAt": "2026-12-29T00:20:45.000Z",
-      "author": "Cointelegraph by Felix Ng"
     },
     {
       "id": "rss-448b9e6dbe46fe01080f52af00c",
