@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T07:29:01.789Z",
+  "fetchedAt": "2026-12-29T09:02:24.419Z",
   "items": [
+    {
+      "id": "rss-f8f44b33b2799da997460b17db2",
+      "source": "Cointelegraph",
+      "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
+      "url": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day",
+      "publishedAt": "2026-12-29T08:29:09.000Z",
+      "author": "Cointelegraph by Helen Partz"
+    },
+    {
+      "id": "rss-3bef419be82afffad27ed556a2e",
+      "source": "The Block",
+      "title": "South Korea to ease restrictions to promote blockchain adoption among financial institutions",
+      "url": "https://www.theblock.co/news/regulation/2026-12-29-south-korea-ease-regulations-promote-blockchain-457955",
+      "publishedAt": "2026-12-29T08:12:31.000Z",
+      "author": "Danny Park"
+    },
     {
       "id": "rss-5a7b34bd49eddf7d7f3ed99e5a5",
       "source": "CoinDesk",
@@ -65,22 +81,6 @@
       "url": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind",
       "publishedAt": "2026-12-29T00:20:45.000Z",
       "author": "Cointelegraph by Felix Ng"
-    },
-    {
-      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-      "publishedAt": "2026-12-28T21:59:07.000Z",
-      "author": "Cointelegraph by Ana Paula Pereira"
-    },
-    {
-      "id": "rss-1219cd011dd476d358b00295f2c",
-      "source": "The Block",
-      "title": "Vietnam grants SCEX its first crypto exchange license as regulated market takes shape",
-      "url": "https://www.theblock.co/news/regulation/2026-12-28-vietnam-grants-scex-first-crypto-exchange-license-regulated-market-takes-shape-457936",
-      "publishedAt": "2026-12-28T18:45:16.000Z",
-      "author": "Sarah Wynn"
     },
     {
       "id": "rss-448b9e6dbe46fe01080f52af00c",
