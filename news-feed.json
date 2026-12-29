@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T22:43:49.692Z",
+  "fetchedAt": "2026-12-29T23:44:23.537Z",
   "items": [
+    {
+      "id": "rss-d36fed26a8a58a6d5bac0d62052",
+      "source": "Cointelegraph",
+      "title": "21Shares to shutter 9 US crypto ETFs in January",
+      "url": "https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january",
+      "publishedAt": "2026-12-29T23:02:40.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
     {
       "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
       "source": "Cointelegraph",
@@ -11,14 +19,6 @@
       "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
       "publishedAt": "2026-12-29T22:19:46.000Z",
       "author": "Cointelegraph by Ana Paula Pereira"
-    },
-    {
-      "id": "rss-685db934e9fca88fcaa870c7246",
-      "source": "Cointelegraph",
-      "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
-      "url": "https://cointelegraph.com/news/strategy-bought-2500-bitcoin-but-btc-per-share-fell-5",
-      "publishedAt": "2026-12-29T22:12:43.000Z",
-      "author": "Cointelegraph by Adrian Zmudzinski"
     },
     {
       "id": "rss-90f8af25096b0fa9b024453c0b3",
