@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-29T19:00:03.586Z",
+  "fetchedAt": "2026-12-29T19:56:54.310Z",
   "items": [
+    {
+      "id": "rss-9506615ee8c57f3a6b64085c160",
+      "source": "CoinDesk",
+      "title": "Judge blocks U.S. approval of single-stock bets on Kalshi, Coinbase and Bitnomial",
+      "url": "https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial",
+      "publishedAt": "2026-12-29T19:11:41.000Z",
+      "author": "Aoyon Ashraf"
+    },
+    {
+      "id": "rss-351fbaa9a4550dcc6bb3a70e41c",
+      "source": "Cointelegraph",
+      "title": "Argentina rules out crypto payments for citizenship amid economic recession",
+      "url": "https://cointelegraph.com/news/argentina-rules-out-crypto-payments-citizenship-economic-recession",
+      "publishedAt": "2026-12-29T19:07:10.000Z",
+      "author": "Cointelegraph by Isabelle Castro"
+    },
     {
       "id": "rss-141dbc2be48c365c1e547075e5f",
       "source": "The Block",
@@ -34,14 +50,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
       "publishedAt": "2026-12-29T17:22:00.000Z",
       "author": "Keely Aouga"
-    },
-    {
-      "id": "rss-e21760efea9a83ffa84cdaa17e9",
-      "source": "Cointelegraph",
-      "title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
-      "url": "https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb",
-      "publishedAt": "2026-12-29T16:52:31.000Z",
-      "author": "Cointelegraph by William Suberg"
     },
     {
       "id": "rss-4caa6da0c47b42cff0b3da60279",
@@ -80,14 +88,6 @@
       "title": "US strike on Havana in maps and images",
       "url": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o",
       "publishedAt": "2026-12-29T13:34:52.000Z"
-    },
-    {
-      "id": "rss-05668e95a14e47ed2453f326b5c",
-      "source": "CoinDesk",
-      "title": "Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
-      "url": "https://www.coindesk.com/markets/2026/12/29/kazakhstan-starts-adding-locally-mined-bitcoin-to-state-crypto-reserve",
-      "publishedAt": "2026-12-29T12:58:52.000Z",
-      "author": "Shaurya Malwa"
     },
     {
       "id": "rss-9f7a1188ca765004190d266b901",
