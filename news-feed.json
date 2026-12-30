@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T14:06:42.766Z",
+  "fetchedAt": "2026-12-30T14:58:36.479Z",
   "items": [
+    {
+      "id": "rss-3a2d3b4bb4aa6f1cd8ce11ceda1",
+      "source": "The Block",
+      "title": "Satoshi’s estimated Bitcoin fortune exceeds public trackers by $1 billion, Coinbase director says",
+      "url": "https://www.theblock.co/news/ecosystems/2026-12-30-satoshis-estimated-bitcoin-fortune-exceeds-public-trackers-by-1-billion-coinbase-director-says-458033",
+      "publishedAt": "2026-12-30T14:46:11.000Z",
+      "author": "Brian Danga"
+    },
     {
       "id": "rss-774945f55ed3ad1c2cc6ba6c5de",
       "source": "Cointelegraph",
@@ -28,19 +36,27 @@
       "author": "Cointelegraph by Yohan Yun"
     },
     {
+      "id": "rss-ef5584920d93119ae1a18c737e3",
+      "source": "BBC News",
+      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo",
+      "publishedAt": "2026-12-30T13:14:06.000Z"
+    },
+    {
+      "id": "rss-bfe8d327e7fd6bc6100163ed640",
+      "source": "The Guardian",
+      "title": "Pope Leo urges US and Cuba to open ‘sincere dialogue’ after Havana strike",
+      "url": "https://www.theguardian.com/world/2026/dec/30/pope-concern-welfare-cuba-us-attack",
+      "publishedAt": "2026-12-30T13:02:45.000Z",
+      "author": "Rory Carroll"
+    },
+    {
       "id": "rss-2966b658f2689b82ceeb97415dd",
       "source": "CoinDesk",
       "title": "Bittensor founder pledges to repay users after reported $36 million TAO hack",
       "url": "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack",
       "publishedAt": "2026-12-30T13:01:01.000Z",
       "author": "Shaurya Malwa"
-    },
-    {
-      "id": "rss-0cc3de1e3cfce42158acf7b0d86",
-      "source": "BBC News",
-      "title": "New Dune film to be released in China despite cancellation of premiere",
-      "url": "https://www.bbc.co.uk/news/articles/cvzeede52dldo",
-      "publishedAt": "2026-12-30T12:51:21.000Z"
     },
     {
       "id": "rss-38882352f98a23e4db59a14274c",
@@ -72,22 +88,6 @@
       "url": "https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701",
       "publishedAt": "2026-12-30T09:01:02.000Z",
       "author": "Danny Park"
-    },
-    {
-      "id": "rss-d930df087a20e8810333e90cfc0",
-      "source": "The Guardian",
-      "title": "Trump’s ‘fever dream’ plans in Cuba will fail, US former Latin America expert says",
-      "url": "https://www.theguardian.com/world/2026/dec/30/donald-trump-fever-dream-cuba-former-latin-america-expert",
-      "publishedAt": "2026-12-30T08:00:13.000Z",
-      "author": "Tom Phillips Latin America correspondent"
-    },
-    {
-      "id": "rss-faaf79a61f67f635ad5f7ad6b1c",
-      "source": "The Block",
-      "title": "Massachusetts judge holds firm, denies Kalshi’s bid to dismiss state’s sports betting lawsuit",
-      "url": "https://www.theblock.co/news/regulation/2026-12-29-massachusetts-judge-firm-denies-kalshis-bid-dismiss-states-sports-betting-lawsuit-458013",
-      "publishedAt": "2026-12-30T01:07:39.000Z",
-      "author": "Sarah Wynn"
     },
     {
       "id": "rss-3ee35597daf9ecd213293e8eac8",
