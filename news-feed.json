@@ -2,8 +2,32 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T07:16:02.446Z",
+  "fetchedAt": "2026-12-30T08:20:38.874Z",
   "items": [
+    {
+      "id": "rss-0f6fa2c6155fb58cd79a1b421ca",
+      "source": "Cointelegraph",
+      "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
+      "url": "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline",
+      "publishedAt": "2026-12-30T08:09:35.000Z",
+      "author": "Cointelegraph by Helen Partz"
+    },
+    {
+      "id": "rss-d930df087a20e8810333e90cfc0",
+      "source": "The Guardian",
+      "title": "Trump’s ‘fever dream’ plans in Cuba will fail, US former Latin America expert says",
+      "url": "https://www.theguardian.com/world/2026/dec/30/donald-trump-fever-dream-cuba-former-latin-america-expert",
+      "publishedAt": "2026-12-30T08:00:13.000Z",
+      "author": "Tom Phillips Latin America correspondent"
+    },
+    {
+      "id": "rss-4e4f20b4aa97f7b525a273bd8ff",
+      "source": "Cointelegraph",
+      "title": "South Korea blocks Naver Financial’s bid for Upbit operator Dunamu",
+      "url": "https://cointelegraph.com/news/south-koreas-ftc-blocks-naver-acquisition-upbit-dunamu",
+      "publishedAt": "2026-12-30T07:44:17.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
     {
       "id": "rss-bffbef06d54735cc94a6533540a",
       "source": "CoinDesk",
@@ -11,14 +35,6 @@
       "url": "https://www.coindesk.com/policy/2026/12/30/india-names-coinswitch-in-usd5-billion-crypto-foreign-exchange-investigation",
       "publishedAt": "2026-12-30T06:01:00.000Z",
       "author": "Shaurya Malwa"
-    },
-    {
-      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-      "publishedAt": "2026-12-30T06:00:00.000Z",
-      "author": "Cointelegraph by Felix Ng"
     },
     {
       "id": "rss-f8fa65d28548dcefa6dea3d067c",
@@ -34,14 +50,6 @@
       "title": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN",
       "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo",
       "publishedAt": "2026-12-30T05:08:30.000Z"
-    },
-    {
-      "id": "rss-cd43af0bd70b06a393bef62470f",
-      "source": "Cointelegraph",
-      "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
-      "url": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit",
-      "publishedAt": "2026-12-30T03:58:16.000Z",
-      "author": "Cointelegraph by Felix Ng"
     },
     {
       "id": "rss-55b6ec473e38c35fa5bace5673a",
@@ -65,14 +73,6 @@
       "url": "https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk",
       "publishedAt": "2026-12-29T21:03:34.000Z",
       "author": "Keely Aouga"
-    },
-    {
-      "id": "rss-aa0529c374bcc4e39c36dd32af2",
-      "source": "The Guardian",
-      "title": "Hakeem Jeffries and incoming Democrats prepare to press White House over Cuba strikes",
-      "url": "https://www.theguardian.com/us-news/2026/dec/29/democrats-congress-question-white-house-cuba-strike",
-      "publishedAt": "2026-12-29T20:16:21.000Z",
-      "author": "Shrai Popat"
     },
     {
       "id": "rss-141dbc2be48c365c1e547075e5f",
