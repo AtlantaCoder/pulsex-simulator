@@ -2,8 +2,47 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T09:56:04.838Z",
+  "fetchedAt": "2026-12-30T10:53:55.295Z",
   "items": [
+    {
+      "id": "rss-55b6ec473e38c35fa5bace5673a",
+      "source": "BBC News",
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
+      "publishedAt": "2026-12-30T10:47:35.000Z"
+    },
+    {
+      "id": "rss-0ce8e20fc18b9ba654ed9f3e52d",
+      "source": "Cointelegraph",
+      "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
+      "url": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play",
+      "publishedAt": "2026-12-30T10:25:56.000Z",
+      "author": "Cointelegraph by William Suberg"
+    },
+    {
+      "id": "rss-979bfe9487d0d8f5eca97f004d4",
+      "source": "CoinDesk",
+      "title": "South Korea blocks Naver’s $11.3 billion takeover of crypto exchange Upbit’s parent",
+      "url": "https://www.coindesk.com/business/2026/12/30/south-korea-blocks-naver-s-usd11-3-billion-takeover-of-crypto-exchange-upbit-s-parent",
+      "publishedAt": "2026-12-30T10:15:47.000Z",
+      "author": "Francisco Rodrigues"
+    },
+    {
+      "id": "rss-81640665b1fd70e55491b9dd150",
+      "source": "CoinDesk",
+      "title": "Venice’s AI token, VVV, extends December gains to nearly 60% as AI sales fund buybacks",
+      "url": "https://www.coindesk.com/markets/2026/12/30/venice-s-ai-token-vvv-extends-december-gains-to-nearly-60-as-ai-sales-fund-buybacks",
+      "publishedAt": "2026-12-30T10:14:59.000Z",
+      "author": "Shaurya Malwa"
+    },
+    {
+      "id": "rss-f0d0d912626a6d749ae841890a2",
+      "source": "Cointelegraph",
+      "title": "Bittensor stops producing blocks amid suspected crypto exploit",
+      "url": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit",
+      "publishedAt": "2026-12-30T10:01:06.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
     {
       "id": "rss-1012cce71ed3889a0db6e4aa05f",
       "source": "The Guardian",
@@ -11,14 +50,6 @@
       "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
       "publishedAt": "2026-12-30T09:46:54.000Z",
       "author": "Taz Ali"
-    },
-    {
-      "id": "rss-988b77bd7b0fd9cae9f1f8b923c",
-      "source": "CoinDesk",
-      "title": "GitHub user asks XRP Ledger Foundation to clarify rules for trusted validators",
-      "url": "https://www.coindesk.com/markets/2026/12/30/a-top-xrp-ledger-official-faces-an-ethics-push-over-his-links-to-bot-plagued-trading-apps",
-      "publishedAt": "2026-12-30T09:18:02.000Z",
-      "author": "Omkar Godbole"
     },
     {
       "id": "rss-6f720b7e3484860311f055e8f00",
@@ -36,43 +67,12 @@
       "publishedAt": "2026-12-30T08:25:19.000Z"
     },
     {
-      "id": "rss-0f6fa2c6155fb58cd79a1b421ca",
-      "source": "Cointelegraph",
-      "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
-      "url": "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline",
-      "publishedAt": "2026-12-30T08:09:35.000Z",
-      "author": "Cointelegraph by Helen Partz"
-    },
-    {
       "id": "rss-d930df087a20e8810333e90cfc0",
       "source": "The Guardian",
       "title": "Trump’s ‘fever dream’ plans in Cuba will fail, US former Latin America expert says",
       "url": "https://www.theguardian.com/world/2026/dec/30/donald-trump-fever-dream-cuba-former-latin-america-expert",
       "publishedAt": "2026-12-30T08:00:13.000Z",
       "author": "Tom Phillips Latin America correspondent"
-    },
-    {
-      "id": "rss-4e4f20b4aa97f7b525a273bd8ff",
-      "source": "Cointelegraph",
-      "title": "South Korea blocks Naver Financial’s bid for Upbit operator Dunamu",
-      "url": "https://cointelegraph.com/news/south-koreas-ftc-blocks-naver-acquisition-upbit-dunamu",
-      "publishedAt": "2026-12-30T07:44:17.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
-    },
-    {
-      "id": "rss-bffbef06d54735cc94a6533540a",
-      "source": "CoinDesk",
-      "title": "India names CoinSwitch in $5 billion crypto foreign exchange investigation",
-      "url": "https://www.coindesk.com/policy/2026/12/30/india-names-coinswitch-in-usd5-billion-crypto-foreign-exchange-investigation",
-      "publishedAt": "2026-12-30T06:01:00.000Z",
-      "author": "Shaurya Malwa"
-    },
-    {
-      "id": "rss-cc46621bb55e13ca09f16db21a7",
-      "source": "BBC News",
-      "title": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo",
-      "publishedAt": "2026-12-30T05:08:30.000Z"
     },
     {
       "id": "rss-faaf79a61f67f635ad5f7ad6b1c",
