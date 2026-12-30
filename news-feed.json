@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T17:51:36.248Z",
+  "fetchedAt": "2026-12-30T18:58:24.422Z",
   "items": [
+    {
+      "id": "rss-23bc18ea5df14684cf8d61cfd5d",
+      "source": "Cointelegraph",
+      "title": "Bittensor co-founder pledges to repay users after $39M hack",
+      "url": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack",
+      "publishedAt": "2026-12-30T18:25:50.000Z",
+      "author": "Cointelegraph by Isabelle Castro"
+    },
+    {
+      "id": "rss-5c2e06aa0b8028478dea4276fcc",
+      "source": "BBC News",
+      "title": "California reels from another winter storm as New Year's parade faces uncertainty",
+      "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo",
+      "publishedAt": "2026-12-30T18:09:22.000Z"
+    },
     {
       "id": "rss-60724f29cdb204b8f9587f70f31",
       "source": "The Block",
@@ -44,27 +59,12 @@
       "publishedAt": "2026-12-30T16:27:31.000Z"
     },
     {
-      "id": "rss-ef5584920d93119ae1a18c737e3",
-      "source": "BBC News",
-      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo",
-      "publishedAt": "2026-12-30T16:25:19.000Z"
-    },
-    {
       "id": "rss-67a1ce0bb77751a4e14d5ed137e",
       "source": "Cointelegraph",
       "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
       "url": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals",
       "publishedAt": "2026-12-30T16:21:32.000Z",
       "author": "Cointelegraph by Adrian Zmudzinski"
-    },
-    {
-      "id": "rss-c3c216a24347ea1176cd0db765e",
-      "source": "Cointelegraph",
-      "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
-      "url": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes",
-      "publishedAt": "2026-12-30T15:59:01.000Z",
-      "author": "Cointelegraph by William Suberg"
     },
     {
       "id": "rss-42078ceafa8901a4ab2238f9d6d",
