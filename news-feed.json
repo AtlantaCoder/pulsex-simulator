@@ -2,15 +2,39 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T18:58:24.422Z",
+  "fetchedAt": "2026-12-30T19:55:57.888Z",
   "items": [
     {
-      "id": "rss-23bc18ea5df14684cf8d61cfd5d",
+      "id": "rss-bc8e1fba1455630524c180f6472",
+      "source": "The Guardian",
+      "title": "Global temperatures rise again as record-breaking El Niño wreaks havoc",
+      "url": "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific",
+      "publishedAt": "2026-12-30T19:50:05.000Z",
+      "author": "Jonathan Watts"
+    },
+    {
+      "id": "rss-461f36d1a52359d0fec42bd6baf",
       "source": "Cointelegraph",
-      "title": "Bittensor co-founder pledges to repay users after $39M hack",
-      "url": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack",
-      "publishedAt": "2026-12-30T18:25:50.000Z",
-      "author": "Cointelegraph by Isabelle Castro"
+      "title": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
+      "url": "https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout",
+      "publishedAt": "2026-12-30T19:38:27.000Z",
+      "author": "Cointelegraph by Nate Kostar"
+    },
+    {
+      "id": "rss-0eb14ff42d125e8564c60bb1860",
+      "source": "CoinDesk",
+      "title": "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low",
+      "url": "https://www.coindesk.com/markets/2026/12/30/fomc-minutes-show-fed-going-full-hawk-nasdaq-sinks-to-session-low",
+      "publishedAt": "2026-12-30T19:32:04.000Z",
+      "author": "Stephen Alpher"
+    },
+    {
+      "id": "rss-3d7e63b2a0fe0a55a64dde41b63",
+      "source": "Cointelegraph",
+      "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
+      "url": "https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography",
+      "publishedAt": "2026-12-30T19:09:45.000Z",
+      "author": "Cointelegraph by Nate Kostar"
     },
     {
       "id": "rss-5c2e06aa0b8028478dea4276fcc",
@@ -18,6 +42,13 @@
       "title": "California reels from another winter storm as New Year's parade faces uncertainty",
       "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo",
       "publishedAt": "2026-12-30T18:09:22.000Z"
+    },
+    {
+      "id": "rss-3c4f9b05b7067c8c49888ad2b11",
+      "source": "BBC News",
+      "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+      "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+      "publishedAt": "2026-12-30T18:02:06.000Z"
     },
     {
       "id": "rss-60724f29cdb204b8f9587f70f31",
@@ -50,37 +81,6 @@
       "url": "https://www.coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
       "publishedAt": "2026-12-30T16:47:55.000Z",
       "author": "Jesse Hamilton"
-    },
-    {
-      "id": "rss-d5134707993ddf9dae7efe24533",
-      "source": "BBC News",
-      "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
-      "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo",
-      "publishedAt": "2026-12-30T16:27:31.000Z"
-    },
-    {
-      "id": "rss-67a1ce0bb77751a4e14d5ed137e",
-      "source": "Cointelegraph",
-      "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
-      "url": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals",
-      "publishedAt": "2026-12-30T16:21:32.000Z",
-      "author": "Cointelegraph by Adrian Zmudzinski"
-    },
-    {
-      "id": "rss-42078ceafa8901a4ab2238f9d6d",
-      "source": "The Guardian",
-      "title": "DSA statement praising Cuban regime draws criticism from some Democrats",
-      "url": "https://www.theguardian.com/us-news/2026/dec/30/dsa-statement-cuba-democrats-criticism",
-      "publishedAt": "2026-12-30T15:37:27.000Z",
-      "author": "Edward Helmore"
-    },
-    {
-      "id": "rss-f6d63a159803b31e2ee94e06f00",
-      "source": "CoinDesk",
-      "title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds",
-      "url": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
-      "publishedAt": "2026-12-30T15:11:40.000Z",
-      "author": "Stephen Alpher"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
