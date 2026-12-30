@@ -2,14 +2,29 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T05:03:40.113Z",
+  "fetchedAt": "2026-12-30T05:58:35.182Z",
   "items": [
     {
-      "id": "rss-2c153cc74592ed507dad55762df",
+      "id": "rss-f8fa65d28548dcefa6dea3d067c",
       "source": "CoinDesk",
-      "title": "Bitcoin and gold slide as Cuba fears lift yields, ZEC jumps 7%",
-      "url": "https://www.coindesk.com/markets/2026/12/30/bitcoin-slips-under-usd48-000-with-gold-as-cuba-fears-lift-yields-zec-jumps-7",
-      "publishedAt": "2026-12-30T04:50:01.000Z",
+      "title": "Here's how bitcoin and XRP bear markets keep getting deeper",
+      "url": "https://www.coindesk.com/markets/2026/12/30/here-s-how-bitcoin-and-xrp-bear-markets-have-become-progressively-worse",
+      "publishedAt": "2026-12-30T05:47:16.000Z",
+      "author": "Omkar Godbole"
+    },
+    {
+      "id": "rss-cc46621bb55e13ca09f16db21a7",
+      "source": "BBC News",
+      "title": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo",
+      "publishedAt": "2026-12-30T05:08:30.000Z"
+    },
+    {
+      "id": "rss-1cf6988aaedb383cfe190f135d2",
+      "source": "CoinDesk",
+      "title": "21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup",
+      "url": "https://www.coindesk.com/markets/2026/12/30/21shares-shuts-dogecoin-ether-and-sol-etfs-as-it-cuts-most-of-its-u-s-lineup",
+      "publishedAt": "2026-12-30T05:04:37.000Z",
       "author": "Shaurya Malwa"
     },
     {
@@ -26,13 +41,6 @@
       "title": "Google says cutting-edge AI code stolen in Christmas hack",
       "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
       "publishedAt": "2026-12-30T02:07:18.000Z"
-    },
-    {
-      "id": "rss-86d7d2e4242eb8465dee852c7d6",
-      "source": "BBC News",
-      "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
-      "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o",
-      "publishedAt": "2026-12-30T02:07:07.000Z"
     },
     {
       "id": "rss-4c83d143e4fca628c8fba3ae89f",
@@ -65,14 +73,6 @@
       "url": "https://www.theguardian.com/us-news/2026/dec/29/democrats-congress-question-white-house-cuba-strike",
       "publishedAt": "2026-12-29T20:16:21.000Z",
       "author": "Shrai Popat"
-    },
-    {
-      "id": "rss-9506615ee8c57f3a6b64085c160",
-      "source": "CoinDesk",
-      "title": "Judge blocks U.S. approval of single-stock bets on Kalshi, Coinbase and Bitnomial",
-      "url": "https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial",
-      "publishedAt": "2026-12-29T19:11:41.000Z",
-      "author": "Aoyon Ashraf"
     },
     {
       "id": "rss-141dbc2be48c365c1e547075e5f",
