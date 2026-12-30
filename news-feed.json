@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T05:58:35.182Z",
+  "fetchedAt": "2026-12-30T07:16:02.446Z",
   "items": [
+    {
+      "id": "rss-bffbef06d54735cc94a6533540a",
+      "source": "CoinDesk",
+      "title": "India names CoinSwitch in $5 billion crypto foreign exchange investigation",
+      "url": "https://www.coindesk.com/policy/2026/12/30/india-names-coinswitch-in-usd5-billion-crypto-foreign-exchange-investigation",
+      "publishedAt": "2026-12-30T06:01:00.000Z",
+      "author": "Shaurya Malwa"
+    },
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2026-12-30T06:00:00.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
     {
       "id": "rss-f8fa65d28548dcefa6dea3d067c",
       "source": "CoinDesk",
@@ -20,14 +36,6 @@
       "publishedAt": "2026-12-30T05:08:30.000Z"
     },
     {
-      "id": "rss-1cf6988aaedb383cfe190f135d2",
-      "source": "CoinDesk",
-      "title": "21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup",
-      "url": "https://www.coindesk.com/markets/2026/12/30/21shares-shuts-dogecoin-ether-and-sol-etfs-as-it-cuts-most-of-its-u-s-lineup",
-      "publishedAt": "2026-12-30T05:04:37.000Z",
-      "author": "Shaurya Malwa"
-    },
-    {
       "id": "rss-cd43af0bd70b06a393bef62470f",
       "source": "Cointelegraph",
       "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
@@ -41,14 +49,6 @@
       "title": "Google says cutting-edge AI code stolen in Christmas hack",
       "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
       "publishedAt": "2026-12-30T02:07:18.000Z"
-    },
-    {
-      "id": "rss-4c83d143e4fca628c8fba3ae89f",
-      "source": "Cointelegraph",
-      "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
-      "url": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents",
-      "publishedAt": "2026-12-30T01:54:18.000Z",
-      "author": "Cointelegraph by Felix Ng"
     },
     {
       "id": "rss-faaf79a61f67f635ad5f7ad6b1c",
