@@ -2,8 +2,54 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T15:56:31.944Z",
+  "fetchedAt": "2026-12-30T16:54:57.130Z",
   "items": [
+    {
+      "id": "rss-072399eb402843e67457dc2dbf0",
+      "source": "The Guardian",
+      "title": "Trump signals ‘extremely good talks’ between Rubio and unnamed officials in Cuba",
+      "url": "https://www.theguardian.com/us-news/2026/dec/30/trump-cuba-rubio-talks",
+      "publishedAt": "2026-12-30T16:48:18.000Z",
+      "author": "Shrai Popat"
+    },
+    {
+      "id": "rss-d0d2a97ed50c308171e32cc2bbb",
+      "source": "CoinDesk",
+      "title": "New York says new stablecoin regime meets GENIUS Act standards",
+      "url": "https://www.coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
+      "publishedAt": "2026-12-30T16:47:55.000Z",
+      "author": "Jesse Hamilton"
+    },
+    {
+      "id": "rss-ef5584920d93119ae1a18c737e3",
+      "source": "BBC News",
+      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo",
+      "publishedAt": "2026-12-30T16:25:19.000Z"
+    },
+    {
+      "id": "rss-67a1ce0bb77751a4e14d5ed137e",
+      "source": "Cointelegraph",
+      "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+      "url": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals",
+      "publishedAt": "2026-12-30T16:21:32.000Z",
+      "author": "Cointelegraph by Adrian Zmudzinski"
+    },
+    {
+      "id": "rss-f835dbefad7958d45c6938ead62",
+      "source": "BBC News",
+      "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+      "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko",
+      "publishedAt": "2026-12-30T16:12:12.000Z"
+    },
+    {
+      "id": "rss-c3c216a24347ea1176cd0db765e",
+      "source": "Cointelegraph",
+      "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
+      "url": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes",
+      "publishedAt": "2026-12-30T15:59:01.000Z",
+      "author": "Cointelegraph by William Suberg"
+    },
     {
       "id": "rss-42078ceafa8901a4ab2238f9d6d",
       "source": "The Guardian",
@@ -11,13 +57,6 @@
       "url": "https://www.theguardian.com/us-news/2026/dec/30/dsa-statement-cuba-democrats-criticism",
       "publishedAt": "2026-12-30T15:37:27.000Z",
       "author": "Edward Helmore"
-    },
-    {
-      "id": "rss-187d7b139c1bacd5eaeefd27fd3",
-      "source": "BBC News",
-      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
-      "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo",
-      "publishedAt": "2026-12-30T15:32:19.000Z"
     },
     {
       "id": "rss-f6d63a159803b31e2ee94e06f00",
@@ -34,45 +73,6 @@
       "url": "https://www.theblock.co/news/ecosystems/2026-12-30-satoshis-estimated-bitcoin-fortune-exceeds-public-trackers-by-1-billion-coinbase-director-says-458033",
       "publishedAt": "2026-12-30T14:46:11.000Z",
       "author": "Brian Danga"
-    },
-    {
-      "id": "rss-774945f55ed3ad1c2cc6ba6c5de",
-      "source": "Cointelegraph",
-      "title": "Zcash co-founder aims to make privacy proofs quantum-resistant within weeks",
-      "url": "https://cointelegraph.com/news/zcash-co-founder-quantum-proof-private-transactions-weeks",
-      "publishedAt": "2026-12-30T13:48:57.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
-    },
-    {
-      "id": "rss-d5134707993ddf9dae7efe24533",
-      "source": "BBC News",
-      "title": "Gucci owner shares fall after its boss said they 'milk' big spenders 'like cows'",
-      "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo",
-      "publishedAt": "2026-12-30T13:27:36.000Z"
-    },
-    {
-      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-      "publishedAt": "2026-12-30T13:20:30.000Z",
-      "author": "Cointelegraph by Yohan Yun"
-    },
-    {
-      "id": "rss-bfe8d327e7fd6bc6100163ed640",
-      "source": "The Guardian",
-      "title": "Pope Leo urges US and Cuba to open ‘sincere dialogue’ after Havana strike",
-      "url": "https://www.theguardian.com/world/2026/dec/30/pope-concern-welfare-cuba-us-attack",
-      "publishedAt": "2026-12-30T13:02:45.000Z",
-      "author": "Rory Carroll"
-    },
-    {
-      "id": "rss-2966b658f2689b82ceeb97415dd",
-      "source": "CoinDesk",
-      "title": "Bittensor founder pledges to repay users after reported $36 million TAO hack",
-      "url": "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack",
-      "publishedAt": "2026-12-30T13:01:01.000Z",
-      "author": "Shaurya Malwa"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
