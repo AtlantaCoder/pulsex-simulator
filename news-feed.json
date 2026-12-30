@@ -2,7 +2,7 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T02:07:39.528Z",
+  "fetchedAt": "2026-12-30T02:58:05.020Z",
   "items": [
     {
       "id": "rss-55b6ec473e38c35fa5bace5673a",
@@ -12,19 +12,19 @@
       "publishedAt": "2026-12-30T02:07:18.000Z"
     },
     {
+      "id": "rss-86d7d2e4242eb8465dee852c7d6",
+      "source": "BBC News",
+      "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+      "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o",
+      "publishedAt": "2026-12-30T02:07:07.000Z"
+    },
+    {
       "id": "rss-4c83d143e4fca628c8fba3ae89f",
       "source": "Cointelegraph",
       "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
       "url": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents",
       "publishedAt": "2026-12-30T01:54:18.000Z",
       "author": "Cointelegraph by Felix Ng"
-    },
-    {
-      "id": "rss-2092dbde168a53f60b5761174dc",
-      "source": "BBC News",
-      "title": "Cuba backlash puts distance between US and European allies",
-      "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo",
-      "publishedAt": "2026-12-30T01:33:11.000Z"
     },
     {
       "id": "rss-faaf79a61f67f635ad5f7ad6b1c",
