@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T16:54:57.130Z",
+  "fetchedAt": "2026-12-30T17:51:36.248Z",
   "items": [
+    {
+      "id": "rss-60724f29cdb204b8f9587f70f31",
+      "source": "The Block",
+      "title": "The Trillion-Dollar Haircut",
+      "url": "https://www.theblock.co/newsletters/data-and-insights/2026-12-30-the-trillion-dollar-haircut-etf-carnage-456572",
+      "publishedAt": "2026-12-30T17:35:00.000Z",
+      "author": "Ivan Wu and Bryan Samsoedin"
+    },
+    {
+      "id": "rss-e5578d0eac27d8804319f3eb450",
+      "source": "The Block",
+      "title": "New York regulator aligns stablecoin rules with GENIUS Act ahead of January rollout",
+      "url": "https://www.theblock.co/news/regulation/2026-12-30-new-york-regulator-aligns-stablecoin-rules-with-genius-act-ahead-of-january-rollout-458052",
+      "publishedAt": "2026-12-30T17:22:18.000Z",
+      "author": "Sarah Wynn"
+    },
     {
       "id": "rss-072399eb402843e67457dc2dbf0",
       "source": "The Guardian",
@@ -21,6 +37,13 @@
       "author": "Jesse Hamilton"
     },
     {
+      "id": "rss-d5134707993ddf9dae7efe24533",
+      "source": "BBC News",
+      "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+      "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo",
+      "publishedAt": "2026-12-30T16:27:31.000Z"
+    },
+    {
       "id": "rss-ef5584920d93119ae1a18c737e3",
       "source": "BBC News",
       "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
@@ -34,13 +57,6 @@
       "url": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals",
       "publishedAt": "2026-12-30T16:21:32.000Z",
       "author": "Cointelegraph by Adrian Zmudzinski"
-    },
-    {
-      "id": "rss-f835dbefad7958d45c6938ead62",
-      "source": "BBC News",
-      "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
-      "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko",
-      "publishedAt": "2026-12-30T16:12:12.000Z"
     },
     {
       "id": "rss-c3c216a24347ea1176cd0db765e",
@@ -67,27 +83,11 @@
       "author": "Stephen Alpher"
     },
     {
-      "id": "rss-3a2d3b4bb4aa6f1cd8ce11ceda1",
-      "source": "The Block",
-      "title": "Satoshi’s estimated Bitcoin fortune exceeds public trackers by $1 billion, Coinbase director says",
-      "url": "https://www.theblock.co/news/ecosystems/2026-12-30-satoshis-estimated-bitcoin-fortune-exceeds-public-trackers-by-1-billion-coinbase-director-says-458033",
-      "publishedAt": "2026-12-30T14:46:11.000Z",
-      "author": "Brian Danga"
-    },
-    {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
       "source": "Indian Express",
       "title": "AI chatbot tells child to call police after mother asks him to eat kimchi in South Korea",
       "url": "https://indianexpress.com/article/trending/trending-globally/ai-chatbot-tells-child-to-call-police-after-mother-asks-him-to-eat-kimchi-in-south-korea-11026636/",
       "publishedAt": "2026-12-30T11:38:18.000Z"
-    },
-    {
-      "id": "rss-6f720b7e3484860311f055e8f00",
-      "source": "The Block",
-      "title": "Crypto hack losses hit a record $9 billion in 2026, more than tripling 2025 levels: DefiLlama",
-      "url": "https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701",
-      "publishedAt": "2026-12-30T09:01:02.000Z",
-      "author": "Danny Park"
     },
     {
       "id": "rss-3ee35597daf9ecd213293e8eac8",
