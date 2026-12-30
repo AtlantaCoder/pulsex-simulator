@@ -2,8 +2,31 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T14:58:36.479Z",
+  "fetchedAt": "2026-12-30T15:56:31.944Z",
   "items": [
+    {
+      "id": "rss-42078ceafa8901a4ab2238f9d6d",
+      "source": "The Guardian",
+      "title": "DSA statement praising Cuban regime draws criticism from some Democrats",
+      "url": "https://www.theguardian.com/us-news/2026/dec/30/dsa-statement-cuba-democrats-criticism",
+      "publishedAt": "2026-12-30T15:37:27.000Z",
+      "author": "Edward Helmore"
+    },
+    {
+      "id": "rss-187d7b139c1bacd5eaeefd27fd3",
+      "source": "BBC News",
+      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+      "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo",
+      "publishedAt": "2026-12-30T15:32:19.000Z"
+    },
+    {
+      "id": "rss-f6d63a159803b31e2ee94e06f00",
+      "source": "CoinDesk",
+      "title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds",
+      "url": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
+      "publishedAt": "2026-12-30T15:11:40.000Z",
+      "author": "Stephen Alpher"
+    },
     {
       "id": "rss-3a2d3b4bb4aa6f1cd8ce11ceda1",
       "source": "The Block",
@@ -36,13 +59,6 @@
       "author": "Cointelegraph by Yohan Yun"
     },
     {
-      "id": "rss-ef5584920d93119ae1a18c737e3",
-      "source": "BBC News",
-      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo",
-      "publishedAt": "2026-12-30T13:14:06.000Z"
-    },
-    {
       "id": "rss-bfe8d327e7fd6bc6100163ed640",
       "source": "The Guardian",
       "title": "Pope Leo urges US and Cuba to open ‘sincere dialogue’ after Havana strike",
@@ -59,27 +75,11 @@
       "author": "Shaurya Malwa"
     },
     {
-      "id": "rss-38882352f98a23e4db59a14274c",
-      "source": "CoinDesk",
-      "title": "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms",
-      "url": "https://www.coindesk.com/policy/2026/12/30/crypto-exchanges-warn-european-users-of-trading-withdrawal-restrictions-as-tax-deadline-looms",
-      "publishedAt": "2026-12-30T11:55:26.000Z",
-      "author": "Francisco Rodrigues"
-    },
-    {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
       "source": "Indian Express",
       "title": "AI chatbot tells child to call police after mother asks him to eat kimchi in South Korea",
       "url": "https://indianexpress.com/article/trending/trending-globally/ai-chatbot-tells-child-to-call-police-after-mother-asks-him-to-eat-kimchi-in-south-korea-11026636/",
       "publishedAt": "2026-12-30T11:38:18.000Z"
-    },
-    {
-      "id": "rss-1012cce71ed3889a0db6e4aa05f",
-      "source": "The Guardian",
-      "title": "Trump claims Rubio held ‘good talks’ with Cuba as world warns against fresh strikes – live updates",
-      "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
-      "publishedAt": "2026-12-30T09:46:54.000Z",
-      "author": "Taz Ali"
     },
     {
       "id": "rss-6f720b7e3484860311f055e8f00",
