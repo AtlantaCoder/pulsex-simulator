@@ -2,8 +2,30 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T01:08:27.023Z",
+  "fetchedAt": "2026-12-30T02:07:39.528Z",
   "items": [
+    {
+      "id": "rss-55b6ec473e38c35fa5bace5673a",
+      "source": "BBC News",
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
+      "publishedAt": "2026-12-30T02:07:18.000Z"
+    },
+    {
+      "id": "rss-4c83d143e4fca628c8fba3ae89f",
+      "source": "Cointelegraph",
+      "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
+      "url": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents",
+      "publishedAt": "2026-12-30T01:54:18.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
+    {
+      "id": "rss-2092dbde168a53f60b5761174dc",
+      "source": "BBC News",
+      "title": "Cuba backlash puts distance between US and European allies",
+      "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo",
+      "publishedAt": "2026-12-30T01:33:11.000Z"
+    },
     {
       "id": "rss-faaf79a61f67f635ad5f7ad6b1c",
       "source": "The Block",
@@ -19,21 +41,6 @@
       "url": "https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january",
       "publishedAt": "2026-12-29T23:02:40.000Z",
       "author": "Cointelegraph by Felix Ng"
-    },
-    {
-      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-      "publishedAt": "2026-12-29T22:19:46.000Z",
-      "author": "Cointelegraph by Ana Paula Pereira"
-    },
-    {
-      "id": "rss-90f8af25096b0fa9b024453c0b3",
-      "source": "BBC News",
-      "title": "Cubans tell of anxiety and fears over what could follow US strikes",
-      "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo",
-      "publishedAt": "2026-12-29T21:34:32.000Z"
     },
     {
       "id": "rss-6cbbb5e9e316eb53aea81bb0d0f",
@@ -66,13 +73,6 @@
       "url": "https://www.theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004",
       "publishedAt": "2026-12-29T18:54:26.000Z",
       "author": "Sarah Wynn"
-    },
-    {
-      "id": "rss-86d7d2e4242eb8465dee852c7d6",
-      "source": "BBC News",
-      "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
-      "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o",
-      "publishedAt": "2026-12-29T17:54:00.000Z"
     },
     {
       "id": "rss-56bd07ecab66fe6ef44e1926ffb",
