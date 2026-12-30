@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T20:51:29.193Z",
+  "fetchedAt": "2026-12-30T21:49:39.133Z",
   "items": [
+    {
+      "id": "rss-fdf19f94aa5da933468f8c018ce",
+      "source": "CoinDesk",
+      "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
+      "url": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
+      "publishedAt": "2026-12-30T21:43:03.000Z",
+      "author": "Stephen Alpher"
+    },
+    {
+      "id": "rss-1dd86c6a14166a85584098c228e",
+      "source": "BBC News",
+      "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+      "publishedAt": "2026-12-30T21:03:27.000Z"
+    },
     {
       "id": "rss-1012cce71ed3889a0db6e4aa05f",
       "source": "The Guardian",
@@ -52,13 +67,6 @@
       "publishedAt": "2026-12-30T18:09:22.000Z"
     },
     {
-      "id": "rss-3c4f9b05b7067c8c49888ad2b11",
-      "source": "BBC News",
-      "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
-      "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
-      "publishedAt": "2026-12-30T18:02:06.000Z"
-    },
-    {
       "id": "rss-60724f29cdb204b8f9587f70f31",
       "source": "The Block",
       "title": "The Trillion-Dollar Haircut",
@@ -73,14 +81,6 @@
       "url": "https://www.theblock.co/news/regulation/2026-12-30-new-york-regulator-aligns-stablecoin-rules-with-genius-act-ahead-of-january-rollout-458052",
       "publishedAt": "2026-12-30T17:22:18.000Z",
       "author": "Sarah Wynn"
-    },
-    {
-      "id": "rss-d0d2a97ed50c308171e32cc2bbb",
-      "source": "CoinDesk",
-      "title": "New York says new stablecoin regime meets GENIUS Act standards",
-      "url": "https://www.coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
-      "publishedAt": "2026-12-30T16:47:55.000Z",
-      "author": "Jesse Hamilton"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
