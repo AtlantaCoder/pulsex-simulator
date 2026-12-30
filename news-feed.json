@@ -2,22 +2,44 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T10:53:55.295Z",
+  "fetchedAt": "2026-12-30T11:49:45.850Z",
   "items": [
+    {
+      "id": "rss-6ccaeaa299b34e8b196cbfc285b",
+      "source": "Cointelegraph",
+      "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
+      "url": "https://cointelegraph.com/news/satoshi-nakamoto-extra-20800-bitcoin",
+      "publishedAt": "2026-12-30T11:44:23.000Z",
+      "author": "Cointelegraph by Helen Partz"
+    },
+    {
+      "id": "rss-c632280ccd7812f7a9b98c92a60",
+      "source": "Indian Express",
+      "title": "AI chatbot tells child to call police after mother asks him to eat kimchi in South Korea",
+      "url": "https://indianexpress.com/article/trending/trending-globally/ai-chatbot-tells-child-to-call-police-after-mother-asks-him-to-eat-kimchi-in-south-korea-11026636/",
+      "publishedAt": "2026-12-30T11:38:18.000Z"
+    },
+    {
+      "id": "rss-ef5584920d93119ae1a18c737e3",
+      "source": "BBC News",
+      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo",
+      "publishedAt": "2026-12-30T11:29:11.000Z"
+    },
+    {
+      "id": "rss-515093d3bb97249be118d4e3ead",
+      "source": "Cointelegraph",
+      "title": "Three ways crypto could deepen its ties with Wall Street in 2027",
+      "url": "https://cointelegraph.com/magazine/three-ways-crypto-deepen-ties-wall-street-2027",
+      "publishedAt": "2026-12-30T11:00:00.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
     {
       "id": "rss-55b6ec473e38c35fa5bace5673a",
       "source": "BBC News",
       "title": "Google says cutting-edge AI code stolen in Christmas hack",
       "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
       "publishedAt": "2026-12-30T10:47:35.000Z"
-    },
-    {
-      "id": "rss-0ce8e20fc18b9ba654ed9f3e52d",
-      "source": "Cointelegraph",
-      "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
-      "url": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play",
-      "publishedAt": "2026-12-30T10:25:56.000Z",
-      "author": "Cointelegraph by William Suberg"
     },
     {
       "id": "rss-979bfe9487d0d8f5eca97f004d4",
@@ -36,14 +58,6 @@
       "author": "Shaurya Malwa"
     },
     {
-      "id": "rss-f0d0d912626a6d749ae841890a2",
-      "source": "Cointelegraph",
-      "title": "Bittensor stops producing blocks amid suspected crypto exploit",
-      "url": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit",
-      "publishedAt": "2026-12-30T10:01:06.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
-    },
-    {
       "id": "rss-1012cce71ed3889a0db6e4aa05f",
       "source": "The Guardian",
       "title": "Trump claims Rubio held ‘good talks’ with Cuba as world warns against fresh strikes – live updates",
@@ -58,13 +72,6 @@
       "url": "https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701",
       "publishedAt": "2026-12-30T09:01:02.000Z",
       "author": "Danny Park"
-    },
-    {
-      "id": "rss-637ed494af283ca0ee113ed15a6",
-      "source": "BBC News",
-      "title": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
-      "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro",
-      "publishedAt": "2026-12-30T08:25:19.000Z"
     },
     {
       "id": "rss-d930df087a20e8810333e90cfc0",
@@ -95,13 +102,6 @@
       "title": "Chennai VC questions start-up founders taking holiday break, sparks debate on work-life balance",
       "url": "https://indianexpress.com/article/trending/trending-in-india/chennai-vc-questions-start-up-founders-taking-holiday-break-sparks-debate-on-work-life-balance-11024213/",
       "publishedAt": "2026-12-29T12:28:57.000Z"
-    },
-    {
-      "id": "rss-73baac35303233af0d331ae7225",
-      "source": "Indian Express",
-      "title": "Swiggy delivery partner works part-time to fund his exams, inspiring video wins hearts online",
-      "url": "https://indianexpress.com/article/trending/trending-in-india/swiggy-delivery-partner-works-part-time-to-fund-his-exams-inspiring-video-wins-hearts-online-11023821/",
-      "publishedAt": "2026-12-28T08:39:38.000Z"
     },
     {
       "id": "public-holiday-culture-20261225",
