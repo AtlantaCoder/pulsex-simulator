@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T02:58:05.020Z",
+  "fetchedAt": "2026-12-30T05:03:40.113Z",
   "items": [
+    {
+      "id": "rss-2c153cc74592ed507dad55762df",
+      "source": "CoinDesk",
+      "title": "Bitcoin and gold slide as Cuba fears lift yields, ZEC jumps 7%",
+      "url": "https://www.coindesk.com/markets/2026/12/30/bitcoin-slips-under-usd48-000-with-gold-as-cuba-fears-lift-yields-zec-jumps-7",
+      "publishedAt": "2026-12-30T04:50:01.000Z",
+      "author": "Shaurya Malwa"
+    },
+    {
+      "id": "rss-cd43af0bd70b06a393bef62470f",
+      "source": "Cointelegraph",
+      "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+      "url": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit",
+      "publishedAt": "2026-12-30T03:58:16.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
     {
       "id": "rss-55b6ec473e38c35fa5bace5673a",
       "source": "BBC News",
@@ -33,14 +49,6 @@
       "url": "https://www.theblock.co/news/regulation/2026-12-29-massachusetts-judge-firm-denies-kalshis-bid-dismiss-states-sports-betting-lawsuit-458013",
       "publishedAt": "2026-12-30T01:07:39.000Z",
       "author": "Sarah Wynn"
-    },
-    {
-      "id": "rss-d36fed26a8a58a6d5bac0d62052",
-      "source": "Cointelegraph",
-      "title": "21Shares to shutter 9 US crypto ETFs in January",
-      "url": "https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january",
-      "publishedAt": "2026-12-29T23:02:40.000Z",
-      "author": "Cointelegraph by Felix Ng"
     },
     {
       "id": "rss-6cbbb5e9e316eb53aea81bb0d0f",
@@ -73,14 +81,6 @@
       "url": "https://www.theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004",
       "publishedAt": "2026-12-29T18:54:26.000Z",
       "author": "Sarah Wynn"
-    },
-    {
-      "id": "rss-56bd07ecab66fe6ef44e1926ffb",
-      "source": "CoinDesk",
-      "title": "Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers",
-      "url": "https://www.coindesk.com/tech/2026/12/29/zcash-unveils-hinoki-upgrade-to-further-protect-private-payments-from-quantum-computers",
-      "publishedAt": "2026-12-29T15:36:05.000Z",
-      "author": "Shaurya Malwa"
     },
     {
       "id": "rss-3ee35597daf9ecd213293e8eac8",
