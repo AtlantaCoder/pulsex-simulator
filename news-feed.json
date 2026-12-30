@@ -2,8 +2,31 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T13:03:24.575Z",
+  "fetchedAt": "2026-12-30T14:06:42.766Z",
   "items": [
+    {
+      "id": "rss-774945f55ed3ad1c2cc6ba6c5de",
+      "source": "Cointelegraph",
+      "title": "Zcash co-founder aims to make privacy proofs quantum-resistant within weeks",
+      "url": "https://cointelegraph.com/news/zcash-co-founder-quantum-proof-private-transactions-weeks",
+      "publishedAt": "2026-12-30T13:48:57.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
+    {
+      "id": "rss-d5134707993ddf9dae7efe24533",
+      "source": "BBC News",
+      "title": "Gucci owner shares fall after its boss said they 'milk' big spenders 'like cows'",
+      "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo",
+      "publishedAt": "2026-12-30T13:27:36.000Z"
+    },
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2026-12-30T13:20:30.000Z",
+      "author": "Cointelegraph by Yohan Yun"
+    },
     {
       "id": "rss-2966b658f2689b82ceeb97415dd",
       "source": "CoinDesk",
@@ -11,6 +34,13 @@
       "url": "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack",
       "publishedAt": "2026-12-30T13:01:01.000Z",
       "author": "Shaurya Malwa"
+    },
+    {
+      "id": "rss-0cc3de1e3cfce42158acf7b0d86",
+      "source": "BBC News",
+      "title": "New Dune film to be released in China despite cancellation of premiere",
+      "url": "https://www.bbc.co.uk/news/articles/cvzeede52dldo",
+      "publishedAt": "2026-12-30T12:51:21.000Z"
     },
     {
       "id": "rss-38882352f98a23e4db59a14274c",
@@ -21,41 +51,11 @@
       "author": "Francisco Rodrigues"
     },
     {
-      "id": "rss-6ccaeaa299b34e8b196cbfc285b",
-      "source": "Cointelegraph",
-      "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
-      "url": "https://cointelegraph.com/news/satoshi-nakamoto-extra-20800-bitcoin",
-      "publishedAt": "2026-12-30T11:44:23.000Z",
-      "author": "Cointelegraph by Helen Partz"
-    },
-    {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
       "source": "Indian Express",
       "title": "AI chatbot tells child to call police after mother asks him to eat kimchi in South Korea",
       "url": "https://indianexpress.com/article/trending/trending-globally/ai-chatbot-tells-child-to-call-police-after-mother-asks-him-to-eat-kimchi-in-south-korea-11026636/",
       "publishedAt": "2026-12-30T11:38:18.000Z"
-    },
-    {
-      "id": "rss-ef5584920d93119ae1a18c737e3",
-      "source": "BBC News",
-      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo",
-      "publishedAt": "2026-12-30T11:29:11.000Z"
-    },
-    {
-      "id": "rss-515093d3bb97249be118d4e3ead",
-      "source": "Cointelegraph",
-      "title": "Three ways crypto could deepen its ties with Wall Street in 2027",
-      "url": "https://cointelegraph.com/magazine/three-ways-crypto-deepen-ties-wall-street-2027",
-      "publishedAt": "2026-12-30T11:00:00.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
-    },
-    {
-      "id": "rss-55b6ec473e38c35fa5bace5673a",
-      "source": "BBC News",
-      "title": "Google says cutting-edge AI code stolen in Christmas hack",
-      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
-      "publishedAt": "2026-12-30T10:47:35.000Z"
     },
     {
       "id": "rss-1012cce71ed3889a0db6e4aa05f",
