@@ -2,8 +2,39 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T08:20:38.874Z",
+  "fetchedAt": "2026-12-30T09:56:04.838Z",
   "items": [
+    {
+      "id": "rss-1012cce71ed3889a0db6e4aa05f",
+      "source": "The Guardian",
+      "title": "Trump claims Rubio held ‘good talks’ with Cuba as world warns against fresh strikes – live updates",
+      "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
+      "publishedAt": "2026-12-30T09:46:54.000Z",
+      "author": "Taz Ali"
+    },
+    {
+      "id": "rss-988b77bd7b0fd9cae9f1f8b923c",
+      "source": "CoinDesk",
+      "title": "GitHub user asks XRP Ledger Foundation to clarify rules for trusted validators",
+      "url": "https://www.coindesk.com/markets/2026/12/30/a-top-xrp-ledger-official-faces-an-ethics-push-over-his-links-to-bot-plagued-trading-apps",
+      "publishedAt": "2026-12-30T09:18:02.000Z",
+      "author": "Omkar Godbole"
+    },
+    {
+      "id": "rss-6f720b7e3484860311f055e8f00",
+      "source": "The Block",
+      "title": "Crypto hack losses hit a record $9 billion in 2026, more than tripling 2025 levels: DefiLlama",
+      "url": "https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701",
+      "publishedAt": "2026-12-30T09:01:02.000Z",
+      "author": "Danny Park"
+    },
+    {
+      "id": "rss-637ed494af283ca0ee113ed15a6",
+      "source": "BBC News",
+      "title": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+      "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro",
+      "publishedAt": "2026-12-30T08:25:19.000Z"
+    },
     {
       "id": "rss-0f6fa2c6155fb58cd79a1b421ca",
       "source": "Cointelegraph",
@@ -37,14 +68,6 @@
       "author": "Shaurya Malwa"
     },
     {
-      "id": "rss-f8fa65d28548dcefa6dea3d067c",
-      "source": "CoinDesk",
-      "title": "Here's how bitcoin and XRP bear markets keep getting deeper",
-      "url": "https://www.coindesk.com/markets/2026/12/30/here-s-how-bitcoin-and-xrp-bear-markets-have-become-progressively-worse",
-      "publishedAt": "2026-12-30T05:47:16.000Z",
-      "author": "Omkar Godbole"
-    },
-    {
       "id": "rss-cc46621bb55e13ca09f16db21a7",
       "source": "BBC News",
       "title": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN",
@@ -52,34 +75,11 @@
       "publishedAt": "2026-12-30T05:08:30.000Z"
     },
     {
-      "id": "rss-55b6ec473e38c35fa5bace5673a",
-      "source": "BBC News",
-      "title": "Google says cutting-edge AI code stolen in Christmas hack",
-      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
-      "publishedAt": "2026-12-30T02:07:18.000Z"
-    },
-    {
       "id": "rss-faaf79a61f67f635ad5f7ad6b1c",
       "source": "The Block",
       "title": "Massachusetts judge holds firm, denies Kalshi’s bid to dismiss state’s sports betting lawsuit",
       "url": "https://www.theblock.co/news/regulation/2026-12-29-massachusetts-judge-firm-denies-kalshis-bid-dismiss-states-sports-betting-lawsuit-458013",
       "publishedAt": "2026-12-30T01:07:39.000Z",
-      "author": "Sarah Wynn"
-    },
-    {
-      "id": "rss-6cbbb5e9e316eb53aea81bb0d0f",
-      "source": "The Guardian",
-      "title": "Astronauts restore ISS functionality on third spacewalk to repair station’s cooling system",
-      "url": "https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk",
-      "publishedAt": "2026-12-29T21:03:34.000Z",
-      "author": "Keely Aouga"
-    },
-    {
-      "id": "rss-141dbc2be48c365c1e547075e5f",
-      "source": "The Block",
-      "title": "Judge halts CFTC approval of single-stock perpetual futures, says agency ‘acted unlawfully’",
-      "url": "https://www.theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004",
-      "publishedAt": "2026-12-29T18:54:26.000Z",
       "author": "Sarah Wynn"
     },
     {
