@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T19:55:57.888Z",
+  "fetchedAt": "2026-12-30T20:51:29.193Z",
   "items": [
+    {
+      "id": "rss-1012cce71ed3889a0db6e4aa05f",
+      "source": "The Guardian",
+      "title": "Cuba’s foreign minister criticizes Trump’s ‘Shield of Americas’ meeting as ‘buying complicity’",
+      "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
+      "publishedAt": "2026-12-30T20:25:54.000Z",
+      "author": "Léonie Chao-Fong (now); Maya Yang, Taz Ali and Emily Mackay (earlier)"
+    },
+    {
+      "id": "rss-70b0da1cc0091f174c36b2276bb",
+      "source": "Cointelegraph",
+      "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
+      "url": "https://cointelegraph.com/news/zcash-nears-1k-back-to-back-annual-gains-despite-crypto-downturn",
+      "publishedAt": "2026-12-30T20:04:25.000Z",
+      "author": "Cointelegraph by Jona Jaupi"
+    },
     {
       "id": "rss-bc8e1fba1455630524c180f6472",
       "source": "The Guardian",
@@ -27,14 +43,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/30/fomc-minutes-show-fed-going-full-hawk-nasdaq-sinks-to-session-low",
       "publishedAt": "2026-12-30T19:32:04.000Z",
       "author": "Stephen Alpher"
-    },
-    {
-      "id": "rss-3d7e63b2a0fe0a55a64dde41b63",
-      "source": "Cointelegraph",
-      "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
-      "url": "https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography",
-      "publishedAt": "2026-12-30T19:09:45.000Z",
-      "author": "Cointelegraph by Nate Kostar"
     },
     {
       "id": "rss-5c2e06aa0b8028478dea4276fcc",
@@ -65,14 +73,6 @@
       "url": "https://www.theblock.co/news/regulation/2026-12-30-new-york-regulator-aligns-stablecoin-rules-with-genius-act-ahead-of-january-rollout-458052",
       "publishedAt": "2026-12-30T17:22:18.000Z",
       "author": "Sarah Wynn"
-    },
-    {
-      "id": "rss-072399eb402843e67457dc2dbf0",
-      "source": "The Guardian",
-      "title": "Trump signals ‘extremely good talks’ between Rubio and unnamed officials in Cuba",
-      "url": "https://www.theguardian.com/us-news/2026/dec/30/trump-cuba-rubio-talks",
-      "publishedAt": "2026-12-30T16:48:18.000Z",
-      "author": "Shrai Popat"
     },
     {
       "id": "rss-d0d2a97ed50c308171e32cc2bbb",
