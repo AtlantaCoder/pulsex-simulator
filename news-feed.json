@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T22:48:14.475Z",
+  "fetchedAt": "2026-12-30T23:44:17.868Z",
   "items": [
+    {
+      "id": "rss-9c7eec6cb8f5764dbd5382f15a5",
+      "source": "Cointelegraph",
+      "title": "US agencies name cryptographic algorithms at risk from AI advances",
+      "url": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances",
+      "publishedAt": "2026-12-30T23:26:58.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
     {
       "id": "rss-aee2d0dec1f838fda9c7659a857",
       "source": "The Block",
@@ -27,14 +35,6 @@
       "url": "https://www.theblock.co/news/ecosystems/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details-ethereums-planned-switch-to-quantum-safe-wallets-458064",
       "publishedAt": "2026-12-30T22:00:42.000Z",
       "author": "Zack Abrams"
-    },
-    {
-      "id": "rss-3efeb948c77f7d2efb1686c38cb",
-      "source": "Cointelegraph",
-      "title": "Fed officials float larger rate hikes as inflation progress stalls",
-      "url": "https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls",
-      "publishedAt": "2026-12-30T21:46:13.000Z",
-      "author": "Cointelegraph by Jona Jaupi"
     },
     {
       "id": "rss-fdf19f94aa5da933468f8c018ce",
