@@ -2,8 +2,32 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T13:01:31.807Z",
+  "fetchedAt": "2026-12-31T14:58:26.535Z",
   "items": [
+    {
+      "id": "rss-e43da5fecf267acdbdf2d23f2ab",
+      "source": "The Block",
+      "title": "Fake Android VPN app gives hackers access to crypto wallet private keys: Kaspersky",
+      "url": "https://www.theblock.co/news/ecosystems/2026-12-31-fake-android-vpn-app-gives-hackers-access-to-crypto-wallet-private-keys-kaspersky-458087",
+      "publishedAt": "2026-12-31T14:54:45.000Z",
+      "author": "Brian Danga"
+    },
+    {
+      "id": "rss-9105b6670dd908e7cdbdf9cfae1",
+      "source": "The Block",
+      "title": "Bittensor developers failed to apply security fix before 229,000 TAO theft, foundation says",
+      "url": "https://www.theblock.co/news/ecosystems/2026-12-31-bittensor-developers-failed-to-apply-security-fix-before-229000-tao-theft-foundation-says-458084",
+      "publishedAt": "2026-12-31T14:37:52.000Z",
+      "author": "Brian Danga"
+    },
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2026-12-31T14:10:18.000Z",
+      "author": "Cointelegraph by Yohan Yun"
+    },
     {
       "id": "rss-7da8bca9d4afae2cee811704ca1",
       "source": "Cointelegraph",
@@ -20,14 +44,6 @@
       "publishedAt": "2026-12-31T12:33:17.000Z"
     },
     {
-      "id": "rss-ec7c5f48a8a7b7f928b9bd4d5c2",
-      "source": "Cointelegraph",
-      "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
-      "url": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock",
-      "publishedAt": "2026-12-31T12:30:00.000Z",
-      "author": "Cointelegraph by Helen Partz"
-    },
-    {
       "id": "rss-1dd86c6a14166a85584098c228e",
       "source": "BBC News",
       "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire appears to hold",
@@ -41,22 +57,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/31/cuban-american-congressman-cuba-government-trump",
       "publishedAt": "2026-12-31T11:00:49.000Z",
       "author": "Angélica Franganillo Diaz in Miami"
-    },
-    {
-      "id": "rss-4b5065ce4f5b17c57be06f335d2",
-      "source": "The Block",
-      "title": "Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 billion in bitcoin transfers: report",
-      "url": "https://www.theblock.co/news/regulation/2026-12-31-cambodia-detains-north-korean-man-bitcoin-458079",
-      "publishedAt": "2026-12-31T09:13:35.000Z",
-      "author": "Danny Park"
-    },
-    {
-      "id": "rss-34791c32d9a4e62d2ef4c577109",
-      "source": "The Block",
-      "title": "NSA issues follow-up notice flagging elliptic-curve algorithms for urgent post-quantum migration",
-      "url": "https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072",
-      "publishedAt": "2026-12-31T07:42:59.000Z",
-      "author": "Danny Park"
     },
     {
       "id": "rss-174053a91486458f34de5ef262f",
