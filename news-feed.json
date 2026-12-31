@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T18:54:08.126Z",
+  "fetchedAt": "2026-12-31T19:50:28.437Z",
   "items": [
+    {
+      "id": "rss-f1439f29a133ccf29912e230f83",
+      "source": "The Block",
+      "title": "CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments",
+      "url": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106",
+      "publishedAt": "2026-12-31T19:01:38.000Z",
+      "author": "Yogita Khatri"
+    },
     {
       "id": "rss-2b693afa9ec5a9829ac636d051d",
       "source": "Cointelegraph",
@@ -36,14 +44,6 @@
       "publishedAt": "2026-12-31T17:09:13.000Z"
     },
     {
-      "id": "rss-0d0c419868cc8760c52b9732efe",
-      "source": "The Block",
-      "title": "Ethereum Fell From 80% of RWA Volume to 14%. Here’s Who Took It",
-      "url": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-31-ethereum-fell-from-80-of-rwa-volume-to-14-457979",
-      "publishedAt": "2026-12-31T17:00:00.000Z",
-      "author": "Ian Devendorf"
-    },
-    {
       "id": "rss-5a17e9558e75049e680cbd3f125",
       "source": "CoinDesk",
       "title": "Crypto for Advisors: Crypto is about to get boring, and that's a good thing",
@@ -60,11 +60,11 @@
       "author": "Krisztian Sandor"
     },
     {
-      "id": "rss-a392a111739a9ead4e6316a52c7",
+      "id": "rss-1dd86c6a14166a85584098c228e",
       "source": "BBC News",
-      "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
-      "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko",
-      "publishedAt": "2026-12-31T12:33:17.000Z"
+      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+      "publishedAt": "2026-12-31T14:55:56.000Z"
     },
     {
       "id": "rss-b50bd28b1dbfd7766432dc43ef3",
