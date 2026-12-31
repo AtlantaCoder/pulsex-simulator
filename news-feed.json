@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T08:56:32.907Z",
+  "fetchedAt": "2026-12-31T09:56:22.967Z",
   "items": [
+    {
+      "id": "rss-4b5065ce4f5b17c57be06f335d2",
+      "source": "The Block",
+      "title": "Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 billion in bitcoin transfers: report",
+      "url": "https://www.theblock.co/news/regulation/2026-12-31-cambodia-detains-north-korean-man-bitcoin-458079",
+      "publishedAt": "2026-12-31T09:13:35.000Z",
+      "author": "Danny Park"
+    },
     {
       "id": "rss-a027a361f3aacee06b8de590339",
       "source": "Cointelegraph",
@@ -73,14 +81,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show",
       "publishedAt": "2026-12-31T04:39:51.000Z",
       "author": "Omkar Godbole"
-    },
-    {
-      "id": "rss-aee2d0dec1f838fda9c7659a857",
-      "source": "The Block",
-      "title": "Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market",
-      "url": "https://www.theblock.co/news/markets/2026-12-30-bitcoin-recovery-quantum-security-600-billion-stablecoin-market-cryptos-2027-outlook-455360",
-      "publishedAt": "2026-12-30T22:31:02.000Z",
-      "author": "Kyle Baird"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
