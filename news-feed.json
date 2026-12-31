@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T22:46:20.953Z",
+  "fetchedAt": "2026-12-31T23:42:48.012Z",
   "items": [
+    {
+      "id": "rss-0b90def6ad3bec2a0ee4ee33bde",
+      "source": "BBC News",
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o",
+      "publishedAt": "2026-12-31T23:26:28.000Z"
+    },
+    {
+      "id": "rss-cde9b5936807d66550939e34ef9",
+      "source": "The Guardian",
+      "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+      "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+      "publishedAt": "2026-12-31T23:20:27.000Z",
+      "author": "Reuters"
+    },
     {
       "id": "rss-9e9be818a8b6cf95cf9205b98a2",
       "source": "The Block",
@@ -18,13 +33,6 @@
       "title": "Trump says US working to get stranded Americans out of Cuba",
       "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
       "publishedAt": "2026-12-31T21:46:27.000Z"
-    },
-    {
-      "id": "rss-1690e373ecd11bc1b9c18a098f3",
-      "source": "BBC News",
-      "title": "'The toughest year for Cubans' - BBC reports from Havana",
-      "url": "https://www.bbc.co.uk/news/videos/crx22yjz8q5eo",
-      "publishedAt": "2026-12-31T21:09:02.000Z"
     },
     {
       "id": "rss-db11a3395ca398c95f80d1854ba",
@@ -73,14 +81,6 @@
       "url": "https://www.coindesk.com/tokenization/2026/12/30/crypto-s-center-of-gravity-moves-to-new-york",
       "publishedAt": "2026-12-31T15:00:00.000Z",
       "author": "Krisztian Sandor"
-    },
-    {
-      "id": "rss-b50bd28b1dbfd7766432dc43ef3",
-      "source": "The Guardian",
-      "title": "Trump cannot replicate Venezuela strategy in Cuba, says Florida Republican",
-      "url": "https://www.theguardian.com/world/2026/dec/31/cuban-american-congressman-cuba-government-trump",
-      "publishedAt": "2026-12-31T11:00:49.000Z",
-      "author": "Angélica Franganillo Diaz in Miami"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
