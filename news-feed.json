@@ -2,8 +2,31 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T11:50:43.285Z",
+  "fetchedAt": "2026-12-31T13:01:31.807Z",
   "items": [
+    {
+      "id": "rss-7da8bca9d4afae2cee811704ca1",
+      "source": "Cointelegraph",
+      "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
+      "url": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents",
+      "publishedAt": "2026-12-31T12:40:29.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
+    {
+      "id": "rss-a392a111739a9ead4e6316a52c7",
+      "source": "BBC News",
+      "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+      "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko",
+      "publishedAt": "2026-12-31T12:33:17.000Z"
+    },
+    {
+      "id": "rss-ec7c5f48a8a7b7f928b9bd4d5c2",
+      "source": "Cointelegraph",
+      "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+      "url": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock",
+      "publishedAt": "2026-12-31T12:30:00.000Z",
+      "author": "Cointelegraph by Helen Partz"
+    },
     {
       "id": "rss-1dd86c6a14166a85584098c228e",
       "source": "BBC News",
@@ -12,19 +35,12 @@
       "publishedAt": "2026-12-31T11:25:36.000Z"
     },
     {
-      "id": "rss-bf08aed1f563a7c72e05e2050cb",
-      "source": "BBC News",
-      "title": "Nigerian singer surrenders to police after concert no-show sparks deadly rampage",
-      "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko",
-      "publishedAt": "2026-12-31T10:26:02.000Z"
-    },
-    {
-      "id": "rss-e1662f3e7cf8cc0f130283d6e21",
-      "source": "Cointelegraph",
-      "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
-      "url": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return",
-      "publishedAt": "2026-12-31T10:25:50.000Z",
-      "author": "Cointelegraph by William Suberg"
+      "id": "rss-b50bd28b1dbfd7766432dc43ef3",
+      "source": "The Guardian",
+      "title": "Trump cannot replicate Venezuela strategy in Cuba, says Florida Republican",
+      "url": "https://www.theguardian.com/world/2026/dec/31/cuban-american-congressman-cuba-government-trump",
+      "publishedAt": "2026-12-31T11:00:49.000Z",
+      "author": "Angélica Franganillo Diaz in Miami"
     },
     {
       "id": "rss-4b5065ce4f5b17c57be06f335d2",
@@ -33,14 +49,6 @@
       "url": "https://www.theblock.co/news/regulation/2026-12-31-cambodia-detains-north-korean-man-bitcoin-458079",
       "publishedAt": "2026-12-31T09:13:35.000Z",
       "author": "Danny Park"
-    },
-    {
-      "id": "rss-a027a361f3aacee06b8de590339",
-      "source": "Cointelegraph",
-      "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
-      "url": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026",
-      "publishedAt": "2026-12-31T08:38:29.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
     },
     {
       "id": "rss-34791c32d9a4e62d2ef4c577109",
@@ -65,14 +73,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
       "publishedAt": "2026-12-31T06:00:44.000Z",
       "author": "Rachel Savage in Johannesburg"
-    },
-    {
-      "id": "rss-f6acf2916f3881585727b1e61cd",
-      "source": "The Guardian",
-      "title": "Tens of thousands of minority Arabs flee Niger ahead of mass expulsion order",
-      "url": "https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order",
-      "publishedAt": "2026-12-31T05:00:42.000Z",
-      "author": "Eromo Egbejule West African correspondent"
     },
     {
       "id": "rss-69d825029a45919faeb9214d3db",
