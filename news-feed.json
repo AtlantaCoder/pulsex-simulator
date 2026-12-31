@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T15:55:16.237Z",
+  "fetchedAt": "2026-12-31T16:56:06.708Z",
   "items": [
+    {
+      "id": "rss-5a17e9558e75049e680cbd3f125",
+      "source": "CoinDesk",
+      "title": "Crypto for Advisors: Crypto is about to get boring, and that's a good thing",
+      "url": "https://www.coindesk.com/coindesk-indices/2026/12/31/crypto-for-advisors-crypto-is-about-to-get-boring-and-that-s-a-good-thing",
+      "publishedAt": "2026-12-31T16:02:11.000Z",
+      "author": "DJ Windle"
+    },
     {
       "id": "rss-ee18a50568d9f9f221f6c14e20f",
       "source": "CoinDesk",
@@ -65,14 +73,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/31/cuban-american-congressman-cuba-government-trump",
       "publishedAt": "2026-12-31T11:00:49.000Z",
       "author": "Angélica Franganillo Diaz in Miami"
-    },
-    {
-      "id": "rss-174053a91486458f34de5ef262f",
-      "source": "CoinDesk",
-      "title": "U.S. agencies, led by NSA, call for urgent post-quantum upgrade as older encryption faces faster phase-out",
-      "url": "https://www.coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out",
-      "publishedAt": "2026-12-31T07:29:15.000Z",
-      "author": "Omkar Godbole"
     },
     {
       "id": "rss-0c56ae1d5d8020ba745f448387f",
