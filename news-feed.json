@@ -2,8 +2,31 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T05:59:07.905Z",
+  "fetchedAt": "2026-12-31T07:19:03.992Z",
   "items": [
+    {
+      "id": "rss-1dd86c6a14166a85584098c228e",
+      "source": "BBC News",
+      "title": "New year ceasefire between Russia and Ukraine appears to hold",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+      "publishedAt": "2026-12-31T06:49:42.000Z"
+    },
+    {
+      "id": "rss-0c56ae1d5d8020ba745f448387f",
+      "source": "The Guardian",
+      "title": "After 30 years, is the ANC’s domination of South African politics fading?",
+      "url": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
+      "publishedAt": "2026-12-31T06:00:44.000Z",
+      "author": "Rachel Savage in Johannesburg"
+    },
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2026-12-31T06:00:00.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
     {
       "id": "rss-0b342f384ffa1e1f36b6f0d09e5",
       "source": "BBC News",
@@ -28,35 +51,12 @@
       "author": "Eromo Egbejule West African correspondent"
     },
     {
-      "id": "rss-153bc0e9cf77dc8face572c54af",
-      "source": "The Guardian",
-      "title": "Cuban president vows never to surrender as US urges Americans to leave island",
-      "url": "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike",
-      "publishedAt": "2026-12-31T04:49:39.000Z",
-      "author": "Rory Carroll"
-    },
-    {
       "id": "rss-69d825029a45919faeb9214d3db",
       "source": "CoinDesk",
       "title": "Bitcoin jumps above $51,000, and ZEC and DASH steal the show",
       "url": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show",
       "publishedAt": "2026-12-31T04:39:51.000Z",
       "author": "Omkar Godbole"
-    },
-    {
-      "id": "rss-5c2e06aa0b8028478dea4276fcc",
-      "source": "BBC News",
-      "title": "California's Rose Parade postponed for first time ever over relentless storm",
-      "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo",
-      "publishedAt": "2026-12-31T02:19:56.000Z"
-    },
-    {
-      "id": "rss-a767110faba03ed2f04a7b49ae4",
-      "source": "Cointelegraph",
-      "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
-      "url": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated",
-      "publishedAt": "2026-12-31T02:14:05.000Z",
-      "author": "Cointelegraph by Felix Ng"
     },
     {
       "id": "rss-aee2d0dec1f838fda9c7659a857",
