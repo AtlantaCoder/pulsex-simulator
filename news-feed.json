@@ -2,8 +2,40 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T16:56:06.708Z",
+  "fetchedAt": "2026-12-31T17:51:53.221Z",
   "items": [
+    {
+      "id": "rss-e1839622d199daaa9d17307b78a",
+      "source": "The Block",
+      "title": "Sen. Blumenthal presses Polymarket CEO over suspicious bets ahead of US strikes on Cuba",
+      "url": "https://www.theblock.co/news/regulation/2026-12-31-sen-blumenthal-presses-polymarket-ceo-over-suspicious-bets-ahead-of-us-strikes-on-cuba-458102",
+      "publishedAt": "2026-12-31T17:41:02.000Z",
+      "author": "Sarah Wynn"
+    },
+    {
+      "id": "rss-cce887c74b1914ed548555fefdb",
+      "source": "Cointelegraph",
+      "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
+      "url": "https://cointelegraph.com/markets/bitcoin-battles-50k-us-stocks-fall-last-2026-trading-session",
+      "publishedAt": "2026-12-31T17:32:01.000Z",
+      "author": "Cointelegraph by William Suberg"
+    },
+    {
+      "id": "rss-0d0c419868cc8760c52b9732efe",
+      "source": "The Block",
+      "title": "Ethereum Fell From 80% of RWA Volume to 14%. Here’s Who Took It",
+      "url": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-31-ethereum-fell-from-80-of-rwa-volume-to-14-457979",
+      "publishedAt": "2026-12-31T17:00:00.000Z",
+      "author": "Ian Devendorf"
+    },
+    {
+      "id": "rss-ef99d12244bef81a071352c70e6",
+      "source": "Cointelegraph",
+      "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
+      "url": "https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk",
+      "publishedAt": "2026-12-31T16:59:29.000Z",
+      "author": "Cointelegraph by Nate Kostar"
+    },
     {
       "id": "rss-5a17e9558e75049e680cbd3f125",
       "source": "CoinDesk",
@@ -19,38 +51,6 @@
       "url": "https://www.coindesk.com/tokenization/2026/12/30/crypto-s-center-of-gravity-moves-to-new-york",
       "publishedAt": "2026-12-31T15:00:00.000Z",
       "author": "Krisztian Sandor"
-    },
-    {
-      "id": "rss-e43da5fecf267acdbdf2d23f2ab",
-      "source": "The Block",
-      "title": "Fake Android VPN app gives hackers access to crypto wallet private keys: Kaspersky",
-      "url": "https://www.theblock.co/news/ecosystems/2026-12-31-fake-android-vpn-app-gives-hackers-access-to-crypto-wallet-private-keys-kaspersky-458087",
-      "publishedAt": "2026-12-31T14:54:45.000Z",
-      "author": "Brian Danga"
-    },
-    {
-      "id": "rss-9105b6670dd908e7cdbdf9cfae1",
-      "source": "The Block",
-      "title": "Bittensor developers failed to apply security fix before 229,000 TAO theft, foundation says",
-      "url": "https://www.theblock.co/news/ecosystems/2026-12-31-bittensor-developers-failed-to-apply-security-fix-before-229000-tao-theft-foundation-says-458084",
-      "publishedAt": "2026-12-31T14:37:52.000Z",
-      "author": "Brian Danga"
-    },
-    {
-      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-      "publishedAt": "2026-12-31T14:10:18.000Z",
-      "author": "Cointelegraph by Yohan Yun"
-    },
-    {
-      "id": "rss-7da8bca9d4afae2cee811704ca1",
-      "source": "Cointelegraph",
-      "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
-      "url": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents",
-      "publishedAt": "2026-12-31T12:40:29.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
     },
     {
       "id": "rss-a392a111739a9ead4e6316a52c7",
