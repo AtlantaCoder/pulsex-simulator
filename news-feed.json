@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T02:58:14.892Z",
+  "fetchedAt": "2026-12-31T05:02:23.205Z",
   "items": [
+    {
+      "id": "rss-153bc0e9cf77dc8face572c54af",
+      "source": "The Guardian",
+      "title": "Cuban president vows never to surrender as US urges Americans to leave island",
+      "url": "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike",
+      "publishedAt": "2026-12-31T04:49:39.000Z",
+      "author": "Rory Carroll"
+    },
+    {
+      "id": "rss-69d825029a45919faeb9214d3db",
+      "source": "CoinDesk",
+      "title": "Bitcoin jumps above $51,000, and ZEC and DASH steal the show",
+      "url": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show",
+      "publishedAt": "2026-12-31T04:39:51.000Z",
+      "author": "Omkar Godbole"
+    },
     {
       "id": "rss-5c2e06aa0b8028478dea4276fcc",
       "source": "BBC News",
@@ -65,22 +81,6 @@
       "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
       "publishedAt": "2026-12-30T20:25:54.000Z",
       "author": "Léonie Chao-Fong (now); Maya Yang, Taz Ali and Emily Mackay (earlier)"
-    },
-    {
-      "id": "rss-bc8e1fba1455630524c180f6472",
-      "source": "The Guardian",
-      "title": "Global temperatures rise again as record-breaking El Niño wreaks havoc",
-      "url": "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific",
-      "publishedAt": "2026-12-30T19:50:05.000Z",
-      "author": "Jonathan Watts"
-    },
-    {
-      "id": "rss-0eb14ff42d125e8564c60bb1860",
-      "source": "CoinDesk",
-      "title": "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low",
-      "url": "https://www.coindesk.com/markets/2026/12/30/fomc-minutes-show-fed-going-full-hawk-nasdaq-sinks-to-session-low",
-      "publishedAt": "2026-12-30T19:32:04.000Z",
-      "author": "Stephen Alpher"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
