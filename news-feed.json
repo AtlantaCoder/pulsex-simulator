@@ -2,14 +2,45 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T07:19:03.992Z",
+  "fetchedAt": "2026-12-31T08:56:32.907Z",
   "items": [
     {
-      "id": "rss-1dd86c6a14166a85584098c228e",
+      "id": "rss-a027a361f3aacee06b8de590339",
+      "source": "Cointelegraph",
+      "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+      "url": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026",
+      "publishedAt": "2026-12-31T08:38:29.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
+    {
+      "id": "rss-e090f8673d33878a900d4a090db",
       "source": "BBC News",
-      "title": "New year ceasefire between Russia and Ukraine appears to hold",
-      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
-      "publishedAt": "2026-12-31T06:49:42.000Z"
+      "title": "Exhausted Cubans want lives to improve but question whether US strikes will help",
+      "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo",
+      "publishedAt": "2026-12-31T08:35:33.000Z"
+    },
+    {
+      "id": "rss-bf08aed1f563a7c72e05e2050cb",
+      "source": "BBC News",
+      "title": "Nigerian singer Seyi Vibez apologises to fans after concert no-show sparks deadly rampage",
+      "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko",
+      "publishedAt": "2026-12-31T08:27:19.000Z"
+    },
+    {
+      "id": "rss-34791c32d9a4e62d2ef4c577109",
+      "source": "The Block",
+      "title": "NSA issues follow-up notice flagging elliptic-curve algorithms for urgent post-quantum migration",
+      "url": "https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072",
+      "publishedAt": "2026-12-31T07:42:59.000Z",
+      "author": "Danny Park"
+    },
+    {
+      "id": "rss-174053a91486458f34de5ef262f",
+      "source": "CoinDesk",
+      "title": "U.S. agencies, led by NSA, call for urgent post-quantum upgrade as older encryption faces faster phase-out",
+      "url": "https://www.coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out",
+      "publishedAt": "2026-12-31T07:29:15.000Z",
+      "author": "Omkar Godbole"
     },
     {
       "id": "rss-0c56ae1d5d8020ba745f448387f",
@@ -25,21 +56,6 @@
       "title": "Here’s what happened in crypto today",
       "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
       "publishedAt": "2026-12-31T06:00:00.000Z",
-      "author": "Cointelegraph by Felix Ng"
-    },
-    {
-      "id": "rss-0b342f384ffa1e1f36b6f0d09e5",
-      "source": "BBC News",
-      "title": "Trump signs legislation to ban Chinese cars from US market",
-      "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o",
-      "publishedAt": "2026-12-31T05:26:06.000Z"
-    },
-    {
-      "id": "rss-90953ed41a21e2e812d930ea99d",
-      "source": "Cointelegraph",
-      "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
-      "url": "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning",
-      "publishedAt": "2026-12-31T05:09:07.000Z",
       "author": "Cointelegraph by Felix Ng"
     },
     {
@@ -65,22 +81,6 @@
       "url": "https://www.theblock.co/news/markets/2026-12-30-bitcoin-recovery-quantum-security-600-billion-stablecoin-market-cryptos-2027-outlook-455360",
       "publishedAt": "2026-12-30T22:31:02.000Z",
       "author": "Kyle Baird"
-    },
-    {
-      "id": "rss-400b543fb9db64bc1ec4bdfbb3d",
-      "source": "The Block",
-      "title": "‘All done behind the scenes’: Vitalik Buterin details Ethereum’s planned switch to quantum-safe wallets",
-      "url": "https://www.theblock.co/news/ecosystems/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details-ethereums-planned-switch-to-quantum-safe-wallets-458064",
-      "publishedAt": "2026-12-30T22:00:42.000Z",
-      "author": "Zack Abrams"
-    },
-    {
-      "id": "rss-fdf19f94aa5da933468f8c018ce",
-      "source": "CoinDesk",
-      "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
-      "url": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
-      "publishedAt": "2026-12-30T21:43:03.000Z",
-      "author": "Stephen Alpher"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
