@@ -2,8 +2,22 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T10:54:48.385Z",
+  "fetchedAt": "2026-12-31T11:50:43.285Z",
   "items": [
+    {
+      "id": "rss-1dd86c6a14166a85584098c228e",
+      "source": "BBC News",
+      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire appears to hold",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+      "publishedAt": "2026-12-31T11:25:36.000Z"
+    },
+    {
+      "id": "rss-bf08aed1f563a7c72e05e2050cb",
+      "source": "BBC News",
+      "title": "Nigerian singer surrenders to police after concert no-show sparks deadly rampage",
+      "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko",
+      "publishedAt": "2026-12-31T10:26:02.000Z"
+    },
     {
       "id": "rss-e1662f3e7cf8cc0f130283d6e21",
       "source": "Cointelegraph",
@@ -11,13 +25,6 @@
       "url": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return",
       "publishedAt": "2026-12-31T10:25:50.000Z",
       "author": "Cointelegraph by William Suberg"
-    },
-    {
-      "id": "rss-cb14bc5b3bb3cf8eeeb8230b90e",
-      "source": "BBC News",
-      "title": "UK woman trafficked to Epstein ranch, New Mexico investigation alleges",
-      "url": "https://www.bbc.co.uk/news/articles/c39ww88kpjpro",
-      "publishedAt": "2026-12-31T10:11:44.000Z"
     },
     {
       "id": "rss-4b5065ce4f5b17c57be06f335d2",
@@ -34,13 +41,6 @@
       "url": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026",
       "publishedAt": "2026-12-31T08:38:29.000Z",
       "author": "Cointelegraph by Zoltan Vardai"
-    },
-    {
-      "id": "rss-e090f8673d33878a900d4a090db",
-      "source": "BBC News",
-      "title": "Exhausted Cubans want lives to improve but question whether US strikes will help",
-      "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo",
-      "publishedAt": "2026-12-31T08:35:33.000Z"
     },
     {
       "id": "rss-34791c32d9a4e62d2ef4c577109",
