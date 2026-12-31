@@ -2,8 +2,24 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T19:50:28.437Z",
+  "fetchedAt": "2026-12-31T20:49:14.584Z",
   "items": [
+    {
+      "id": "rss-db11a3395ca398c95f80d1854ba",
+      "source": "The Guardian",
+      "title": "Trump says US working to get stranded Americans out of Cuba",
+      "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-americans-stranded",
+      "publishedAt": "2026-12-31T20:27:00.000Z",
+      "author": "Edward Helmore"
+    },
+    {
+      "id": "rss-b6951360ef9d3221d47eec5de87",
+      "source": "The Block",
+      "title": "Best and worst crypto stocks of 2026: Riot Platforms bucks trend as Coinbase, Strategy and more slide",
+      "url": "https://www.theblock.co/news/markets/2026-12-31-best-worst-crypto-stocks-2026-strategy-riot-coinbase-456332",
+      "publishedAt": "2026-12-31T19:31:02.000Z",
+      "author": "Jason Shubnell"
+    },
     {
       "id": "rss-f1439f29a133ccf29912e230f83",
       "source": "The Block",
@@ -19,14 +35,6 @@
       "url": "https://cointelegraph.com/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027",
       "publishedAt": "2026-12-31T18:00:00.000Z",
       "author": "Cointelegraph by Nate Kostar"
-    },
-    {
-      "id": "rss-e1839622d199daaa9d17307b78a",
-      "source": "The Block",
-      "title": "Sen. Blumenthal presses Polymarket CEO over suspicious bets ahead of US strikes on Cuba",
-      "url": "https://www.theblock.co/news/regulation/2026-12-31-sen-blumenthal-presses-polymarket-ceo-over-suspicious-bets-ahead-of-us-strikes-on-cuba-458102",
-      "publishedAt": "2026-12-31T17:41:02.000Z",
-      "author": "Sarah Wynn"
     },
     {
       "id": "rss-cce887c74b1914ed548555fefdb",
@@ -73,14 +81,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/31/cuban-american-congressman-cuba-government-trump",
       "publishedAt": "2026-12-31T11:00:49.000Z",
       "author": "Angélica Franganillo Diaz in Miami"
-    },
-    {
-      "id": "rss-0c56ae1d5d8020ba745f448387f",
-      "source": "The Guardian",
-      "title": "After 30 years, is the ANC’s domination of South African politics fading?",
-      "url": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
-      "publishedAt": "2026-12-31T06:00:44.000Z",
-      "author": "Rachel Savage in Johannesburg"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
