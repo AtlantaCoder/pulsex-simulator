@@ -2,8 +2,31 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T05:02:23.205Z",
+  "fetchedAt": "2026-12-31T05:59:07.905Z",
   "items": [
+    {
+      "id": "rss-0b342f384ffa1e1f36b6f0d09e5",
+      "source": "BBC News",
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o",
+      "publishedAt": "2026-12-31T05:26:06.000Z"
+    },
+    {
+      "id": "rss-90953ed41a21e2e812d930ea99d",
+      "source": "Cointelegraph",
+      "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
+      "url": "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning",
+      "publishedAt": "2026-12-31T05:09:07.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
+    {
+      "id": "rss-f6acf2916f3881585727b1e61cd",
+      "source": "The Guardian",
+      "title": "Tens of thousands of minority Arabs flee Niger ahead of mass expulsion order",
+      "url": "https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order",
+      "publishedAt": "2026-12-31T05:00:42.000Z",
+      "author": "Eromo Egbejule West African correspondent"
+    },
     {
       "id": "rss-153bc0e9cf77dc8face572c54af",
       "source": "The Guardian",
@@ -36,21 +59,6 @@
       "author": "Cointelegraph by Felix Ng"
     },
     {
-      "id": "rss-82e5e7c6137a58130c3020dddec",
-      "source": "BBC News",
-      "title": "Bishop says more than 30 Christians beheaded in Mozambique",
-      "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o",
-      "publishedAt": "2026-12-31T01:16:09.000Z"
-    },
-    {
-      "id": "rss-9c7eec6cb8f5764dbd5382f15a5",
-      "source": "Cointelegraph",
-      "title": "US agencies name cryptographic algorithms at risk from AI advances",
-      "url": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances",
-      "publishedAt": "2026-12-30T23:26:58.000Z",
-      "author": "Cointelegraph by Felix Ng"
-    },
-    {
       "id": "rss-aee2d0dec1f838fda9c7659a857",
       "source": "The Block",
       "title": "Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market",
@@ -73,14 +81,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
       "publishedAt": "2026-12-30T21:43:03.000Z",
       "author": "Stephen Alpher"
-    },
-    {
-      "id": "rss-1012cce71ed3889a0db6e4aa05f",
-      "source": "The Guardian",
-      "title": "Cuba’s foreign minister criticizes Trump’s ‘Shield of Americas’ meeting as ‘buying complicity’",
-      "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
-      "publishedAt": "2026-12-30T20:25:54.000Z",
-      "author": "Léonie Chao-Fong (now); Maya Yang, Taz Ali and Emily Mackay (earlier)"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
