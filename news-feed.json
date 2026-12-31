@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T02:05:17.545Z",
+  "fetchedAt": "2026-12-31T02:58:14.892Z",
   "items": [
+    {
+      "id": "rss-5c2e06aa0b8028478dea4276fcc",
+      "source": "BBC News",
+      "title": "California's Rose Parade postponed for first time ever over relentless storm",
+      "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo",
+      "publishedAt": "2026-12-31T02:19:56.000Z"
+    },
+    {
+      "id": "rss-a767110faba03ed2f04a7b49ae4",
+      "source": "Cointelegraph",
+      "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
+      "url": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated",
+      "publishedAt": "2026-12-31T02:14:05.000Z",
+      "author": "Cointelegraph by Felix Ng"
+    },
     {
       "id": "rss-82e5e7c6137a58130c3020dddec",
       "source": "BBC News",
@@ -28,14 +43,6 @@
       "author": "Kyle Baird"
     },
     {
-      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-      "publishedAt": "2026-12-30T22:19:54.000Z",
-      "author": "Cointelegraph by Ana Paula Pereira"
-    },
-    {
       "id": "rss-400b543fb9db64bc1ec4bdfbb3d",
       "source": "The Block",
       "title": "‘All done behind the scenes’: Vitalik Buterin details Ethereum’s planned switch to quantum-safe wallets",
@@ -50,13 +57,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
       "publishedAt": "2026-12-30T21:43:03.000Z",
       "author": "Stephen Alpher"
-    },
-    {
-      "id": "rss-1dd86c6a14166a85584098c228e",
-      "source": "BBC News",
-      "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
-      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
-      "publishedAt": "2026-12-30T21:03:27.000Z"
     },
     {
       "id": "rss-1012cce71ed3889a0db6e4aa05f",
