@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T14:58:26.535Z",
+  "fetchedAt": "2026-12-31T15:55:16.237Z",
   "items": [
+    {
+      "id": "rss-ee18a50568d9f9f221f6c14e20f",
+      "source": "CoinDesk",
+      "title": "Crypto's center of gravity moves to New York",
+      "url": "https://www.coindesk.com/tokenization/2026/12/30/crypto-s-center-of-gravity-moves-to-new-york",
+      "publishedAt": "2026-12-31T15:00:00.000Z",
+      "author": "Krisztian Sandor"
+    },
     {
       "id": "rss-e43da5fecf267acdbdf2d23f2ab",
       "source": "The Block",
@@ -73,14 +81,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
       "publishedAt": "2026-12-31T06:00:44.000Z",
       "author": "Rachel Savage in Johannesburg"
-    },
-    {
-      "id": "rss-69d825029a45919faeb9214d3db",
-      "source": "CoinDesk",
-      "title": "Bitcoin jumps above $51,000, and ZEC and DASH steal the show",
-      "url": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show",
-      "publishedAt": "2026-12-31T04:39:51.000Z",
-      "author": "Omkar Godbole"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
