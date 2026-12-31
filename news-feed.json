@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-30T23:44:17.868Z",
+  "fetchedAt": "2026-12-31T02:05:17.545Z",
   "items": [
+    {
+      "id": "rss-82e5e7c6137a58130c3020dddec",
+      "source": "BBC News",
+      "title": "Bishop says more than 30 Christians beheaded in Mozambique",
+      "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o",
+      "publishedAt": "2026-12-31T01:16:09.000Z"
+    },
     {
       "id": "rss-9c7eec6cb8f5764dbd5382f15a5",
       "source": "Cointelegraph",
@@ -74,13 +81,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/30/fomc-minutes-show-fed-going-full-hawk-nasdaq-sinks-to-session-low",
       "publishedAt": "2026-12-30T19:32:04.000Z",
       "author": "Stephen Alpher"
-    },
-    {
-      "id": "rss-5c2e06aa0b8028478dea4276fcc",
-      "source": "BBC News",
-      "title": "California reels from another winter storm as New Year's parade faces uncertainty",
-      "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo",
-      "publishedAt": "2026-12-30T18:09:22.000Z"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
