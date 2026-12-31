@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T21:44:53.066Z",
+  "fetchedAt": "2026-12-31T22:46:20.953Z",
   "items": [
+    {
+      "id": "rss-9e9be818a8b6cf95cf9205b98a2",
+      "source": "The Block",
+      "title": "Crypto VC funding fell 40% in 2026, with fewer but larger deals",
+      "url": "https://www.theblock.co/news/deals/2026-12-31-crypto-vc-funding-fell-40-in-2026-with-fewer-but-larger-deals-458118",
+      "publishedAt": "2026-12-31T22:32:13.000Z",
+      "author": "Yogita Khatri"
+    },
+    {
+      "id": "rss-437c0d815aa8e4091087678b7cf",
+      "source": "BBC News",
+      "title": "Trump says US working to get stranded Americans out of Cuba",
+      "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
+      "publishedAt": "2026-12-31T21:46:27.000Z"
+    },
     {
       "id": "rss-1690e373ecd11bc1b9c18a098f3",
       "source": "BBC News",
@@ -28,14 +43,6 @@
       "author": "Jason Shubnell"
     },
     {
-      "id": "rss-f1439f29a133ccf29912e230f83",
-      "source": "The Block",
-      "title": "CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments",
-      "url": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106",
-      "publishedAt": "2026-12-31T19:01:38.000Z",
-      "author": "Yogita Khatri"
-    },
-    {
       "id": "rss-2b693afa9ec5a9829ac636d051d",
       "source": "Cointelegraph",
       "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
@@ -50,13 +57,6 @@
       "url": "https://cointelegraph.com/markets/bitcoin-battles-50k-us-stocks-fall-last-2026-trading-session",
       "publishedAt": "2026-12-31T17:32:01.000Z",
       "author": "Cointelegraph by William Suberg"
-    },
-    {
-      "id": "rss-41d0302aeecb98f6e1c7adc8753",
-      "source": "BBC News",
-      "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
-      "url": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go",
-      "publishedAt": "2026-12-31T17:09:13.000Z"
     },
     {
       "id": "rss-5a17e9558e75049e680cbd3f125",
