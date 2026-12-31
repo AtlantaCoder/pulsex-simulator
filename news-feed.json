@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T17:51:53.221Z",
+  "fetchedAt": "2026-12-31T18:54:08.126Z",
   "items": [
+    {
+      "id": "rss-2b693afa9ec5a9829ac636d051d",
+      "source": "Cointelegraph",
+      "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
+      "url": "https://cointelegraph.com/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027",
+      "publishedAt": "2026-12-31T18:00:00.000Z",
+      "author": "Cointelegraph by Nate Kostar"
+    },
     {
       "id": "rss-e1839622d199daaa9d17307b78a",
       "source": "The Block",
@@ -21,20 +29,19 @@
       "author": "Cointelegraph by William Suberg"
     },
     {
+      "id": "rss-41d0302aeecb98f6e1c7adc8753",
+      "source": "BBC News",
+      "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+      "url": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go",
+      "publishedAt": "2026-12-31T17:09:13.000Z"
+    },
+    {
       "id": "rss-0d0c419868cc8760c52b9732efe",
       "source": "The Block",
       "title": "Ethereum Fell From 80% of RWA Volume to 14%. Here’s Who Took It",
       "url": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-31-ethereum-fell-from-80-of-rwa-volume-to-14-457979",
       "publishedAt": "2026-12-31T17:00:00.000Z",
       "author": "Ian Devendorf"
-    },
-    {
-      "id": "rss-ef99d12244bef81a071352c70e6",
-      "source": "Cointelegraph",
-      "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
-      "url": "https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk",
-      "publishedAt": "2026-12-31T16:59:29.000Z",
-      "author": "Cointelegraph by Nate Kostar"
     },
     {
       "id": "rss-5a17e9558e75049e680cbd3f125",
@@ -58,13 +65,6 @@
       "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
       "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko",
       "publishedAt": "2026-12-31T12:33:17.000Z"
-    },
-    {
-      "id": "rss-1dd86c6a14166a85584098c228e",
-      "source": "BBC News",
-      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire appears to hold",
-      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
-      "publishedAt": "2026-12-31T11:25:36.000Z"
     },
     {
       "id": "rss-b50bd28b1dbfd7766432dc43ef3",
