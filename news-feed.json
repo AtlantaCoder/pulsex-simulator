@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T17:43:07.011Z",
+  "fetchedAt": "2027-01-01T18:55:45.300Z",
   "items": [
+    {
+      "id": "rss-1e7a7affb3d7aff404942385fb4",
+      "source": "BBC News",
+      "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+      "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo",
+      "publishedAt": "2027-01-01T18:18:02.000Z"
+    },
+    {
+      "id": "rss-44e8217147962aa61d2c98646d6",
+      "source": "The Block",
+      "title": "New year, new Congress poised to crash crypto’s party as Warren, Waters and Brown take charge",
+      "url": "https://www.theblock.co/news/regulation/2027-01-01-new-year-new-congress-crash-cryptos-party-warren-waters-brown-take-charge-455986",
+      "publishedAt": "2027-01-01T18:01:02.000Z",
+      "author": "Sarah Wynn"
+    },
     {
       "id": "rss-fdd1b0a3f161bce0ba11e74ea7b",
       "source": "Cointelegraph",
@@ -11,6 +26,13 @@
       "url": "https://cointelegraph.com/magazine/where-cryptos-biggest-predictions-went-wrong-2026",
       "publishedAt": "2027-01-01T17:13:39.000Z",
       "author": "Cointelegraph by Isabelle Castro"
+    },
+    {
+      "id": "rss-cbb618f0b27779e468cad153430",
+      "source": "BBC News",
+      "title": "Inside Havana shipyard targeted by US strikes",
+      "url": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko",
+      "publishedAt": "2027-01-01T17:12:38.000Z"
     },
     {
       "id": "rss-154e07db76b47917a35359dd693",
@@ -45,13 +67,6 @@
       "author": "Omkar Godbole"
     },
     {
-      "id": "rss-6b32ce8082fd0404ecdc3ccabbb",
-      "source": "BBC News",
-      "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
-      "url": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o",
-      "publishedAt": "2027-01-01T15:21:46.000Z"
-    },
-    {
       "id": "rss-6df46f963e3e01a0d2295267051",
       "source": "The Block",
       "title": "Prediction market mania: Where do they go from here?",
@@ -66,21 +81,6 @@
       "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
       "publishedAt": "2027-01-01T14:59:02.000Z",
       "author": "Ben Quinn Political correspondent"
-    },
-    {
-      "id": "rss-64dc0281a905535526542f39fd2",
-      "source": "BBC News",
-      "title": "News of Kashmir avalanche did not reach outside world for days, locals tell BBC",
-      "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o",
-      "publishedAt": "2027-01-01T13:10:09.000Z"
-    },
-    {
-      "id": "rss-9e9be818a8b6cf95cf9205b98a2",
-      "source": "The Block",
-      "title": "Crypto VC funding fell 40% in 2026, with fewer but larger deals",
-      "url": "https://www.theblock.co/news/deals/2026-12-31-crypto-vc-funding-fell-40-in-2026-with-fewer-but-larger-deals-458118",
-      "publishedAt": "2026-12-31T22:32:13.000Z",
-      "author": "Yogita Khatri"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
