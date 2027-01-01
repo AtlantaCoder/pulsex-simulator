@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T16:53:35.189Z",
+  "fetchedAt": "2027-01-01T17:43:07.011Z",
   "items": [
+    {
+      "id": "rss-fdd1b0a3f161bce0ba11e74ea7b",
+      "source": "Cointelegraph",
+      "title": "Where crypto’s biggest predictions went wrong in 2026",
+      "url": "https://cointelegraph.com/magazine/where-cryptos-biggest-predictions-went-wrong-2026",
+      "publishedAt": "2027-01-01T17:13:39.000Z",
+      "author": "Cointelegraph by Isabelle Castro"
+    },
     {
       "id": "rss-154e07db76b47917a35359dd693",
       "source": "Cointelegraph",
@@ -58,14 +66,6 @@
       "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
       "publishedAt": "2027-01-01T14:59:02.000Z",
       "author": "Ben Quinn Political correspondent"
-    },
-    {
-      "id": "rss-4230f9b899484c7afd86fb90180",
-      "source": "Cointelegraph",
-      "title": "US Bitcoin ETFs post first annual net outflows as investors pull $7.3B",
-      "url": "https://cointelegraph.com/news/bitcoin-etfs-2026-first-year-net-sales",
-      "publishedAt": "2027-01-01T13:33:03.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
     },
     {
       "id": "rss-64dc0281a905535526542f39fd2",
