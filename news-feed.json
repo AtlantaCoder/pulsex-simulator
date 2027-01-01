@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T20:47:48.254Z",
+  "fetchedAt": "2027-01-01T22:44:15.280Z",
   "items": [
+    {
+      "id": "rss-c26402777e492e1806997417742",
+      "source": "The Block",
+      "title": "How crypto VC changed in 2026 and how liquid funds traded in a bear market",
+      "url": "https://www.theblock.co/news/deals/2027-01-01-how-crypto-vc-changed-in-2026-and-how-liquid-funds-traded-in-a-bear-market-458126",
+      "publishedAt": "2027-01-01T20:04:02.000Z",
+      "author": "Yogita Khatri"
+    },
     {
       "id": "rss-a0fea6cd8a82919135db055b32c",
       "source": "BBC News",
@@ -65,14 +73,6 @@
       "url": "https://www.coindesk.com/opinion/2027/01/01/10-outrageous-forecasts-for-2027",
       "publishedAt": "2027-01-01T15:46:53.000Z",
       "author": "Omkar Godbole"
-    },
-    {
-      "id": "rss-6df46f963e3e01a0d2295267051",
-      "source": "The Block",
-      "title": "Prediction market mania: Where do they go from here?",
-      "url": "https://www.theblock.co/news/regulation/2027-01-01-prediction-market-mania-where-do-they-go-from-here-455911",
-      "publishedAt": "2027-01-01T15:01:02.000Z",
-      "author": "Brian Danga"
     },
     {
       "id": "rss-728b0dac1cbb6dff88899628fa3",
