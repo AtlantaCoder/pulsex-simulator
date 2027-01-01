@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T11:50:02.907Z",
+  "fetchedAt": "2027-01-01T13:00:11.199Z",
   "items": [
+    {
+      "id": "rss-e6a31e71ea223062bce102ef9cd",
+      "source": "Cointelegraph",
+      "title": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
+      "url": "https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks",
+      "publishedAt": "2027-01-01T12:20:41.000Z",
+      "author": "Cointelegraph by William Suberg"
+    },
+    {
+      "id": "rss-27aca0f0af3e6e5e8ce6211ef81",
+      "source": "BBC News",
+      "title": "In pictures: World rings in new year with spectacular celebrations",
+      "url": "https://www.bbc.co.uk/news/articles/crgjj845g0ewo",
+      "publishedAt": "2027-01-01T11:47:07.000Z"
+    },
     {
       "id": "rss-8a022b2b4562acfce3ce88ed6d3",
       "source": "Cointelegraph",
@@ -28,13 +43,6 @@
       "author": "Rachel Savage"
     },
     {
-      "id": "rss-437c0d815aa8e4091087678b7cf",
-      "source": "BBC News",
-      "title": "Trump says US working to get stranded Americans out of Cuba",
-      "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
-      "publishedAt": "2027-01-01T07:43:07.000Z"
-    },
-    {
       "id": "rss-73a643542dcc34823e5a8d096c4",
       "source": "The Guardian",
       "title": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
@@ -57,14 +65,6 @@
       "url": "https://www.theblock.co/news/markets/2026-12-31-best-worst-crypto-stocks-2026-strategy-riot-coinbase-456332",
       "publishedAt": "2026-12-31T19:31:02.000Z",
       "author": "Jason Shubnell"
-    },
-    {
-      "id": "rss-2b693afa9ec5a9829ac636d051d",
-      "source": "Cointelegraph",
-      "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
-      "url": "https://cointelegraph.com/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027",
-      "publishedAt": "2026-12-31T18:00:00.000Z",
-      "author": "Cointelegraph by Nate Kostar"
     },
     {
       "id": "rss-5a17e9558e75049e680cbd3f125",
