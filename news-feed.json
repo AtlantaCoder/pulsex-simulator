@@ -2,21 +2,21 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T04:00:17.142Z",
+  "fetchedAt": "2027-01-01T05:06:42.793Z",
   "items": [
+    {
+      "id": "rss-0b90def6ad3bec2a0ee4ee33bde",
+      "source": "BBC News",
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o",
+      "publishedAt": "2027-01-01T04:10:27.000Z"
+    },
     {
       "id": "rss-2fc4cc8015f5e7fd4ddc97ea97e",
       "source": "BBC News",
       "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
       "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o",
       "publishedAt": "2027-01-01T02:52:11.000Z"
-    },
-    {
-      "id": "rss-ece54b1f17fb9f5a547423f0a44",
-      "source": "BBC News",
-      "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
-      "url": "https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo",
-      "publishedAt": "2027-01-01T01:08:55.000Z"
     },
     {
       "id": "rss-73a643542dcc34823e5a8d096c4",
