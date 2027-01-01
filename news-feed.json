@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T22:44:15.280Z",
+  "fetchedAt": "2027-01-01T23:42:12.834Z",
   "items": [
+    {
+      "id": "rss-737d5f769ac4464d9a9356ffca3",
+      "source": "The Block",
+      "title": "South Korea’s landmark crypto bill stuck in limbo over two major sticking points",
+      "url": "https://www.theblock.co/news/regulation/2027-01-01-south-koreas-landmark-crypto-bill-stuck-in-limbo-456105",
+      "publishedAt": "2027-01-01T23:01:02.000Z",
+      "author": "Danny Park"
+    },
     {
       "id": "rss-c26402777e492e1806997417742",
       "source": "The Block",
@@ -25,14 +33,6 @@
       "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
       "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo",
       "publishedAt": "2027-01-01T18:18:02.000Z"
-    },
-    {
-      "id": "rss-44e8217147962aa61d2c98646d6",
-      "source": "The Block",
-      "title": "New year, new Congress poised to crash crypto’s party as Warren, Waters and Brown take charge",
-      "url": "https://www.theblock.co/news/regulation/2027-01-01-new-year-new-congress-crash-cryptos-party-warren-waters-brown-take-charge-455986",
-      "publishedAt": "2027-01-01T18:01:02.000Z",
-      "author": "Sarah Wynn"
     },
     {
       "id": "rss-fdd1b0a3f161bce0ba11e74ea7b",
