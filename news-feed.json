@@ -2,7 +2,7 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T19:51:27.518Z",
+  "fetchedAt": "2027-01-01T20:47:48.254Z",
   "items": [
     {
       "id": "rss-a0fea6cd8a82919135db055b32c",
@@ -83,6 +83,13 @@
       "author": "Ben Quinn Political correspondent"
     },
     {
+      "id": "rss-793898a3a342e296c8b5b6db5d8",
+      "source": "Indian Express",
+      "title": "Hyderabad customer tips Rs 1.54 lakh, Gurugram user places Rs 3.86 lakh Blinkit order",
+      "url": "https://indianexpress.com/article/trending/trending-in-india/hyderabad-customer-tips-rs-1-54-lakh-gurugram-user-places-rs-3-86-lakh-blinkit-order-11029145/",
+      "publishedAt": "2027-01-01T06:57:17.000Z"
+    },
+    {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
       "source": "Indian Express",
       "title": "AI chatbot tells child to call police after mother asks him to eat kimchi in South Korea",
@@ -95,13 +102,6 @@
       "title": "The latest AI news we announced in December 2026",
       "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "publishedAt": "2026-12-29T15:00:00.000Z"
-    },
-    {
-      "id": "rss-9f7a1188ca765004190d266b901",
-      "source": "Indian Express",
-      "title": "Chennai VC questions start-up founders taking holiday break, sparks debate on work-life balance",
-      "url": "https://indianexpress.com/article/trending/trending-in-india/chennai-vc-questions-start-up-founders-taking-holiday-break-sparks-debate-on-work-life-balance-11024213/",
-      "publishedAt": "2026-12-29T12:28:57.000Z"
     },
     {
       "id": "public-holiday-culture-20261225",
