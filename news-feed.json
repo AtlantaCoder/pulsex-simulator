@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T10:54:16.537Z",
+  "fetchedAt": "2027-01-01T11:50:02.907Z",
   "items": [
+    {
+      "id": "rss-8a022b2b4562acfce3ce88ed6d3",
+      "source": "Cointelegraph",
+      "title": "Relay halts services as 2027 kicks off with suspected $11M exploit",
+      "url": "https://cointelegraph.com/news/relay-protocol-halts-services-zachxbt-11m-exploit",
+      "publishedAt": "2027-01-01T11:43:13.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
+    {
+      "id": "rss-47c27d03f6a93aec31af843d1d5",
+      "source": "BBC News",
+      "title": "Israeli strikes kill 13 Palestinians in Gaza, rescuers say",
+      "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o",
+      "publishedAt": "2027-01-01T11:03:29.000Z"
+    },
     {
       "id": "rss-beaba04dc74f66bc12a0a2b1c24",
       "source": "The Guardian",
@@ -18,13 +33,6 @@
       "title": "Trump says US working to get stranded Americans out of Cuba",
       "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
       "publishedAt": "2027-01-01T07:43:07.000Z"
-    },
-    {
-      "id": "rss-4f8c7d5e471da89ae7e81d8c285",
-      "source": "BBC News",
-      "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
-      "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o",
-      "publishedAt": "2027-01-01T06:13:43.000Z"
     },
     {
       "id": "rss-73a643542dcc34823e5a8d096c4",
@@ -57,14 +65,6 @@
       "url": "https://cointelegraph.com/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027",
       "publishedAt": "2026-12-31T18:00:00.000Z",
       "author": "Cointelegraph by Nate Kostar"
-    },
-    {
-      "id": "rss-cce887c74b1914ed548555fefdb",
-      "source": "Cointelegraph",
-      "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
-      "url": "https://cointelegraph.com/markets/bitcoin-battles-50k-us-stocks-fall-last-2026-trading-session",
-      "publishedAt": "2026-12-31T17:32:01.000Z",
-      "author": "Cointelegraph by William Suberg"
     },
     {
       "id": "rss-5a17e9558e75049e680cbd3f125",
