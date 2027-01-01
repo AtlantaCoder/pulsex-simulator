@@ -2,8 +2,32 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T15:55:01.895Z",
+  "fetchedAt": "2027-01-01T16:53:35.189Z",
   "items": [
+    {
+      "id": "rss-154e07db76b47917a35359dd693",
+      "source": "Cointelegraph",
+      "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
+      "url": "https://cointelegraph.com/magazine/bitcoin-mining-difficulty-posts-first-annual-decline-ai-reshapes-industry",
+      "publishedAt": "2027-01-01T16:14:13.000Z",
+      "author": "Cointelegraph by Jona Jaupi"
+    },
+    {
+      "id": "rss-3e8c69691fdec3b956ec099ab83",
+      "source": "CoinDesk",
+      "title": "If Senate Banking Committee returns to crypto gatekeeping, here's who the industry faces",
+      "url": "https://www.coindesk.com/policy/2027/01/01/if-senate-banking-committee-returns-to-crypto-gatekeeping-here-s-who-the-industry-faces",
+      "publishedAt": "2027-01-01T16:13:16.000Z",
+      "author": "Jesse Hamilton"
+    },
+    {
+      "id": "rss-beaba04dc74f66bc12a0a2b1c24",
+      "source": "The Guardian",
+      "title": "DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups",
+      "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+      "publishedAt": "2027-01-01T15:49:49.000Z",
+      "author": "Rachel Savage"
+    },
     {
       "id": "rss-5745f1edffd5a3258207ab33627",
       "source": "CoinDesk",
@@ -44,22 +68,6 @@
       "author": "Cointelegraph by Zoltan Vardai"
     },
     {
-      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-      "publishedAt": "2027-01-01T13:31:03.000Z",
-      "author": "Cointelegraph by Yohan Yun"
-    },
-    {
-      "id": "rss-9576220633386ae287b3e9177da",
-      "source": "The Guardian",
-      "title": "Raúl Castro expresses confidence that Cubans can ‘overcome all obstacles’",
-      "url": "https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles",
-      "publishedAt": "2027-01-01T13:24:26.000Z",
-      "author": "Rory Carroll"
-    },
-    {
       "id": "rss-64dc0281a905535526542f39fd2",
       "source": "BBC News",
       "title": "News of Kashmir avalanche did not reach outside world for days, locals tell BBC",
@@ -73,14 +81,6 @@
       "url": "https://www.theblock.co/news/deals/2026-12-31-crypto-vc-funding-fell-40-in-2026-with-fewer-but-larger-deals-458118",
       "publishedAt": "2026-12-31T22:32:13.000Z",
       "author": "Yogita Khatri"
-    },
-    {
-      "id": "rss-5a17e9558e75049e680cbd3f125",
-      "source": "CoinDesk",
-      "title": "Crypto for Advisors: Crypto is about to get boring, and that's a good thing",
-      "url": "https://www.coindesk.com/coindesk-indices/2026/12/31/crypto-for-advisors-crypto-is-about-to-get-boring-and-that-s-a-good-thing",
-      "publishedAt": "2026-12-31T16:02:11.000Z",
-      "author": "DJ Windle"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
