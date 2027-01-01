@@ -2,8 +2,39 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T14:00:37.270Z",
+  "fetchedAt": "2027-01-01T15:55:01.895Z",
   "items": [
+    {
+      "id": "rss-5745f1edffd5a3258207ab33627",
+      "source": "CoinDesk",
+      "title": "10 outrageous forecasts for 2027",
+      "url": "https://www.coindesk.com/opinion/2027/01/01/10-outrageous-forecasts-for-2027",
+      "publishedAt": "2027-01-01T15:46:53.000Z",
+      "author": "Omkar Godbole"
+    },
+    {
+      "id": "rss-6b32ce8082fd0404ecdc3ccabbb",
+      "source": "BBC News",
+      "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
+      "url": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o",
+      "publishedAt": "2027-01-01T15:21:46.000Z"
+    },
+    {
+      "id": "rss-6df46f963e3e01a0d2295267051",
+      "source": "The Block",
+      "title": "Prediction market mania: Where do they go from here?",
+      "url": "https://www.theblock.co/news/regulation/2027-01-01-prediction-market-mania-where-do-they-go-from-here-455911",
+      "publishedAt": "2027-01-01T15:01:02.000Z",
+      "author": "Brian Danga"
+    },
+    {
+      "id": "rss-728b0dac1cbb6dff88899628fa3",
+      "source": "The Guardian",
+      "title": "London offers ‘message of togetherness’ as world welcomes in new year",
+      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
+      "publishedAt": "2027-01-01T14:59:02.000Z",
+      "author": "Ben Quinn Political correspondent"
+    },
     {
       "id": "rss-4230f9b899484c7afd86fb90180",
       "source": "Cointelegraph",
@@ -36,21 +67,6 @@
       "publishedAt": "2027-01-01T13:10:09.000Z"
     },
     {
-      "id": "rss-27aca0f0af3e6e5e8ce6211ef81",
-      "source": "BBC News",
-      "title": "In pictures: World rings in new year with spectacular celebrations",
-      "url": "https://www.bbc.co.uk/news/articles/crgjj845g0ewo",
-      "publishedAt": "2027-01-01T11:47:07.000Z"
-    },
-    {
-      "id": "rss-beaba04dc74f66bc12a0a2b1c24",
-      "source": "The Guardian",
-      "title": "DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups",
-      "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
-      "publishedAt": "2027-01-01T10:45:20.000Z",
-      "author": "Rachel Savage"
-    },
-    {
       "id": "rss-9e9be818a8b6cf95cf9205b98a2",
       "source": "The Block",
       "title": "Crypto VC funding fell 40% in 2026, with fewer but larger deals",
@@ -59,28 +75,12 @@
       "author": "Yogita Khatri"
     },
     {
-      "id": "rss-b6951360ef9d3221d47eec5de87",
-      "source": "The Block",
-      "title": "Best and worst crypto stocks of 2026: Riot Platforms bucks trend as Coinbase, Strategy and more slide",
-      "url": "https://www.theblock.co/news/markets/2026-12-31-best-worst-crypto-stocks-2026-strategy-riot-coinbase-456332",
-      "publishedAt": "2026-12-31T19:31:02.000Z",
-      "author": "Jason Shubnell"
-    },
-    {
       "id": "rss-5a17e9558e75049e680cbd3f125",
       "source": "CoinDesk",
       "title": "Crypto for Advisors: Crypto is about to get boring, and that's a good thing",
       "url": "https://www.coindesk.com/coindesk-indices/2026/12/31/crypto-for-advisors-crypto-is-about-to-get-boring-and-that-s-a-good-thing",
       "publishedAt": "2026-12-31T16:02:11.000Z",
       "author": "DJ Windle"
-    },
-    {
-      "id": "rss-ee18a50568d9f9f221f6c14e20f",
-      "source": "CoinDesk",
-      "title": "Crypto's center of gravity moves to New York",
-      "url": "https://www.coindesk.com/tokenization/2026/12/30/crypto-s-center-of-gravity-moves-to-new-york",
-      "publishedAt": "2026-12-31T15:00:00.000Z",
-      "author": "Krisztian Sandor"
     },
     {
       "id": "rss-c632280ccd7812f7a9b98c92a60",
