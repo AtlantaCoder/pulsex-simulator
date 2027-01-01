@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T18:55:45.300Z",
+  "fetchedAt": "2027-01-01T19:51:27.518Z",
   "items": [
+    {
+      "id": "rss-a0fea6cd8a82919135db055b32c",
+      "source": "BBC News",
+      "title": "Staff temporarily pulled out of UK embassy in Iran, says Foreign Office",
+      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o",
+      "publishedAt": "2027-01-01T19:10:11.000Z"
+    },
     {
       "id": "rss-1e7a7affb3d7aff404942385fb4",
       "source": "BBC News",
@@ -26,13 +33,6 @@
       "url": "https://cointelegraph.com/magazine/where-cryptos-biggest-predictions-went-wrong-2026",
       "publishedAt": "2027-01-01T17:13:39.000Z",
       "author": "Cointelegraph by Isabelle Castro"
-    },
-    {
-      "id": "rss-cbb618f0b27779e468cad153430",
-      "source": "BBC News",
-      "title": "Inside Havana shipyard targeted by US strikes",
-      "url": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko",
-      "publishedAt": "2027-01-01T17:12:38.000Z"
     },
     {
       "id": "rss-154e07db76b47917a35359dd693",
