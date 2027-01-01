@@ -2,21 +2,21 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T05:06:42.793Z",
+  "fetchedAt": "2027-01-01T08:57:04.835Z",
   "items": [
     {
-      "id": "rss-0b90def6ad3bec2a0ee4ee33bde",
+      "id": "rss-437c0d815aa8e4091087678b7cf",
       "source": "BBC News",
-      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
-      "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o",
-      "publishedAt": "2027-01-01T04:10:27.000Z"
+      "title": "Trump says US working to get stranded Americans out of Cuba",
+      "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
+      "publishedAt": "2027-01-01T07:43:07.000Z"
     },
     {
-      "id": "rss-2fc4cc8015f5e7fd4ddc97ea97e",
+      "id": "rss-4f8c7d5e471da89ae7e81d8c285",
       "source": "BBC News",
-      "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
-      "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o",
-      "publishedAt": "2027-01-01T02:52:11.000Z"
+      "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+      "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o",
+      "publishedAt": "2027-01-01T06:13:43.000Z"
     },
     {
       "id": "rss-73a643542dcc34823e5a8d096c4",
