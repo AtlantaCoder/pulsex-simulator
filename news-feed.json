@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T08:57:04.835Z",
+  "fetchedAt": "2027-01-01T10:54:16.537Z",
   "items": [
+    {
+      "id": "rss-beaba04dc74f66bc12a0a2b1c24",
+      "source": "The Guardian",
+      "title": "DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups",
+      "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+      "publishedAt": "2027-01-01T10:45:20.000Z",
+      "author": "Rachel Savage"
+    },
     {
       "id": "rss-437c0d815aa8e4091087678b7cf",
       "source": "BBC News",
@@ -25,14 +33,6 @@
       "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
       "publishedAt": "2027-01-01T01:02:27.000Z",
       "author": "Associated Press"
-    },
-    {
-      "id": "rss-cde9b5936807d66550939e34ef9",
-      "source": "The Guardian",
-      "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
-      "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
-      "publishedAt": "2026-12-31T23:20:27.000Z",
-      "author": "Reuters"
     },
     {
       "id": "rss-9e9be818a8b6cf95cf9205b98a2",
