@@ -2,15 +2,38 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T13:00:11.199Z",
+  "fetchedAt": "2027-01-01T14:00:37.270Z",
   "items": [
     {
-      "id": "rss-e6a31e71ea223062bce102ef9cd",
+      "id": "rss-4230f9b899484c7afd86fb90180",
       "source": "Cointelegraph",
-      "title": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
-      "url": "https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks",
-      "publishedAt": "2027-01-01T12:20:41.000Z",
-      "author": "Cointelegraph by William Suberg"
+      "title": "US Bitcoin ETFs post first annual net outflows as investors pull $7.3B",
+      "url": "https://cointelegraph.com/news/bitcoin-etfs-2026-first-year-net-sales",
+      "publishedAt": "2027-01-01T13:33:03.000Z",
+      "author": "Cointelegraph by Zoltan Vardai"
+    },
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2027-01-01T13:31:03.000Z",
+      "author": "Cointelegraph by Yohan Yun"
+    },
+    {
+      "id": "rss-9576220633386ae287b3e9177da",
+      "source": "The Guardian",
+      "title": "Raúl Castro expresses confidence that Cubans can ‘overcome all obstacles’",
+      "url": "https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles",
+      "publishedAt": "2027-01-01T13:24:26.000Z",
+      "author": "Rory Carroll"
+    },
+    {
+      "id": "rss-64dc0281a905535526542f39fd2",
+      "source": "BBC News",
+      "title": "News of Kashmir avalanche did not reach outside world for days, locals tell BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o",
+      "publishedAt": "2027-01-01T13:10:09.000Z"
     },
     {
       "id": "rss-27aca0f0af3e6e5e8ce6211ef81",
@@ -20,35 +43,12 @@
       "publishedAt": "2027-01-01T11:47:07.000Z"
     },
     {
-      "id": "rss-8a022b2b4562acfce3ce88ed6d3",
-      "source": "Cointelegraph",
-      "title": "Relay halts services as 2027 kicks off with suspected $11M exploit",
-      "url": "https://cointelegraph.com/news/relay-protocol-halts-services-zachxbt-11m-exploit",
-      "publishedAt": "2027-01-01T11:43:13.000Z",
-      "author": "Cointelegraph by Zoltan Vardai"
-    },
-    {
-      "id": "rss-47c27d03f6a93aec31af843d1d5",
-      "source": "BBC News",
-      "title": "Israeli strikes kill 13 Palestinians in Gaza, rescuers say",
-      "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o",
-      "publishedAt": "2027-01-01T11:03:29.000Z"
-    },
-    {
       "id": "rss-beaba04dc74f66bc12a0a2b1c24",
       "source": "The Guardian",
       "title": "DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups",
       "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
       "publishedAt": "2027-01-01T10:45:20.000Z",
       "author": "Rachel Savage"
-    },
-    {
-      "id": "rss-73a643542dcc34823e5a8d096c4",
-      "source": "The Guardian",
-      "title": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
-      "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
-      "publishedAt": "2027-01-01T01:02:27.000Z",
-      "author": "Associated Press"
     },
     {
       "id": "rss-9e9be818a8b6cf95cf9205b98a2",
