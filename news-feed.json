@@ -2,8 +2,23 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2026-12-31T23:42:48.012Z",
+  "fetchedAt": "2027-01-01T01:15:31.413Z",
   "items": [
+    {
+      "id": "rss-ece54b1f17fb9f5a547423f0a44",
+      "source": "BBC News",
+      "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+      "url": "https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo",
+      "publishedAt": "2027-01-01T01:08:55.000Z"
+    },
+    {
+      "id": "rss-73a643542dcc34823e5a8d096c4",
+      "source": "The Guardian",
+      "title": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
+      "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
+      "publishedAt": "2027-01-01T01:02:27.000Z",
+      "author": "Associated Press"
+    },
     {
       "id": "rss-0b90def6ad3bec2a0ee4ee33bde",
       "source": "BBC News",
@@ -26,21 +41,6 @@
       "url": "https://www.theblock.co/news/deals/2026-12-31-crypto-vc-funding-fell-40-in-2026-with-fewer-but-larger-deals-458118",
       "publishedAt": "2026-12-31T22:32:13.000Z",
       "author": "Yogita Khatri"
-    },
-    {
-      "id": "rss-437c0d815aa8e4091087678b7cf",
-      "source": "BBC News",
-      "title": "Trump says US working to get stranded Americans out of Cuba",
-      "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
-      "publishedAt": "2026-12-31T21:46:27.000Z"
-    },
-    {
-      "id": "rss-db11a3395ca398c95f80d1854ba",
-      "source": "The Guardian",
-      "title": "Trump says US working to get stranded Americans out of Cuba",
-      "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-americans-stranded",
-      "publishedAt": "2026-12-31T20:27:00.000Z",
-      "author": "Edward Helmore"
     },
     {
       "id": "rss-b6951360ef9d3221d47eec5de87",
