@@ -2,8 +2,22 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-02T04:54:11.524Z",
+  "fetchedAt": "2027-01-02T07:02:04.506Z",
   "items": [
+    {
+      "id": "rss-8476366b9b7af10323ab249c7b4",
+      "source": "BBC News",
+      "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+      "url": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o",
+      "publishedAt": "2027-01-02T06:53:12.000Z"
+    },
+    {
+      "id": "rss-76dc57fc629a09958cb4753dcbc",
+      "source": "BBC News",
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do",
+      "publishedAt": "2027-01-02T06:21:36.000Z"
+    },
     {
       "id": "rss-9a647e39bec6f138c4d2f3483a8",
       "source": "Indian Express",
@@ -34,20 +48,6 @@
       "url": "https://www.theblock.co/news/deals/2027-01-01-how-crypto-vc-changed-in-2026-and-how-liquid-funds-traded-in-a-bear-market-458126",
       "publishedAt": "2027-01-01T20:04:02.000Z",
       "author": "Yogita Khatri"
-    },
-    {
-      "id": "rss-a0fea6cd8a82919135db055b32c",
-      "source": "BBC News",
-      "title": "Staff temporarily pulled out of UK embassy in Iran, says Foreign Office",
-      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o",
-      "publishedAt": "2027-01-01T19:10:11.000Z"
-    },
-    {
-      "id": "rss-1e7a7affb3d7aff404942385fb4",
-      "source": "BBC News",
-      "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
-      "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo",
-      "publishedAt": "2027-01-01T18:18:02.000Z"
     },
     {
       "id": "rss-fdd1b0a3f161bce0ba11e74ea7b",
