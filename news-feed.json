@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-02T09:46:53.670Z",
+  "fetchedAt": "2027-01-02T13:52:16.834Z",
   "items": [
+    {
+      "id": "rss-9406f4c13951cc3ea578b06ac61",
+      "source": "Cointelegraph",
+      "title": "Washington judge holds Kalshi in contempt, levies fines for breaching betting injunction",
+      "url": "https://cointelegraph.com/news/washington-judge-holds-kalshi-in-contempt-levies-fines-for-breaching-betting-injunction",
+      "publishedAt": "2027-01-02T13:38:00.000Z",
+      "author": "Cointelegraph by Michael Millard"
+    },
     {
       "id": "rss-d7e8c5e614ed814b10cd14b7109",
       "source": "The Guardian",
@@ -18,14 +26,6 @@
       "title": "December crypto hack losses fall 25% to $206M, PeckShield says",
       "url": "https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says",
       "publishedAt": "2027-01-02T08:51:00.000Z",
-      "author": "Cointelegraph by Michael Millard"
-    },
-    {
-      "id": "rss-c1b9697ed618726991f8db1bbce",
-      "source": "Cointelegraph",
-      "title": "China proposes AI law requiring companies to keep systems under control",
-      "url": "https://cointelegraph.com/news/china-proposes-ai-law-requiring-companies-to-keep-systems-under-control",
-      "publishedAt": "2027-01-02T07:31:00.000Z",
       "author": "Cointelegraph by Michael Millard"
     },
     {
