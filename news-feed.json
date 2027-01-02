@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-01T23:42:12.834Z",
+  "fetchedAt": "2027-01-02T02:54:45.097Z",
   "items": [
+    {
+      "id": "rss-8396325471feaf381fa11c4d24d",
+      "source": "The Guardian",
+      "title": "Trump lashes out with madness and fire in Iran as his power grows weaker at home",
+      "url": "https://www.theguardian.com/us-news/2027/jan/01/trump-israel-iran-strikes-analysis",
+      "publishedAt": "2027-01-02T02:24:40.000Z",
+      "author": "David Smith in Washington"
+    },
     {
       "id": "rss-737d5f769ac4464d9a9356ffca3",
       "source": "The Block",
@@ -73,14 +81,6 @@
       "url": "https://www.coindesk.com/opinion/2027/01/01/10-outrageous-forecasts-for-2027",
       "publishedAt": "2027-01-01T15:46:53.000Z",
       "author": "Omkar Godbole"
-    },
-    {
-      "id": "rss-728b0dac1cbb6dff88899628fa3",
-      "source": "The Guardian",
-      "title": "London offers ‘message of togetherness’ as world welcomes in new year",
-      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
-      "publishedAt": "2027-01-01T14:59:02.000Z",
-      "author": "Ben Quinn Political correspondent"
     },
     {
       "id": "rss-793898a3a342e296c8b5b6db5d8",
