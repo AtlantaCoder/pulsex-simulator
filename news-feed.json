@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-02T13:52:16.834Z",
+  "fetchedAt": "2027-01-02T14:44:10.585Z",
   "items": [
+    {
+      "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "publishedAt": "2027-01-02T13:53:00.000Z",
+      "author": "Cointelegraph by Michael Millard"
+    },
     {
       "id": "rss-9406f4c13951cc3ea578b06ac61",
       "source": "Cointelegraph",
@@ -11,6 +19,13 @@
       "url": "https://cointelegraph.com/news/washington-judge-holds-kalshi-in-contempt-levies-fines-for-breaching-betting-injunction",
       "publishedAt": "2027-01-02T13:38:00.000Z",
       "author": "Cointelegraph by Michael Millard"
+    },
+    {
+      "id": "rss-6c0a4a6c85b6fa568e2ad50b5d2",
+      "source": "BBC News",
+      "title": "Jeremy Bowen: Successful wars have clear strategic objectives - this one hasn't",
+      "url": "https://www.bbc.co.uk/news/articles/c5399x2vlkvwo",
+      "publishedAt": "2027-01-02T13:33:15.000Z"
     },
     {
       "id": "rss-d7e8c5e614ed814b10cd14b7109",
@@ -21,26 +36,11 @@
       "author": "Julian Borger Senior international correspondent"
     },
     {
-      "id": "rss-b11e4b77daf5f1173a00b928b3d",
-      "source": "Cointelegraph",
-      "title": "December crypto hack losses fall 25% to $206M, PeckShield says",
-      "url": "https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says",
-      "publishedAt": "2027-01-02T08:51:00.000Z",
-      "author": "Cointelegraph by Michael Millard"
-    },
-    {
       "id": "rss-8476366b9b7af10323ab249c7b4",
       "source": "BBC News",
       "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
       "url": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o",
       "publishedAt": "2027-01-02T06:53:12.000Z"
-    },
-    {
-      "id": "rss-76dc57fc629a09958cb4753dcbc",
-      "source": "BBC News",
-      "title": "What we know about US and Israel's latest strikes on Iran",
-      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do",
-      "publishedAt": "2027-01-02T06:21:36.000Z"
     },
     {
       "id": "rss-9a647e39bec6f138c4d2f3483a8",
