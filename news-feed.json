@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-02T14:44:10.585Z",
+  "fetchedAt": "2027-01-02T15:41:47.086Z",
   "items": [
+    {
+      "id": "rss-76dc57fc629a09958cb4753dcbc",
+      "source": "BBC News",
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do",
+      "publishedAt": "2027-01-02T14:05:09.000Z"
+    },
     {
       "id": "rss-a0ca3837a73d3cfdd2c1f8c042e",
       "source": "Cointelegraph",
@@ -34,13 +41,6 @@
       "url": "https://www.theguardian.com/us-news/2027/jan/02/bombings-cuba-iran-signal-dangerous-final-two-years-donald-trump-presidency",
       "publishedAt": "2027-01-02T09:01:35.000Z",
       "author": "Julian Borger Senior international correspondent"
-    },
-    {
-      "id": "rss-8476366b9b7af10323ab249c7b4",
-      "source": "BBC News",
-      "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
-      "url": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o",
-      "publishedAt": "2027-01-02T06:53:12.000Z"
     },
     {
       "id": "rss-9a647e39bec6f138c4d2f3483a8",
