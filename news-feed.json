@@ -2,8 +2,15 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-02T02:54:45.097Z",
+  "fetchedAt": "2027-01-02T04:54:11.524Z",
   "items": [
+    {
+      "id": "rss-9a647e39bec6f138c4d2f3483a8",
+      "source": "Indian Express",
+      "title": "New Year 2027: NASA astronaut Anil Menon shares stunning view of India from International Space Station",
+      "url": "https://indianexpress.com/article/trending/trending-in-india/new-year-2027-nasa-astronaut-anil-menon-shares-stunning-view-of-india-from-international-space-station-11029495/",
+      "publishedAt": "2027-01-02T03:30:27.000Z"
+    },
     {
       "id": "rss-8396325471feaf381fa11c4d24d",
       "source": "The Guardian",
@@ -88,13 +95,6 @@
       "title": "Hyderabad customer tips Rs 1.54 lakh, Gurugram user places Rs 3.86 lakh Blinkit order",
       "url": "https://indianexpress.com/article/trending/trending-in-india/hyderabad-customer-tips-rs-1-54-lakh-gurugram-user-places-rs-3-86-lakh-blinkit-order-11029145/",
       "publishedAt": "2027-01-01T06:57:17.000Z"
-    },
-    {
-      "id": "rss-c632280ccd7812f7a9b98c92a60",
-      "source": "Indian Express",
-      "title": "AI chatbot tells child to call police after mother asks him to eat kimchi in South Korea",
-      "url": "https://indianexpress.com/article/trending/trending-globally/ai-chatbot-tells-child-to-call-police-after-mother-asks-him-to-eat-kimchi-in-south-korea-11026636/",
-      "publishedAt": "2026-12-30T11:38:18.000Z"
     },
     {
       "id": "rss-3ee35597daf9ecd213293e8eac8",
