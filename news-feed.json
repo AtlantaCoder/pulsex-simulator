@@ -2,8 +2,16 @@
   "version": 1,
   "kind": "public-real-news",
   "status": "fresh",
-  "fetchedAt": "2027-01-02T15:41:47.086Z",
+  "fetchedAt": "2027-01-02T17:40:41.756Z",
   "items": [
+    {
+      "id": "rss-e36ddbbe9c8dbe4a941ba836070",
+      "source": "CoinDesk",
+      "title": "French crypto holders can cut tax penalties by disclosing wallets despite privacy fears",
+      "url": "https://www.coindesk.com/business/2027/01/02/french-crypto-holders-can-cut-tax-penalties-by-disclosing-wallets-despite-privacy-fears",
+      "publishedAt": "2027-01-02T16:53:18.000Z",
+      "author": "Francisco Rodrigues"
+    },
     {
       "id": "rss-76dc57fc629a09958cb4753dcbc",
       "source": "BBC News",
@@ -80,14 +88,6 @@
       "url": "https://www.coindesk.com/policy/2027/01/01/if-senate-banking-committee-returns-to-crypto-gatekeeping-here-s-who-the-industry-faces",
       "publishedAt": "2027-01-01T16:13:16.000Z",
       "author": "Jesse Hamilton"
-    },
-    {
-      "id": "rss-5745f1edffd5a3258207ab33627",
-      "source": "CoinDesk",
-      "title": "10 outrageous forecasts for 2027",
-      "url": "https://www.coindesk.com/opinion/2027/01/01/10-outrageous-forecasts-for-2027",
-      "publishedAt": "2027-01-01T15:46:53.000Z",
-      "author": "Omkar Godbole"
     },
     {
       "id": "rss-793898a3a342e296c8b5b6db5d8",
